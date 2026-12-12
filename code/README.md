@@ -28,9 +28,9 @@ Copy `code/.env.example` to `.env` (keep `.env` out of git and `code.zip`) and c
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_AGENT_MODEL=gemini-2.5-flash
-GEMINI_VLM_MODEL=gemini-2.5-flash
-GEMINI_EVAL_MODEL=gemini-2.5-flash
+GEMINI_AGENT_MODEL=gemini-3.5-flash-lite
+GEMINI_VLM_MODEL=gemini-3.5-flash-lite
+GEMINI_EVAL_MODEL=gemini-3.5-flash-lite
 ```
 
 ## Dataset Setup

@@ -21,7 +21,7 @@ REPO_ROOT = CODE_DIR.parent
 if str(CODE_DIR) not in sys.path:
     sys.path.insert(0, str(CODE_DIR))
 
-from agent import CampaignPlannerAgent
+from agent import CampaignPlannerAgent, RateLimiter
 from data_tools import MarketingDataToolkit
 from request_parser import load_marketing_requests
 from schemas import CampaignPlanOutput
@@ -89,8 +89,13 @@ def write_output_csv(rows_by_id: dict[str, dict[str, str]], ordered_ids: list[st
 
 
 def main() -> None:
-    load_dotenv(REPO_ROOT / ".env")
-    load_dotenv(CODE_DIR / ".env")
+    _placeholders = {"", "your_gemini_api_key_here", "your_key_here", "PASTE_YOUR_REAL_GEMINI_API_KEY"}
+    if (os.getenv("GEMINI_API_KEY") or "").strip() in _placeholders:
+        load_dotenv(REPO_ROOT / ".env", override=True)
+        load_dotenv(CODE_DIR / ".env", override=True)
+    else:
+        load_dotenv(REPO_ROOT / ".env")
+        load_dotenv(CODE_DIR / ".env")
     _setup_logging()
 
     parser = argparse.ArgumentParser(description="Run the campaign planning agent on marketing requests.")
@@ -108,6 +113,7 @@ def main() -> None:
     )
     parser.add_argument("--limit", type=int, default=None, help="Optional max number of requests to run.")
     parser.add_argument("--workers", type=int, default=4, help="Concurrent worker threads (default: 4).")
+    parser.add_argument("--rpm", type=float, default=12.0, help="Max Gemini API requests/min across workers (0 = unlimited).")
     parser.add_argument("--model", type=str, default=None, help="Override GEMINI_AGENT_MODEL.")
     parser.add_argument("--vlm-model", type=str, default=None, help="Override GEMINI_VLM_MODEL.")
     parser.add_argument("--resume", action="store_true", help="Skip case_ids already present in trace_dir.")
@@ -120,7 +126,7 @@ def main() -> None:
     args = parser.parse_args()
 
     api_key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
-    if not api_key or api_key in ("your_gemini_api_key_here", "your_key_here"):
+    if not api_key or api_key in _placeholders:
         print(
             "ERROR: GEMINI_API_KEY (or GOOGLE_API_KEY) is missing or still set to a placeholder. "
             "Replace it with a valid Gemini API key from https://aistudio.google.com/apikey in your environment or .env file.",
@@ -176,6 +182,7 @@ def main() -> None:
         model=args.model,
         client=client,
         usage_tracker=usage_tracker,
+        rate_limiter=RateLimiter(args.rpm),
     )
 
     rows_by_id: dict[str, dict[str, str]] = {}

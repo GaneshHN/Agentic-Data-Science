@@ -44,7 +44,7 @@ class VLMCreativeInspector:
     ) -> None:
         self.dataset_dir = dataset_dir
         self.cache_path = cache_path
-        self.model = model or os.getenv("GEMINI_VLM_MODEL", "gemini-2.5-flash")
+        self.model = model or os.getenv("GEMINI_VLM_MODEL", "gemini-3.5-flash-lite")
         self._client = client
         self.usage_tracker = usage_tracker
         self._lock = threading.Lock()
@@ -122,19 +122,23 @@ class VLMCreativeInspector:
 
         file_hash = hashlib.sha256(file_bytes).hexdigest()[:12]
         focus_norm = (focus_question or "").strip()
-        cache_key = f"{ad_id}|{self.model}|{file_hash}|{hashlib.sha256(focus_norm.encode('utf-8')).hexdigest()[:12]}"
+        # Share one comprehensive VLM inventory per (ad_id, model, file_hash) across all cases
+        base_cache_key = f"{ad_id}|{self.model}|{file_hash}|base"
 
         with self._lock:
-            if cache_key in self._cache:
-                cached_entry = dict(self._cache[cache_key])
+            if base_cache_key in self._cache:
+                cached_entry = dict(self._cache[base_cache_key])
                 cached_entry["cached"] = True
+                cached_entry["focus_question"] = focus_norm
                 return cached_entry
 
         prompt_parts = [DEFAULT_GENERAL_PROMPT]
         if ad_copy or cta:
             prompt_parts.append(f"\nAssociated ad metadata:\n- Ad copy: {ad_copy}\n- CTA: {cta}")
-        if focus_norm:
-            prompt_parts.append(f"\nSpecific question to answer about this creative:\n{focus_norm}")
+        prompt_parts.append(
+            "\nProvide an exhaustive visual & audio inventory so any follow-up marketing question "
+            "(counts, flavors, scenes, UI elements, timestamps, on-screen text, offers) can be answered from your output."
+        )
         prompt_text = "\n".join(prompt_parts)
 
         last_err: Optional[Exception] = None
@@ -163,7 +167,7 @@ class VLMCreativeInspector:
                     "cached": False,
                 }
                 with self._lock:
-                    self._cache[cache_key] = result
+                    self._cache[base_cache_key] = result
                     self._save_cache()
                 return result
             except Exception as exc:

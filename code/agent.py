@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
+import threading
 import time
 from pathlib import Path
 from typing import Any, Optional
@@ -25,8 +27,8 @@ Your job is to inspect all evidence available by the request's `as_of` cutoff da
 
 Follow these core rules strictly:
 1. EVIDENCE RETRIEVAL & CUTOFF (`as_of`):
-   - Always retrieve the client's brief (`get_campaign_brief`), scope performance (`get_performance_by_scope`), deterministic alternative comparison (`compare_alternatives`), and relevant A/B comparisons (`get_ab_tests`).
-   - Whenever the request flags `requires_creative_inspection=true` or mentions creatives, copy, CTA, images, videos, opening shots, timestamps, visual differences, peer/competitor ads, or asks for a creative edit/new creative/follow-up test, ALSO call `get_ads_and_peer_benchmarks`, `get_video_segments` (for video ads), and `inspect_ad_media` (VLM inspection) so you inspect the actual visual/audio/copy details rather than guessing.
+   - Start by calling `get_case_evidence_bundle` to retrieve the brief, scopes, active limits, performance metrics, deterministic optimal budget allocation, A/B tests, campaign/peer ads, and video segments up to `as_of` in one fast call.
+   - Whenever `requires_creative_inspection=true` or the question asks about images, videos, opening shots, timestamps, visual differences, cup/item counts, or peer creatives, ALSO call `inspect_ad_media` (VLM inspection) for the relevant `ad_id`(s) and `get_video_segments` (for peer videos if needed) rather than guessing.
    - Use ONLY evidence reported/effective on or before `as_of`. If a metric report has status `pending` (e.g., settles after `as_of`) or `unavailable`, do NOT treat it as confirmed and do NOT assume a pending test will pass.
 
 2. ALLOCATIONS & CONSTRAINTS:
@@ -50,6 +52,25 @@ Follow these core rules strictly:
 """
 
 
+class RateLimiter:
+    """Thread-safe minimum-interval rate limiter for Gemini API calls."""
+
+    def __init__(self, rpm: float = 0.0) -> None:
+        self.min_interval = (60.0 / rpm) if rpm and rpm > 0 else 0.0
+        self._lock = threading.Lock()
+        self._next_allowed = 0.0
+
+    def wait(self) -> None:
+        if self.min_interval <= 0:
+            return
+        with self._lock:
+            now = time.monotonic()
+            sleep_for = max(0.0, self._next_allowed - now)
+            self._next_allowed = max(now, self._next_allowed) + self.min_interval
+        if sleep_for > 0:
+            time.sleep(sleep_for)
+
+
 class CampaignPlannerAgent:
     """Multi-turn tool-calling Gemini agent that produces CampaignPlanOutput + trace."""
 
@@ -59,13 +80,15 @@ class CampaignPlannerAgent:
         model: Optional[str] = None,
         client: Optional[genai.Client] = None,
         usage_tracker: Optional[UsageTracker] = None,
-        max_tool_turns: int = 12,
+        max_tool_turns: int = 8,
+        rate_limiter: Optional[RateLimiter] = None,
     ) -> None:
         self.toolkit = toolkit
-        self.model = model or os.getenv("GEMINI_AGENT_MODEL", "gemini-2.5-flash")
+        self.model = model or os.getenv("GEMINI_AGENT_MODEL", "gemini-3.5-flash-lite")
         self._client = client
         self.usage_tracker = usage_tracker
         self.max_tool_turns = max_tool_turns
+        self.rate_limiter = rate_limiter
 
     @property
     def client(self) -> genai.Client:
@@ -78,6 +101,37 @@ class CampaignPlannerAgent:
 
     def _tool_declarations(self) -> list[types.FunctionDeclaration]:
         return [
+            types.FunctionDeclaration(
+                name="get_case_evidence_bundle",
+                description="Consolidated as_of-aware retrieval: brief, scopes, active limits, performance metrics, optimal allocation, A/B tests, ads/peer ads, and video segments.",
+                parameters=types.Schema(
+                    type=types.Type.OBJECT,
+                    properties={
+                        "case_id": types.Schema(type=types.Type.STRING),
+                        "campaign_id": types.Schema(type=types.Type.STRING),
+                        "as_of": types.Schema(type=types.Type.STRING),
+                        "budget_usd": types.Schema(type=types.Type.NUMBER),
+                        "objective": types.Schema(type=types.Type.STRING),
+                        "success_event": types.Schema(type=types.Type.STRING),
+                        "secondary_metric": types.Schema(type=types.Type.STRING),
+                        "secondary_operator": types.Schema(type=types.Type.STRING),
+                        "secondary_limit_pct": types.Schema(type=types.Type.NUMBER),
+                        "outcome_value_usd": types.Schema(type=types.Type.NUMBER, nullable=True),
+                        "incentive_cost_usd": types.Schema(type=types.Type.NUMBER, nullable=True),
+                    },
+                    required=[
+                        "case_id",
+                        "campaign_id",
+                        "as_of",
+                        "budget_usd",
+                        "objective",
+                        "success_event",
+                        "secondary_metric",
+                        "secondary_operator",
+                        "secondary_limit_pct",
+                    ],
+                ),
+            ),
             types.FunctionDeclaration(
                 name="get_campaign_brief",
                 description="Retrieve and parse the campaign brief markdown for campaign_id.",
@@ -323,8 +377,10 @@ class CampaignPlannerAgent:
         config: types.GenerateContentConfig,
     ) -> types.GenerateContentResponse:
         last_err: Optional[Exception] = None
-        for attempt in range(5):
+        for attempt in range(7):
             try:
+                if self.rate_limiter is not None:
+                    self.rate_limiter.wait()
                 resp = self.client.models.generate_content(
                     model=self.model,
                     contents=contents,
@@ -344,10 +400,13 @@ class CampaignPlannerAgent:
                     or "API_KEY_INVALID" in err_str
                     or "PERMISSION_DENIED" in err_str
                 )
+                is_daily_quota = "GenerateRequestsPerDay" in err_str or "PerDay" in err_str
                 logger.warning("Agent API call attempt %d failed: %s", attempt + 1, type(exc).__name__)
-                if is_auth_or_bad_req:
+                if is_auth_or_bad_req or is_daily_quota:
                     raise RuntimeError(f"Non-retryable Gemini API error: {exc}") from exc
-                time.sleep(min(20.0, 2.0 * (2 ** attempt)))
+                delay_m = re.search(r"retryDelay['\"]?:\s*['\"]?(\d+)", err_str)
+                sleep_s = float(delay_m.group(1)) + 2.0 if delay_m else min(30.0, 2.0 * (2 ** attempt))
+                time.sleep(min(65.0, sleep_s))
         raise RuntimeError(f"Gemini agent request failed after retries: {last_err}")
 
     def _build_structured_context(self, request_row: dict[str, Any]) -> dict[str, Any]:
@@ -408,6 +467,7 @@ class CampaignPlannerAgent:
         tool_config = types.GenerateContentConfig(
             system_instruction=SYSTEM_INSTRUCTION,
             temperature=0.1,
+            thinking_config=types.ThinkingConfig(thinking_budget=1024),
             tools=[types.Tool(function_declarations=self._tool_declarations())],
         )
 
@@ -437,17 +497,58 @@ class CampaignPlannerAgent:
                 args = dict(call.args or {})
                 result = self._execute_tool(call.name, args)
                 called_tools.add(call.name)
+                # Trim bulky raw arrays before feeding tool output back to LLM context
+                compact_result = result
+                if call.name == "get_performance_by_scope" and isinstance(result, dict) and "candidates" in result:
+                    compact_cands = []
+                    for c in result["candidates"]:
+                        compact_cands.append({
+                            "scope_id": c["scope_id"],
+                            "ad_id": c["ad_id"],
+                            "eligible": c["eligible"],
+                            "scope_details": c["scope_details"],
+                            "ad_details": c["ad_details"],
+                            "delivery_ids": c["delivery_ids"],
+                            "pooled_spend_usd": c["pooled_spend_usd"],
+                            "pooled_impressions": c["pooled_impressions"],
+                            "pooled_clicks": c["pooled_clicks"],
+                            "qualifying_outcomes": c["qualifying_outcomes"],
+                            "performance_bundle": c["performance_bundle"],
+                            "outcome_report_ids": [o["report_id"] for o in c.get("outcome_reports", [])],
+                            "funnel_reports": [
+                                {"report_id": f["report_id"], "event": f["event"], "count": f["count"], "settles_on": f["settles_on"]}
+                                for f in c.get("funnel_reports", [])
+                            ],
+                            "outcome_settles_on": c["outcome_settles_on"],
+                            "primary": c["primary"],
+                            "secondary": c["secondary"],
+                            "secondary_report_ids": [s["report_id"] for s in c.get("secondary_reports", [])],
+                            "other_secondary_reports": [
+                                {"report_id": s["report_id"], "metric": s["metric"], "numerator": s["numerator"], "denominator": s["denominator"], "window_days": s["window_days"], "settles_on": s["settles_on"]}
+                                for s in c.get("other_secondary_reports", [])
+                            ],
+                            "active_ad_limit": c["active_ad_limit"],
+                            "effective_max_spend_usd": c["effective_max_spend_usd"],
+                        })
+                    compact_result = {
+                        "case_id": result["case_id"],
+                        "as_of": result["as_of"],
+                        "objective": result["objective"],
+                        "success_event": result["success_event"],
+                        "upcoming_ad_limits_reported_by_as_of": result.get("upcoming_ad_limits_reported_by_as_of", []),
+                        "candidates": compact_cands,
+                    }
                 trace_steps.append({
                     "turn": turn + 1,
                     "type": "tool_call",
                     "tool": call.name,
                     "args": args,
-                    "result_preview": json.dumps(result, ensure_ascii=False)[:1500],
+                    "result_preview": json.dumps(compact_result, ensure_ascii=False)[:1500],
                 })
                 fn_response_parts.append(
                     types.Part.from_function_response(
                         name=call.name,
-                        response={"result": result},
+                        response={"result": compact_result},
                     )
                 )
             contents.append(types.Content(role="user", parts=fn_response_parts))
@@ -455,13 +556,16 @@ class CampaignPlannerAgent:
         struct_prompt = (
             "Now synthesize everything you observed from the tool calls into the exact `CampaignPlanOutput` JSON schema. "
             "Use exact IDs, exact numbers from the tool outputs, compact `rationale`, and valid `evidence_refs_json`. "
-            "Ensure `sum(allocation_usd) + unallocated_budget_usd == budget_usd`."
+            f"IMPORTANT: The available budget for THIS specific request is budget_usd={budget_usd} "
+            "(do NOT substitute the campaign brief's overall multi-case budget). "
+            f"Ensure sum(allocation_usd) + unallocated_budget_usd == {budget_usd}."
         )
         contents.append(types.Content(role="user", parts=[types.Part.from_text(text=struct_prompt)]))
 
         struct_config = types.GenerateContentConfig(
             system_instruction=SYSTEM_INSTRUCTION,
             temperature=0.0,
+            thinking_config=types.ThinkingConfig(thinking_budget=2048),
             response_mime_type="application/json",
             response_schema=CampaignPlanOutput,
         )
@@ -522,8 +626,10 @@ class CampaignPlannerAgent:
                     parts=[
                         types.Part.from_text(
                             text=(
-                                "Your structured plan failed deterministic constraint verification with these errors:\n"
+                                f"Your structured plan failed deterministic constraint verification for request budget_usd={budget_usd} "
+                                "with these errors:\n"
                                 f"{json.dumps(verification['errors'], indent=2)}\n"
+                                f"Expected unallocated_budget_usd = {verification.get('expected_unallocated_budget_usd')}. "
                                 "Fix these constraint violations strictly using the observed tool evidence and re-output the valid JSON."
                             )
                         )

@@ -659,6 +659,106 @@ class MarketingDataToolkit:
             scopes_summary=perf["scopes_summary"],
         )
 
+    def get_case_evidence_bundle(
+        self,
+        case_id: str,
+        campaign_id: str,
+        as_of: str,
+        budget_usd: float,
+        objective: str,
+        success_event: str,
+        secondary_metric: str,
+        secondary_operator: str,
+        secondary_limit_pct: float,
+        outcome_value_usd: Optional[float] = None,
+        incentive_cost_usd: Optional[float] = None,
+    ) -> dict[str, Any]:
+        """Consolidated as_of-aware retrieval: brief, compact performance, optimal allocation, A/B tests, ads, and video segments."""
+        brief = self.get_campaign_brief(campaign_id)
+        perf = self.get_performance_by_scope(
+            case_id=case_id,
+            as_of=as_of,
+            objective=objective,
+            success_event=success_event,
+            secondary_metric=secondary_metric,
+            secondary_operator=secondary_operator,
+            secondary_limit_pct=secondary_limit_pct,
+            outcome_value_usd=outcome_value_usd,
+            incentive_cost_usd=incentive_cost_usd,
+        )
+        opt = optimize_budget_allocation(
+            budget_usd=budget_usd,
+            objective=objective,
+            candidates=perf["candidates"],
+            scopes_summary=perf["scopes_summary"],
+        )
+        ab = self.get_ab_tests(
+            case_id=case_id,
+            campaign_id=campaign_id,
+            as_of=as_of,
+            objective=objective,
+            success_event=success_event,
+            secondary_metric=secondary_metric,
+            secondary_operator=secondary_operator,
+            secondary_limit_pct=secondary_limit_pct,
+        )
+        ads_info = self.get_ads_and_peer_benchmarks(campaign_id=campaign_id, as_of=as_of)
+
+        # Video segments for deliveries in this case or peer video deliveries
+        case_del_ids = [did for c in perf["candidates"] for did in c["delivery_ids"]]
+        video_segments: list[dict[str, Any]] = []
+        for did in case_del_ids:
+            segs = self.get_video_segments(did, as_of)["segments"]
+            if segs:
+                video_segments.extend(segs)
+
+        compact_cands = [
+            {
+                "scope_id": c["scope_id"],
+                "ad_id": c["ad_id"],
+                "eligible": c["eligible"],
+                "scope_details": c["scope_details"],
+                "ad_details": c["ad_details"],
+                "delivery_ids": c["delivery_ids"],
+                "pooled_spend_usd": c["pooled_spend_usd"],
+                "pooled_impressions": c["pooled_impressions"],
+                "pooled_clicks": c["pooled_clicks"],
+                "qualifying_outcomes": c["qualifying_outcomes"],
+                "performance_bundle": c["performance_bundle"],
+                "outcome_report_ids": [o["report_id"] for o in c.get("outcome_reports", [])],
+                "funnel_reports": [
+                    {"report_id": f["report_id"], "event": f["event"], "count": f["count"], "settles_on": f["settles_on"]}
+                    for f in c.get("funnel_reports", [])
+                ],
+                "outcome_settles_on": c["outcome_settles_on"],
+                "primary": c["primary"],
+                "secondary": c["secondary"],
+                "secondary_report_ids": [s["report_id"] for s in c.get("secondary_reports", [])],
+                "other_secondary_reports": [
+                    {"report_id": s["report_id"], "metric": s["metric"], "numerator": s["numerator"], "denominator": s["denominator"], "window_days": s["window_days"], "settles_on": s["settles_on"]}
+                    for s in c.get("other_secondary_reports", [])
+                ],
+                "active_ad_limit": c["active_ad_limit"],
+                "effective_max_spend_usd": c["effective_max_spend_usd"],
+            }
+            for c in perf["candidates"]
+        ]
+
+        return {
+            "case_id": case_id,
+            "campaign_id": campaign_id,
+            "as_of": as_of,
+            "brief": brief.get("parsed"),
+            "scopes_summary": perf["scopes_summary"],
+            "upcoming_ad_limits_reported_by_as_of": perf.get("upcoming_ad_limits_reported_by_as_of", []),
+            "candidates": compact_cands,
+            "recommended_allocation": opt,
+            "ab_tests": ab["comparisons"],
+            "campaign_and_peer_ads": ads_info["ads"],
+            "peer_performance": ads_info["peer_performance"],
+            "case_video_segments": video_segments,
+        }
+
     def check_proposed_test_feasibility(
         self,
         arm_cost_usd: float,

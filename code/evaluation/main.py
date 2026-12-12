@@ -6,6 +6,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -24,6 +25,7 @@ REPO_ROOT = CODE_DIR.parent
 if str(CODE_DIR) not in sys.path:
     sys.path.insert(0, str(CODE_DIR))
 
+from agent import RateLimiter
 from validator import IndependentPlanValidator, validate_output_csv
 
 
@@ -64,15 +66,16 @@ class GroundTruthAuditor:
         if trace is None:
             ev_warnings.append("No agent trace file found.")
         else:
-            if "get_campaign_brief" not in tools_called:
+            has_bundle = "get_case_evidence_bundle" in tools_called
+            if not has_bundle and "get_campaign_brief" not in tools_called:
                 ev_warnings.append("Trace missing get_campaign_brief call.")
-            if "get_performance_by_scope" not in tools_called:
+            if not has_bundle and "get_performance_by_scope" not in tools_called:
                 ev_errors.append("Trace missing get_performance_by_scope call.")
             q_lower = req["question"].lower()
             if any(w in q_lower for w in ("video", "image", "opening", "frame", "shot", "cup", "still")):
-                if "inspect_ad_media" not in tools_called and "get_video_segments" not in tools_called:
+                if not has_bundle and "inspect_ad_media" not in tools_called and "get_video_segments" not in tools_called:
                     ev_warnings.append("Visual/video question answered without inspect_ad_media or get_video_segments.")
-            if any(w in q_lower for w in ("a/b", "comparison", "ab test", "follow-up")) and "get_ab_tests" not in tools_called:
+            if any(w in q_lower for w in ("a/b", "comparison", "ab test", "follow-up")) and not has_bundle and "get_ab_tests" not in tools_called:
                 cp_warnings.append("A/B question answered without get_ab_tests call.")
 
         # Optional comparison against gold sample (never used for scored cases)
@@ -128,6 +131,7 @@ def run_llm_judge(
     req: dict[str, str],
     pred_row: dict[str, str],
     audit: dict[str, Any],
+    rate_limiter: Optional[RateLimiter] = None,
 ) -> JudgeVerdict:
     prompt = (
         "You are an independent marketing-analytics evaluator auditing an agent's campaign plan.\n"
@@ -143,8 +147,10 @@ def run_llm_judge(
         "3. `decision_quality_sound`: Allocations, unallocated budget, limits, and rationale align with the client's objective and question.\n"
         "Set `verdict` to PASS, WARN, or FAIL (always FAIL if deterministic errors exist)."
     )
-    for attempt in range(4):
+    for attempt in range(6):
         try:
+            if rate_limiter is not None:
+                rate_limiter.wait()
             resp = client.models.generate_content(
                 model=model,
                 contents=prompt,
@@ -157,9 +163,12 @@ def run_llm_judge(
             return JudgeVerdict.model_validate_json((resp.text or "").strip())
         except Exception as exc:
             status_code = getattr(exc, "code", None)
-            if status_code in (400, 401, 403, 404) or "API_KEY_INVALID" in str(exc):
+            err_str = str(exc)
+            if status_code in (400, 401, 403, 404) or "API_KEY_INVALID" in err_str or "GenerateRequestsPerDay" in err_str:
                 break
-            time.sleep(min(8.0, 1.5 * (2 ** attempt)))
+            delay_m = re.search(r"retryDelay['\"]?:\s*['\"]?(\d+)", err_str)
+            sleep_s = float(delay_m.group(1)) + 2.0 if delay_m else min(30.0, 2.0 * (2 ** attempt))
+            time.sleep(min(65.0, sleep_s))
     return JudgeVerdict(
         evidence_grounded=(audit["evidence_verdict"] != "FAIL"),
         comparison_reasoning_sound=(audit["comparison_verdict"] != "FAIL"),
@@ -170,8 +179,13 @@ def run_llm_judge(
 
 
 def main() -> None:
-    load_dotenv(REPO_ROOT / ".env")
-    load_dotenv(CODE_DIR / ".env")
+    _placeholders = {"", "your_gemini_api_key_here", "your_key_here", "PASTE_YOUR_REAL_GEMINI_API_KEY"}
+    if (os.getenv("GEMINI_API_KEY") or "").strip() in _placeholders:
+        load_dotenv(REPO_ROOT / ".env", override=True)
+        load_dotenv(CODE_DIR / ".env", override=True)
+    else:
+        load_dotenv(REPO_ROOT / ".env")
+        load_dotenv(CODE_DIR / ".env")
 
     parser = argparse.ArgumentParser(description="Independent evaluator for generated output.csv and agent traces.")
     parser.add_argument("--input", type=Path, default=REPO_ROOT / "dataset" / "marketing_requests.csv")
@@ -181,7 +195,8 @@ def main() -> None:
     parser.add_argument("--report", type=Path, default=EVAL_DIR / "evaluation.md")
     parser.add_argument("--skip-llm-judge", action="store_true", help="Run deterministic checks only.")
     parser.add_argument("--judge-model", type=str, default=None)
-    parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--rpm", type=float, default=12.0)
     args = parser.parse_args()
 
     with args.input.open("r", encoding="utf-8") as fh:
@@ -200,8 +215,9 @@ def main() -> None:
 
     auditor = GroundTruthAuditor(REPO_ROOT / "dataset")
     api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-    judge_model = args.judge_model or os.getenv("GEMINI_EVAL_MODEL", "gemini-2.5-flash")
+    judge_model = args.judge_model or os.getenv("GEMINI_EVAL_MODEL", "gemini-3.5-flash-lite")
     client = genai.Client(api_key=api_key) if (api_key and not args.skip_llm_judge) else None
+    rate_limiter = RateLimiter(args.rpm) if client is not None else None
 
     results: list[dict[str, Any]] = []
 
@@ -227,7 +243,7 @@ def main() -> None:
         audit = auditor.audit_case(req, pred_row, trace, gold_by_id.get(cid))
         judge: Optional[JudgeVerdict] = None
         if client is not None:
-            judge = run_llm_judge(client, judge_model, req, pred_row, audit)
+            judge = run_llm_judge(client, judge_model, req, pred_row, audit, rate_limiter=rate_limiter)
 
         if audit["det_verdict"] == "FAIL" or (judge and judge.verdict == "FAIL"):
             final_verdict = "FAIL"
