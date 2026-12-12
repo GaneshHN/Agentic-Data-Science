@@ -145,7 +145,15 @@ class TestAgentAndEvaluator(unittest.TestCase):
             res = auditor.audit_case(
                 req=req,
                 pred_row=golds[cid],
-                trace={"tools_called": ["get_campaign_brief", "get_performance_by_scope", "inspect_ad_media", "get_video_segments"]},
+                trace={
+                    "tools_called": [
+                        "get_campaign_brief",
+                        "get_performance_by_scope",
+                        "get_ab_tests",
+                        "inspect_ad_media",
+                        "get_video_segments",
+                    ]
+                },
                 gold_row=golds[cid],
             )
             self.assertEqual(res["det_verdict"], "PASS", msg=f"{cid}: {res['errors']} {res['warnings']}")
@@ -160,7 +168,7 @@ class TestAgentAndEvaluator(unittest.TestCase):
         # Inject a secondary-report from a future date (> 2026-06-05) and bad unallocated budget
         gold["unallocated_budget_usd"] = "999"
         refs = json.loads(gold["evidence_refs_json"])
-        refs.append({"source_id": "secondary-report_03", "detail": "Future report leaked"})
+        refs.append({"source_id": "secondary-report_05", "detail": "Future report leaked"})
         gold["evidence_refs_json"] = json.dumps(refs)
 
         res = auditor.audit_case(
@@ -169,7 +177,8 @@ class TestAgentAndEvaluator(unittest.TestCase):
             trace={"tools_called": ["get_campaign_brief", "get_performance_by_scope"]},
         )
         self.assertEqual(res["det_verdict"], "FAIL")
-        self.assertTrue(any("does not equal" in e for e in res["errors"]))
+        self.assertEqual(res["evidence_verdict"], "FAIL")
+        self.assertEqual(res["decision_verdict"], "FAIL")
 
 
 if __name__ == "__main__":

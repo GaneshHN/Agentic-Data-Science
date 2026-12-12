@@ -57,24 +57,44 @@ class _DeterministicMockModels:
         ctx = json.loads(json_block)
 
         if step == 1:
-            fc1 = SimpleNamespace(name="get_campaign_brief", args={"campaign_id": ctx["campaign_id"]})
-            fc2 = SimpleNamespace(
-                name="get_performance_by_scope",
-                args={
-                    "case_id": ctx["case_id"],
-                    "as_of": ctx["as_of"],
-                    "objective": ctx["objective"],
-                    "success_event": ctx["success_event"],
-                    "secondary_metric": ctx["secondary_constraint"]["metric"],
-                    "secondary_operator": ctx["secondary_constraint"]["operator"],
-                    "secondary_limit_pct": ctx["secondary_constraint"]["limit_pct"],
-                    "outcome_value_usd": ctx.get("outcome_value_usd"),
-                    "incentive_cost_usd": ctx.get("incentive_cost_usd"),
-                },
-            )
+            calls = [
+                SimpleNamespace(name="get_campaign_brief", args={"campaign_id": ctx["campaign_id"]}),
+                SimpleNamespace(
+                    name="get_performance_by_scope",
+                    args={
+                        "case_id": ctx["case_id"],
+                        "as_of": ctx["as_of"],
+                        "objective": ctx["objective"],
+                        "success_event": ctx["success_event"],
+                        "secondary_metric": ctx["secondary_constraint"]["metric"],
+                        "secondary_operator": ctx["secondary_constraint"]["operator"],
+                        "secondary_limit_pct": ctx["secondary_constraint"]["limit_pct"],
+                        "outcome_value_usd": ctx.get("outcome_value_usd"),
+                        "incentive_cost_usd": ctx.get("incentive_cost_usd"),
+                    },
+                ),
+            ]
+            if ctx.get("requires_ab_analysis_or_proposal"):
+                calls.append(
+                    SimpleNamespace(
+                        name="get_ab_tests",
+                        args={
+                            "case_id": ctx["case_id"],
+                            "campaign_id": ctx["campaign_id"],
+                            "as_of": ctx["as_of"],
+                        },
+                    )
+                )
+            if ctx.get("requires_creative_inspection"):
+                calls.append(
+                    SimpleNamespace(
+                        name="get_video_segments",
+                        args={"ad_id_or_delivery_id": "ad_13", "as_of": ctx["as_of"]},
+                    )
+                )
             return SimpleNamespace(
                 candidates=[SimpleNamespace(content=None)],
-                function_calls=[fc1, fc2],
+                function_calls=calls,
                 text="",
                 usage_metadata=usage,
             )
