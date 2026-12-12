@@ -1,0 +1,224 @@
+{
+  "case_id": "case_34",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-15",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_34",
+    "campaign_id": "campaign_03",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "budget_usd": 0.0,
+    "as_of": "2026-06-15",
+    "decision_deadline": "2026-06-17",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "new eligible iPhone customers"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_125",
+        "country": "US",
+        "region": "Seattle",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 0.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_03",
+      "brief_file": "starbucks.md",
+      "title": "Starbucks · From ad click to first app order",
+      "summary": "Get adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store. The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards.",
+      "primary_metric_desc": "Cost per first fulfilled in-app order from an attributed new install. Count each new customer once and exclude canceled, refunded and duplicate orders. Compare spend and orders from the same cohorts whose attribution and fulfillment windows have settled.",
+      "qualifying_outcome_desc": "A person clicks the ad, installs the app for the first time within 24 hours, and places their first paid in-app order within 48 hours of that install. The order must be fulfilled at a participating store. These are the exercise’s attribution windows.",
+      "total_budget_text": "USD 580.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff."
+    },
+    "question": "Seattle has already assigned the Starbucks spend. Compare CTA clicks per 100 playbacks at the start of the current opening and the later pickup-time selector. Recommend a single opening edit for a future test, give its timestamp, and state how you would evaluate the result once fulfilled orders and uninstalls settle. Judge the edit on fulfilled first paid orders from new customers who installed after clicking the ad."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 0.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "seven_day_uninstall_rate",
+        "case_id": "case_34",
+        "campaign_id": "campaign_03",
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "incentive_cost_usd": null,
+        "as_of": "2026-06-15",
+        "success_event": "first_fulfilled_attributed_app_order",
+        "budget_usd": 580,
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 10
+      },
+      "result_preview": "{\"case_id\": \"case_34\", \"campaign_id\": \"campaign_03\", \"as_of\": \"2026-06-15\", \"brief\": {\"campaign_id\": \"campaign_03\", \"brief_file\": \"starbucks.md\", \"title\": \"Starbucks · From ad click to first app order\", \"summary\": \"Get adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store. The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards.\", \"primary_metric_desc\": \"Cost per first fulfilled in-app order from an attributed new install. Count each new customer once and exclude canceled, refunded and duplicate orders. Compare spend and orders from the same cohorts whose attribution and fulfillment windows have settled.\", \"qualifying_outcome_desc\": \"A person clicks the ad, installs the app for the first time within 24 hours, and places their first paid in-app order within 48 hours of that install. The order must be fulfilled at a participating store. These are the exercise’s attribution windows.\", \"total_budget_text\": \"USD 580.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_125\", \"case_id\": \"case_34\", \"country\": \"US\", \"region\": \"Seattle\", \"audience\": \"new eligible iPhone customers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 0.0}], \"upcoming"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is displayed in the opening frames (00:00-00:03) and later pickup-time selector segment (00:04-00:07.8)?",
+        "ad_id": "ad_13"
+      },
+      "result_preview": "{\"ad_id\": \"ad_13\", \"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is displayed in the opening frames (00:00-00:03) and later pickup-time selector segment (00:04-00:07.8)?\", \"analysis\": \"Here is a precise, chronological inventory of everything visible and audible in the video advertisement:\\n\\n### Chronological Breakdown\\n\\n*   **00:00 – 00:01**\\n    *   **Visual:** A smiling woman with green nails holds out a green iced beverage in a clear cup with a Starbucks siren logo. \\n    *   **Top text:** \\\"STARBUCKS® REWARDS\\\" and \\\"[FUNKY MUSIC]\\\" tag.\\n    *   **Center text:** \\\"Coffee break? We've got you.\\\"\\n\\n*   **00:01 – 00:03**\\n    *   **Visual:** A close-up shot of a person's hands holding a smartphone and car keys. The person is wearing a denim jacket and has green manicured nails.\\n    *   **Top text:** \\\"STARBUCKS® REWARDS\\\" and \\\"[FUNKY MUSIC]\\\".\\n    *   **Center text:** \\\"Order ahead in the app\\\"\\n\\n*   **00:03 – 00:05**\\n    *   **Visual:** A macro shot of liquid coffee being poured, showing dark liquid with crema and bubbles.\\n    *   **Top text:** \\\"STARBUCKS® REWARDS\\\" and \\\"[FUNKY MUSIC]\\\".\\n    *   **Center text:** \\\"Pick the time that works for you\\\"\\n\\n*   **00:05 – 00:07**\\n    *   **Visual:** A mobile app UI overlay appears on top of the coffee background. \\n    *   **UI Elements:** \\n        *   \\\"Pickup time\\\" label with a clock icon.\\n        *   Dropdo"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "case_id": "case_34",
+        "secondary_metric": "seven_day_uninstall_rate",
+        "allocations": [],
+        "as_of": "2026-06-15",
+        "unallocated_budget_usd": 0,
+        "success_event": "first_fulfilled_attributed_app_order",
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "budget_usd": 0,
+        "secondary_limit_pct": 10
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 0.0, \"expected_unallocated_budget_usd\": 0.0}"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "### Campaign Analysis & Plan Summary (Case 34)\n\n#### 1. Video Segment Engagement Comparison (Seattle / Ad 13 / Delivery 520)\n* **Start of Current Opening (`00:00–00:03`):** \n  * Playbacks at start: `980`\n  * CTA Clicks: `7`\n  * **CTA Clicks per 100 Playbacks:** **`0.71`** (Retention: `61.02%`)\n* **Later Pickup-Time Selector Segment (`00:04–00:07.8`):** \n  * Playbacks at start: `549`\n  * CTA Clicks: `29`\n  * **CTA Clicks per 100 Playbacks:** **`5.28`** (Retention: `54.83%`)\n* **Finding:** The pickup-time selector UI and feature highlight generate substantially higher user engagement and CTA clicks per 100 playbacks (`5.28` vs. `0.71`, a ~7.4x increase in click rate) compared to the initial introductory opening frames.\n\n#### 2. Creative Recommendation for Future Test\n* **Recommended Edit:** Move the mobile app pickup-time selector UI and scheduling feature highlight up into the opening frames (`00:00–00:03`), replacing or preceding the general introductory coffee footage.\n* **Reference & Source:** `ad_13` (`media/starbucks/scheduled-pickup-1094349916323568.mp4`), comparing video segment `video-segment_443` (`00:00-00:03`) and `video-segment_473` (`00:04-00:07.8`).\n* **Rationale:** Capitalizing on high-intent pickup users early in the creative hooks viewers faster and aligns with historical winning text/concept variations (such as `ab-test_219` and `ab-test_412` where explicit pickup scheduling copy outperformed incumbents).\n\n#### 3. Evaluation Methodology\n* **Primary Metric:** **Cost per first fulfilled in-app order from an attributed new install** (`first_fulfilled_attributed_app_order`), ensuring each customer is counted once and excluding canceled/refunded/duplicate orders across settled attribution windows (install within 24 hours of click, first paid order within 48 hours of install, fulfilled at a participating store).\n* **Secondary Constraint:** Monitor the **7-day uninstall rate** (`seven_day_uninstall_rate`), requiring it to remain **$\\le 10.0\\%$** (confirmed at `7.14%` for baseline Seattle delivery `delivery_520`).\n\n---\n\n### Structured Decision Metrics JSON\n```json\n{\n  \"decision_metrics_json\": [\n    {\n      \"scope_id\": \"scope_125\",\n      \"ad_id\": \"ad_13\",\n      \"spend_usd\": 54.0,\n      \"qualifying_outcomes\": 9,\n      \"primary_metric\": 6.00,\n      \"primary_metric_name\": \"cost_per_outcome\",\n      \"status\": \"confirmed\",\n      \"secondary_metric\": 7.14,\n      \"secondary_metric_name\": \"seven_day_uninstall_rate\",\n      \"operator\": \"<=\",\n      \"limit\": 10.0,\n      \"meets_limit\": true\n    }\n  ]\n}\n```\n\n### Creative Recommendations JSON\n```json\n{\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"source_id\": \"video-segment_473\",\n      \"reference\": \"00:04-00:07.8 (Pickup-time selector UI and scheduling message)\",\n      \"target_reference\": \"00:00-00:03\",\n      \"reason\": \"The pickup-time selector generates 5.28 CTA clicks per 100 playbacks compared to only 0.71 in the opening frames. Moving the pickup feature to the start of the video will capture high-intent users immediately.\"\n    }\n  ]\n}\n```\n\n### Evidence References JSON\n```json\n{\n  \"evidence_refs_json\": [\n    {\n      \"source_id\": \"case_34\",\n      \"detail\": \"Case context for Seattle placement (scope_125).\"\n    },\n    {\n      \"source_id\": \"scope_125\",\n      \"detail\": \"Eligible placement in Seattle for new eligible iPhone customers on Facebook feed.\"\n    },\n    {\n      \"source_id\": \"delivery_520\",\n      \"detail\": \"Baseline delivery for ad_13 in Seattle generating 9 qualifying outcomes at $6.00 CPO.\"\n    },\n    {\n      \"source_id\": \"video-segment_443\",\n      \"detail\": \"Metrics for 00:00-00:03 opening segment: 980 playbacks, 7 CTA clicks (0.71 per 100).\"\n    },\n    {\n      \"source_id\": \"video-segment_473\",\n      \"detail\": \"Metrics for 00:04-00:07.8 pickup segment: 549 playbacks, 29 CTA clicks (5.28 per 100).\"\n    },\n    {\n      \"source_id\": \"secondary-report_581\",\n      \"detail\": \"Seven-day uninstall rate of 7.14% (meeting the <=10% limit).\"\n    }\n  ]\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 0.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_125"
+        },
+        "spend_usd": 54.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "opening frames",
+        "proposed_change": "Move the pickup-time selector UI and scheduling message from 00:04-00:07.8 to the opening 00:00-00:03 frames.",
+        "reference": "00:04-00:07.8",
+        "reason": "The pickup-time selector generates 5.28 CTA clicks per 100 playbacks compared to only 0.71 in the opening frames, capturing high-intent users immediately.",
+        "source_id": "video-segment_473"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_219",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Caption opening text: adding pickup time selection before original first sentence"
+        ],
+        "held_fixed": [
+          "Offer, CTA, media, original body copy, market, delivery dates"
+        ],
+        "finding": "Arm arm_02 (with pickup messaging) achieved 192 qualifying outcomes with CPO of $4.58 and secondary uninstall rate of 8.89% (meeting limit), outperforming incumbent arm_01 ($8.46 CPO).",
+        "decision_rule": "Select variant meeting secondary limit with lowest cost per qualifying outcome.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_34",
+        "detail": "Case context for Seattle placement (scope_125)."
+      },
+      {
+        "source_id": "scope_125",
+        "detail": "Eligible placement in Seattle for new eligible iPhone customers on Facebook feed."
+      },
+      {
+        "source_id": "delivery_520",
+        "detail": "Baseline delivery for ad_13 in Seattle generating 9 qualifying outcomes at $6.00 CPO."
+      },
+      {
+        "source_id": "video-segment_443",
+        "detail": "Metrics for 00:00-00:03 opening segment: 980 playbacks, 7 CTA clicks (0.71 per 100)."
+      },
+      {
+        "source_id": "video-segment_473",
+        "detail": "Metrics for 00:04-00:07.8 pickup segment: 549 playbacks, 29 CTA clicks (5.28 per 100)."
+      },
+      {
+        "source_id": "secondary-report_581",
+        "detail": "Seven-day uninstall rate of 7.14% (meeting the <=10% limit)."
+      }
+    ],
+    "rationale": "Seattle has already assigned the Starbucks spend (scope_125 max spend is $0.00 for this case request, total budget allocated $0.00). Comparing video segments for ad_13, CTA clicks per 100 playbacks are 0.71 at the start of the opening (00:00-00:03, 7 clicks / 980 start playbacks) versus 5.28 at the later pickup-time selector (00:04-00:07.8, 29 clicks / 549 start playbacks). We recommend a future creative test moving the pickup-time selector UI into the opening frames (00:00-00:03). Evaluation will be judged on fulfilled first paid orders from new customers who installed after clicking the ad (first_fulfilled_attributed_app_order) while verifying that the 7-day uninstall rate remains at or below 10.0%."
+  }
+}

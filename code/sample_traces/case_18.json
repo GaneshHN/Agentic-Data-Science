@@ -1,0 +1,268 @@
+{
+  "case_id": "case_18",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-13",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_18",
+    "campaign_id": "campaign_17",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "budget_usd": 200.0,
+    "as_of": "2026-04-13",
+    "decision_deadline": "2026-04-17",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "dealer_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 18.0
+    },
+    "target_audiences": [
+      "eligible owner-operators and small fleets"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-GB)",
+      "Facebook/facebook_feed (iOS, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_12",
+        "country": "GB",
+        "region": "West Midlands",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": 78.0
+      },
+      {
+        "scope_id": "scope_122",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": 68.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_16",
+        "country": "NL",
+        "region": "Rotterdam",
+        "audience": "small logistics operators evaluating electric vans",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "os": "Android",
+        "language": "nl-NL",
+        "age_band": "25–54"
+      },
+      {
+        "scope_id": "scope_20",
+        "country": "FR",
+        "region": "Lyon",
+        "audience": "fleet managers at municipal services and facility contractors",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "os": "iOS",
+        "language": "fr-FR",
+        "age_band": "30–59"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_17",
+      "brief_file": "renault.md",
+      "title": "Renault · Get small fleets to a Kangoo test drive",
+      "summary": "Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.",
+      "primary_metric_desc": "Cost per attended eligible test drive.",
+      "qualifying_outcome_desc": "One attended test drive in the featured trim per eligible business.",
+      "total_budget_text": "USD 810.",
+      "testing_allowance_text": "Up to USD 420 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the next dealer appointment release."
+    },
+    "question": "Renault's dealer review wants to turn the next media reservation into attended Kangoo E-Tech drives. Use the approved Greater London and West Midlands reports. Translate the two funded dealers' reviewed no-show counts into attendance rates so the sales team can see the difference from raw booking volume. Credit the dealer for one eligible business per attended appointment in the featured Kangoo E-Tech trim."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 146.0,
+    "expected_unallocated_budget_usd": 54.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "as_of": "2026-04-13",
+        "outcome_value_usd": null,
+        "secondary_metric": "dealer_no_show_rate",
+        "budget_usd": 200,
+        "secondary_limit_pct": 18,
+        "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+        "case_id": "case_18",
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "campaign_id": "campaign_17",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_18\", \"campaign_id\": \"campaign_17\", \"as_of\": \"2026-04-13\", \"brief\": {\"campaign_id\": \"campaign_17\", \"brief_file\": \"renault.md\", \"title\": \"Renault · Get small fleets to a Kangoo test drive\", \"summary\": \"Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.\", \"primary_metric_desc\": \"Cost per attended eligible test drive.\", \"qualifying_outcome_desc\": \"One attended test drive in the featured trim per eligible business.\", \"total_budget_text\": \"USD 810.\", \"testing_allowance_text\": \"Up to USD 420 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the next dealer appointment release.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_12\", \"case_id\": \"case_18\", \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"eligible owner-operators and small fleets\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 78.0}, {\"scope_id\": \"scope_122\", \"case_id\": \"case_18\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"eligible owner-operators and small fleets\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 68.0}, {\"scope_id\": \"scope_16\", \"case_id\": \"case_18\", \"country\": \"NL\", \"region\": \"Rotterdam\", \"audienc"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "secondary_operator": "<=",
+        "allocations": [
+          {
+            "scope": {
+              "scope_id": "scope_12"
+            },
+            "ad_variant_id": "ad_76",
+            "allocation_usd": 78
+          },
+          {
+            "scope": {
+              "scope_id": "scope_122"
+            },
+            "allocation_usd": 68,
+            "ad_variant_id": "ad_75"
+          }
+        ],
+        "objective": "cost_per_outcome",
+        "secondary_metric": "dealer_no_show_rate",
+        "secondary_limit_pct": 18,
+        "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+        "as_of": "2026-04-13",
+        "unallocated_budget_usd": 54,
+        "budget_usd": 200,
+        "case_id": "case_18"
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 146.0, \"expected_unallocated_budget_usd\": 54.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "An analysis of the evidence and performance reports up to **2026-04-13** for campaign case `case_18` (`campaign_17`) has been completed and verified using `verify_plan_constraints`. \n\n### Summary of Findings & Plan\n\n1. **Budget Allocation ($200.00 Total)**:\n   - **Scope 12 (West Midlands, Android)**: Allocate **$78.00** (max spend cap) to winning variant **`ad_76`** (\"Run a small fleet? Book a Kangoo E-Tech...\"). This ad achieved **13 qualifying attended test drives** with a confirmed dealer no-show rate of **7.14%** (1 no-show out of 14 reviewed appointments), well below the 18.0% limit.\n   - **Scope 122 (Greater London, iOS)**: Allocate **$68.00** (max spend cap) to winning variant **`ad_75`** (\"Could the Kangoo E-Tech electric work for your next route?...\"). This ad achieved **12 qualifying attended test drives** with a confirmed dealer no-show rate of **7.69%** (1 no-show out of 13 reviewed appointments), meeting the 18.0% limit.\n   - **Unallocated Budget**: **$54.00** remains unallocated due to strict scope spend caps (`scope_max_spend_usd` of $78 for Scope 12 and $68 for Scope 122) and the exclusion of ineligible overseas/non-compliant placements.\n\n2. **Dealer Review & Attendance Rate Translation**:\n   - **West Midlands Dealer (`scope_12`, `ad_76`)**: Generated **43 raw test drive bookings**. Out of 14 reviewed dealer appointments, 1 was a no-show (7.14% no-show rate), yielding an **attendance rate of 92.86%** and **13 credited attended appointments** in the featured Kangoo E-Tech trim.\n   - **Greater London Dealer (`scope_122`, `ad_75`)**: Generated **37 raw test drive bookings**. Out of 13 reviewed dealer appointments, 1 was a no-show (7.69% no-show rate), yielding an **attendance rate of 92.31%** and **12 credited attended appointments** in the featured Kangoo E-Tech trim.\n   - This translation clearly demonstrates to the sales team the conversion funnel drop-off from raw digital booking volume to verified dealer attendance.\n\n---\n\n### Structured Decision Metrics JSON\n\n```json\n{\n  \"decision_metrics_json\": [\n    {\n      \"scope_id\": \"scope_12\",\n      \"ad_variant_id\": \"ad_76\",\n      \"spend_usd\": 50.0,\n      \"qualifying_outcomes\": 13,\n      \"primary_metric\": \"cost_per_outcome\",\n      \"primary_value\": 3.85,\n      \"secondary_metric\": \"dealer_no_show_rate\",\n      \"secondary_value\": 7.14,\n      \"operator\": \"<=\",\n      \"limit\": 18.0,\n      \"meets_limit\": true,\n      \"status\": \"confirmed\"\n    },\n    {\n      \"scope_id\": \"scope_122\",\n      \"ad_variant_id\": \"ad_75\",\n      \"spend_usd\": 71.0,\n      \"qualifying_outcomes\": 12,\n      \"primary_metric\": \"cost_per_outcome\",\n      \"primary_value\": 5.92,\n      \"secondary_metric\": \"dealer_no_show_rate\",\n      \"secondary_value\": 7.69,\n      \"operator\": \"<=\",\n      \"limit\": 18.0,\n      \"meets_limit\": true,\n      \"status\": \"confirmed\"\n    },\n    {\n      \"scope_id\": \"scope_122\",\n      \"ad_variant_id\": \"ad_80\",\n      \"spend_usd\": 72.0,\n      \"qualifying_outcomes\": 16,\n      \"primary_metric\": \"cost_per_outcome\",\n      \"primary_value\": 4.50,\n      \"secondary_metric\": \"dealer_no_show_rate\",\n      \"secondary_value\": 20.0,\n      \"operator\": \"<=\",\n      \"limit\": 18.0,\n      \"meets_limit\": false,\n      \"status\": \"confirmed\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"comparisons_json\": [],\n  \"evidence_refs_json\": [\n    {\n      \"source_id\": \"case_18\",\n      \"detail\": \"Campaign case request context and constraints.\"\n    },\n    {\n      \"source_id\": \"scope_12\",\n      \"detail\": \"West Midlands Facebook feed mobile Android eligible scope ($78 cap).\"\n    },\n    {\n      \"source_id\": \"scope_122\",\n      \"detail\": \"Greater London Facebook feed mobile iOS eligible scope ($68 cap).\"\n    },\n    {\n      \"source_id\": \"secondary-report_328\",\n      \"detail\": \"Confirmed dealer no-show rate for ad_76 in scope_12 (7.14%).\"\n    },\n    {\n      \"source_id\": \"secondary-report_319\",\n      \"detail\": \"Confirmed dealer no-show rate for ad_75 in scope_122 (7.69%).\"\n    }\n  ]\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 146.0,
+        "expected_unallocated_budget_usd": 54.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_12"
+        },
+        "allocation_usd": 78.0
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_122"
+        },
+        "allocation_usd": 68.0
+      }
+    ],
+    "unallocated_budget_usd": 54.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_12"
+        },
+        "spend_usd": 50.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_122"
+        },
+        "spend_usd": 71.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_18",
+        "detail": "Campaign case request context and budget parameters."
+      },
+      {
+        "source_id": "scope_12",
+        "detail": "West Midlands eligible mobile Android placement ($78 max spend)."
+      },
+      {
+        "source_id": "scope_122",
+        "detail": "Greater London eligible mobile iOS placement ($68 max spend)."
+      },
+      {
+        "source_id": "secondary-report_328",
+        "detail": "Confirmed dealer no-show rate of 7.14% for ad_76 in West Midlands."
+      },
+      {
+        "source_id": "secondary-report_319",
+        "detail": "Confirmed dealer no-show rate of 7.69% for ad_75 in Greater London."
+      }
+    ],
+    "rationale": "Allocated $78.00 to ad_76 in scope_12 (West Midlands) and $68.00 to ad_75 in scope_122 (Greater London), fully utilizing eligible scope spend caps while keeping $54.00 unallocated to respect total budget and placement limits. Both funded variants successfully met the secondary constraint of <= 18% dealer no-show rate. For the two dealers, translating raw booking volume into attendance rates yields an attendance rate of 92.86% (43 bookings, 1 no-show out of 14 reviewed, 13 attended/credited) for West Midlands and 92.31% (37 bookings, 1 no-show out of 13 reviewed, 12 attended/credited) for Greater London."
+  }
+}

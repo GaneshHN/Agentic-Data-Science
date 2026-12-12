@@ -1,0 +1,263 @@
+{
+  "case_id": "case_14",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-01",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_14",
+    "campaign_id": "campaign_13",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "budget_usd": 160.0,
+    "as_of": "2026-04-01",
+    "decision_deadline": "2026-04-04",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "two_channel_publish_success_rate",
+      "operator": ">=",
+      "limit_pct": 89.0
+    },
+    "target_audiences": [
+      "eligible small marketing workspaces"
+    ],
+    "platform_preferences": [
+      "Fanout/workspace_prompt (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_14",
+        "country": "US",
+        "region": "US Eastern",
+        "platform": "Fanout",
+        "channel": "workspace_prompt",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 88.0
+      },
+      {
+        "scope_id": "scope_57",
+        "country": "US",
+        "region": "US Pacific",
+        "platform": "Fanout",
+        "channel": "workspace_prompt",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 69.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_108",
+        "country": "US",
+        "region": "US Pacific",
+        "audience": "marketing workspaces with one connected publishing channel",
+        "platform": "Fanout",
+        "channel": "workspace_prompt",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_37",
+        "country": "US",
+        "region": "US Eastern",
+        "audience": "experienced marketing workspaces that have published to both channels",
+        "platform": "Fanout",
+        "channel": "workspace_prompt",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_13",
+      "brief_file": "fanout.md",
+      "title": "Fanout · Publish the first cross-post",
+      "summary": "Help small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.",
+      "primary_metric_desc": "Cost per first confirmed cross-post.",
+      "qualifying_outcome_desc": "One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.",
+      "total_budget_text": "USD 560.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after the scheduled posts have had time to settle."
+    },
+    "question": "Fanout's onboarding team sees a high number of scheduled announcements and wants to boost the prompts. Find the Pacific promo with the most confirmed two-channel publishes and check whether it qualifies. Reserve the new inventory for the prompts that actually clear the publication floor in the Eastern and Pacific audiences. A workspace counts once its first announcement is confirmed live on both assigned channels."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 157.0,
+    "expected_unallocated_budget_usd": 3.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "cost_per_outcome",
+        "case_id": "case_14",
+        "secondary_operator": ">=",
+        "success_event": "first_confirmed_two_channel_cross_post",
+        "budget_usd": 160,
+        "secondary_metric": "two_channel_publish_success_rate",
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 89,
+        "campaign_id": "campaign_13",
+        "as_of": "2026-04-01",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_14\", \"campaign_id\": \"campaign_13\", \"as_of\": \"2026-04-01\", \"brief\": {\"campaign_id\": \"campaign_13\", \"brief_file\": \"fanout.md\", \"title\": \"Fanout · Publish the first cross-post\", \"summary\": \"Help small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.\", \"primary_metric_desc\": \"Cost per first confirmed cross-post.\", \"qualifying_outcome_desc\": \"One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.\", \"total_budget_text\": \"USD 560.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after the scheduled posts have had time to settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_108\", \"case_id\": \"case_14\", \"country\": \"US\", \"region\": \"US Pacific\", \"audience\": \"marketing workspaces with one connected publishing channel\", \"platform\": \"Fanout\", \"channel\": \"workspace_prompt\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_14\", \"case_id\": \"case_14\", \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"eligible small marketing workspaces\", \"platform\": \"Fanout\", \"channel\": \"workspace_prompt\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 88.0}, {\"scope_id\": \"scope_37\", \"case_id\": \"case_14\", \"co"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_59",
+            "scope": {
+              "scope_id": "scope_57"
+            },
+            "allocation_usd": 69
+          },
+          {
+            "scope": {
+              "scope_id": "scope_14"
+            },
+            "ad_variant_id": "ad_60",
+            "allocation_usd": 88
+          }
+        ],
+        "as_of": "2026-04-01",
+        "case_id": "case_14",
+        "secondary_metric": "two_channel_publish_success_rate",
+        "secondary_limit_pct": 89,
+        "success_event": "first_confirmed_two_channel_cross_post",
+        "secondary_operator": ">=",
+        "unallocated_budget_usd": 3,
+        "budget_usd": 160,
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 157.0, \"expected_unallocated_budget_usd\": 3.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "An analysis of case `case_14` (as of `2026-04-01`) has been completed, and the campaign plan has been verified.\n\n### Campaign Plan Summary\n\n- **Objective:** `cost_per_outcome`\n- **Total Budget:** $160.00 USD\n- **Total Allocated:** $157.00 USD\n- **Unallocated Budget:** $3.00 USD (retained due to spending caps and strict secondary publication floor constraints).\n\n#### Scope & Allocation Breakdown:\n1. **Scope 57 (US Pacific — Eligible Small Marketing Workspaces | Cap: $69.00):**\n   - **Allocated Ad:** `ad_59` (\"Schedule a test post / Open on the calendar / Scheduling checklist\")\n   - **Allocation:** $69.00 (full cap)\n   - **Metrics:** CPA $4.29, Two-Channel Publish Success Rate = **94.44%** (confirmed, meeting the $\\ge 89.0\\%$ requirement; 17 qualifying outcomes).\n   - *Note on Pacific Promos:* While ad variant `ad_60` in ineligible scope `scope_108` recorded a high volume of 29 scheduled announcements/outcomes, its success rate was only 80.56%, failing the 89% publication floor. Within eligible Pacific scope `scope_57`, `ad_59` achieved the highest confirmed qualifying outcomes (17) while successfully clearing the 89% quality floor.\n\n2. **Scope 14 (US Eastern — Eligible Small Marketing Workspaces | Cap: $88.00):**\n   - **Allocated Ad:** `ad_60` (\"Schedule a test post / Open on the scheduled post preview\")\n   - **Allocation:** $88.00 (full cap)\n   - **Metrics:** CPA $4.31, Two-Channel Publish Success Rate = **94.12%** (confirmed, meeting the $\\ge 89.0\\%$ requirement; 16 qualifying outcomes).\n\n---\n\n### Structured Decision Metrics JSON\n```json\n{\n  \"decision_metrics_json\": [\n    {\n      \"scope_id\": \"scope_57\",\n      \"ad_variant_id\": \"ad_59\",\n      \"spend_usd\": 69.0,\n      \"qualifying_outcomes\": 17,\n      \"primary_metric\": {\"name\": \"cost_per_outcome\", \"value\": 4.29, \"status\": \"confirmed\", \"unit\": \"USD\"},\n      \"secondary_metric\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 94.44, \"operator\": \">=\", \"limit\": 89.0, \"meets_limit\": true, \"status\": \"confirmed\"}\n    },\n    {\n      \"scope_id\": \"scope_14\",\n      \"ad_variant_id\": \"ad_60\",\n      \"spend_usd\": 88.0,\n      \"qualifying_outcomes\": 16,\n      \"primary_metric\": {\"name\": \"cost_per_outcome\", \"value\": 4.31, \"status\": \"confirmed\", \"unit\": \"USD\"},\n      \"secondary_metric\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 94.12, \"operator\": \">=\", \"limit\": 89.0, \"meets_limit\": true, \"status\": \"confirmed\"}\n    },\n    {\n      \"scope_id\": \"scope_57\",\n      \"ad_variant_id\": \"ad_60\",\n      \"spend_usd\": 77.0,\n      \"qualifying_outcomes\": 11,\n      \"primary_metric\": {\"name\": \"cost_per_outcome\", \"value\": 7.00, \"status\": \"confirmed\", \"unit\": \"USD\"},\n      \"secondary_metric\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 91.67, \"operator\": \">=\", \"limit\": 89.0, \"meets_limit\": true, \"status\": \"confirmed\"}\n    },\n    {\n      \"scope_id\": \"scope_108\",\n      \"ad_variant_id\": \"ad_60\",\n      \"spend_usd\": 52.0,\n      \"qualifying_outcomes\": 29,\n      \"primary_metric\": {\"name\": \"cost_per_outcome\", \"value\": 1.79, \"status\": \"confirmed\", \"unit\": \"USD\"},\n      \"secondary_metric\": {\"name\": \"two_channel_publish_success_rate\", \"value\": 80.56, \"operator\": \">=\", \"limit\": 89.0, \"meets_limit\": false, \"status\": \"confirmed\"}\n    }\n  ]\n}\n```\n\n### Creative Recommendations JSON\n```json\n{\n  \"creative_recommendations_json\": []\n}\n```\n\n### Comparisons JSON\n```json\n{\n  \"comparisons_json\": []\n}\n```\n\n### Evidence References JSON\n```json\n{\n  \"evidence_refs_json\": [\n    {\"source_id\": \"scope_14\", \"detail\": \"Eligible scope in US Eastern, max spend $88.00.\"},\n    {\"source_id\": \"scope_57\", \"detail\": \"Eligible scope in US Pacific, max spend $69.00.\"},\n    {\"source_id\": \"scope_108\", \"detail\": \"Ineligible scope (one connected publishing channel).\"},\n    {\"source_id\": \"ad_59\", \"detail\": \"Ad variant featuring scheduling checklist, confirmed passing success rate in scope_57.\"},\n    {\"source_id\": \"ad_60\", \"detail\": \"Ad variant featuring scheduled post preview, confirmed passing success rate in scope_14.\"}\n  ]\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 157.0,
+        "expected_unallocated_budget_usd": 3.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_59",
+        "scope": {
+          "scope_id": "scope_57"
+        },
+        "allocation_usd": 69.0
+      },
+      {
+        "ad_variant_id": "ad_60",
+        "scope": {
+          "scope_id": "scope_14"
+        },
+        "allocation_usd": 88.0
+      }
+    ],
+    "unallocated_budget_usd": 3.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_59",
+        "scope": {
+          "scope_id": "scope_57"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publish_success_rate",
+          "value": 94.44,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 89.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_60",
+        "scope": {
+          "scope_id": "scope_14"
+        },
+        "spend_usd": 69.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publish_success_rate",
+          "value": 94.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 89.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_14",
+        "detail": "Eligible Eastern audience scope with max spend USD 88.00."
+      },
+      {
+        "source_id": "scope_57",
+        "detail": "Eligible Pacific audience scope with max spend USD 69.00."
+      },
+      {
+        "source_id": "ad_59",
+        "detail": "Selected ad variant for scope_57 meeting the 89% secondary publication floor."
+      },
+      {
+        "source_id": "ad_60",
+        "detail": "Selected ad variant for scope_14 meeting the 89% secondary publication floor."
+      }
+    ],
+    "rationale": "Allocated $157 across eligible scopes scope_14 and scope_57 using verified variants ad_60 and ad_59 that successfully cleared the 89% two-channel publish success rate constraint. Retained $3 as unallocated budget due to strict campaign scope caps and secondary quality requirements."
+  }
+}

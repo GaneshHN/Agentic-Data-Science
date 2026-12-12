@@ -5,10 +5,5 @@ __pycache__/
 code/.env
 .venv/
 *.zip
-code/cache/
 code/logs/
-code/sample_traces/
-code/traces/
-sample_pred.csv
-code/evaluation/sample_evaluation.md
-code/evaluation/usage_stats.json
+.pytest_cache/

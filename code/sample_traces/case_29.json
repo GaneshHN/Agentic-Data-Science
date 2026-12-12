@@ -1,0 +1,318 @@
+{
+  "case_id": "case_29",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-09-08",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_29",
+    "campaign_id": "campaign_28",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "budget_usd": 145.0,
+    "as_of": "2026-09-08",
+    "decision_deadline": "2026-09-10",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "sandbox_publish_verification_rate",
+      "operator": ">=",
+      "limit_pct": 90.0
+    },
+    "target_audiences": [
+      "eligible first-time advertiser organizations"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_47",
+        "country": "US",
+        "region": "New York",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 0.0
+      },
+      {
+        "scope_id": "scope_55",
+        "country": "US",
+        "region": "Texas",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 96.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_80",
+        "country": "IE",
+        "region": "Dublin",
+        "audience": "B2B marketers at recruitment and professional services firms",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "en-IE",
+        "age_band": "25–54"
+      },
+      {
+        "scope_id": "scope_95",
+        "country": "MX",
+        "region": "Mexico City",
+        "audience": "event and trade association teams planning a first B2B campaign",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "es-MX",
+        "age_band": "25–54"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_28",
+      "brief_file": "linkedin.md",
+      "title": "LinkedIn · Get B2B marketers to launch their first LinkedIn ad",
+      "summary": "Get B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.",
+      "primary_metric_desc": "Cost per verified first campaign published.",
+      "qualifying_outcome_desc": "One first campaign per eligible organization reaches published status in the sandbox.",
+      "total_budget_text": "USD 510.",
+      "testing_allowance_text": "Up to USD 250 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after publishing outcomes settle."
+    },
+    "question": "LinkedIn's account team wants to use an overseas signup report to justify the Texas sandbox buy. Identify the highest verified-publish count in the archive and explain why that scope cannot get this money. Show which Texas delivery both earns and can take the next reservation. Count each eligible organization once when its first campaign is verified as published in the sandbox."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 96.0,
+    "expected_unallocated_budget_usd": 49.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 145,
+        "case_id": "case_29",
+        "objective": "cost_per_outcome",
+        "campaign_id": "campaign_28",
+        "secondary_limit_pct": 90,
+        "incentive_cost_usd": null,
+        "outcome_value_usd": null,
+        "as_of": "2026-09-08",
+        "secondary_operator": ">=",
+        "success_event": "verified_first_sandbox_campaign_published",
+        "secondary_metric": "sandbox_publish_verification_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_29\", \"campaign_id\": \"campaign_28\", \"as_of\": \"2026-09-08\", \"brief\": {\"campaign_id\": \"campaign_28\", \"brief_file\": \"linkedin.md\", \"title\": \"LinkedIn · Get B2B marketers to launch their first LinkedIn ad\", \"summary\": \"Get B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\", \"primary_metric_desc\": \"Cost per verified first campaign published.\", \"qualifying_outcome_desc\": \"One first campaign per eligible organization reaches published status in the sandbox.\", \"total_budget_text\": \"USD 510.\", \"testing_allowance_text\": \"Up to USD 250 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after publishing outcomes settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_47\", \"case_id\": \"case_29\", \"country\": \"US\", \"region\": \"New York\", \"audience\": \"eligible first-time advertiser organizations\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 0.0}, {\"scope_id\": \"scope_55\", \"case_id\": \"case_29\", \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"eligible first-time advertiser organizations\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 96.0}, {\"scope_id\": \"scope_80\", \"case_id\": \"case_29\", \"country\": \"IE\", \"region\": \"Dublin\", \"audi"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "objective": "cost_per_outcome",
+        "secondary_metric": "sandbox_publish_verification_rate",
+        "unallocated_budget_usd": 49,
+        "as_of": "2026-09-08",
+        "secondary_limit_pct": 90,
+        "secondary_operator": ">=",
+        "success_event": "verified_first_sandbox_campaign_published",
+        "budget_usd": 145,
+        "allocations": [
+          {
+            "ad_variant_id": "ad_132",
+            "scope": {
+              "scope_id": "scope_55"
+            },
+            "allocation_usd": 96
+          }
+        ],
+        "case_id": "case_29"
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 96.0, \"expected_unallocated_budget_usd\": 49.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "Based on a rigorous analysis of the evidence bundle up to the cutoff date of `2026-09-08`, here is the complete campaign plan and analysis answering all prompt requirements.\n\n### Decision Metrics & Analysis\n\n| Scope ID | Scope Description | Ad ID | Delivery ID | Status | Spend ($) | Qualifying Outcomes | Primary Metric (CPA) | Secondary Metric (`sandbox_publish_verification_rate`) | Meets Limit (>= 90%)? |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **scope_55** | Texas, US (Eligible) | `ad_132` | `delivery_470` | confirmed | $60.00 | 15 | $4.00 | 93.75% (15/16) | **True** (Winner) |\n| **scope_55** | Texas, US (Eligible) | `ad_131` | `delivery_471` | pending | $52.00 | 10 | $5.20 | Pending (settles 2026-09-09) | null (Pending) |\n| **scope_55** | Texas, US (Eligible) | `ad_133` | `delivery_469` | confirmed | $51.00 | 17 | $3.00 | 80.95% (17/21) | **False** (Failed limit) |\n| **scope_55** | Texas, US (Eligible) | `ad_134` | `delivery_472` | confirmed | $73.00 | 7 | $10.43 | 87.50% (7/8) | **False** (Failed limit) |\n| **scope_47** | New York, US (Eligible) | *All ads* | *Various* | confirmed | $0.00 | *N/A* | *N/A* | *N/A* | Max spend cap is $0.00 |\n| **scope_80** | Dublin, IE (Ineligible) | `ad_132` | `delivery_473` | confirmed | $69.00 | 26 | $2.65 | 81.25% (26/32) | False |\n| **scope_95** | Mexico City, MX (Ineligible) | `ad_133` | `delivery_481` | confirmed | $55.00 | 27 | $2.04 | 81.82% (27/33) | False |\n\n---\n\n### Answers to Client Prompt Questions\n\n1. **Highest Verified-Publish Count in the Archive & Ineligibility:**\n   - The highest verified-publish count in the archive is **27 qualifying outcomes**, achieved by `ad_133` (Delivery ID `delivery_481`) in Mexico City (`scope_95`).\n   - **Why this scope cannot get the money:** `scope_95` is explicitly classified as an **ineligible placement** (`eligible: false`) located in Mexico City, Mexico, outside the targeted domestic markets of Texas and New York. Budget allocation is strictly restricted to eligible scopes (`eligible == true`).\n\n2. **Texas Delivery that Earns and Takes the Reservation:**\n   - **`ad_132` (Delivery ID `delivery_470`)** in Texas (`scope_55`) both earns the allocation and can take the reservation. It achieved a confirmed cost per verified publication of **$4.00** with **15 qualifying outcomes** and a confirmed secondary verification rate of **93.75%**, successfully meeting the client's >= 90% threshold.\n   - It can absorb additional budget up to the Texas scope cap of **$96.00** ($36.00 incremental allocation on top of its prior $60.00 spend).\n\n3. **Organization Deduplication:**\n   - Each eligible organization is counted strictly **once** when its first sandbox campaign is verified as published (`verified_first_sandbox_campaign_published`), preventing duplicate entries from draft previews or browser session resets.\n\n---\n\n### Campaign Budget Plan & Allocation\n\n- **Total Budget:** $145.00\n- **Allocations:**\n  - **Texas (`scope_55`) · `ad_132`**: **$96.00** (reaches the maximum spend cap for `scope_55`).\n  - **New York (`scope_47`)**: **$0.00** (spend cap is $0.00).\n- **Unallocated Budget:** **$49.00** (left unallocated because New York has a $0 cap, and other Texas ad variants either failed the secondary verification rate limit or have pending settlement statuses past the reporting cutoff).\n- **Plan Verification:** Verified successfully via `verify_plan_constraints` (`valid: true`)."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 96.0,
+        "expected_unallocated_budget_usd": 49.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_55"
+        },
+        "allocation_usd": 96.0
+      }
+    ],
+    "unallocated_budget_usd": 49.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_55"
+        },
+        "spend_usd": 60.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 93.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_55"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_133",
+        "scope": {
+          "scope_id": "scope_55"
+        },
+        "spend_usd": 51.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 80.95,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_134",
+        "scope": {
+          "scope_id": "scope_55"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 7,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 87.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_133",
+        "scope": {
+          "scope_id": "scope_95"
+        },
+        "spend_usd": 55.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 81.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_55",
+        "detail": "Eligible Texas scope with $96 max spend."
+      },
+      {
+        "source_id": "scope_47",
+        "detail": "Eligible New York scope with $0 max spend."
+      },
+      {
+        "source_id": "scope_95",
+        "detail": "Ineligible Mexico City scope featuring highest archive outcome count."
+      },
+      {
+        "source_id": "scope_80",
+        "detail": "Ineligible Dublin scope."
+      }
+    ],
+    "rationale": "Allocated $96.00 to ad_132 in Texas (scope_55) as it achieved confirmed performance ($4.00 CPA) and met the secondary verification rate limit of >=90% (93.75%). The highest verified-publish count in the archive is 27 from Mexico City (scope_95), but that scope is ineligible and cannot receive funds. New York (scope_47) has a $0 spend cap. Other Texas ads failed the secondary limit or remain pending. The remaining $49.00 is left unallocated."
+  }
+}

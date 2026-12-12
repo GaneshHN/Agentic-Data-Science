@@ -1,0 +1,220 @@
+{
+  "case_id": "case_35",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-15",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_35",
+    "campaign_id": "campaign_17",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "budget_usd": 70.0,
+    "as_of": "2026-04-15",
+    "decision_deadline": "2026-04-19",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "dealer_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 18.0
+    },
+    "target_audiences": [
+      "eligible owner-operators and small fleets"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_126",
+        "country": "GB",
+        "region": "West Midlands",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": 70.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_17",
+      "brief_file": "renault.md",
+      "title": "Renault · Get small fleets to a Kangoo test drive",
+      "summary": "Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.",
+      "primary_metric_desc": "Cost per attended eligible test drive.",
+      "qualifying_outcome_desc": "One attended test drive in the featured trim per eligible business.",
+      "total_budget_text": "USD 810.",
+      "testing_allowance_text": "Up to USD 420 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the next dealer appointment release."
+    },
+    "question": "The cheaper West Midlands Renault dealer has stopped taking appointments. Use the two signed ad limits to place today's $70. Then tell the dealer which route you would ask to reopen to absorb the unused money and support that request with the historical cost per attended drive for both ads. Treat an attended drive in the featured trim as one result per eligible business."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 50.0,
+    "expected_unallocated_budget_usd": 20.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "outcome_value_usd": null,
+        "case_id": "case_35",
+        "campaign_id": "campaign_17",
+        "secondary_operator": "<=",
+        "incentive_cost_usd": null,
+        "budget_usd": 70,
+        "secondary_limit_pct": 18,
+        "as_of": "2026-04-15",
+        "objective": "cost_per_outcome",
+        "secondary_metric": "dealer_no_show_rate",
+        "success_event": "attended_eligible_kangoo_e_tech_test_drive"
+      },
+      "result_preview": "{\"case_id\": \"case_35\", \"campaign_id\": \"campaign_17\", \"as_of\": \"2026-04-15\", \"brief\": {\"campaign_id\": \"campaign_17\", \"brief_file\": \"renault.md\", \"title\": \"Renault · Get small fleets to a Kangoo test drive\", \"summary\": \"Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.\", \"primary_metric_desc\": \"Cost per attended eligible test drive.\", \"qualifying_outcome_desc\": \"One attended test drive in the featured trim per eligible business.\", \"total_budget_text\": \"USD 810.\", \"testing_allowance_text\": \"Up to USD 420 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the next dealer appointment release.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_126\", \"case_id\": \"case_35\", \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"eligible owner-operators and small fleets\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 70.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_126\", \"ad_id\": \"ad_75\", \"eligible\": true, \"scope_details\": {\"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"eligible owner-operators and small fleets\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"scope_max_spend_usd\": 70.0}, \"ad_deta"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "secondary_metric": "dealer_no_show_rate",
+        "unallocated_budget_usd": 20,
+        "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+        "case_id": "case_35",
+        "as_of": "2026-04-15",
+        "secondary_limit_pct": 18,
+        "objective": "cost_per_outcome",
+        "outcome_value_usd": null,
+        "incentive_cost_usd": null,
+        "secondary_operator": "<=",
+        "budget_usd": 70,
+        "allocations": [
+          {
+            "scope": {
+              "scope_id": "scope_126"
+            },
+            "allocation_usd": 50,
+            "ad_variant_id": "ad_76"
+          }
+        ]
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 50.0, \"expected_unallocated_budget_usd\": 20.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "### Campaign Plan Summary (`case_35`)\n\n- **Objective**: `cost_per_outcome` (Cost per attended eligible test drive)\n- **Total Budget**: $70.00 USD\n- **Allocated Budget**: $50.00 USD\n- **Unallocated Budget**: $20.00 USD\n\n---\n\n### Allocations & Ad Limits Breakdown (`scope_126`: West Midlands, Facebook Feed, Android, en-GB)\n\n1. **`ad_76` (\"Run a small fleet? Book a Kangoo...\")**:\n   - **Allocation**: **$50.00 USD**\n   - **Ad Limit (`ad-limit_08`)**: Capped at $50.00 USD (\"The dealer can support $50 of additional spend in this window.\")\n   - **Performance**: Confirmed cost per attended drive is **$5.00 USD** (12 outcomes, $60 historical spend).\n   - **Secondary Metric (`dealer_no_show_rate`)**: **10.0%** (meets limit of $\\le 18.0\\%$).\n\n2. **`ad_75` (\"Could the Kangoo E-Tech electric work for your next route?...\")**:\n   - **Allocation**: **$0.00 USD**\n   - **Ad Limit (`ad-limit_07`)**: Capped at **$0.00 USD** (\"The dealer on this route has no remaining eligible appointments\" as the cheaper West Midlands dealer stopped taking appointments).\n   - **Performance**: Confirmed cost per attended drive is **$3.00 USD** (15 outcomes, $45 historical spend).\n   - **Secondary Metric (`dealer_no_show_rate`)**: **10.0%** (meets limit of $\\le 18.0\\%$).\n\n---\n\n### Dealer Recommendation & Rationale\n\n- **Which route to reopen**: Request the dealer to reopen appointments on the route associated with **`ad_75`** (the cheaper West Midlands dealer).\n- **Supporting Historical Cost Data**: \n  - **`ad_75` (Route 1 / Cheaper Dealer)**: Historical cost per attended drive is **$3.00 USD** ($45 spend for 15 outcomes).\n  - **`ad_76` (Route 2 / Current Dealer)**: Historical cost per attended drive is **$5.00 USD** ($60 spend for 12 outcomes).\n- **Justification**: Because `ad_75` achieved a significantly lower cost per attended drive ($3.00 vs $5.00), reopening appointment slots for `ad_75` will efficiently absorb the remaining **$20.00 USD** unallocated budget at a superior cost-per-outcome efficiency once appointment capacity becomes available."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 50.0,
+        "expected_unallocated_budget_usd": 20.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_126"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 20.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_126"
+        },
+        "spend_usd": 45.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_126"
+        },
+        "spend_usd": 60.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_126",
+        "detail": "Eligible placement scope in West Midlands for Facebook feed Android"
+      },
+      {
+        "source_id": "ad_75",
+        "detail": "Ad variant with confirmed CPA $3.00, capped at $0 due to dealer stopping appointments"
+      },
+      {
+        "source_id": "ad_76",
+        "detail": "Ad variant with confirmed CPA $5.00, capped at $50 spend limit"
+      },
+      {
+        "source_id": "ad-limit_07",
+        "detail": "Active ad limit setting max spend to 0 for ad_75"
+      },
+      {
+        "source_id": "ad-limit_08",
+        "detail": "Active ad limit setting max spend to 50 for ad_76"
+      }
+    ],
+    "rationale": "Allocated $50.00 to ad_76 up to its signed ad limit of $50. ad_75 is capped at $0.00 because the cheaper West Midlands Renault dealer has stopped taking appointments. The remaining $20.00 is left unallocated. To absorb the unused money, ask the dealer to reopen the route for ad_75, supported by the historical cost per attended drive of $3.00 for ad_75 versus $5.00 for ad_76."
+  }
+}

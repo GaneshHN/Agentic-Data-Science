@@ -1,0 +1,223 @@
+{
+  "case_id": "case_15",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-20",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_15",
+    "campaign_id": "campaign_14",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "budget_usd": 171.0,
+    "as_of": "2026-09-20",
+    "decision_deadline": "2026-09-21",
+    "decision_window_days": 1,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_session_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 5.0
+    },
+    "target_audiences": [
+      "eligible adult first-time app users"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_73",
+        "country": "US",
+        "region": "designated area A",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 0.0
+      },
+      {
+        "scope_id": "scope_99",
+        "country": "US",
+        "region": "designated area B",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 70.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_39",
+        "country": "US",
+        "region": "designated area A",
+        "audience": "eligible adult first-time app users",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "es-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_58",
+        "country": "US",
+        "region": "designated area B",
+        "audience": "eligible adult first-time app users",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "es-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_14",
+      "brief_file": "draftkings.md",
+      "title": "DraftKings · Get football fans through their first app session",
+      "summary": "Get eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time. The exercise ends at the first app open.",
+      "primary_metric_desc": "Cost per eligible first app open.",
+      "qualifying_outcome_desc": "One attributed first app open after an eligible new install.",
+      "total_budget_text": "USD 600.",
+      "testing_allowance_text": "Up to USD 300 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the designated game window."
+    },
+    "question": "Kickoff is tomorrow, and the buyer has funding for the active DraftKings slot in designated area B. A historic area B delivery looks stronger, and area A still shows eligible audiences. Check which area B audience is actually bookable. Explain the separate exclusion for the archive and for the area A inventory. Count one eligible first app open following a new install attributed to the ad."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 70.0,
+    "expected_unallocated_budget_usd": 101.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 171,
+        "incentive_cost_usd": null,
+        "campaign_id": "campaign_14",
+        "secondary_metric": "first_session_eligibility_rejection_rate",
+        "objective": "cost_per_outcome",
+        "as_of": "2026-09-20",
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 5,
+        "secondary_operator": "<=",
+        "success_event": "eligible_attributed_first_app_open",
+        "case_id": "case_15"
+      },
+      "result_preview": "{\"case_id\": \"case_15\", \"campaign_id\": \"campaign_14\", \"as_of\": \"2026-09-20\", \"brief\": {\"campaign_id\": \"campaign_14\", \"brief_file\": \"draftkings.md\", \"title\": \"DraftKings · Get football fans through their first app session\", \"summary\": \"Get eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time. The exercise ends at the first app open.\", \"primary_metric_desc\": \"Cost per eligible first app open.\", \"qualifying_outcome_desc\": \"One attributed first app open after an eligible new install.\", \"total_budget_text\": \"USD 600.\", \"testing_allowance_text\": \"Up to USD 300 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the designated game window.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_39\", \"case_id\": \"case_15\", \"country\": \"US\", \"region\": \"designated area A\", \"audience\": \"eligible adult first-time app users\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"es-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_58\", \"case_id\": \"case_15\", \"country\": \"US\", \"region\": \"designated area B\", \"audience\": \"eligible adult first-time app users\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"es-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_73\", \"case_id\": \"case_15\", \"country\": \"US\", \"region\": \"designated area A"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "unallocated_budget_usd": 101,
+        "allocations": [
+          {
+            "scope": {
+              "scope_id": "scope_99"
+            },
+            "allocation_usd": 70,
+            "ad_variant_id": "ad_63"
+          }
+        ],
+        "success_event": "eligible_attributed_first_app_open",
+        "case_id": "case_15",
+        "budget_usd": 171,
+        "secondary_metric": "first_session_eligibility_rejection_rate",
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 5,
+        "as_of": "2026-09-20"
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 70.0, \"expected_unallocated_budget_usd\": 101.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "Based on the evidence available as of **2026-09-20**, here is the rigorous campaign plan for DraftKings (`case_15` / `campaign_14`):\n\n### Campaign Plan Summary & Allocation\n- **Total Budget:** $171.00\n- **Allocated Budget:** $70.00 (fully allocated to `scope_99` / ad `ad_63`)\n- **Unallocated Budget:** $101.00 (left unallocated due to strict scope spend caps and eligibility/secondary limit constraints on other inventory)\n\n#### Scope & Ad Allocations:\n1. **`scope_99` (Designated Area B, Android, en-US):**\n   - **Ad Variant:** `ad_63` (*\"Want to see how Battle Royale works?...\"*)\n   - **Allocation:** **$70.00** (matches `scope_max_spend_usd` cap of $70.00)\n   - **Primary Metric:** Cost per Outcome (CPA) = **$3.44** (Confirmed, 18 qualifying outcomes)\n   - **Secondary Metric:** First Session Eligibility Rejection Rate = **4.0%** (Confirmed, meets limit of `<= 5.0%`).\n\n---\n\n### Answers to Buyer Questions\n1. **Which area B audience is actually bookable?**\n   - Area B contains two Android scopes: `scope_58` (Spanish `es-US`) and `scope_99` (English `en-US`). Only **`scope_99`** (`en-US`, mobile Android, age 18+) is eligible and bookable, with an active spend cap of $70.00.\n2. **Explain the separate exclusion for the archive and for the area A inventory:**\n   - *Archive / Spanish language exclusion (`scope_39` and `scope_58`):* Excluded because the campaign targets English-US (`en-US`) adult users; Spanish-language inventory (`es-US`) is placed in ineligible placements.\n   - *Area A inventory (`scope_73`):* While designated as eligible (`eligible: true`), its maximum spend cap (`scope_max_spend_usd`) is explicitly set to **$0.00** for this case, preventing any fund allocation.\n3. **Qualifying Outcome definition:**\n   - One eligible first app open following a new install attributed to the ad."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 70.0,
+        "expected_unallocated_budget_usd": 101.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_99"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 101.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_99"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_session_eligibility_rejection_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_99",
+        "detail": "Eligible Android en-US scope in designated area B with max spend USD 70."
+      },
+      {
+        "source_id": "ad_63",
+        "detail": "Best performing eligible ad variant meeting secondary constraints in scope_99."
+      },
+      {
+        "source_id": "scope_73",
+        "detail": "Area A iOS scope eligible but capped at USD 0 spend."
+      }
+    ],
+    "rationale": "Allocated $70.00 to ad_63 in scope_99 (designated area B, Android, en-US) which meets the secondary rejection rate limit of <= 5.0% and has a confirmed CPA of $3.44. The remaining $101.00 is unallocated because other placements are either capped at $0 spend (scope_73 in area A), ineligible (Spanish language archive scopes scope_39 and scope_58), or fail secondary limits / have pending status."
+  }
+}

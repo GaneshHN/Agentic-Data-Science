@@ -1,0 +1,279 @@
+{
+  "case_id": "case_20",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-27",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_20",
+    "campaign_id": "campaign_19",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "budget_usd": 191.0,
+    "as_of": "2026-11-27",
+    "decision_deadline": "2026-11-29",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 11.0
+    },
+    "target_audiences": [
+      "eligible first-time app shoppers"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-IN)",
+      "Facebook/facebook_feed (iOS, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_09",
+        "country": "IN",
+        "region": "Pune",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-IN",
+        "age_band": "18+",
+        "max_spend_usd": 74.0
+      },
+      {
+        "scope_id": "scope_34",
+        "country": "IN",
+        "region": "Hyderabad",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18+",
+        "max_spend_usd": 94.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_18",
+        "country": "IN",
+        "region": "Hyderabad",
+        "audience": "eligible first-time app shoppers",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "hi-IN",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_78",
+        "country": "IN",
+        "region": "Pune",
+        "audience": "eligible first-time app shoppers",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "hi-IN",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_19",
+      "brief_file": "flipkart.md",
+      "title": "Flipkart · Turn a Flipkart app visit into a first order",
+      "summary": "Get eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.",
+      "primary_metric_desc": "Cost per completed first app order.",
+      "qualifying_outcome_desc": "The first paid, delivered eligible app order after an attributed ad click.",
+      "total_budget_text": "USD 670.",
+      "testing_allowance_text": "Up to USD 330 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the app offer changes."
+    },
+    "question": "Flipkart is deciding whether to extend the payday ads after order starts came in. The same creative may win in Hyderabad and Pune. Show the share of that ad's observed order starts that reached delivery in each approved scope, and build the two bookings from the paid, delivered result. Give the ad credit only when an eligible first app order after the ad click is paid for and delivered."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 168.0,
+    "expected_unallocated_budget_usd": 23.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "first_paid_delivered_eligible_app_order",
+        "case_id": "case_20",
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 11,
+        "as_of": "2026-11-27",
+        "secondary_metric": "first_delivery_failure_rate",
+        "budget_usd": 191,
+        "campaign_id": "campaign_19"
+      },
+      "result_preview": "{\"case_id\": \"case_20\", \"campaign_id\": \"campaign_19\", \"as_of\": \"2026-11-27\", \"brief\": {\"campaign_id\": \"campaign_19\", \"brief_file\": \"flipkart.md\", \"title\": \"Flipkart · Turn a Flipkart app visit into a first order\", \"summary\": \"Get eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\", \"primary_metric_desc\": \"Cost per completed first app order.\", \"qualifying_outcome_desc\": \"The first paid, delivered eligible app order after an attributed ad click.\", \"total_budget_text\": \"USD 670.\", \"testing_allowance_text\": \"Up to USD 330 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the app offer changes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_09\", \"case_id\": \"case_20\", \"country\": \"IN\", \"region\": \"Pune\", \"audience\": \"eligible first-time app shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 74.0}, {\"scope_id\": \"scope_18\", \"case_id\": \"case_20\", \"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"eligible first-time app shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"hi-IN\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_34\", \"case_id\": \"case_20\", \"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"eligible first-time app shoppers\", "
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_87",
+        "focus_question": "What apparel or visual features are shown in this winning ad?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_87\", \"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What apparel or visual features are shown in this winning ad?\", \"analysis\": \"Based on the provided image and metadata, here is a precise, factual inventory of the asset:\\n\\n**Image Analysis:**\\n* **Subject:** A male model with short dark hair, wearing a black Nike polo shirt and dark pants.\\n* **Product:** A black short-sleeve polo shirt featuring a white embroidered Nike swoosh and text logo on the left chest area, a standard collar, and a buttoned placket.\\n* **Colors:** Black (shirt and pants), white (Nike logo), skin tones (model).\\n* **Setting/Background:** A minimalist, solid white studio background.\\n* **Layout/Framing:** Medium shot of the model standing and posing slightly sideways while looking off to his left. \\n* **Visible Text/Badges/UI:** None visible in the image itself (the associated ad copy mentions a first-order offer on Flipkart, but it is not rendered within the visual asset).\", \"cached\": false}"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "unallocated_budget_usd": 23,
+        "success_event": "first_paid_delivered_eligible_app_order",
+        "incentive_cost_usd": null,
+        "objective": "cost_per_outcome",
+        "outcome_value_usd": null,
+        "budget_usd": 191,
+        "secondary_limit_pct": 11,
+        "secondary_metric": "first_delivery_failure_rate",
+        "as_of": "2026-11-27",
+        "allocations": [
+          {
+            "allocation_usd": 74,
+            "ad_variant_id": "ad_87",
+            "scope": {
+              "scope_id": "scope_09"
+            }
+          },
+          {
+            "scope": {
+              "scope_id": "scope_34"
+            },
+            "allocation_usd": 94,
+            "ad_variant_id": "ad_87"
+          }
+        ],
+        "secondary_operator": "<=",
+        "case_id": "case_20"
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 168.0, \"expected_unallocated_budget_usd\": 23.0}"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "### Campaign Plan & Performance Analysis (`case_20`)\n\n#### Overview & Execution Summary\n- **Client / Campaign:** Flipkart · Turn a Flipkart app visit into a first order (`campaign_19`)\n- **Objective:** `cost_per_outcome` (Cost per completed first app order)\n- **Success Event:** First paid, delivered eligible app order after an attributed ad click (`first_paid_delivered_eligible_app_order`)\n- **Total Budget:** USD 191.00\n- **As-of Cutoff:** 2026-11-27\n- **Secondary Constraint:** First delivery failure rate $\\le 11.0\\%$ (`first_delivery_failure_rate`)\n\n---\n\n#### Scope Performance & Winning Creative (`ad_87`)\nAcross both approved eligible scopes (`scope_09` in Pune and `scope_34` in Hyderabad), the top-performing creative is **`ad_87`** (Media: `media/flipkart/apparel-first-order-2747340085716616.jpg`, Copy: *\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"*, CTA: *\"See first-order offer\"*). \n\nPer the strict campaign attribution rule, ad credit is awarded **only** when an eligible first app order is successfully paid for and delivered (`first_paid_delivered_eligible_app_order`), rather than at initial order initiation (`first_app_order_started`).\n\n##### 1. Scope 09 (Pune · Android · `en-IN`)\n- **Ad Variant:** `ad_87`\n- **Spend:** USD 64.00 (capped at scope maximum of USD 74.00)\n- **Observed Order Starts (`first_app_order_started`):** 52\n- **Paid, Delivered Qualifying Outcomes (`first_paid_delivered_eligible_app_order`):** 18 bookings\n- **Share of Order Starts Reached Delivery:** $18 / 52 = \\mathbf{34.62\\%}$\n- **Cost per Outcome (CPA):** USD 3.56\n- **Secondary Metric (`first_delivery_failure_rate`):** 5.26% (1 numerator / 19 denominator) — **Meets limit** ($\\le 11.0\\%$).\n\n##### 2. Scope 34 (Hyderabad · iOS · `en-IN`)\n- **Ad Variant:** `ad_87`\n- **Spend:** USD 56.00 (capped at scope maximum of USD 94.00)\n- **Observed Order Starts (`first_app_order_started`):** 37\n- **Paid, Delivered Qualifying Outcomes (`first_paid_delivered_eligible_app_order`):** 20 bookings\n- **Share of Order Starts Reached Delivery:** $20 / 37 = \\mathbf{54.05\\%}$\n- **Cost per Outcome (CPA):** USD 2.80\n- **Secondary Metric (`first_delivery_failure_rate`):** 4.76% (1 numerator / 21 denominator) — **Meets limit** ($\\le 11.0\\%$).\n\n---\n\n#### Budget Allocation Plan\n- **Scope 09 (`scope_09`):** USD 74.00 allocated to `ad_87` (reaching the scope's maximum spend cap).\n- **Scope 34 (`scope_34`):** USD 94.00 allocated to `ad_87` (reaching the scope's maximum spend cap).\n- **Total Allocated Spend:** USD 168.00 across 38 qualifying outcomes.\n- **Unallocated Budget:** USD 23.00 (retained in `unallocated_budget_usd` because individual scope spend caps prevent scaling `ad_87` further within these approved placements).\n- **Constraint Verification:** Verified via `verify_plan_constraints` (`valid: true`)."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 168.0,
+        "expected_unallocated_budget_usd": 23.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_09"
+        },
+        "allocation_usd": 74.0
+      },
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_34"
+        },
+        "allocation_usd": 94.0
+      }
+    ],
+    "unallocated_budget_usd": 23.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_09"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_34"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_09",
+        "detail": "Approved eligible Pune Android scope with max spend USD 74"
+      },
+      {
+        "source_id": "scope_34",
+        "detail": "Approved eligible Hyderabad iOS scope with max spend USD 94"
+      },
+      {
+        "source_id": "ad_87",
+        "detail": "Winning ad variant across both scopes meeting performance and secondary delivery failure limits"
+      },
+      {
+        "source_id": "outcome-report_656",
+        "detail": "Reported 18 paid delivered qualifying outcomes for ad_87 in scope_09"
+      },
+      {
+        "source_id": "outcome-report_636",
+        "detail": "Reported 20 paid delivered qualifying outcomes for ad_87 in scope_34"
+      }
+    ],
+    "rationale": "We allocate USD 74.00 to scope_09 and USD 94.00 to scope_34 for winning ad variant ad_87, which achieved confirmed qualifying outcomes and met the secondary failure rate constraint in both scopes. In scope_09, 18 of 52 order starts reached delivery (34.62% delivery share). In scope_34, 20 of 37 order starts reached delivery (54.05% delivery share). Total allocated spend is USD 168.00 against the USD 191.00 budget, leaving USD 23.00 unallocated due to scope maximum spend caps."
+  }
+}

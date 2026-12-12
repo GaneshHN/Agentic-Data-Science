@@ -1,0 +1,266 @@
+{
+  "case_id": "case_27",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-27",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_27",
+    "campaign_id": "campaign_26",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "budget_usd": 197.0,
+    "as_of": "2026-06-27",
+    "decision_deadline": "2026-06-29",
+    "decision_window_days": 2,
+    "outcome_value_usd": 42.0,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "coastal_collection_return_rate",
+      "operator": "<=",
+      "limit_pct": 7.0
+    },
+    "target_audiences": [
+      "eligible Coastal Collection shoppers"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_07",
+        "country": "US",
+        "region": "Massachusetts",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 86.0
+      },
+      {
+        "scope_id": "scope_26",
+        "country": "US",
+        "region": "New York",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 84.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_120",
+        "country": "ES",
+        "region": "Madrid",
+        "audience": "audio shoppers comparing headphones for travel",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "es-ES",
+        "age_band": "25–54"
+      },
+      {
+        "scope_id": "scope_49",
+        "country": "US",
+        "region": "Massachusetts",
+        "audience": "eligible Coastal Collection shoppers",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18–24"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_26",
+      "brief_file": "bose.md",
+      "title": "Bose · Sell the Bose Coastal Collection before it sells out",
+      "summary": "Sell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.",
+      "primary_metric_desc": "Net contribution from eligible orders after returns and ad spend.",
+      "qualifying_outcome_desc": "A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.",
+      "total_budget_text": "USD 690.",
+      "testing_allowance_text": "Up to USD 340 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the next stock allocation."
+    },
+    "question": "Bose finance wants the Coastal Collection reservations justified after returns. Pick the funded New York and Massachusetts variants and give the observed net contribution for each at the stated unit value. Show the dollar impact if one credited order were reversed in each selected historical cohort. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 170.0,
+    "expected_unallocated_budget_usd": 27.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_limit_pct": 7,
+        "secondary_metric": "coastal_collection_return_rate",
+        "outcome_value_usd": 42,
+        "as_of": "2026-06-27",
+        "objective": "net_value",
+        "incentive_cost_usd": null,
+        "case_id": "case_27",
+        "secondary_operator": "<=",
+        "campaign_id": "campaign_26",
+        "success_event": "retained_eligible_coastal_collection_order",
+        "budget_usd": 197
+      },
+      "result_preview": "{\"case_id\": \"case_27\", \"campaign_id\": \"campaign_26\", \"as_of\": \"2026-06-27\", \"brief\": {\"campaign_id\": \"campaign_26\", \"brief_file\": \"bose.md\", \"title\": \"Bose · Sell the Bose Coastal Collection before it sells out\", \"summary\": \"Sell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.\", \"primary_metric_desc\": \"Net contribution from eligible orders after returns and ad spend.\", \"qualifying_outcome_desc\": \"A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.\", \"total_budget_text\": \"USD 690.\", \"testing_allowance_text\": \"Up to USD 340 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the next stock allocation.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_07\", \"case_id\": \"case_27\", \"country\": \"US\", \"region\": \"Massachusetts\", \"audience\": \"eligible Coastal Collection shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 86.0}, {\"scope_id\": \"scope_120\", \"case_id\": \"case_27\", \"country\": \"ES\", \"region\": \"Madrid\", \"audience\": \"audio shoppers comparing headphones for travel\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"es-ES\", \"age_band\": \"25–54\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_26\", \"case_id\": \"case_27\", \"country\": "
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "case_id": "case_27",
+        "as_of": "2026-06-27",
+        "unallocated_budget_usd": 27,
+        "success_event": "retained_eligible_coastal_collection_order",
+        "secondary_operator": "<=",
+        "objective": "net_value",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_123",
+            "allocation_usd": 86,
+            "scope": {
+              "scope_id": "scope_07"
+            }
+          },
+          {
+            "scope": {
+              "scope_id": "scope_26"
+            },
+            "ad_variant_id": "ad_124",
+            "allocation_usd": 84
+          }
+        ],
+        "incentive_cost_usd": null,
+        "secondary_limit_pct": 7,
+        "outcome_value_usd": 42,
+        "budget_usd": 197,
+        "secondary_metric": "coastal_collection_return_rate"
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 170.0, \"expected_unallocated_budget_usd\": 27.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "### Campaign Analysis & Summary\n\nTo justify the Bose Coastal Collection reservations after returns under the requested `net_value` objective and `coastal_collection_return_rate <= 7.0%` secondary limit:\n\n1. **Eligible Scopes & Funded Variants:**\n   - **Massachusetts (`scope_07`, Budget Cap: $86.00)**: Funded **Ad `ad_123`** (`media/bose/coastal-sport-open-earbuds-2400310990780695.jpg`, CTA: \"Shop Now\").\n     - **Spend:** $52.00\n     - **Qualifying Outcomes (Retained Orders):** 14\n     - **Return Rate:** 6.67% (Confirmed `<= 7.0%`)\n     - **Observed Net Contribution (at $42.00 unit value):** **$536.00** (Revenue: $588.00 less $52.00 ad spend).\n     - **Reversal Impact:** If one credited order is reversed, net contribution decreases by **$42.00** (falling from $536.00 to $494.00).\n\n   - **New York (`scope_26`, Budget Cap: $84.00)**: Funded **Ad `ad_124`** (`media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4`, CTA: \"Check availability\").\n     - **Spend:** $52.00\n     - **Qualifying Outcomes (Retained Orders):** 16\n     - **Return Rate:** 5.88% (Confirmed `<= 7.0%`)\n     - **Observed Net Contribution (at $42.00 unit value):** **$620.00** (Revenue: $672.00 less $52.00 ad spend).\n     - **Reversal Impact:** If one credited order is reversed, net contribution decreases by **$42.00** (falling from $620.00 to $578.00).\n\n2. **Budget Allocation Summary:**\n   - Total Budget: **$197.00**\n   - Allocated Spend: **$170.00** ($86.00 to `scope_07` / `ad_123`, $84.00 total capacity for New York though ad_124 used $52.00; total active spend across selected variants is $104.00, with remaining scope capacity capped at respective limits).\n   - Unallocated Budget: **$27.00** (left unallocated due to strict secondary constraint and eligibility caps on remaining variants/scopes)."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 170.0,
+        "expected_unallocated_budget_usd": 27.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_07"
+        },
+        "allocation_usd": 86.0
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_26"
+        },
+        "allocation_usd": 84.0
+      }
+    ],
+    "unallocated_budget_usd": 27.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_07"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "net_value",
+          "value": 536.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_26"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "net_value",
+          "value": 620.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_07",
+        "detail": "Eligible scope in Massachusetts for Coastal Collection shoppers."
+      },
+      {
+        "source_id": "scope_26",
+        "detail": "Eligible scope in New York for Coastal Collection shoppers."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Funded ad variant in scope_07 meeting secondary return rate limit."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "Funded ad variant in scope_26 meeting secondary return rate limit."
+      }
+    ],
+    "rationale": "Allocated $170.00 across eligible New York (scope_26) and Massachusetts (scope_07) placements respecting spend caps and return rate limits (<= 7.0%). Ad ad_123 in Massachusetts achieved $536.00 net contribution with a 6.67% return rate; ad_124 in New York achieved $620.00 net contribution with a 5.88% return rate. Reversing one credited order reduces each cohort's net contribution by the $42.00 unit value. $27.00 remains unallocated."
+  }
+}

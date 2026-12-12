@@ -1,0 +1,395 @@
+{
+  "case_id": "case_13",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-19",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_13",
+    "campaign_id": "campaign_12",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "budget_usd": 200.0,
+    "as_of": "2026-01-19",
+    "decision_deadline": "2026-01-22",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "qualified_demo_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 15.0
+    },
+    "target_audiences": [
+      "qualified finance and operations teams"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_105",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 69.0
+      },
+      {
+        "scope_id": "scope_25",
+        "country": "US",
+        "region": "West Coast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 85.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_112",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "qualified finance and operations teams",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_60",
+        "country": "US",
+        "region": "Northeast",
+        "audience": "qualified finance and operations teams",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_12",
+      "brief_file": "ramp.md",
+      "title": "Ramp · Get finance teams to attend a Ramp AI-spend demo",
+      "summary": "Get finance and operations leads in the US Northeast and on the West Coast to attend a Ramp Token Spend Management demo. The campaign targets companies using supported AI providers that want to see what they spend and who owns the costs.",
+      "primary_metric_desc": "Cost per attended qualified demo.",
+      "qualifying_outcome_desc": "Count one attended demo per qualifying company for the featured workflow.",
+      "total_budget_text": "USD 770.",
+      "testing_allowance_text": "Up to USD 380 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff, once attendance records have settled."
+    },
+    "question": "Ramp needs a signed media plan before the demo-buy deadline. Explain separately what blocks the Northeast and West Coast. Find one pending Northeast candidate the buyer could revisit before the deadline and state what it would need to clear. Give the amount that can be committed today. Count one attended Token Spend Management demo per qualifying company."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 0.0,
+    "expected_unallocated_budget_usd": 200.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "attended_qualified_token_spend_demo",
+        "objective": "cost_per_outcome",
+        "secondary_limit_pct": 15,
+        "secondary_metric": "qualified_demo_no_show_rate",
+        "incentive_cost_usd": null,
+        "budget_usd": 200,
+        "secondary_operator": "<=",
+        "outcome_value_usd": null,
+        "campaign_id": "campaign_12",
+        "case_id": "case_13",
+        "as_of": "2026-01-19"
+      },
+      "result_preview": "{\"case_id\": \"case_13\", \"campaign_id\": \"campaign_12\", \"as_of\": \"2026-01-19\", \"brief\": {\"campaign_id\": \"campaign_12\", \"brief_file\": \"ramp.md\", \"title\": \"Ramp · Get finance teams to attend a Ramp AI-spend demo\", \"summary\": \"Get finance and operations leads in the US Northeast and on the West Coast to attend a Ramp Token Spend Management demo. The campaign targets companies using supported AI providers that want to see what they spend and who owns the costs.\", \"primary_metric_desc\": \"Cost per attended qualified demo.\", \"qualifying_outcome_desc\": \"Count one attended demo per qualifying company for the featured workflow.\", \"total_budget_text\": \"USD 770.\", \"testing_allowance_text\": \"Up to USD 380 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff, once attendance records have settled.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_105\", \"case_id\": \"case_13\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"qualified finance and operations teams\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 69.0}, {\"scope_id\": \"scope_112\", \"case_id\": \"case_13\", \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"qualified finance and operations teams\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_25\", \"case_id\": \"c"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "case_id": "case_13",
+        "secondary_limit_pct": 15,
+        "secondary_metric": "qualified_demo_no_show_rate",
+        "budget_usd": 200,
+        "secondary_operator": "<=",
+        "unallocated_budget_usd": 200,
+        "as_of": "2026-01-19",
+        "success_event": "attended_qualified_token_spend_demo",
+        "objective": "cost_per_outcome",
+        "allocations": []
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 0.0, \"expected_unallocated_budget_usd\": 200.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "### Campaign Analysis & Summary\n\n* **What blocks the Northeast (`scope_105`):** All confirmed ads (`ad_54`, `ad_55`, `ad_57`) fail the secondary metric constraint (`qualified_demo_no_show_rate` is 25%, 28.57%, and 25% respectively, exceeding the 15% limit). \n* **What blocks the West Coast (`scope_25`):** All eligible ad candidates (`ad_54`, `ad_55`, `ad_56`, `ad_57`) have pending secondary metrics that do not settle until `2026-01-23`, which is after the decision deadline of `2026-01-22`.\n* **Pending Northeast Candidate to Revisit:** Ad `ad_56` in `scope_105` (Northeast Facebook feed) has a pending secondary status settling on `2026-01-20` (before the decision deadline). \n* **What it needs to clear:** To be eligible for funding, `ad_56` must settle its `qualified_demo_no_show_rate` at or below 15% when the report settles on January 20, 2026.\n* **Amount Committed Today:** **$0.00** can be committed today (`2026-01-19`) because no eligible placement has confirmed performance meeting the secondary constraint by the as-of cutoff. The entire budget of **$200.00** remains unallocated."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 0.0,
+        "expected_unallocated_budget_usd": 200.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [],
+    "unallocated_budget_usd": 200.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_105"
+        },
+        "spend_usd": 60.0,
+        "qualifying_outcomes": 7,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 25.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_105"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 28.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_56",
+        "scope": {
+          "scope_id": "scope_105"
+        },
+        "spend_usd": 65.0,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_57",
+        "scope": {
+          "scope_id": "scope_105"
+        },
+        "spend_usd": 75.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 25.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_25"
+        },
+        "spend_usd": 79.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_25"
+        },
+        "spend_usd": 79.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_56",
+        "scope": {
+          "scope_id": "scope_25"
+        },
+        "spend_usd": 72.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_57",
+        "scope": {
+          "scope_id": "scope_25"
+        },
+        "spend_usd": 55.0,
+        "qualifying_outcomes": 7,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 15.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_105",
+        "detail": "Northeast Facebook feed eligible scope inspected for ad candidates."
+      },
+      {
+        "source_id": "scope_25",
+        "detail": "West Coast Facebook feed eligible scope inspected for ad candidates."
+      },
+      {
+        "source_id": "secondary-report_228",
+        "detail": "Confirmed secondary report for ad_54 in scope_105 showing 25% no-show rate."
+      },
+      {
+        "source_id": "secondary-report_225",
+        "detail": "Confirmed secondary report for ad_55 in scope_105 showing 28.57% no-show rate."
+      },
+      {
+        "source_id": "secondary-report_226",
+        "detail": "Pending secondary report for ad_56 in scope_105 settling on 2026-01-20."
+      },
+      {
+        "source_id": "secondary-report_224",
+        "detail": "Confirmed secondary report for ad_57 in scope_105 showing 25% no-show rate."
+      },
+      {
+        "source_id": "secondary-report_233",
+        "detail": "Pending secondary report for ad_54 in scope_25 settling on 2026-01-23."
+      },
+      {
+        "source_id": "secondary-report_234",
+        "detail": "Pending secondary report for ad_55 in scope_25 settling on 2026-01-23."
+      },
+      {
+        "source_id": "secondary-report_235",
+        "detail": "Pending secondary report for ad_56 in scope_25 settling on 2026-01-23."
+      },
+      {
+        "source_id": "secondary-report_237",
+        "detail": "Pending secondary report for ad_57 in scope_25 settling on 2026-01-23."
+      }
+    ],
+    "rationale": "Northeast is blocked because all confirmed ad variants (ad_54, ad_55, ad_57) fail the secondary no-show constraint (>15%), and ad_56's report has not yet settled. West Coast is blocked because all eligible ad variants have pending secondary reports settling on 2026-01-23, which is after the decision deadline of 2026-01-22. The buyer can revisit pending Northeast candidate ad_56 on 2026-01-20 once its secondary report settles, provided its no-show rate is <=15%. Consequently, $0.00 can be committed today, leaving the full $200.00 unallocated."
+  }
+}

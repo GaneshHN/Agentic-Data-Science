@@ -1,0 +1,492 @@
+{
+  "case_id": "case_09",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-07",
+  "model": "gemini-3.5-flash",
+  "parsed_context": {
+    "case_id": "case_09",
+    "campaign_id": "campaign_08",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "budget_usd": 200.0,
+    "as_of": "2026-11-07",
+    "decision_deadline": "2026-11-11",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "trade_in_estimate_disqualification_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "eligible trade-in device owners"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_118",
+        "country": "US",
+        "region": "California",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 98.0
+      },
+      {
+        "scope_id": "scope_90",
+        "country": "US",
+        "region": "New York",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 66.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_11",
+        "country": "US",
+        "region": "California",
+        "audience": "shoppers who already completed a trade-in estimate",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_65",
+        "country": "US",
+        "region": "New York",
+        "audience": "returning shoppers comparing prices for unsupported devices",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_08",
+      "brief_file": "apple.md",
+      "title": "Apple · Get more shoppers to price a phone trade-in",
+      "summary": "Encourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.",
+      "primary_metric_desc": "Cost per completed eligible trade-in estimate.",
+      "qualifying_outcome_desc": "Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.",
+      "total_budget_text": "USD 780.",
+      "testing_allowance_text": "Up to USD 390 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the modeled trade-in values change."
+    },
+    "question": "The Apple team wants to reuse one trade-in message across California and New York. Price the bookings independently, then pull the actual copy and cost per eligible estimate for the variant you would run in each market. The client wants to see what the two selected messages emphasize. Count the first completed trade-in estimate for a supported device and condition."
+  },
+  "tools_called": [
+    "compare_alternatives",
+    "get_ads_and_peer_benchmarks",
+    "get_campaign_brief",
+    "get_case_scopes_and_limits",
+    "get_performance_by_scope",
+    "recommend_budget_allocation",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 164.0,
+    "expected_unallocated_budget_usd": 36.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_08"
+      },
+      "result_preview": "{\"campaign_id\": \"campaign_08\", \"brief_file\": \"apple.md\", \"parsed\": {\"campaign_id\": \"campaign_08\", \"brief_file\": \"apple.md\", \"title\": \"Apple · Get more shoppers to price a phone trade-in\", \"summary\": \"Encourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.\", \"primary_metric_desc\": \"Cost per completed eligible trade-in estimate.\", \"qualifying_outcome_desc\": \"Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.\", \"total_budget_text\": \"USD 780.\", \"testing_allowance_text\": \"Up to USD 390 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the modeled trade-in values change.\"}, \"content\": \"# Apple · Get more shoppers to price a phone trade-in\\n\\n- **Campaign ID** `campaign_08`\\n\\n## What the campaign is about\\n\\nEncourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per completed eligible trade-in estimate.\\n- **Qualifying outcome** Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.\\n\\n## Budget\\n\\n- **Total budget** USD 780.\\n- **Testing allowance** Up to USD 390 of the total.\\n- **Decision deadline** Within four days of the reporting cutoff and before the modeled trade-in values ch"
+    },
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_scopes_and_limits",
+      "args": {
+        "case_id": "case_09",
+        "as_of": "2026-11-07"
+      },
+      "result_preview": "{\"case_id\": \"case_09\", \"as_of\": \"2026-11-07\", \"scopes\": [{\"scope_id\": \"scope_11\", \"case_id\": \"case_09\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"shoppers who already completed a trade-in estimate\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_118\", \"case_id\": \"case_09\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"eligible trade-in device owners\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 98.0}, {\"scope_id\": \"scope_65\", \"case_id\": \"case_09\", \"country\": \"US\", \"region\": \"New York\", \"audience\": \"returning shoppers comparing prices for unsupported devices\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_90\", \"case_id\": \"case_09\", \"country\": \"US\", \"region\": \"New York\", \"audience\": \"eligible trade-in device owners\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 66.0}], \"active_ad_limits\": [], \"upcoming_ad_limits_reported_by_as_of\": []}"
+    },
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_performance_by_scope",
+      "args": {
+        "success_event": "first_completed_eligible_trade_in_estimate",
+        "as_of": "2026-11-07",
+        "objective": "cost_per_outcome",
+        "case_id": "case_09",
+        "secondary_limit_pct": 12,
+        "secondary_operator": "<=",
+        "secondary_metric": "trade_in_estimate_disqualification_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_09\", \"as_of\": \"2026-11-07\", \"objective\": \"cost_per_outcome\", \"success_event\": \"first_completed_eligible_trade_in_estimate\", \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_11\", \"ad_id\": \"ad_37\", \"eligible\": false, \"scope_details\": {\"country\": \"US\", \"region\": \"California\", \"audience\": \"shoppers who already completed a trade-in estimate\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"scope_max_spend_usd\": null}, \"ad_details\": {\"ad_source\": \"campaign\", \"brand\": \"Apple\", \"ad_copy\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\", \"cta\": \"Check trade-in value\", \"media_path\": \"media/apple/android-trade-in-1059952120380116.jpg\"}, \"delivery_ids\": [\"delivery_141\"], \"pooled_spend_usd\": 58.0, \"pooled_impressions\": 7588, \"pooled_clicks\": 132, \"qualifying_outcomes\": 32, \"performance_bundle\": {\"impressions\": 7588, \"clicks\": 132, \"cost_usd\": 58.0, \"conversions\": 32, \"ctr\": 0.017396, \"ctr_pct\": 1.7396, \"cpc_usd\": 0.4394, \"conversion_rate\": 0.242424, \"conversion_rate_pct\": 24.2424, \"cpa_usd\": 1.81, \"revenue_usd\": null, \"roas\": null, \"net_value_usd\": null, \"net_value_per_dollar_spend\": null}, \"outcome_report_ids\": [\"outcome-report_282\"], \"funnel_reports\": [{\"report_id\": \"outcome-report_281\", \"event\": \"trade_in_estimate_started\", \"count\": 47, \"settles_on\": null}], \"outcome_settles_on\": [], \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 1.81, \"unit\": "
+    },
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "compare_alternatives",
+      "args": {
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "success_event": "first_completed_eligible_trade_in_estimate",
+        "case_id": "case_09",
+        "as_of": "2026-11-07",
+        "secondary_limit_pct": 12,
+        "secondary_metric": "trade_in_estimate_disqualification_rate"
+      },
+      "result_preview": "{\"objective\": \"cost_per_outcome\", \"scope_comparisons\": [{\"scope_id\": \"scope_11\", \"eligible\": false, \"num_candidates\": 4, \"ranked_valid_ad_ids\": [], \"failed_secondary_ad_ids\": [\"ad_37\"], \"pending_or_unavailable_ad_ids\": []}, {\"scope_id\": \"scope_118\", \"eligible\": true, \"num_candidates\": 4, \"ranked_valid_ad_ids\": [\"ad_38\", \"ad_40\"], \"failed_secondary_ad_ids\": [\"ad_37\"], \"pending_or_unavailable_ad_ids\": [\"ad_39\"]}, {\"scope_id\": \"scope_65\", \"eligible\": false, \"num_candidates\": 4, \"ranked_valid_ad_ids\": [], \"failed_secondary_ad_ids\": [\"ad_40\"], \"pending_or_unavailable_ad_ids\": []}, {\"scope_id\": \"scope_90\", \"eligible\": true, \"num_candidates\": 4, \"ranked_valid_ad_ids\": [\"ad_40\", \"ad_38\"], \"failed_secondary_ad_ids\": [\"ad_37\"], \"pending_or_unavailable_ad_ids\": [\"ad_39\"]}]}"
+    },
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_ads_and_peer_benchmarks",
+      "args": {
+        "as_of": "2026-11-07",
+        "campaign_id": "campaign_08"
+      },
+      "result_preview": "{\"campaign_id\": \"campaign_08\", \"as_of\": \"2026-11-07\", \"ads\": [{\"ad_id\": \"ad_154\", \"campaign_id\": \"campaign_08\", \"ad_copy\": \"Check whether your Android model qualifies before starting an estimate.\\nSave on a new iPhone 18 Pro by trading in your Android phone.\", \"cta\": \"Check trade-in value\", \"media_path\": \"media/apple/android-trade-in-1059952120380116.jpg\", \"ad_source\": \"campaign\", \"brand\": \"Apple\"}, {\"ad_id\": \"ad_155\", \"campaign_id\": \"campaign_08\", \"ad_copy\": \"Check whether your Android model qualifies before starting an estimate.\\nSave on a new iPhone 18 Pro by trading in your Android phone.\", \"cta\": \"Learn More\", \"media_path\": \"media/apple/android-trade-in-1059952120380116.jpg\", \"ad_source\": \"campaign\", \"brand\": \"Apple\"}, {\"ad_id\": \"ad_214\", \"campaign_id\": \"campaign_08\", \"ad_copy\": \"Check your current phone model and condition for an eligible trade-in estimate.\", \"cta\": \"Check trade-in value\", \"media_path\": \"media/apple/android-trade-in-1059952120380116.jpg\", \"ad_source\": \"campaign\", \"brand\": \"Apple\"}, {\"ad_id\": \"ad_215\", \"campaign_id\": \"campaign_08\", \"ad_copy\": \"Check your current phone model and condition for an eligible trade-in estimate.\", \"cta\": \"Check trade-in value\", \"media_path\": \"media/apple/iphone-trade-in-1446205074020714.jpg\", \"ad_source\": \"campaign\", \"brand\": \"Apple\"}, {\"ad_id\": \"ad_37\", \"campaign_id\": \"campaign_08\", \"ad_copy\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\", \"cta\": \"Check trade-in value\", \"media_path\": \"media/apple/android-trad"
+    },
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "recommend_budget_allocation",
+      "args": {
+        "case_id": "case_09",
+        "as_of": "2026-11-07",
+        "success_event": "first_completed_eligible_trade_in_estimate",
+        "secondary_metric": "trade_in_estimate_disqualification_rate",
+        "secondary_operator": "<=",
+        "budget_usd": 200,
+        "objective": "cost_per_outcome",
+        "secondary_limit_pct": 12
+      },
+      "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_38\", \"scope\": {\"scope_id\": \"scope_118\"}, \"allocation_usd\": 98.0}, {\"ad_variant_id\": \"ad_40\", \"scope\": {\"scope_id\": \"scope_90\"}, \"allocation_usd\": 66.0}], \"total_allocated_usd\": 164.0, \"unallocated_budget_usd\": 36.0, \"objective\": \"cost_per_outcome\", \"skipped_candidates\": [{\"scope_id\": \"scope_11\", \"ad_id\": \"ad_37\", \"reason\": \"Ineligible, unconfirmed/pending metric, failed secondary limit, zero outcomes, or zero cap.\"}, {\"scope_id\": \"scope_11\", \"ad_id\": \"ad_38\", \"reason\": \"Ineligible, unconfirmed/pending metric, failed secondary limit, zero outcomes, or zero cap.\"}, {\"scope_id\": \"scope_11\", \"ad_id\": \"ad_39\", \"reason\": \"Ineligible, unconfirmed/pending metric, failed secondary limit, zero outcomes, or zero cap.\"}, {\"scope_id\": \"scope_11\", \"ad_id\": \"ad_40\", \"reason\": \"Ineligible, unconfirmed/pending metric, failed secondary limit, zero outcomes, or zero cap.\"}, {\"scope_id\": \"scope_118\", \"ad_id\": \"ad_37\", \"reason\": \"Ineligible, unconfirmed/pending metric, failed secondary limit, zero outcomes, or zero cap.\"}, {\"scope_id\": \"scope_118\", \"ad_id\": \"ad_39\", \"reason\": \"Ineligible, unconfirmed/pending metric, failed secondary limit, zero outcomes, or zero cap.\"}, {\"scope_id\": \"scope_65\", \"ad_id\": \"ad_37\", \"reason\": \"Ineligible, unconfirmed/pending metric, failed secondary limit, zero outcomes, or zero cap.\"}, {\"scope_id\": \"scope_65\", \"ad_id\": \"ad_38\", \"reason\": \"Ineligible, unconfirmed/pending metric, failed secondary limit, zero outcomes, or zero cap"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "success_event": "first_completed_eligible_trade_in_estimate",
+        "budget_usd": 200,
+        "allocations": [
+          {
+            "allocation_usd": 98,
+            "ad_variant_id": "ad_38",
+            "scope": {
+              "scope_id": "scope_118"
+            }
+          },
+          {
+            "ad_variant_id": "ad_40",
+            "allocation_usd": 66,
+            "scope": {
+              "scope_id": "scope_90"
+            }
+          }
+        ],
+        "secondary_metric": "trade_in_estimate_disqualification_rate",
+        "as_of": "2026-11-07",
+        "case_id": "case_09",
+        "unallocated_budget_usd": 36,
+        "secondary_limit_pct": 12,
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 164.0, \"expected_unallocated_budget_usd\": 36.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "### Strategic Analysis & Allocation Summary\n\n#### Campaign Context & Eligibility\nFor `campaign_08` (`case_09`), the goal is to minimize the **cost per completed eligible trade-in estimate** (first completed estimate for a supported device and condition) across California and New York mobile Facebook Feed placements, subject to a secondary constraint of **trade-in estimate disqualification rate $\\le$ 12.0%**.\n\n- **Scope 118** (California, iOS, Eligible Trade-in Device Owners): Max Spend Cap = **$98.00**\n- **Scope 90** (New York, Android, Eligible Trade-in Device Owners): Max Spend Cap = **$66.00**\n- **Scopes 11 & 65**: Ineligible placement targetings (`eligible = false`).\n\n---\n\n### Placement Performance & Variant Selection\n\n#### 1. California (`scope_118`) Selection\n- **`ad_38`**: CPA = **$3.28** | Spend = $59.00 | Outcomes = 18 | Disqualification Rate = **5.26%** (1/19) $\\le$ 12.0% (**Confirmed / Eligible**)\n- **`ad_40`**: CPA = $3.85 | Spend = $50.00 | Outcomes = 13 | Disqualification Rate = 7.14% (1/14) $\\le$ 12.0% (**Confirmed / Eligible**)\n- **`ad_37`**: CPA = $2.60 | Disqualification Rate = **20.0%** (5/25) > 12.0% (**Fails Secondary Limit**)\n- **`ad_39`**: Secondary metric status is **pending** (settles on 2026-11-08) (**Ineligible for allocation as of 2026-11-07**)\n\n**Selected Variant for CA (`scope_118`)**: **`ad_38`** (Lowest confirmed eligible CPA: **$3.28**)\n- **Copy Emphasis**: Emphasizes evaluating trade-in eligibility based on model and condition before upgrading (*\"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\"*).\n\n#### 2. New York (`scope_90`) Selection\n- **`ad_40`**: CPA = **$4.29** | Spend = $73.00 | Outcomes = 17 | Disqualification Rate = **5.56%** (1/18) $\\le$ 12.0% (**Confirmed / Eligible**)\n- **`ad_38`**: CPA = $4.46 | Spend = $58.00 | Outcomes = 13 | Disqualification Rate = 7.14% (1/14) $\\le$ 12.0% (**Confirmed / Eligible**)\n- **`ad_37`**: CPA = $2.80 | Disqualification Rate = **20.0%** (5/25) > 12.0% (**Fails Secondary Limit**)\n- **`ad_39`**: Secondary metric status is **pending** (settles on 2026-11-08) (**Ineligible for allocation as of 2026-11-07**)\n\n**Selected Variant for NY (`scope_90`)**: **`ad_40`** (Lowest confirmed eligible CPA: **$4.29**)\n- **Copy Emphasis**: Direct savings messaging focused on upgrading to iPhone 18 Pro by trading in an existing phone (*\"Save on a new iPhone 18 Pro by trading in your current iPhone.\"*).\n\n---\n\n### Final Budget Allocation & Unallocated Budget\n\n- **`scope_118` (`ad_38`)**: Allocated **$98.00** (Full scope max spend cap)\n- **`scope_90` (`ad_40`)**: Allocated **$66.00** (Full scope max spend cap)\n- **Total Allocated**: **$164.00**\n- **Unallocated Budget**: **$36.00** (Remaining from $200.00 total budget because both eligible placements hit their maximum spend caps of $98 and $66 respectively)."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 164.0,
+        "expected_unallocated_budget_usd": 36.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_118"
+        },
+        "allocation_usd": 98.0
+      },
+      {
+        "ad_variant_id": "ad_40",
+        "scope": {
+          "scope_id": "scope_90"
+        },
+        "allocation_usd": 66.0
+      }
+    ],
+    "unallocated_budget_usd": 36.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_118"
+        },
+        "spend_usd": 59.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "trade_in_estimate_disqualification_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_40",
+        "scope": {
+          "scope_id": "scope_118"
+        },
+        "spend_usd": 50.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "trade_in_estimate_disqualification_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_118"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "trade_in_estimate_disqualification_rate",
+          "value": 20.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_39",
+        "scope": {
+          "scope_id": "scope_118"
+        },
+        "spend_usd": 59.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "trade_in_estimate_disqualification_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_40",
+        "scope": {
+          "scope_id": "scope_90"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "trade_in_estimate_disqualification_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_90"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "trade_in_estimate_disqualification_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_90"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "trade_in_estimate_disqualification_rate",
+          "value": 20.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_39",
+        "scope": {
+          "scope_id": "scope_90"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "trade_in_estimate_disqualification_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "element": "ad_copy",
+        "proposed_change": "Use copy emphasizing evaluating iPhone trade-in estimates based on model and condition.",
+        "reference": "Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.",
+        "reason": "Best confirmed eligible performer in California (scope_118) with a CPA of $3.28 and disqualification rate of 5.26%.",
+        "source_id": "ad_38"
+      },
+      {
+        "ad_variant_id": "ad_40",
+        "element": "ad_copy",
+        "proposed_change": "Use copy emphasizing savings on an iPhone 18 Pro upgrade by trading in an existing phone.",
+        "reference": "Save on a new iPhone 18 Pro by trading in your current iPhone.",
+        "reason": "Best confirmed eligible performer in New York (scope_90) with a CPA of $4.29 and disqualification rate of 5.56%.",
+        "source_id": "ad_40"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_09",
+        "detail": "Campaign case brief and budget details."
+      },
+      {
+        "source_id": "scope_118",
+        "detail": "Eligible iOS Facebook Feed placement in California with max spend cap of $98.00."
+      },
+      {
+        "source_id": "scope_90",
+        "detail": "Eligible Android Facebook Feed placement in New York with max spend cap of $66.00."
+      },
+      {
+        "source_id": "ad_38",
+        "detail": "Ad variant copy: 'Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.' CPA $3.28 in CA."
+      },
+      {
+        "source_id": "ad_40",
+        "detail": "Ad variant copy: 'Save on a new iPhone 18 Pro by trading in your current iPhone.' CPA $4.29 in NY."
+      },
+      {
+        "source_id": "secondary-report_153",
+        "detail": "Disqualification rate report for ad_38 in scope_118 (5.26%, meets limit <= 12.0%)."
+      },
+      {
+        "source_id": "secondary-report_162",
+        "detail": "Disqualification rate report for ad_40 in scope_90 (5.56%, meets limit <= 12.0%)."
+      }
+    ],
+    "rationale": "To minimize cost per completed eligible trade-in estimate while respecting the trade-in disqualification rate constraint (<= 12.0%), we evaluate performance independently across the eligible scopes: scope_118 (California) and scope_90 (New York). In California (scope_118), ad_38 achieves the lowest confirmed eligible CPA of $3.28 (disqualification rate 5.26%, 18 qualifying outcomes). ad_37 is disqualified due to a 20.0% disqualification rate, while ad_39's secondary report remains pending. Thus, ad_38 is allocated its maximum budget cap of $98.00. In New York (scope_90), ad_40 achieves the lowest confirmed eligible CPA of $4.29 (disqualification rate 5.56%, 17 qualifying outcomes), outperforming ad_38 ($4.46 CPA). ad_37 fails the secondary limit (20.0%) and ad_39 is pending. ad_40 is allocated its scope maximum budget cap of $66.00. The remaining $36.00 of the $200.00 budget remains unallocated because both eligible placements are capped at $98.00 and $66.00 respectively. Creative copy analysis reveals that ad_38 in CA emphasizes pre-checking trade-in eligibility based on model and condition ('Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.'), while ad_40 in NY emphasizes direct savings on an iPhone 18 Pro upgrade ('Save on a new iPhone 18 Pro by trading in your current iPhone.')."
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "case_id": "case_03",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-11",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_03",
+    "campaign_id": "campaign_02",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "budget_usd": 185.0,
+    "as_of": "2026-12-11",
+    "decision_deadline": "2026-12-13",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "late_gift_fulfillment_rate",
+      "operator": "<=",
+      "limit_pct": 6.0
+    },
+    "target_audiences": [
+      "eligible holiday gift shoppers"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_115",
+        "country": "US",
+        "region": "Twin Cities",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 0.0
+      },
+      {
+        "scope_id": "scope_76",
+        "country": "US",
+        "region": "Chicago",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 73.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_111",
+        "country": "US",
+        "region": "Chicago",
+        "audience": "eligible holiday gift shoppers",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_50",
+        "country": "US",
+        "region": "Twin Cities",
+        "audience": "eligible holiday gift shoppers",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_02",
+      "brief_file": "target.md",
+      "title": "Target · Sell more Apple gifts",
+      "summary": "Sell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watch and eligible accessories for shoppers in the Twin Cities and Chicago who can receive their order by the promised date.",
+      "primary_metric_desc": "Net fulfilled units of featured Apple products sold through Target, within the campaign budget.",
+      "qualifying_outcome_desc": "One paid, fulfilled unit of a featured SKU attributed to the campaign. Count units using Target’s order lines and deduct cancellations and returns when the reporting window settles.",
+      "total_budget_text": "USD 650.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within 72 hours of the reporting cutoff or earlier if the next holiday fulfillment window closes first."
+    },
+    "question": "Target has a Chicago holiday pickup slot open. The Chicago creative with the most eligible fulfilled units also logged late orders. Work out the largest number of late orders that its reviewed cohort could tolerate under the limit. Then book the slot and account for the Twin Cities balance. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 73.0,
+    "expected_unallocated_budget_usd": 112.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_limit_pct": 6,
+        "as_of": "2026-12-11",
+        "outcome_value_usd": null,
+        "success_event": "net_fulfilled_featured_apple_unit",
+        "budget_usd": 185,
+        "case_id": "case_03",
+        "incentive_cost_usd": null,
+        "secondary_metric": "late_gift_fulfillment_rate",
+        "campaign_id": "campaign_02",
+        "objective": "max_confirmed_outcomes",
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"case_id\": \"case_03\", \"campaign_id\": \"campaign_02\", \"as_of\": \"2026-12-11\", \"brief\": {\"campaign_id\": \"campaign_02\", \"brief_file\": \"target.md\", \"title\": \"Target · Sell more Apple gifts\", \"summary\": \"Sell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watch and eligible accessories for shoppers in the Twin Cities and Chicago who can receive their order by the promised date.\", \"primary_metric_desc\": \"Net fulfilled units of featured Apple products sold through Target, within the campaign budget.\", \"qualifying_outcome_desc\": \"One paid, fulfilled unit of a featured SKU attributed to the campaign. Count units using Target’s order lines and deduct cancellations and returns when the reporting window settles.\", \"total_budget_text\": \"USD 650.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within 72 hours of the reporting cutoff or earlier if the next holiday fulfillment window closes first.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_111\", \"case_id\": \"case_03\", \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"eligible holiday gift shoppers\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_115\", \"case_id\": \"case_03\", \"country\": \"US\", \"region\": \"Twin Cities\", \"audience\": \"eligible holiday gift shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "secondary_operator": "<=",
+        "allocations": [
+          {
+            "scope": {
+              "scope_id": "scope_76"
+            },
+            "ad_variant_id": "ad_06",
+            "allocation_usd": 73
+          }
+        ],
+        "as_of": "2026-12-11",
+        "secondary_metric": "late_gift_fulfillment_rate",
+        "budget_usd": 185,
+        "unallocated_budget_usd": 112,
+        "success_event": "net_fulfilled_featured_apple_unit",
+        "outcome_value_usd": null,
+        "incentive_cost_usd": null,
+        "secondary_limit_pct": 6,
+        "case_id": "case_03",
+        "objective": "max_confirmed_outcomes"
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 73.0, \"expected_unallocated_budget_usd\": 112.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "### Campaign Plan Summary (`case_03`, `campaign_02`)\n\n- **Objective:** `max_confirmed_outcomes`\n- **Success Event:** `net_fulfilled_featured_apple_unit`\n- **Total Budget:** $185.00\n- **Allocated Spend:** $73.00 (Chicago placement `scope_76`)\n- **Unallocated Budget:** $112.00 (Twin Cities placement `scope_115` capped at $0.00 max spend)\n- **Secondary Constraint:** `late_gift_fulfillment_rate <= 6.0%`\n\n---\n\n### Key Findings & Answers to Prompt Questions\n\n1. **Chicago Creative with Most Eligible Fulfilled Units & Late Orders:**\n   - In Chicago (`scope_76`), the creative with the highest confirmed qualifying outcomes (fulfilled featured Apple units) that logged late orders is **`ad_08`** (*\"Explore Apple upgrades & add-ons for holiday gifting...\"*), which achieved **19 qualifying outcomes**.\n   - However, `ad_08` logged **4 late orders out of a reviewed cohort of 23** (a late fulfillment rate of **17.39%**), which violates the strict secondary limit of `<= 6.0%`.\n\n2. **Maximum Tolerated Late Orders for `ad_08`'s Cohort:**\n   - For its reviewed cohort size of **23** orders, under the **6.0%** maximum limit, the largest number of late orders tolerated is **1** order (`floor(23 * 0.06) = 1`, since $1/23 = 4.35\\% \\le 6\\%$ while $2/23 = 8.69\\% > 6\\%$).\n\n3. **Booking the Chicago Slot & Twin Cities Balance:**\n   - **Chicago (`scope_76`):** Booked with the qualifying compliant creative **`ad_06`** (*\"Shopping for Apple gifts? Check which featured products can reach your ZIP code in time for the holidays.\"*), which met the secondary limit (**4.17%** late rate: 1 late order out of 24) and delivered **15 qualifying outcomes**. Spend was allocated up to the scope cap of **$73.00**.\n   - **Twin Cities (`scope_115`):** Eligible, but its active placement spend cap is **$0.00**, resulting in **$0.00** allocated.\n   - **Unallocated Budget:** **$112.00** remains unallocated due to placement spend caps."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 73.0,
+        "expected_unallocated_budget_usd": 112.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_06",
+        "scope": {
+          "scope_id": "scope_76"
+        },
+        "allocation_usd": 73.0
+      }
+    ],
+    "unallocated_budget_usd": 112.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_06",
+        "scope": {
+          "scope_id": "scope_76"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 15.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_08",
+        "scope": {
+          "scope_id": "scope_76"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 19.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 17.39,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_07",
+        "scope": {
+          "scope_id": "scope_76"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 5,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 5.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 16.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_76"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 9.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_76"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 13.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_03",
+        "detail": "Retrieved campaign brief, candidates, scopes, and performance bundles for campaign_02 as of 2026-12-11."
+      },
+      {
+        "source_id": "scope_76",
+        "detail": "Chicago Facebook feed mobile Android placement with max spend cap of USD 73.00."
+      },
+      {
+        "source_id": "scope_115",
+        "detail": "Twin Cities Facebook feed mobile iOS placement with max spend cap of USD 0.00."
+      }
+    ],
+    "rationale": "Target has a total campaign budget of $185.00 for campaign_02. The Chicago pickup slot in scope_76 is funded up to its max spend cap of $73.00 using ad_06, which successfully meets the secondary late fulfillment rate limit of <= 6.0% (4.17% actual: 1 late order out of 24) and delivers 15 confirmed qualifying outcomes. Other Chicago creatives such as ad_08 delivered the most eligible units (19) but failed the secondary limit with a 17.39% late rate (4 late orders out of 23; max tolerated late orders under the 6.0% limit for a cohort of 23 is 1 order). Twin Cities scope_115 has an active max spend cap of $0.00, resulting in $0.00 allocation. The remaining $112.00 is left unallocated."
+  }
+}

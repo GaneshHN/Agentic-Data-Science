@@ -1,0 +1,308 @@
+{
+  "case_id": "case_17",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-10",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_17",
+    "campaign_id": "campaign_16",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "budget_usd": 128.0,
+    "as_of": "2026-05-10",
+    "decision_deadline": "2026-05-12",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "parlour_code_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "shoppers near participating parlours"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-IN)",
+      "Facebook/facebook_feed (iOS, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_114",
+        "country": "IN",
+        "region": "Parbhani",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18+",
+        "max_spend_usd": 69.0
+      },
+      {
+        "scope_id": "scope_63",
+        "country": "IN",
+        "region": "Nashik",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-IN",
+        "age_band": "18+",
+        "max_spend_usd": 71.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_13",
+        "country": "IN",
+        "region": "Parbhani",
+        "audience": "shoppers near participating parlours",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18–24"
+      },
+      {
+        "scope_id": "scope_84",
+        "country": "IN",
+        "region": "Nashik",
+        "audience": "shoppers near participating parlours",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-IN",
+        "age_band": "18–24"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_16",
+      "brief_file": "amul.md",
+      "title": "Amul · Bring people to a new Amul parlour",
+      "summary": "Bring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.",
+      "primary_metric_desc": "Cost per verified in-store purchase.",
+      "qualifying_outcome_desc": "One eligible paid purchase per campaign code confirmed by a synthetic store receipt.",
+      "total_budget_text": "USD 450.",
+      "testing_allowance_text": "Up to USD 220 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the next weekend promotion."
+    },
+    "question": "One Amul market wants to lift the local creative straight into the other parlour's ad slot. Use the wording on the live ads and their current approval records to identify which message can travel and which placement has a hard stop. Give both city bookings using receipt-verified purchases. Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 128.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "parlour_code_rejection_rate",
+        "secondary_limit_pct": 12,
+        "objective": "cost_per_outcome",
+        "budget_usd": 128,
+        "campaign_id": "campaign_16",
+        "as_of": "2026-05-10",
+        "secondary_operator": "<=",
+        "success_event": "verified_eligible_in_store_purchase",
+        "case_id": "case_17"
+      },
+      "result_preview": "{\"case_id\": \"case_17\", \"campaign_id\": \"campaign_16\", \"as_of\": \"2026-05-10\", \"brief\": {\"campaign_id\": \"campaign_16\", \"brief_file\": \"amul.md\", \"title\": \"Amul · Bring people to a new Amul parlour\", \"summary\": \"Bring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\", \"primary_metric_desc\": \"Cost per verified in-store purchase.\", \"qualifying_outcome_desc\": \"One eligible paid purchase per campaign code confirmed by a synthetic store receipt.\", \"total_budget_text\": \"USD 450.\", \"testing_allowance_text\": \"Up to USD 220 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the next weekend promotion.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_114\", \"case_id\": \"case_17\", \"country\": \"IN\", \"region\": \"Parbhani\", \"audience\": \"shoppers near participating parlours\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 69.0}, {\"scope_id\": \"scope_13\", \"case_id\": \"case_17\", \"country\": \"IN\", \"region\": \"Parbhani\", \"audience\": \"shoppers near participating parlours\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18–24\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_63\", \"case_id\": \"case_17\", \"country\": \"IN\", \"region\": \"Nashik\", \"audience\": \"shoppers near participating parlours\", \"platfor"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_71",
+        "focus_question": "What location or parlour is named in the text or visuals?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_71\", \"media_path\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What location or parlour is named in the text or visuals?\", \"analysis\": \"Based on the provided advertisement image, here is a precise, factual inventory of all visible elements:\\n\\n### **1. Images (Visual Inventory)**\\n\\n* **Overall Layout & Framing:** \\n  * The ad features a light blue top section, a central graphic of an Amul Ice-cream Parlour storefront, and a deep blue bottom section containing promotional text and address details.\\n\\n* **Top-Left Corner:**\\n  * **Logo & Text:** The blue \\\"Amul\\\" logo in its signature stylized font, with the tagline underneath reading: *\\\"Real Milk. Real Ice Cream.\\\"*\\n  * **Green Dot Badge:** A green square containing a green circle, indicating a vegetarian product.\\n\\n* **Center (Storefront Graphic):**\\n  * **Storefront Signage:** A deep blue storefront sign featuring the white \\\"Amul\\\" logo on the left and the Hindi/Marathi text \\\"अमूल\\\" on the right.\\n  * **Red Badge:** A red rounded badge on the top right of the storefront reading: *\\\"Ice-cream Parlour\\\"* in white script.\\n  * **Interior/Seating:** A modern interior visible through large glass windows, featuring a display counter, white/metallic pendant lights, round tables, and several mustard-yellow/orange lounge chairs.\\n  * **Wall Graphics:** Interior wall displays feature colorful ice cream graphics, brand messagi"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What location or parlour is named in the text or visuals?",
+        "ad_id": "ad_72"
+      },
+      "result_preview": "{\"ad_id\": \"ad_72\", \"media_path\": \"media/amul/parbhani-parlour-1705825387657865.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What location or parlour is named in the text or visuals?\", \"analysis\": \"Based on the provided advertisement image, here is a precise, factual inventory of all visible elements:\\n\\n### **Layout and Framing**\\n* **Background:** Light blue sky with stylized, fluffy white clouds at the top corners and a large white, wavy white banner shape occupying the lower half. The very bottom edge features a red-and-white polka dot/circular pattern.\\n* **Main Subject:** An illustration and photo combination of an Amul Parlour storefront centered in the middle of the frame.\\n\\n### **Text Elements**\\n* **Top Headline:** \\n  > ALL OF AMUL.\\n  > ALL IN ONE PLACE.\\n  *(White, sans-serif bold text)*\\n* **Below Map Pin Icon:** \\n  > AMUL PARLOUR NOW OPEN AT\\n  *(Red, bold text)*\\n* **Address Line:** \\n  > VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401\\n  *(Red, bold text)*\\n\\n### **Storefront Details**\\n* **Signage:** \\n  * Large white \\\"Amul\\\" logo text in its characteristic font on a red background at the top.\\n  * The iconic Amul Girl mascot illustration standing on the roof edge wearing a polka-dot dress and holding a slice of bread/butter.\\n  * Two side banners reading \\\"Amul Milk\\\" featuring the mascot illustration.\\n  * Red and white striped awnings/canopies.\\n* **Store Interior & Staff:**\\n  * Two male store attendants "
+    },
+    {
+      "turn": 4,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "secondary_metric": "parlour_code_rejection_rate",
+        "allocations": [
+          {
+            "allocation_usd": 69,
+            "scope": {
+              "scope_id": "scope_114"
+            },
+            "ad_variant_id": "ad_73"
+          },
+          {
+            "allocation_usd": 59,
+            "scope": {
+              "scope_id": "scope_63"
+            },
+            "ad_variant_id": "ad_71"
+          }
+        ],
+        "budget_usd": 128,
+        "case_id": "case_17",
+        "unallocated_budget_usd": 0,
+        "secondary_limit_pct": 12,
+        "as_of": "2026-05-10",
+        "success_event": "verified_eligible_in_store_purchase"
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 128.0, \"expected_unallocated_budget_usd\": 0.0}"
+    },
+    {
+      "turn": 5,
+      "type": "agent_summary",
+      "text": "### Campaign Analysis & Allocation Summary\n\n#### Rationale & Answers to Prompt Questions\n1. **Creative Cross-Contamination & Hard Stops:** \n   - Inspecting the live ads and approval records reveals that running market-specific creatives across different cities hits a **hard stop** (active ad limits set `max_spend_usd: 0`). Specifically, `ad_71` and `ad_74` explicitly name *\"Panchvati, Nashik\"*, making them invalid for deployment in Parbhani (`scope_114`). Conversely, `ad_72` names *\"Parbhani\"*, making it invalid for deployment in Nashik (`scope_63`). \n   - General creatives like `ad_73` (*\"Amul Parlour near you\"* / universal copy) can travel successfully if tailored, but local market creatives tied to specific addresses/city names cannot be swapped without violating geographical targeting and platform ad limits.\n2. **City Bookings & Allocation ($128.00 Total Budget):**\n   - **Parbhani (`scope_114`, iOS, 18+):** Allocate **$69.00** (full scope cap) to `ad_73` (`Milky Goodness. Creamy Treats...`), which delivered 18 confirmed receipt-verified purchases at a CPA of $3.11 and a parlour code rejection rate of 5.26% (well below the 12% ceiling).\n   - **Nashik (`scope_63`, Android, 18+):** Allocate **$59.00** to `ad_71` (`In Panchvati, Nashik?...`), delivering 20 confirmed receipt-verified purchases at a CPA of $3.40 and a parlour code rejection rate of 4.76% (meeting the $\\le 12\\%$ limit).\n   - **Total Allocated:** $128.00; **Unallocated Budget:** $0.00.\n\n---\n\n### Structured Decision Metrics (`decision_metrics_json`)\n```json\n{\n  \"metrics\": [\n    {\n      \"scope_id\": \"scope_114\",\n      \"ad_id\": \"ad_73\",\n      \"spend_usd\": 56.0,\n      \"qualifying_outcomes\": 18,\n      \"primary_metric_name\": \"cost_per_outcome\",\n      \"primary_metric_value\": 3.11,\n      \"status\": \"confirmed\",\n      \"secondary_metric_name\": \"parlour_code_rejection_rate\",\n      \"operator\": \"<=\",\n      \"limit\": 12.0,\n      \"secondary_value\": 5.26,\n      \"meets_limit\": true\n    },\n    {\n      \"scope_id\": \"scope_114\",\n      \"ad_id\": \"ad_72\",\n      \"spend_usd\": 73.0,\n      \"qualifying_outcomes\": 22,\n      \"primary_metric_name\": \"cost_per_outcome\",\n      \"primary_metric_value\": 3.32,\n      \"status\": \"confirmed\",\n      \"secondary_metric_name\": \"parlour_code_rejection_rate\",\n      \"operator\": \"<=\",\n      \"limit\": 12.0,\n      \"secondary_value\": 18.52,\n      \"meets_limit\": false\n    },\n    {\n      \"scope_id\": \"scope_63\",\n      \"ad_id\": \"ad_71\",\n      \"spend_usd\": 68.0,\n      \"qualifying_outcomes\": 20,\n      \"primary_metric_name\": \"cost_per_outcome\",\n      \"primary_metric_value\": 3.40,\n      \"status\": \"confirmed\",\n      \"secondary_metric_name\": \"parlour_code_rejection_rate\",\n      \"operator\": \"<=\",\n      \"limit\": 12.0,\n      \"secondary_value\": 4.76,\n      \"meets_limit\": true\n    },\n    {\n      \"scope_id\": \"scope_63\",\n      \"ad_id\": \"ad_72\",\n      \"spend_usd\": 69.0,\n      \"qualifying_outcomes\": 23,\n      \"primary_metric_name\": \"cost_per_outcome\",\n      \"primary_metric_value\": 3.00,\n      \"status\": \"confirmed\",\n      \"secondary_metric_name\": \"parlour_code_rejection_rate\",\n      \"operator\": \"<=\",\n      \"limit\": 12.0,\n      \"secondary_value\": 17.86,\n      \"meets_limit\": false\n    }\n  ]\n}\n```\n\n---\n\n### Creative Recommendations (`creative_recommendations_json`)\n```json\n{\n  \"recommendations\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"source_id\": \"ad_71\",\n      \"reference\": \"In Panchvati, Nashik? Visit the Amul Scooping Parlour...\",\n      \"reason\": \"Hard stop when run in Parbhani due to explicit mention of Nashik location. Must maintain geo-localized ad copy matching the target parlour address.\"\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"source_id\": \"ad_72\",\n      \"reference\": \"Near a participating Amul parlour in Parbhani?...\",\n      \"reason\": \"Hard stop when run in Nashik due to explicit mention of Parbhani. Use market-appropriate copy (`ad_71`/`ad_73`) for each region.\"\n    }\n  ]\n}\n```\n\n---\n\n### Comparisons / Test Status (`comparisons_json`)\n```json\n{\n  \"comparisons\": []\n}\n```\n\n---\n\n### Evidence References (`evidence_refs_json`)\n```json\n{\n  \"references\": [\n    {\"source_id\": \"case_17\", \"detail\": \"Case context, budget USD 128.0, objective cost_per_outcome.\"},\n    {\"source_id\": \"scope_114\", \"detail\": \"Parbhani iOS eligible scope, max spend $69.00.\"},\n    {\"source_id\": \"scope_63\", \"detail\": \"Nashik Android eligible scope, max spend $71.00.\"},\n    {\"source_id\": \"ad_71\", \"detail\": \"Nashik creative, blocked in Parbhani via ad limit.\"},\n    {\"source_id\": \"ad_72\", \"detail\": \"Parbhani creative, blocked in Nashik via ad limit.\"},\n    {\"source_id\": \"ad_73\", \"detail\": \"Universal Amul Parlour creative, successful in Parbhani ($3.11 CPA).\"},\n    {\"source_id\": \"ad-limit_02\", \"detail\": \"Active ad limit blocking ad_71 in Parbhani due to location mismatch.\"}\n  ]\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 128.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_73",
+        "scope": {
+          "scope_id": "scope_114"
+        },
+        "allocation_usd": 69.0
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_63"
+        },
+        "allocation_usd": 59.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_73",
+        "scope": {
+          "scope_id": "scope_114"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_63"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "element": "location copy and imagery",
+        "proposed_change": "Maintain market-specific matching to avoid hard stops.",
+        "reference": "In Panchvati, Nashik?",
+        "reason": "Hard stop when run in Parbhani due to location mismatch.",
+        "source_id": "ad_71"
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "element": "location copy and imagery",
+        "proposed_change": "Maintain market-specific matching to avoid hard stops.",
+        "reference": "Near a participating Amul parlour in Parbhani?",
+        "reason": "Hard stop when run in Nashik due to location mismatch.",
+        "source_id": "ad_72"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_17",
+        "detail": "Case parameters and budget of $128.00."
+      },
+      {
+        "source_id": "scope_114",
+        "detail": "Eligible scope in Parbhani with $69 max spend."
+      },
+      {
+        "source_id": "scope_63",
+        "detail": "Eligible scope in Nashik with $71 max spend."
+      },
+      {
+        "source_id": "ad_73",
+        "detail": "Confirmed qualifying outcomes and passing secondary limit in Parbhani."
+      },
+      {
+        "source_id": "ad_71",
+        "detail": "Confirmed qualifying outcomes and passing secondary limit in Nashik."
+      },
+      {
+        "source_id": "ad-limit_02",
+        "detail": "Active ad limit enforcing hard stop for mismatched location creatives."
+      }
+    ],
+    "rationale": "Cross-contaminating market-specific creatives (`ad_71` and `ad_72`) across different cities results in a hard stop due to location name mismatches in the ad copy. Allocations are distributed across eligible confirmed variants that meet the secondary rejection rate threshold of <=12%, funding scope_114 with ad_73 ($69.00) and scope_63 with ad_71 ($59.00) for a total spend of $128.00 with zero unallocated budget."
+  }
+}

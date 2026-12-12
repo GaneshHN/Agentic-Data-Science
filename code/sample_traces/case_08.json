@@ -1,0 +1,301 @@
+{
+  "case_id": "case_08",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-07",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_08",
+    "campaign_id": "campaign_07",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "budget_usd": 131.0,
+    "as_of": "2026-05-07",
+    "decision_deadline": "2026-05-08",
+    "decision_window_days": 1,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "compatible_case_return_rate",
+      "operator": "<=",
+      "limit_pct": 9.0
+    },
+    "target_audiences": [
+      "shoppers with compatible iPhones"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_119",
+        "country": "IN",
+        "region": "Mumbai",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18+",
+        "max_spend_usd": 82.0
+      },
+      {
+        "scope_id": "scope_24",
+        "country": "IN",
+        "region": "Delhi NCR",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18+",
+        "max_spend_usd": 0.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_05",
+        "country": "IN",
+        "region": "Mumbai",
+        "audience": "shoppers with compatible iPhones",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_51",
+        "country": "IN",
+        "region": "Delhi NCR",
+        "audience": "shoppers with compatible iPhones",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_07",
+      "brief_file": "dailyobjects.md",
+      "title": "DailyObjects · Sell the Stack Leatherette case",
+      "summary": "Sell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes. The campaign covers cases compatible with the shopper’s device.",
+      "primary_metric_desc": "Cost per retained eligible case order.",
+      "qualifying_outcome_desc": "Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.",
+      "total_budget_text": "USD 460.",
+      "testing_allowance_text": "Up to USD 230 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff and before the next stock refresh."
+    },
+    "question": "Mumbai has one Stack Leatherette buy left before the stock refresh. Select the funded variant, then stress-test its reviewed return rate by counting one additional return in the same cohort. Explain what that would mean for release approval and show where the unused dollars sit today. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 82.0,
+    "expected_unallocated_budget_usd": 49.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "compatible_case_return_rate",
+        "as_of": "2026-05-07",
+        "incentive_cost_usd": null,
+        "success_event": "retained_eligible_stack_case_order",
+        "outcome_value_usd": null,
+        "campaign_id": "campaign_07",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 9,
+        "objective": "cost_per_outcome",
+        "case_id": "case_08",
+        "budget_usd": 131
+      },
+      "result_preview": "{\"case_id\": \"case_08\", \"campaign_id\": \"campaign_07\", \"as_of\": \"2026-05-07\", \"brief\": {\"campaign_id\": \"campaign_07\", \"brief_file\": \"dailyobjects.md\", \"title\": \"DailyObjects · Sell the Stack Leatherette case\", \"summary\": \"Sell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes. The campaign covers cases compatible with the shopper’s device.\", \"primary_metric_desc\": \"Cost per retained eligible case order.\", \"qualifying_outcome_desc\": \"Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.\", \"total_budget_text\": \"USD 460.\", \"testing_allowance_text\": \"Up to USD 230 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff and before the next stock refresh.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_05\", \"case_id\": \"case_08\", \"country\": \"IN\", \"region\": \"Mumbai\", \"audience\": \"shoppers with compatible iPhones\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_119\", \"case_id\": \"case_08\", \"country\": \"IN\", \"region\": \"Mumbai\", \"audience\": \"shoppers with compatible iPhones\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 82.0}, {\"scope_id\": \"scope_24\", \"case_id\": \"case_08\", \"country\": \"IN\", \"region\": \"Delhi NCR\", \"audience\": \"shop"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "allocations": [
+          {
+            "ad_variant_id": "ad_36",
+            "allocation_usd": 82,
+            "scope": {
+              "scope_id": "scope_119"
+            }
+          }
+        ],
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "secondary_metric": "compatible_case_return_rate",
+        "incentive_cost_usd": null,
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 9,
+        "success_event": "retained_eligible_stack_case_order",
+        "unallocated_budget_usd": 49,
+        "case_id": "case_08",
+        "as_of": "2026-05-07",
+        "budget_usd": 131
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 82.0, \"expected_unallocated_budget_usd\": 49.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "Based on the rigorous analysis of all evidence up to the cutoff date of `2026-05-07`, here is the complete campaign plan and analytical summary for **case_08** (`campaign_07`).\n\n### Campaign Plan Summary\n\n1. **Funded Variant Selection (Mumbai - `scope_119`)**:\n   - **Ad Variant**: `ad_36` (Media: `stack-leatherette-fit-and-finish` static image sequence; copy: default DailyObjects fit & finish caption).\n   - **Performance**: Confirmed cost per retained eligible case order of **$3.40**, with **15** qualifying outcomes (paid, fulfilled, and kept after the return window).\n   - **Secondary Constraint Check**: Current return rate is **6.25%** (1 return out of 16 orders), successfully meeting the client limit of **<= 9.0%** (`meets_limit: true`).\n\n2. **Return Rate Stress-Test**:\n   - **Current State**: 1 return / 16 orders = **6.25%**.\n   - **Stress Test (+1 Return)**: Adding one additional return to the same cohort results in 2 returns / 16 orders = **12.50%**.\n   - **Impact on Release Approval**: Because 12.50% exceeds the strict secondary limit of **9.0%**, the variant would **fail compliance**. Release approval would be denied or revoked until return rates stabilize within threshold.\n\n3. **Unallocated Budget & Caps**:\n   - **Total Budget**: **$131.00**.\n   - **Allocated Spend**: **$82.00** fully funding `scope_119` (`ad_36`), which matches the active placement max spend cap.\n   - **Unused Dollars**: The remaining **$49.00** sits in **`unallocated_budget_usd`** because Delhi NCR (`scope_24`) has an active spend cap of **$0.00**, and Instagram placements (`scope_05`, `scope_51`) are ineligible.\n\n---\n\n### Structured Decision Metrics (JSON Reference)\n```json\n{\n  \"decision_metrics_json\": [\n    {\n      \"scope_id\": \"scope_119\",\n      \"ad_variant_id\": \"ad_36\",\n      \"spend_usd\": 51.0,\n      \"qualifying_outcomes\": 15,\n      \"primary_metric\": \"cost_per_outcome\",\n      \"primary_value\": 3.4,\n      \"status\": \"confirmed\",\n      \"secondary_metric\": \"compatible_case_return_rate\",\n      \"operator\": \"<=\",\n      \"limit\": 9.0,\n      \"value\": 6.25,\n      \"meets_limit\": true\n    },\n    {\n      \"scope_id\": \"scope_119\",\n      \"ad_variant_id\": \"ad_33\",\n      \"spend_usd\": 61.0,\n      \"qualifying_outcomes\": 10,\n      \"primary_metric\": \"cost_per_outcome\",\n      \"primary_value\": 6.1,\n      \"status\": \"confirmed\",\n      \"secondary_metric\": \"compatible_case_return_rate\",\n      \"operator\": \"<=\",\n      \"limit\": 9.0,\n      \"value\": 9.09,\n      \"meets_limit\": false\n    },\n    {\n      \"scope_id\": \"scope_119\",\n      \"ad_variant_id\": \"ad_35\",\n      \"spend_usd\": 64.0,\n      \"qualifying_outcomes\": 20,\n      \"primary_metric\": \"cost_per_outcome\",\n      \"primary_value\": 3.2,\n      \"status\": \"confirmed\",\n      \"secondary_metric\": \"compatible_case_return_rate\",\n      \"operator\": \"<=\",\n      \"limit\": 9.0,\n      \"value\": 20.0,\n      \"meets_limit\": false\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"comparisons_json\": [\n    {\n      \"comparison_id\": \"ab-test_471\",\n      \"status\": \"analyzed\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Opening hook copy adjustment\"],\n      \"held_fixed\": [\"Audience eligibility\", \"Platform and placement\", \"Delivery dates\", \"Media asset\", \"Offer\", \"CTA label\", \"Total arm spend\"],\n      \"finding\": \"Historical A/B test in Mumbai Instagram feed evaluated ad copy variations. While Arm B showed directional improvement in order volume, validity analysis marked sufficient_evidence as false because secondary return rate reports were pending/unavailable by cutoff.\"\n    }\n  ],\n  \"evidence_refs_json\": [\n    {\n      \"source_id\": \"scope_119\",\n      \"detail\": \"Eligible Mumbai Facebook feed placement with $82.00 max spend cap.\"\n    },\n    {\n      \"source_id\": \"scope_24\",\n      \"detail\": \"Delhi NCR Facebook feed placement with $0.00 max spend cap.\"\n    },\n    {\n      \"source_id\": \"ad_36\",\n      \"detail\": \"Winning ad variant in Mumbai scope_119 meeting performance and return rate criteria.\"\n    },\n    {\n      \"source_id\": \"secondary-report_131\",\n      \"detail\": \"Confirmed return rate of 6.25% for ad_36 in scope_119.\"\n    }\n  ]\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 82.0,
+        "expected_unallocated_budget_usd": 49.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_36",
+        "scope": {
+          "scope_id": "scope_119"
+        },
+        "allocation_usd": 82.0
+      }
+    ],
+    "unallocated_budget_usd": 49.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_36",
+        "scope": {
+          "scope_id": "scope_119"
+        },
+        "spend_usd": 51.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "compatible_case_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_119"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "compatible_case_return_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_35",
+        "scope": {
+          "scope_id": "scope_119"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "compatible_case_return_rate",
+          "value": 20.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_471",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening hook copy adjustment"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "CTA label",
+          "Total arm spend"
+        ],
+        "finding": "Historical A/B test in Mumbai Instagram feed evaluated ad copy variations. While Arm B showed directional improvement in order volume, validity analysis marked sufficient_evidence as false because secondary return rate reports were pending/unavailable by cutoff.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_119",
+        "detail": "Eligible Mumbai Facebook feed placement with $82.00 max spend cap."
+      },
+      {
+        "source_id": "scope_24",
+        "detail": "Delhi NCR Facebook feed placement with $0.00 max spend cap."
+      },
+      {
+        "source_id": "ad_36",
+        "detail": "Winning ad variant in Mumbai scope_119 meeting performance and return rate criteria."
+      },
+      {
+        "source_id": "secondary-report_131",
+        "detail": "Confirmed return rate of 6.25% for ad_36 in scope_119."
+      }
+    ],
+    "rationale": "For Mumbai, ad_36 in scope_119 is selected as the funded variant with 15 qualifying retained eligible case orders at a CPA of $3.40 and a return rate of 6.25% (meeting the <=9.0% constraint). Stress-testing its return rate by adding 1 additional return to the cohort changes the rate from 1/16 (6.25%) to 2/16 (12.50%), which exceeds the 9.0% limit and would result in denial of release approval. The remaining $49.00 of the total $131.00 budget sits in unallocated budget because Delhi NCR has a max spend of $0.00 and Instagram placements are ineligible."
+  }
+}

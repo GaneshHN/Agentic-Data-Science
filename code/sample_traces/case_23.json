@@ -1,0 +1,274 @@
+{
+  "case_id": "case_23",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-19",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_23",
+    "campaign_id": "campaign_22",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "budget_usd": 137.0,
+    "as_of": "2026-07-19",
+    "decision_deadline": "2026-07-20",
+    "decision_window_days": 1,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "paid_pickup_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 9.0
+    },
+    "target_audiences": [
+      "adults in participating shops’ pickup areas"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_59",
+        "country": "US",
+        "region": "Orange County",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 77.0
+      },
+      {
+        "scope_id": "scope_79",
+        "country": "US",
+        "region": "Los Angeles",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 0.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_06",
+        "country": "SG",
+        "region": "Singapore",
+        "audience": "office workers considering a takeaway tea pickup",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "os": "iOS",
+        "language": "en-SG",
+        "age_band": "21–44"
+      },
+      {
+        "scope_id": "scope_98",
+        "country": "US",
+        "region": "Orange County",
+        "audience": "adults in participating shops’ pickup areas",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_22",
+      "brief_file": "chagee.md",
+      "title": "CHAGEE · Sell the new tiramisu teas",
+      "summary": "Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.",
+      "primary_metric_desc": "Cost per fulfilled featured-drink order.",
+      "qualifying_outcome_desc": "One fulfilled paid order for either featured drink, deduplicated by order ID.",
+      "total_budget_text": "USD 480.",
+      "testing_allowance_text": "Up to USD 240 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the next pickup promotion begins."
+    },
+    "question": "CHAGEE has run out of Los Angeles pickup slots. In Orange County, the apparent winner on fulfilled volume lost customers after ordering. Compare its cancellations with those of the ad you would actually buy and say how much of the $137 can go into the available pickup window. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 77.0,
+    "expected_unallocated_budget_usd": 60.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+        "campaign_id": "campaign_22",
+        "as_of": "2026-07-19",
+        "objective": "cost_per_outcome",
+        "secondary_metric": "paid_pickup_cancellation_rate",
+        "outcome_value_usd": null,
+        "case_id": "case_23",
+        "incentive_cost_usd": null,
+        "budget_usd": 137,
+        "secondary_limit_pct": 9,
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"case_id\": \"case_23\", \"campaign_id\": \"campaign_22\", \"as_of\": \"2026-07-19\", \"brief\": {\"campaign_id\": \"campaign_22\", \"brief_file\": \"chagee.md\", \"title\": \"CHAGEE · Sell the new tiramisu teas\", \"summary\": \"Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\", \"primary_metric_desc\": \"Cost per fulfilled featured-drink order.\", \"qualifying_outcome_desc\": \"One fulfilled paid order for either featured drink, deduplicated by order ID.\", \"total_budget_text\": \"USD 480.\", \"testing_allowance_text\": \"Up to USD 240 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the next pickup promotion begins.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_06\", \"case_id\": \"case_23\", \"country\": \"SG\", \"region\": \"Singapore\", \"audience\": \"office workers considering a takeaway tea pickup\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-SG\", \"age_band\": \"21–44\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_59\", \"case_id\": \"case_23\", \"country\": \"US\", \"region\": \"Orange County\", \"audience\": \"adults in participating shops’ pickup areas\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 77.0}, {\"scope_id\": \"scope_79\", \"case_id\": \"case_23\", \"country\": \"US\", \"region\""
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "case_id": "case_23",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_103",
+            "allocation_usd": 77,
+            "scope": {
+              "scope_id": "scope_59"
+            }
+          }
+        ],
+        "budget_usd": 137,
+        "secondary_limit_pct": 9,
+        "secondary_metric": "paid_pickup_cancellation_rate",
+        "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+        "as_of": "2026-07-19",
+        "unallocated_budget_usd": 60,
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 77.0, \"expected_unallocated_budget_usd\": 60.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "Based on evidence as of **2026-07-19**, here is the comprehensive analysis and campaign plan for **case_23** (`campaign_22`):\n\n### Executive Summary & Allocation Plan\n- **Total Budget:** $137.00\n- **Allocated Budget:** $77.00 to **`scope_59`** (Orange County, Android, Facebook feed) using winning variant **`ad_103`**.\n- **Unallocated Budget:** $60.00 (left unallocated because Los Angeles pickup slots are exhausted with a $0 max spend cap (`scope_79`), and Orange County spending is capped at $77.00).\n\n---\n\n### Answering the Prompt Questions\n1. **Los Angeles pickup slots:** Los Angeles (`scope_79`) has run out of slots and has an effective max spend cap of **$0.00**, meaning zero budget can be allocated there.\n2. **Orange County volume winner vs. chosen ad cancellations:**\n   - **Apparent Volume Winner (`ad_102` in Orange County):** Generated 25 fulfilled orders at a $3.00 CPA, but suffered a **19.35% cancellation rate** (6 cancellations out of 31 orders placed; numerator 6, denominator 31), failing the client's secondary limit of $\\le 9.0\\%$ (`meets_limit: false`).\n   - **Chosen Ad (`ad_103` in Orange County):** Generated 21 fulfilled orders at a $3.48 CPA with a **4.55% cancellation rate** (1 cancellation out of 22 orders placed; numerator 1, denominator 22), successfully meeting the secondary limit (`meets_limit: true`).\n3. **Budget allocation:** Out of the $137.00 total budget, **$77.00** goes into the available Orange County pickup window (`scope_59`) for `ad_103`, while **$60.00** remains unallocated due to placement spending caps.\n\n---\n\n### Decision Metrics JSON\n```json\n{\n  \"decision_metrics\": [\n    {\n      \"scope_id\": \"scope_59\",\n      \"ad_variant_id\": \"ad_102\",\n      \"spend_usd\": 75.0,\n      \"qualifying_outcomes\": 25,\n      \"primary_metric_name\": \"cost_per_outcome\",\n      \"primary_metric_value\": 3.0,\n      \"secondary_metric_name\": \"paid_pickup_cancellation_rate\",\n      \"secondary_metric_value\": 19.35,\n      \"numerator\": 6,\n      \"denominator\": 31,\n      \"operator\": \"<=\",\n      \"limit\": 9.0,\n      \"meets_limit\": false,\n      \"status\": \"confirmed\"\n    },\n    {\n      \"scope_id\": \"scope_59\",\n      \"ad_variant_id\": \"ad_103\",\n      \"spend_usd\": 73.0,\n      \"qualifying_outcomes\": 21,\n      \"primary_metric_name\": \"cost_per_outcome\",\n      \"primary_metric_value\": 3.48,\n      \"secondary_metric_name\": \"paid_pickup_cancellation_rate\",\n      \"secondary_metric_value\": 4.55,\n      \"numerator\": 1,\n      \"denominator\": 22,\n      \"operator\": \"<=\",\n      \"limit\": 9.0,\n      \"meets_limit\": true,\n      \"status\": \"confirmed\"\n    },\n    {\n      \"scope_id\": \"scope_79\",\n      \"ad_variant_id\": \"ad_102\",\n      \"spend_usd\": 77.0,\n      \"qualifying_outcomes\": 22,\n      \"primary_metric_name\": \"cost_per_outcome\",\n      \"primary_metric_value\": 3.50,\n      \"secondary_metric_name\": \"paid_pickup_cancellation_rate\",\n      \"secondary_metric_value\": 4.35,\n      \"numerator\": 1,\n      \"denominator\": 23,\n      \"operator\": \"<=\",\n      \"limit\": 9.0,\n      \"meets_limit\": true,\n      \"status\": \"confirmed\"\n    }\n  ]\n}\n```\n\n### Evidence References JSON\n```json\n{\n  \"evidence_refs\": [\n    {\"source_id\": \"scope_59\", \"detail\": \"Orange County mobile Android placement, max spend $77.00.\"},\n    {\"source_id\": \"scope_79\", \"detail\": \"Los Angeles mobile iOS placement, max spend $0.00 (slots exhausted).\"},\n    {\"source_id\": \"ad_103\", \"detail\": \"Winning creative variant in Orange County meeting cancellation limit.\"},\n    {\"source_id\": \"ad_102\", \"detail\": \"High-volume variant in Orange County failing the cancellation rate limit (19.35%).\"}\n  ]\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 77.0,
+        "expected_unallocated_budget_usd": 60.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_103",
+        "scope": {
+          "scope_id": "scope_59"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_59"
+        },
+        "spend_usd": 75.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 19.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_103",
+        "scope": {
+          "scope_id": "scope_59"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_32",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "product image in both cup composition and featured flavor"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "caption",
+          "total arm spend"
+        ],
+        "finding": "Arm arm_01 achieved 18 fulfilled orders at $2 CPA with 2% cancellation rate, while arm_02 achieved 12 fulfilled orders at $3 CPA with 3% cancellation rate. Both arms met the secondary limit.",
+        "decision_rule": "Select arm with highest fulfilled volume among arms passing secondary limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_59",
+        "detail": "Orange County Facebook feed Android placement with max spend $77.00."
+      },
+      {
+        "source_id": "scope_79",
+        "detail": "Los Angeles Facebook feed iOS placement with max spend $0.00 (slots exhausted)."
+      },
+      {
+        "source_id": "ad_103",
+        "detail": "Eligible winning ad variant in Orange County meeting cancellation rate limit (4.55% <= 9%)."
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "Apparent volume winner ad variant in Orange County failing cancellation rate limit (19.35% > 9%)."
+      }
+    ],
+    "rationale": "CHAGEE has exhausted Los Angeles pickup slots (scope_79 max spend is $0.00). In Orange County (scope_59, max spend $77.00), the apparent volume winner ad_102 suffered high cancellations after ordering (19.35%), failing the <= 9.0% secondary limit. Therefore, budget is allocated to ad_103, which successfully meets the cancellation limit (4.55%). $77.00 is allocated to scope_59, leaving $60.00 unallocated out of the $137.00 total budget due to placement cap constraints."
+  }
+}

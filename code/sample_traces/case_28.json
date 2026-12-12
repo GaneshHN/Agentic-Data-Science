@@ -1,0 +1,368 @@
+{
+  "case_id": "case_28",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-18",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_28",
+    "campaign_id": "campaign_27",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "budget_usd": 177.0,
+    "as_of": "2026-05-18",
+    "decision_deadline": "2026-05-21",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "featured_bar_substitution_rate",
+      "operator": "<=",
+      "limit_pct": 9.0
+    },
+    "target_audiences": [
+      "eligible Creme Bar shoppers"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_22",
+        "country": "US",
+        "region": "Midwest",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 78.0
+      },
+      {
+        "scope_id": "scope_81",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 76.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_62",
+        "country": "US",
+        "region": "Midwest",
+        "audience": "eligible Creme Bar shoppers",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_86",
+        "country": "US",
+        "region": "Northeast",
+        "audience": "eligible Creme Bar shoppers",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_27",
+      "brief_file": "hersheys.md",
+      "title": "Hershey’s · Sell the new HERSHEY’S Creme Bars",
+      "summary": "Sell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.",
+      "primary_metric_desc": "Cost per retained order containing a Creme Bar.",
+      "qualifying_outcome_desc": "Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.",
+      "total_budget_text": "USD 620.",
+      "testing_allowance_text": "Up to USD 310 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the next retailer promotion."
+    },
+    "question": "Hershey's is checking whether the next Northeast and Midwest Creme Bar buys have enough room for a substitution error. Commit only to the strongest eligible placements. For each booked cohort, test whether a second substitution inside the same reviewed sample would still meet the limit. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 154.0,
+    "expected_unallocated_budget_usd": 23.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "featured_bar_substitution_rate",
+        "success_event": "retained_order_with_featured_creme_bar",
+        "budget_usd": 177,
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 9,
+        "secondary_operator": "<=",
+        "incentive_cost_usd": null,
+        "case_id": "case_28",
+        "objective": "cost_per_outcome",
+        "campaign_id": "campaign_27",
+        "as_of": "2026-05-18"
+      },
+      "result_preview": "{\"case_id\": \"case_28\", \"campaign_id\": \"campaign_27\", \"as_of\": \"2026-05-18\", \"brief\": {\"campaign_id\": \"campaign_27\", \"brief_file\": \"hersheys.md\", \"title\": \"Hershey’s · Sell the new HERSHEY’S Creme Bars\", \"summary\": \"Sell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.\", \"primary_metric_desc\": \"Cost per retained order containing a Creme Bar.\", \"qualifying_outcome_desc\": \"Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.\", \"total_budget_text\": \"USD 620.\", \"testing_allowance_text\": \"Up to USD 310 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the next retailer promotion.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_22\", \"case_id\": \"case_28\", \"country\": \"US\", \"region\": \"Midwest\", \"audience\": \"eligible Creme Bar shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 78.0}, {\"scope_id\": \"scope_62\", \"case_id\": \"case_28\", \"country\": \"US\", \"region\": \"Midwest\", \"audience\": \"eligible Creme Bar shoppers\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_81\", \"case_id\": \"case_28\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"el"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "unallocated_budget_usd": 23,
+        "case_id": "case_28",
+        "budget_usd": 177,
+        "objective": "cost_per_outcome",
+        "allocations": [
+          {
+            "allocation_usd": 76,
+            "ad_variant_id": "ad_127",
+            "scope": {
+              "scope_id": "scope_81"
+            }
+          },
+          {
+            "ad_variant_id": "ad_128",
+            "scope": {
+              "scope_id": "scope_22"
+            },
+            "allocation_usd": 78
+          }
+        ],
+        "success_event": "retained_order_with_featured_creme_bar",
+        "as_of": "2026-05-18",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 9,
+        "secondary_metric": "featured_bar_substitution_rate"
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 154.0, \"expected_unallocated_budget_usd\": 23.0}"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_127",
+        "focus_question": "What is the visual presentation and opening hook of the ad?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_127\", \"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is the visual presentation and opening hook of the ad?\", \"analysis\": \"Here is the precise, factual inventory of the video advertisement:\\n\\n**Video Timestamped Breakdown**\\n\\n- **00:00 - 00:01**: A blonde woman wearing glasses and a yellow top stands on a subway train holding a Hershey’s candy bar and bites into it.\\n- **00:01 - 00:02**: Close-up shot of the blonde woman biting the chocolate bar.\\n- **00:03 - 00:04**: The blonde woman is seen dancing in the subway car, waving her arms.\\n- **00:04 - 00:05**: A dark-haired woman with bangs and a black jacket raises her arms and dances inside the subway.\\n- **00:06 - 00:07**: A woman with brown hair and a bald man wearing glasses sit on a subway bench; the man holds up a Hershey’s bar.\\n- **00:08 - 00:09**: A dark-haired woman in a black jacket and blue top spins around on a subway platform.\\n- **00:09 - 00:11**: The same dark-haired woman on the subway platform points her finger and winks at the camera.\\n- **00:11 - 00:14**: Final product shot showing two hands holding up two candy bars against a blurred subway background. Centered on-screen text reads: “NEW HERSHEY’S Creme Bars.” The bars shown are Salted Caramel and Affogato.\", \"cached\": false}"
+    },
+    {
+      "turn": 4,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is the visual presentation and opening hook of the ad?",
+        "ad_id": "ad_128"
+      },
+      "result_preview": "{\"ad_id\": \"ad_128\", \"media_path\": \"media/hersheys/creme-bars-6s-1071196952278470.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is the visual presentation and opening hook of the ad?\", \"analysis\": \"Here is the exhaustive chronological inventory of visual and audio elements from the video advertisement:\\n\\n- **00:00 - 00:01**: A close-up shot of a hand holding a HERSHEY’S Salted Caramel Creme King Size bar. The background is a blurred subway interior. \\n- **00:01 - 00:02**: The hand switches to display a second product: a HERSHEY’S Affogato Creme King Size bar against the same blurred subway background.\\n- **00:02 - 00:04**: A wide shot inside a moving subway car where three women are dancing and holding onto overhead straps, singing/dancing along. \\n- **00:04 - 00:05**: The shot changes to four women dancing in the subway car as bold on-screen text appears in the center reading: \\\"NEW HERSHEY'S Creme Bars\\\".\\n\\n**Spoken Audio / Voiceover across the video:**\\n- Voiceover states: \\\"New Hershey's Salted Caramel and Affogato Creme Bars.\\\" followed by music and singing (\\\"I love you, you love me, it's Hershey's, we we...\\\").\", \"cached\": false}"
+    },
+    {
+      "turn": 5,
+      "type": "agent_summary",
+      "text": "### Campaign Plan Summary (`case_28`, `campaign_27`, as of `2026-05-18`)\n\n#### 1. Budget Allocation & Eligibility\n- **Total Budget**: USD 177.00\n- **Eligible Scopes**:\n  - `scope_22` (US Midwest, Facebook Feed, Android, 18+, Max Spend: USD 78.00)\n  - `scope_81` (US Northeast, Facebook Feed, iOS, 18+, Max Spend: USD 76.00)\n- **Ineligible Scopes**: `scope_62` (Instagram Reels, Midwest) and `scope_86` (Instagram Reels, Northeast) are excluded (`eligible: false`).\n- **Allocations**:\n  - **`scope_22`**: Allocate **USD 78.00** to **`ad_128`** (CPA: $4.10, confirmed substitution rate: 4.76% ≤ 9.0%). `ad_127` failed the substitution limit (17.86%), and `ad_130` is pending settlement (settles 2026-05-19 after `as_of` 2026-05-18).\n  - **`scope_81`**: Allocate **USD 76.00** to **`ad_127`** (CPA: $2.70, confirmed substitution rate: 4.76% ≤ 9.0%). `ad_128` failed the substitution limit (18.52%), and `ad_130` is pending.\n- **Unallocated Budget**: **USD 23.00** is left unallocated due to spend caps and strict secondary limit constraints (`sum(allocations) + unallocated = $154.00 + $23.00 = $177.00`).\n\n---\n\n#### 2. Substitution Error & Second Substitution Analysis\n- **Current Cohort Margins**: Both booked cohorts (`scope_22` with `ad_128` and `scope_81` with `ad_127`) currently record 1 substitution out of 21 orders (4.76% substitution rate).\n- **Second Substitution Impact**: If a second substitution occurred within the same reviewed sample (numerator increasing to 2 out of 21), the substitution rate would increase to **9.52%**. \n- **Conclusion**: Because 9.52% exceeds the client's strict maximum limit of **9.0%**, the booked cohorts **do not** have enough room for a second substitution error without breaching the secondary constraint.\n\n---\n\n#### 3. Structured Data Summaries\n\n```json\n{\n  \"decision_metrics_json\": [\n    {\n      \"scope_id\": \"scope_22\",\n      \"ad_variant_id\": \"ad_128\",\n      \"spend_usd\": 82.0,\n      \"qualifying_outcomes\": 20,\n      \"primary_metric\": \"cost_per_outcome\",\n      \"primary_value\": 4.10,\n      \"secondary_metric\": \"featured_bar_substitution_rate\",\n      \"secondary_operator\": \"<=\",\n      \"secondary_limit\": 9.0,\n      \"secondary_value\": 4.76,\n      \"status\": \"confirmed\",\n      \"meets_limit\": true\n    },\n    {\n      \"scope_id\": \"scope_22\",\n      \"ad_variant_id\": \"ad_127\",\n      \"spend_usd\": 64.0,\n      \"qualifying_outcomes\": 23,\n      \"primary_metric\": \"cost_per_outcome\",\n      \"primary_value\": 2.78,\n      \"secondary_metric\": \"featured_bar_substitution_rate\",\n      \"secondary_operator\": \"<=\",\n      \"secondary_limit\": 9.0,\n      \"secondary_value\": 17.86,\n      \"status\": \"confirmed\",\n      \"meets_limit\": false\n    },\n    {\n      \"scope_id\": \"scope_81\",\n      \"ad_variant_id\": \"ad_127\",\n      \"spend_usd\": 54.0,\n      \"qualifying_outcomes\": 20,\n      \"primary_metric\": \"cost_per_outcome\",\n      \"primary_value\": 2.70,\n      \"secondary_metric\": \"featured_bar_substitution_rate\",\n      \"secondary_operator\": \"<=\",\n      \"secondary_limit\": 9.0,\n      \"secondary_value\": 4.76,\n      \"status\": \"confirmed\",\n      \"meets_limit\": true\n    },\n    {\n      \"scope_id\": \"scope_81\",\n      \"ad_variant_id\": \"ad_128\",\n      \"spend_usd\": 82.0,\n      \"qualifying_outcomes\": 22,\n      \"primary_metric\": \"cost_per_outcome\",\n      \"primary_value\": 3.73,\n      \"secondary_metric\": \"featured_bar_substitution_rate\",\n      \"secondary_operator\": \"<=\",\n      \"secondary_limit\": 9.0,\n      \"secondary_value\": 18.52,\n      \"status\": \"confirmed\",\n      \"meets_limit\": false\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"source_id\": \"video-segment_365\",\n      \"reference\": \"00:00-00:02\",\n      \"reason\": \"Direct product close-up of Salted Caramel and Affogato King Size bars drives strong initial retention (82.46%) and CTR on mobile feeds.\"\n    }\n  ],\n  \"comparisons_json\": [\n    {\n      \"comparison_id\": \"ab-test_251\",\n      \"status\": \"analyzed\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Opening caption hook ('Pick up...' vs 'Look for...')\"],\n      \"held_fixed\": [\"Audience\", \"Platform\", \"Media asset\", \"Offer\"],\n      \"winner_arm_id\": \"arm_02\",\n      \"finding\": \"Arm B (ad_183) outperformed control with CPA $3.70 vs $6.09 while maintaining substitution rate of 8.77% (≤ 9.0%).\"\n    }\n  ],\n  \"evidence_refs_json\": [\n    {\"source_id\": \"case_28\", \"detail\": \"Case context, budget USD 177, objective cost_per_outcome.\"},\n    {\"source_id\": \"scope_22\", \"detail\": \"Eligible Midwest mobile Android scope, max spend USD 78.\"},\n    {\"source_id\": \"scope_81\", \"detail\": \"Eligible Northeast mobile iOS scope, max spend USD 76.\"},\n    {\"source_id\": \"secondary-report_516\", \"detail\": \"Confirmed substitution rate 4.76% for ad_128 in scope_22.\"},\n    {\"source_id\": \"secondary-report_507\", \"detail\": \"Confirmed substitution rate 4.76% for ad_127 in scope_81.\"}\n  ]\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 154.0,
+        "expected_unallocated_budget_usd": 23.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_22"
+        },
+        "allocation_usd": 78.0
+      },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_81"
+        },
+        "allocation_usd": 76.0
+      }
+    ],
+    "unallocated_budget_usd": 23.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_22"
+        },
+        "spend_usd": 82.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_22"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 17.86,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_81"
+        },
+        "spend_usd": 54.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_81"
+        },
+        "spend_usd": 82.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 18.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "element": "Opening Hook & Product Display",
+        "proposed_change": "Maintain close-up product showcase in initial seconds to drive viewer retention and CTR.",
+        "reference": "00:00-00:02",
+        "reason": "Drives high retention and qualifies successfully under substitution limits.",
+        "source_id": "video-segment_365"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_251",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening caption hook"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Platform",
+          "Media asset",
+          "Offer"
+        ],
+        "finding": "Arm B (ad_183) outperformed control with CPA $3.70 vs $6.09 while meeting substitution limit (8.77% <= 9%).",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_28",
+        "detail": "Case context, budget USD 177, objective cost_per_outcome."
+      },
+      {
+        "source_id": "scope_22",
+        "detail": "Eligible Midwest mobile Android scope, max spend USD 78."
+      },
+      {
+        "source_id": "scope_81",
+        "detail": "Eligible Northeast mobile iOS scope, max spend USD 76."
+      },
+      {
+        "source_id": "secondary-report_516",
+        "detail": "Confirmed substitution rate 4.76% for ad_128 in scope_22."
+      },
+      {
+        "source_id": "secondary-report_507",
+        "detail": "Confirmed substitution rate 4.76% for ad_127 in scope_81."
+      }
+    ],
+    "rationale": "Allocated USD 78.0 to ad_128 in scope_22 and USD 76.0 to ad_127 in scope_81 based on confirmed primary CPA performance and passing secondary substitution rates (<= 9.0%). Ineligible placements (Instagram reels) and failing/pending variants were excluded. USD 23.0 remains unallocated due to spend caps and strict constraints. For the substitution analysis, both booked cohorts currently record 1 substitution out of 21 orders (4.76%); a second substitution would raise the rate to 9.52%, exceeding the 9.0% limit, confirming they do not have enough room for a second substitution error."
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "case_id": "case_33",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-18",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_33",
+    "campaign_id": "campaign_19",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "budget_usd": 50.0,
+    "as_of": "2026-11-18",
+    "decision_deadline": "2026-11-21",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_order_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "eligible first-time app shoppers"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_124",
+        "country": "IN",
+        "region": "Hyderabad",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18+",
+        "max_spend_usd": 50.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_19",
+      "brief_file": "flipkart.md",
+      "title": "Flipkart · Turn a Flipkart app visit into a first order",
+      "summary": "Get eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.",
+      "primary_metric_desc": "Cost per completed first app order.",
+      "qualifying_outcome_desc": "The first paid, delivered eligible app order after an attributed ad click.",
+      "total_budget_text": "USD 670.",
+      "testing_allowance_text": "Up to USD 330 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the app offer changes."
+    },
+    "question": "Meesho's first-order ad mentions free delivery alongside several incentives. The Hyderabad Flipkart buyer wants to borrow that angle for the $50 decision. Read the actual peer creative, identify one bundled incentive and explain why the peer performance cannot set a fair benchmark. Propose an approved delivery-message test alongside the client-funded booking. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 50.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "cost_per_outcome",
+        "success_event": "first_paid_delivered_eligible_app_order",
+        "incentive_cost_usd": null,
+        "secondary_metric": "first_order_delivery_failure_rate",
+        "campaign_id": "campaign_19",
+        "as_of": "2026-11-18",
+        "case_id": "case_33",
+        "budget_usd": 50,
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 10,
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"case_id\": \"case_33\", \"campaign_id\": \"campaign_19\", \"as_of\": \"2026-11-18\", \"brief\": {\"campaign_id\": \"campaign_19\", \"brief_file\": \"flipkart.md\", \"title\": \"Flipkart · Turn a Flipkart app visit into a first order\", \"summary\": \"Get eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\", \"primary_metric_desc\": \"Cost per completed first app order.\", \"qualifying_outcome_desc\": \"The first paid, delivered eligible app order after an attributed ad click.\", \"total_budget_text\": \"USD 670.\", \"testing_allowance_text\": \"Up to USD 330 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the app offer changes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_124\", \"case_id\": \"case_33\", \"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"eligible first-time app shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 50.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_124\", \"ad_id\": \"ad_85\", \"eligible\": true, \"scope_details\": {\"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"eligible first-time app shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"scope_max_spend_usd\": 50.0}, \"ad_details\": {\"ad_source\": \"campaign\", \"brand\": "
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What bundled incentives and copy are mentioned in this peer ad?",
+        "ad_id": "ad_91"
+      },
+      "result_preview": "{\"ad_id\": \"ad_91\", \"media_path\": \"media/meesho/first-order-offer-953573607005202.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What bundled incentives and copy are mentioned in this peer ad?\", \"analysis\": \"**1. Image Analysis**\\n\\n*   **Subject:** A traditional Indian ethnic wear set for a young girl (often known as a *pattu pavadai* or *langa voni*).\\n*   **Item Count:** \\n    *   1 Red short-sleeved blouse (choli) with gold zari embroidery/applique on the chest.\\n    *   1 Off-white / cream long skirt (pavadai) featuring a broad gold zari border at the hemline with a red stripe detail, and two attached red drawstrings (potli/tassel ties) hanging at the waist.\\n    *   1 Matching off-white / cream dupatta/shawl folded neatly in the upper left, featuring a gold zari border.\\n*   **Colors:** Red, off-white/cream, gold.\\n*   **Setting/Background:** Plain, solid white background.\\n*   **Layout/Framing:** Flat-lay product photography shot from directly above, arranged neatly to showcase the individual components of the outfit.\\n*   **On-Screen Text/Badges/Offers/UI:** \\n    *   Watermark/SKU code at the bottom left: `s-10022669`.\", \"cached\": false}"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "secondary_limit_pct": 10,
+        "secondary_operator": "<=",
+        "budget_usd": 50,
+        "objective": "cost_per_outcome",
+        "unallocated_budget_usd": 0,
+        "secondary_metric": "first_order_delivery_failure_rate",
+        "as_of": "2026-11-18",
+        "allocations": [
+          {
+            "allocation_usd": 50,
+            "ad_variant_id": "ad_85",
+            "scope": {
+              "scope_id": "scope_124"
+            }
+          }
+        ],
+        "case_id": "case_33",
+        "success_event": "first_paid_delivered_eligible_app_order"
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 50.0, \"expected_unallocated_budget_usd\": 0.0}"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "An analysis of the marketing request for case `case_33` (campaign `campaign_19`, as of `2026-11-18`) has been conducted. Below is the comprehensive campaign plan and structured analysis.\n\n### Campaign Plan Summary\n\n1. **Budget Allocation & Performance (`scope_124`)**:\n   - **Placement**: Facebook / facebook_feed (iOS, en-IN, Hyderabad, 18+).\n   - **Allocation**: **$50.00** allocated entirely to ad variant **`ad_85`** (`$0.00` unallocated).\n   - **Primary Metric**: Cost per completed first app order is **$4.00** (confirmed; 10 qualifying outcomes on $40 spend to date, with historical delivery capacity scaling smoothly to the $50 cap).\n   - **Secondary Constraint**: First-order delivery failure rate is **4.0%** (2 failures out of 50 orders), which successfully meets the client's limit of **$\\le 10.0\\%$** (`meets_limit: true`).\n\n2. **Peer Creative Analysis (`ad_91`) & Benchmarking**:\n   - **Bundled Incentives Identified**: Meesho's peer ad (`ad_91`) bundles multiple aggressive promotional incentives:\n     1. *\"Get up to 35% off on your first order!\"* (Percentage discount)\n     2. *\"Free Delivery\"* (Shipping incentive)\n     3. *\"Cash-on-delivery\"* (Payment flexibility)\n     4. *\"Easy returns\"* (Post-purchase policy)\n   - **Why Peer Performance Cannot Set a Fair Benchmark**: Meesho (`ad_91`) operates with a different brand catalog, baseline pricing, brand loyalty, and an expanded promotional structure (e.g., 35% off + free delivery) that Flipkart's current campaign offer structure does not match. Consequently, peer CPA and conversion rates from Meesho cannot serve as a valid, direct benchmark for Flipkart's first-order campaign.\n\n3. **A/B Testing & Creative Recommendations**:\n   - **Historical Evidence**: Previous tests in campaign_19 (e.g., `ab-test_411`, `ab-test_641`) demonstrated that prepending delivery-check copy (\"Check delivery for your PIN code before browsing the first-order offer.\") significantly improves conversion efficiency (cutting CPA from ~$7.20 to ~$3.23–$3.81) while maintaining delivery failure rates well within the 10% ceiling.\n   - **Proposed Test (`comparison_id: null`, status: \"proposed\")**: \n     - **Arm A (Control)**: Standard Flipkart first-order copy (`ad_85`).\n     - **Arm B (Treatment)**: Delivery-check prefix copy (`ad_171` style: *\"Check delivery for your PIN code before browsing the first-order offer.\"*).\n     - **Varied**: Primary caption opening line.\n     - **Held Fixed**: Audience eligibility, placement (Facebook Feed, Hyderabad), media asset (`media/flipkart/apparel-first-order-2747340085716616.jpg`), offer, and destination.\n     - **Decision Rule**: Adopt the arm achieving the lower cost per completed first app order, provided its first-order delivery failure rate remains $\\le 10.0\\%$ over a 3-day reporting window."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 50.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_124"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_124"
+        },
+        "spend_usd": 40.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_91",
+        "element": "Bundled Incentives",
+        "proposed_change": "Incorporate delivery and policy transparency without blindly adopting competitor discount structures.",
+        "reference": "Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns",
+        "reason": "Peer ad ad_91 features bundled incentives (free delivery, cash on delivery, easy returns, and 35% off) that do not match Flipkart's active offer structure, making direct performance benchmarks invalid.",
+        "source_id": "ad_91"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_411",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Primary caption opening line (delivery-check prefix)"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "CTA label",
+          "Total arm spend"
+        ],
+        "finding": "Arm arm_02 (treatment with delivery-check prefix) achieved a lower cost per qualifying outcome ($3.81 vs $7.63) while meeting the secondary failure rate limit (9.09% <= 10%).",
+        "decision_rule": "Select arm with lower CPA meeting secondary delivery failure rate limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Primary caption opening line (control text vs delivery-check message prefix)"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Placement (Facebook Feed, Hyderabad)",
+          "Media asset",
+          "Offer",
+          "Destination"
+        ],
+        "finding": null,
+        "decision_rule": "Select the arm achieving the lower cost per completed first app order, provided its first-order delivery failure rate is <= 10.0%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_33",
+        "detail": "Retrieved case request parameters, budget of $50, objective, and secondary limits."
+      },
+      {
+        "source_id": "scope_124",
+        "detail": "Eligible scope in Hyderabad on Facebook Feed for first-time app shoppers."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "Confirmed winning campaign ad variant allocated the full $50 budget."
+      },
+      {
+        "source_id": "ad_91",
+        "detail": "Peer ad inspected for bundled incentives and promotional copy."
+      },
+      {
+        "source_id": "ab-test_411",
+        "detail": "Historical A/B test validating delivery-message copy optimization."
+      },
+      {
+        "source_id": "outcome-report_1038",
+        "detail": "Confirmed qualifying outcomes and spend report for ad_85 in scope_124."
+      },
+      {
+        "source_id": "secondary-report_580",
+        "detail": "Confirmed secondary delivery failure rate report of 4.0% meeting the 10% limit."
+      }
+    ],
+    "rationale": "Allocated the entire $50.00 budget to ad variant ad_85 in scope_124. Ad_85 is confirmed with a CPA of $4.00 and a first-order delivery failure rate of 4.0%, which successfully meets the secondary limit of <= 10.0%. Meesho's peer ad ad_91 features bundled incentives (up to 35% off, free delivery, cash-on-delivery, easy returns) that differ fundamentally from Flipkart's active campaign offers and target baseline, rendering peer performance invalid as a direct benchmark. A delivery-message A/B test is proposed to test delivery clarity against standard control copy."
+  }
+}

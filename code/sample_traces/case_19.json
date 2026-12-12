@@ -1,0 +1,388 @@
+{
+  "case_id": "case_19",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-07",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_19",
+    "campaign_id": "campaign_18",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "budget_usd": 182.0,
+    "as_of": "2026-07-07",
+    "decision_deadline": "2026-07-10",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "substitution_rate",
+      "operator": "<=",
+      "limit_pct": 7.0
+    },
+    "target_audiences": [
+      "eligible first-time Amazon Grocery shoppers"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_28",
+        "country": "US",
+        "region": "Chicago",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 0.0
+      },
+      {
+        "scope_id": "scope_74",
+        "country": "US",
+        "region": "Atlanta",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 81.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_43",
+        "country": "US",
+        "region": "Atlanta",
+        "audience": "existing online grocery customers shopping for a repeat order",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_72",
+        "country": "US",
+        "region": "Chicago",
+        "audience": "existing grocery subscribers building a weekly basket",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_18",
+      "brief_file": "amazon.md",
+      "title": "Amazon · Win the first Amazon Grocery basket",
+      "summary": "Get shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.",
+      "primary_metric_desc": "Cost per fulfilled first grocery order.",
+      "qualifying_outcome_desc": "One paid, fulfilled first grocery order per eligible customer.",
+      "total_budget_text": "USD 640.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and after orders from the comparison window settle."
+    },
+    "question": "Amazon Grocery is out of Chicago delivery slots. Atlanta has one candidate with a cheaper fulfilled basket and an unfinished substitution review. Commit the dollars that can be backed now, then explain whether that pending candidate would be worth revisiting if its rate cleared. Count one paid and fulfilled first grocery order per eligible customer."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 81.0,
+    "expected_unallocated_budget_usd": 101.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 182,
+        "secondary_limit_pct": 7,
+        "outcome_value_usd": null,
+        "case_id": "case_19",
+        "as_of": "2026-07-07",
+        "secondary_operator": "<=",
+        "success_event": "fulfilled_eligible_first_grocery_order",
+        "secondary_metric": "substitution_rate",
+        "objective": "cost_per_outcome",
+        "campaign_id": "campaign_18",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_19\", \"campaign_id\": \"campaign_18\", \"as_of\": \"2026-07-07\", \"brief\": {\"campaign_id\": \"campaign_18\", \"brief_file\": \"amazon.md\", \"title\": \"Amazon · Win the first Amazon Grocery basket\", \"summary\": \"Get shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.\", \"primary_metric_desc\": \"Cost per fulfilled first grocery order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled first grocery order per eligible customer.\", \"total_budget_text\": \"USD 640.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and after orders from the comparison window settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_28\", \"case_id\": \"case_19\", \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"eligible first-time Amazon Grocery shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 0.0}, {\"scope_id\": \"scope_43\", \"case_id\": \"case_19\", \"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"existing online grocery customers shopping for a repeat order\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_72\", \"case_id\": \"case_19\", \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"existing grocer"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "secondary_limit_pct": 7,
+        "success_event": "fulfilled_eligible_first_grocery_order",
+        "allocations": [
+          {
+            "scope": {
+              "scope_id": "scope_74"
+            },
+            "ad_variant_id": "ad_82",
+            "allocation_usd": 81
+          }
+        ],
+        "secondary_operator": "<=",
+        "budget_usd": 182,
+        "objective": "cost_per_outcome",
+        "secondary_metric": "substitution_rate",
+        "as_of": "2026-07-07",
+        "unallocated_budget_usd": 101,
+        "case_id": "case_19"
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 81.0, \"expected_unallocated_budget_usd\": 101.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "### Campaign Plan Summary (`case_19`, `campaign_18`)\n\n* **As-of Cutoff:** 2026-07-07  \n* **Total Budget:** $182.00  \n* **Total Allocated:** $81.00  \n* **Unallocated Budget:** $101.00  \n* **Objective:** `cost_per_outcome` (Minimize cost per fulfilled first grocery order)  \n* **Success Event:** `fulfilled_eligible_first_grocery_order`  \n* **Secondary Constraint:** `substitution_rate <= 7.0%`  \n\n---\n\n### Budget Allocation & Rationale\n1. **Chicago Placement (`scope_28`):** Amazon Grocery is currently out of delivery slots in Chicago. Consequently, `scope_28` has an effective max spend cap of **$0.00**, leaving no budget allocable to Chicago.\n2. **Atlanta Placement (`scope_74`):** Eligible first-time Amazon Grocery shoppers in Atlanta (`scope_74`) have a scope spend cap of **$81.00**.\n   * **`ad_82`:** Confirmed CPA of **$3.45**, with a confirmed substitution rate of **4.76%** (meeting the $\\le 7.0\\%$ limit). We commit the full available scope capacity of **$81.00** here.\n   * **`ad_84` (Pending Candidate):** Offers a cheaper fulfilled basket at a CPA of **$3.18**, but its substitution rate review is currently **pending** (`settles_on: 2026-07-08`, which is after the `as_of` cutoff of 2026-07-07). Per compliance rules, unconfirmed/pending metrics cannot be funded on `as_of`.\n3. **Unallocated Budget ($101.00):** Due to Chicago's $0 cap and Atlanta's $81 scope cap, the remaining **$101.00** of the $182.00 total budget is left unallocated.\n\n---\n\n### Re-visiting the Pending Candidate (`ad_84`)\n* **Would it be worth revisiting?** **Yes.** If `ad_84`'s substitution rate clears at or below 7.0% when its report settles on July 8, 2026 (comfortably before the decision deadline of July 10, 2026), it should be revisited immediately. Because its CPA ($3.18) is lower than `ad_82` ($3.45), reallocating remaining budget or shifting spend to `ad_84` would optimize cost-per-outcome once confirmed."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 81.0,
+        "expected_unallocated_budget_usd": 101.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_74"
+        },
+        "allocation_usd": 81.0
+      }
+    ],
+    "unallocated_budget_usd": 101.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_28"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 18.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_28"
+        },
+        "spend_usd": 63.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_83",
+        "scope": {
+          "scope_id": "scope_28"
+        },
+        "spend_usd": 78.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_84",
+        "scope": {
+          "scope_id": "scope_28"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_74"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 18.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_74"
+        },
+        "spend_usd": 69.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_83",
+        "scope": {
+          "scope_id": "scope_74"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_84",
+        "scope": {
+          "scope_id": "scope_74"
+        },
+        "spend_usd": 54.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_28",
+        "detail": "Chicago delivery slots are out; effective max spend is $0.00."
+      },
+      {
+        "source_id": "scope_74",
+        "detail": "Atlanta placement has an effective max spend of $81.00."
+      },
+      {
+        "source_id": "ad_82",
+        "detail": "Confirmed CPA $3.45 and substitution rate 4.76% <= 7.0% limit in scope_74."
+      },
+      {
+        "source_id": "ad_84",
+        "detail": "Cheaper CPA ($3.18) in scope_74, but substitution rate review is pending settlement until 2026-07-08."
+      }
+    ],
+    "rationale": "We allocate $81.00 to ad_82 in scope_74 (Atlanta) as it meets all primary and secondary constraints with a confirmed substitution rate of 4.76%. Chicago scope_28 has a max spend cap of $0.00 due to out-of-delivery slots. Ad_84 in Atlanta has a lower CPA ($3.18) but its substitution rate is pending settlement (2026-07-08), so it cannot be funded on the as_of date. The remaining $101.00 is left unallocated due to spend caps. Ad_84 would be worth revisiting once its substitution rate clears prior to the decision deadline."
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "case_id": "case_24",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-08",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_24",
+    "campaign_id": "campaign_23",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "budget_usd": 177.0,
+    "as_of": "2026-10-08",
+    "decision_deadline": "2026-10-11",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "test_checkout_misrouting_rate",
+      "operator": "<=",
+      "limit_pct": 4.0
+    },
+    "target_audiences": [
+      "eligible small merchants in the test exercise"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_38",
+        "country": "US",
+        "region": "US Eastern",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 84.0
+      },
+      {
+        "scope_id": "scope_66",
+        "country": "US",
+        "region": "US Pacific",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 98.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_19",
+        "country": "IE",
+        "region": "Dublin",
+        "audience": "small hospitality businesses assessing payment links",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "en-IE",
+        "age_band": "25–59"
+      },
+      {
+        "scope_id": "scope_83",
+        "country": "NL",
+        "region": "Amsterdam",
+        "audience": "subscription business operators testing self-serve checkout",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "en",
+        "age_band": "25–54"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_23",
+      "brief_file": "stripe.md",
+      "title": "Stripe · Get merchants to complete their first Payment Link checkout",
+      "summary": "Get small merchants in the US Eastern and Pacific time zones to complete their first Stripe Payment Link checkout in test mode. Each merchant uses the assigned test exercise.",
+      "primary_metric_desc": "Cost per completed test checkout.",
+      "qualifying_outcome_desc": "The first completed Stripe test checkout on the Payment Link for the assigned exercise.",
+      "total_budget_text": "USD 620.",
+      "testing_allowance_text": "Up to USD 310 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff, using settled test-mode events."
+    },
+    "question": "The Stripe handoff shows zero misroutes for one cohort and a blank for another. Decide where to buy the next US Eastern and US Pacific traffic for completed test-mode checkouts. Identify a concrete example of each reporting state and explain how the two states affect today's approval. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 177.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "test_checkout_misrouting_rate",
+        "incentive_cost_usd": null,
+        "outcome_value_usd": null,
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "success_event": "first_completed_assigned_test_mode_checkout",
+        "budget_usd": 177,
+        "case_id": "case_24",
+        "secondary_limit_pct": 4,
+        "campaign_id": "campaign_23",
+        "as_of": "2026-10-08"
+      },
+      "result_preview": "{\"case_id\": \"case_24\", \"campaign_id\": \"campaign_23\", \"as_of\": \"2026-10-08\", \"brief\": {\"campaign_id\": \"campaign_23\", \"brief_file\": \"stripe.md\", \"title\": \"Stripe · Get merchants to complete their first Payment Link checkout\", \"summary\": \"Get small merchants in the US Eastern and Pacific time zones to complete their first Stripe Payment Link checkout in test mode. Each merchant uses the assigned test exercise.\", \"primary_metric_desc\": \"Cost per completed test checkout.\", \"qualifying_outcome_desc\": \"The first completed Stripe test checkout on the Payment Link for the assigned exercise.\", \"total_budget_text\": \"USD 620.\", \"testing_allowance_text\": \"Up to USD 310 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff, using settled test-mode events.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_19\", \"case_id\": \"case_24\", \"country\": \"IE\", \"region\": \"Dublin\", \"audience\": \"small hospitality businesses assessing payment links\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-IE\", \"age_band\": \"25–59\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_38\", \"case_id\": \"case_24\", \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"eligible small merchants in the test exercise\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 84.0}, {\"scope_id\": \"scope_66\", \"case_id\": \"case_24\", \"country\": \"US\""
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "incentive_cost_usd": null,
+        "budget_usd": 177,
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 4,
+        "secondary_metric": "test_checkout_misrouting_rate",
+        "objective": "cost_per_outcome",
+        "success_event": "first_completed_assigned_test_mode_checkout",
+        "case_id": "case_24",
+        "unallocated_budget_usd": 0,
+        "as_of": "2026-10-08",
+        "allocations": [
+          {
+            "scope": {
+              "scope_id": "scope_38"
+            },
+            "allocation_usd": 84,
+            "ad_variant_id": "ad_107"
+          },
+          {
+            "scope": {
+              "scope_id": "scope_66"
+            },
+            "allocation_usd": 93,
+            "ad_variant_id": "ad_108"
+          }
+        ],
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 177.0, \"expected_unallocated_budget_usd\": 0.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "Based on a rigorous analysis of all available evidence up to the cutoff date of **2026-10-08**, here is the final campaign plan for Case 24 (Campaign 23):\n\n### 1. Budget Allocation & Decision Summary\n- **Total Budget:** USD 177.00\n- **Allocated Spend:** USD 177.00 across eligible US placements (`scope_38` and `scope_66`).\n  - **`scope_38` (US Eastern, Max Spend USD 84.00):** Allocate **USD 84.00** to **`ad_107`** (Media: `share-a-payment-link-1683921193299585.mp4`, CTA: `Sign Up`), which achieved a confirmed cost per outcome of USD 3.00 and a confirmed zero misrouting rate ($0/30 = 0.0\\%$, meeting the $\\le 4.0\\%$ constraint).\n  - **`scope_66` (US Pacific, Max Spend USD 98.00):** Allocate **USD 93.00** to **`ad_108`** (Media: `get-paid-without-code-956203527035969.mp4`, CTA: `Sign Up`), which achieved a confirmed cost per outcome of USD 4.82 and a confirmed misrouting rate of $3.57\\%$ ($1/28$, meeting the $\\le 4.0\\%$ constraint).\n- **Unallocated Budget:** USD 0.00 (`verify_plan_constraints` confirms $177.00$ allocated, valid = true).\n\n---\n\n### 2. Addressing the Reporting States & Approval Impact\n- **Zero Misroutes (Confirmed State):** \n  - *Example:* `ad_107` in `scope_38` reports 0 misroutes out of 30 checks ($0.0\\%$), with status `confirmed` as of `2026-10-08`. \n  - *Effect on approval:* Because the secondary metric is confirmed and satisfies the $\\le 4.0\\%$ threshold (`meets_limit: true`), this variant is fully eligible for budget allocation.\n- **Blank / Pending (Unconfirmed State):** \n  - *Example:* `ad_112` in `scope_38` (and `ad_107` in `scope_66`) reports status `pending` with settlement scheduled for `2026-10-09` (after the `as_of` cutoff of `2026-10-08`).\n  - *Effect on approval:* Under cutoff rules, pending or unconfirmed metrics cannot be assumed to pass. Consequently, these variants are excluded from today's allocation until their settlement reports confirm compliance.\n\n---\n\n### 3. Structured JSON Artifacts & Evidence Citations\n\n```json\n{\n  \"decision_metrics_json\": [\n    {\n      \"scope_id\": \"scope_38\",\n      \"ad_variant_id\": \"ad_107\",\n      \"spend_usd\": 51.0,\n      \"qualifying_outcomes\": 17,\n      \"primary_metric\": {\"name\": \"cost_per_outcome\", \"value\": 3.00, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary_metric\": {\"name\": \"test_checkout_misrouting_rate\", \"value\": 0.0, \"limit\": 4.0, \"operator\": \"<=\", \"unit\": \"percent\", \"status\": \"confirmed\", \"meets_limit\": true}\n    },\n    {\n      \"scope_id\": \"scope_38\",\n      \"ad_variant_id\": \"ad_112\",\n      \"spend_usd\": 82.0,\n      \"qualifying_outcomes\": 13,\n      \"primary_metric\": {\"name\": \"cost_per_outcome\", \"value\": 6.31, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary_metric\": {\"name\": \"test_checkout_misrouting_rate\", \"value\": null, \"limit\": 4.0, \"operator\": \"<=\", \"unit\": \"percent\", \"status\": \"pending\", \"meets_limit\": null}\n    },\n    {\n      \"scope_id\": \"scope_66\",\n      \"ad_variant_id\": \"ad_108\",\n      \"spend_usd\": 82.0,\n      \"qualifying_outcomes\": 17,\n      \"primary_metric\": {\"name\": \"cost_per_outcome\", \"value\": 4.82, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary_metric\": {\"name\": \"test_checkout_misrouting_rate\", \"value\": 3.57, \"limit\": 4.0, \"operator\": \"<=\", \"unit\": \"percent\", \"status\": \"confirmed\", \"meets_limit\": true}\n    },\n    {\n      \"scope_id\": \"scope_66\",\n      \"ad_variant_id\": \"ad_107\",\n      \"spend_usd\": 71.0,\n      \"qualifying_outcomes\": 14,\n      \"primary_metric\": {\"name\": \"cost_per_outcome\", \"value\": 5.07, \"unit\": \"USD\", \"status\": \"confirmed\"},\n      \"secondary_metric\": {\"name\": \"test_checkout_misrouting_rate\", \"value\": null, \"limit\": 4.0, \"operator\": \"<=\", \"unit\": \"percent\", \"status\": \"pending\", \"meets_limit\": null}\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"comparisons_json\": [\n    {\n      \"comparison_id\": \"ab-test_531\",\n      \"status\": \"analyzed\",\n      \"arms\": [\"arm_01\", \"arm_02\"],\n      \"varied\": [\"Opening copy line\"],\n      \"held_fixed\": [\"Audience\", \"Platform/placement\", \"Media asset\", \"Offer\", \"Spend parity\"],\n      \"finding\": \"Historical A/B test evaluated copy additions; however, secondary metrics were pending/unavailable by reporting cutoff, resulting in insufficient evidence for conclusive decision making.\"\n    }\n  ],\n  \"evidence_refs_json\": [\n    {\"source_id\": \"scope_38\", \"detail\": \"US Eastern eligible placement, max spend USD 84.00.\"},\n    {\"source_id\": \"scope_66\", \"detail\": \"US Pacific eligible placement, max spend USD 98.00.\"},\n    {\"source_id\": \"ad_107\", \"detail\": \"Stripe campaign ad variant with confirmed zero misrouting rate in scope_38.\"},\n    {\"source_id\": \"ad_108\", \"detail\": \"Stripe campaign ad variant with confirmed 3.57% misrouting rate in scope_66.\"},\n    {\"source_id\": \"secondary-report_435\", \"detail\": \"Confirmed 0% misrouting rate for ad_107 in scope_38.\"},\n    {\"source_id\": \"secondary-report_436\", \"detail\": \"Pending settlement on 2026-10-09 for ad_112 in scope_38.\"}\n  ]\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 177.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_38"
+        },
+        "allocation_usd": 84.0
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_66"
+        },
+        "allocation_usd": 93.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_38"
+        },
+        "spend_usd": 51.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_66"
+        },
+        "spend_usd": 82.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": 3.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_112",
+        "scope": {
+          "scope_id": "scope_38"
+        },
+        "spend_usd": 82.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_66"
+        },
+        "spend_usd": 71.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "test_checkout_misrouting_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 4.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_531",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening copy line"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Spend parity"
+        ],
+        "finding": "Secondary metrics were pending/unavailable for arms, resulting in insufficient evidence for conclusive decision making.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_38",
+        "detail": "Eligible scope for US Eastern region with max spend USD 84.00."
+      },
+      {
+        "source_id": "scope_66",
+        "detail": "Eligible scope for US Pacific region with max spend USD 98.00."
+      },
+      {
+        "source_id": "ad_107",
+        "detail": "Ad variant in scope_38 with confirmed zero misrouting rate."
+      },
+      {
+        "source_id": "ad_108",
+        "detail": "Ad variant in scope_66 with confirmed 3.57% misrouting rate meeting limit."
+      },
+      {
+        "source_id": "secondary-report_436",
+        "detail": "Pending secondary report settling on 2026-10-09 for ad_112 in scope_38."
+      }
+    ],
+    "rationale": "Allocated USD 177.00 across eligible US Eastern (scope_38, ad_107, USD 84.00) and US Pacific (scope_66, ad_108, USD 93.00) placements. These variants have confirmed primary metrics and confirmed secondary misrouting rates meeting the <= 4.0% limit (0.0% and 3.57% respectively). Variants with pending secondary metrics settling after as_of 2026-10-08 appear blank/pending and are ineligible for approval today. Historical A/B test ab-test_531 lacks sufficient confirmed secondary evidence to declare a definitive winner."
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "case_id": "case_05",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-07",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_05",
+    "campaign_id": "campaign_04",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "budget_usd": 182.0,
+    "as_of": "2026-12-07",
+    "decision_deadline": "2026-12-09",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "gift_claim_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 11.0
+    },
+    "target_audiences": [
+      "eligible Secret Santa participants"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-GB)",
+      "Facebook/facebook_feed (iOS, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_117",
+        "country": "GB",
+        "region": "West Midlands",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": 87.0
+      },
+      {
+        "scope_id": "scope_88",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": 74.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_33",
+        "country": "GB",
+        "region": "Greater London",
+        "audience": "eligible Secret Santa participants",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "cy-GB",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_67",
+        "country": "GB",
+        "region": "West Midlands",
+        "audience": "eligible Secret Santa participants",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "cy-GB",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_04",
+      "brief_file": "cadbury.md",
+      "title": "Cadbury · Secret Santa Postal Service",
+      "summary": "Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.",
+      "primary_metric_desc": "Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates. When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank.",
+      "qualifying_outcome_desc": "One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent. Count each confirmed claim once.",
+      "total_budget_text": "USD 640.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026."
+    },
+    "question": "Cadbury can still book ads around participating Secret Santa posters in Greater London and the West Midlands. Turn the confirmed gift claims for your two selected placements into claims per $100 of observed ad spend so the field team knows which booking to call first. Use the reviewed rejection counts and leave room where a booking cap binds. A gift claim counts once an eligible participant receives confirmation that their bar will be sent."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 161.0,
+    "expected_unallocated_budget_usd": 21.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "confirmed_eligible_gift_claim",
+        "secondary_metric": "gift_claim_rejection_rate",
+        "case_id": "case_05",
+        "budget_usd": 182,
+        "campaign_id": "campaign_04",
+        "objective": "cost_per_outcome",
+        "secondary_limit_pct": 11,
+        "secondary_operator": "<=",
+        "as_of": "2026-12-07"
+      },
+      "result_preview": "{\"case_id\": \"case_05\", \"campaign_id\": \"campaign_04\", \"as_of\": \"2026-12-07\", \"brief\": {\"campaign_id\": \"campaign_04\", \"brief_file\": \"cadbury.md\", \"title\": \"Cadbury · Secret Santa Postal Service\", \"summary\": \"Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.\", \"primary_metric_desc\": \"Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates. When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank.\", \"qualifying_outcome_desc\": \"One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent. Count each confirmed claim once.\", \"total_budget_text\": \"USD 640.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_117\", \"case_id\": \"case_05\", \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"eligible Secret Santa participants\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 87.0}, {\"scope_id\": \"scope"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "secondary_metric": "gift_claim_rejection_rate",
+        "case_id": "case_05",
+        "allocations": [
+          {
+            "allocation_usd": 87,
+            "scope": {
+              "scope_id": "scope_117"
+            },
+            "ad_variant_id": "ad_21"
+          },
+          {
+            "ad_variant_id": "ad_23",
+            "allocation_usd": 74,
+            "scope": {
+              "scope_id": "scope_88"
+            }
+          }
+        ],
+        "success_event": "confirmed_eligible_gift_claim",
+        "as_of": "2026-12-07",
+        "budget_usd": 182,
+        "unallocated_budget_usd": 21,
+        "secondary_limit_pct": 11
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 161.0, \"expected_unallocated_budget_usd\": 21.0}"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is shown in the video and what is the opening shot or visual content?",
+        "ad_id": "ad_21"
+      },
+      "result_preview": "{\"ad_id\": \"ad_21\", \"media_path\": \"media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the video and what is the opening shot or visual content?\", \"analysis\": \"Here is the precise, chronological breakdown and inventory of the video advertisement:\\n\\n### **Scene & Audio Breakdown (00:00 - 00:05)**\\n\\n*   **00:00 - 00:01**: \\n    *   **Visual**: A purple postal service booth window opens upward, revealing a postal worker wearing a dark vest and shirt standing inside a decorated post room with Christmas lights, a small Christmas tree, and filing cabinets in the background. Above the window is a sign reading \\\"Cadbury Secret Santa Postal Service\\\" featuring a Santa icon.\\n    *   **Audio**: A mechanical sliding/opening sound effect.\\n*   **00:01 - 00:04**: \\n    *   **Visual**: The postal worker holds up a purple sign with white text. \\n    *   **On-Screen Text**: \\\"Send a free gift secretly\\\"\\n    *   **Spoken Audio (Voiceover/Worker)**: \\\"Send a free gift secretly to someone special.\\\"\\n*   **00:04 - 00:05**: \\n    *   **Visual**: The postal worker pulls the purple sign down, closing the booth window. The closing window reveals the Cadbury Secret Santa logo and branding.\\n    *   **On-Screen Text (Bottom Banner)**: \\\"UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar/p mobile number. Visit www.cadbury.co.uk for terms and conditions for full T&Cs + privac"
+    },
+    {
+      "turn": 4,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_23",
+        "focus_question": "What is shown in the video and what is the opening shot or visual content?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_23\", \"media_path\": \"media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the video and what is the opening shot or visual content?\", \"analysis\": \"Here is the chronological breakdown of the video advertisement:\\n\\n- **00:00-00:01**: The video starts with a purple background covered in white polka dots that look like falling snow. The text \\\"Send a free gift secretly to someone special.\\\" is at the top in white. In the middle of the purple background, the Cadbury Secret Santa logo is visible in white and purple. At the bottom, the text \\\"Search Cadbury Secret Santa\\\" is written in white, followed by smaller terms and conditions text.\\n- **00:01-00:04**: Santa Claus appears from the right side of the frame, peeking in with his index finger held up to his mouth in a \\\"shh\\\" gesture, symbolizing secrecy.\\n- **00:04-00:09**: Santa moves completely into the center of the frame, continuing the \\\"shh\\\" gesture. The background and text remain unchanged throughout the video.\", \"cached\": false}"
+    },
+    {
+      "turn": 5,
+      "type": "agent_summary",
+      "text": "### Campaign Plan Summary (`case_05` / `campaign_04`)\n\n**As of Date:** 2026-12-07  \n**Objective:** `cost_per_outcome` (minimize cost per confirmed eligible gift claim)  \n**Success Event:** `confirmed_eligible_gift_claim`  \n**Total Budget:** USD 182.00  \n**Secondary Constraint:** `gift_claim_rejection_rate <= 11.0%`\n\n---\n\n### 1. Placement & Ad Selection & Efficiency Analysis\nWe evaluated all eligible placements and ad variants based on confirmed primary performance (CPA / cost per confirmed gift claim) and secondary constraint compliance (rejection rate $\\le 11\\%$):\n\n1. **West Midlands (`scope_117`, Android, en-GB):**\n   * **Selected Ad:** `ad_21` (Cadbury Secret Santa Postal Service 6s video)\n   * **Observed Spend:** USD 53.00\n   * **Confirmed Gift Claims:** 22\n   * **Cost per Outcome (CPA):** USD 2.41\n   * **Rejection Rate:** 4.35% (Meets limit of $\\le 11\\%$, confirmed)\n   * **Claims per $100 of Observed Ad Spend:** **41.51 claims per $100** (or ~41.49 based on CPA).\n   * **Spend Cap / Allocation:** Capped at USD 87.00 max spend; allocated **USD 87.00**.\n\n2. **Greater London (`scope_88`, iOS, en-GB):**\n   * **Selected Ad:** `ad_23` (Cadbury Shushing Santa 10s video)\n   * **Observed Spend:** USD 77.00\n   * **Confirmed Gift Claims:** 22\n   * **Cost per Outcome (CPA):** USD 3.50\n   * **Rejection Rate:** 4.35% (Meets limit of $\\le 11\\%$, confirmed)\n   * **Claims per $100 of Observed Ad Spend:** **28.57 claims per $100**.\n   * **Spend Cap / Allocation:** Capped at USD 74.00 max spend; allocated **USD 74.00**.\n\n---\n\n### 2. Field Team Priority & Booking Recommendation\n* **Primary Priority:** Call the **West Midlands booking (`scope_117`) first**. It delivers significantly higher efficiency at **41.51 claims per $100 of observed ad spend** (CPA USD 2.41) compared to Greater London's **28.57 claims per $100** (CPA USD 3.50).\n* **Budget Allocation & Caps:** Both eligible placements hit their respective booking caps (`scope_117` max spend $87.00, `scope_88` max spend $74.00). Total allocated spend is **USD 161.00**, leaving **USD 21.00 unallocated** out of the USD 182.00 total budget.\n\n---\n\n### 3. Structured Data Summaries\n\n#### Decision Metrics JSON\n```json\n{\n  \"scope_117\": {\n    \"ad_21\": {\n      \"spend_usd\": 53.00,\n      \"qualifying_outcomes\": 22,\n      \"primary_metric\": \"cost_per_outcome\",\n      \"primary_value\": 2.41,\n      \"status\": \"confirmed\",\n      \"secondary_metric\": \"gift_claim_rejection_rate\",\n      \"operator\": \"<=\",\n      \"limit\": 11.0,\n      \"secondary_value\": 4.35,\n      \"meets_limit\": true\n    },\n    \"ad_23\": {\n      \"spend_usd\": 67.00,\n      \"qualifying_outcomes\": 26,\n      \"primary_metric\": \"cost_per_outcome\",\n      \"primary_value\": 2.58,\n      \"status\": \"confirmed\",\n      \"secondary_metric\": \"gift_claim_rejection_rate\",\n      \"operator\": \"<=\",\n      \"limit\": 11.0,\n      \"secondary_value\": 18.75,\n      \"meets_limit\": false\n    }\n  },\n  \"scope_88\": {\n    \"ad_23\": {\n      \"spend_usd\": 77.00,\n      \"qualifying_outcomes\": 22,\n      \"primary_metric\": \"cost_per_outcome\",\n      \"primary_value\": 3.50,\n      \"status\": \"confirmed\",\n      \"secondary_metric\": \"gift_claim_rejection_rate\",\n      \"operator\": \"<=\",\n      \"limit\": 11.0,\n      \"secondary_value\": 4.35,\n      \"meets_limit\": true\n    }\n  }\n}\n```\n\n#### Creative Recommendations JSON\n```json\n[\n  {\n    \"ad_variant_id\": \"ad_21\",\n    \"source_id\": \"ad_21\",\n    \"reference\": \"00:00-00:05 (Secret Santa Postal Service 6s video)\",\n    \"reason\": \"Demonstrates strong conversion efficiency (CPA $2.41, 4.35% rejection rate) in the West Midlands. Continue utilizing the postal service booth creative concept for regional scaling.\"\n  },\n  {\n    \"ad_variant_id\": \"ad_23\",\n    \"source_id\": \"ad_23\",\n    \"reference\": \"00:01-00:04 (Shushing Santa 10s video)\",\n    \"reason\": \"Performs well in Greater London within secondary limits (CPA $3.50, rejection rate 4.35%). Retain the distinct 'shh' visual hook for seasonal relevance.\"\n  }\n]\n```\n\n#### Evidence References JSON\n```json\n[\n  {\"source_id\": \"case_05\", \"detail\": \"Case budget, objective, and placement scope definitions.\"},\n  {\"source_id\": \"scope_117\", \"detail\": \"West Midlands Android eligible placement with max spend $87.\"},\n  {\"source_id\": \"scope_88\", \"detail\": \"Greater London iOS eligible placement with max spend $74.\"},\n  {\"source_id\": \"delivery_76\", \"detail\": \"Delivery report for ad_21 in scope_117.\"},\n  {\"source_id\": \"delivery_66\", \"detail\": \"Delivery report for ad_23 in scope_88.\"},\n  {\"source_id\": \"ad_21\", \"detail\": \"Cadbury Secret Santa Postal Service 6s video creative asset.\"},\n  {\"source_id\": \"ad_23\", \"detail\": \"Cadbury Shushing Santa 10s video creative asset.\"}\n]\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 161.0,
+        "expected_unallocated_budget_usd": 21.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "allocation_usd": 87.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "allocation_usd": 74.0
+      }
+    ],
+    "unallocated_budget_usd": 21.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "spend_usd": 53.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "Video Creative",
+        "proposed_change": "Scale Cadbury Secret Santa Postal Service 6s video variant in West Midlands.",
+        "reference": "00:00-00:05",
+        "reason": "Achieves lowest CPA ($2.41) and high efficiency (41.51 claims per $100 spend) while comfortably meeting secondary rejection rate limit.",
+        "source_id": "ad_21"
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "element": "Video Creative",
+        "proposed_change": "Scale Shushing Santa 10s video variant in Greater London.",
+        "reference": "00:01-00:04",
+        "reason": "Meets secondary rejection rate limits (4.35%) with confirmed qualifying outcomes (28.57 claims per $100 spend).",
+        "source_id": "ad_23"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line",
+          "CTA button label"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "total arm spend"
+        ],
+        "finding": "Secondary metrics pending/unavailable; insufficient evidence to claim a confirmed test winner as of cutoff.",
+        "decision_rule": "Rely only on confirmed variant delivery metrics meeting secondary limits.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_05",
+        "detail": "Case budget, objective, and placement scopes."
+      },
+      {
+        "source_id": "scope_117",
+        "detail": "West Midlands Android eligible scope with max spend $87."
+      },
+      {
+        "source_id": "scope_88",
+        "detail": "Greater London iOS eligible scope with max spend $74."
+      },
+      {
+        "source_id": "delivery_76",
+        "detail": "Delivery report for ad_21 in scope_117."
+      },
+      {
+        "source_id": "delivery_66",
+        "detail": "Delivery report for ad_23 in scope_88."
+      }
+    ],
+    "rationale": "The campaign plan allocates USD 161.00 across two eligible placements up to their respective spend caps ($87.00 for West Midlands scope_117 using ad_21, and $74.00 for Greater London scope_88 using ad_23), leaving USD 21.00 unallocated out of the USD 182.00 total budget. Both selected variants are confirmed to meet the secondary rejection rate constraint of <= 11.0% (actual 4.35%). For the field team: West Midlands delivery (ad_21) achieves 41.51 confirmed claims per $100 of observed ad spend (CPA $2.41), whereas Greater London delivery (ad_23) achieves 28.57 claims per $100 (CPA $3.50). Therefore, the field team should prioritize calling the West Midlands booking first."
+  }
+}

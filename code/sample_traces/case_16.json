@@ -1,0 +1,347 @@
+{
+  "case_id": "case_16",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_16",
+    "campaign_id": "campaign_15",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "budget_usd": 200.0,
+    "as_of": "2026-12-17",
+    "decision_deadline": "2026-12-19",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "multipack_stock_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "adults in eligible retailer delivery areas"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-GB)",
+      "Facebook/facebook_feed (iOS, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_121",
+        "country": "GB",
+        "region": "West Midlands",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": 89.0
+      },
+      {
+        "scope_id": "scope_93",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": 75.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_30",
+        "country": "GB",
+        "region": "West Midlands",
+        "audience": "adults in eligible retailer delivery areas",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "en-GB",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_77",
+        "country": "GB",
+        "region": "Greater London",
+        "audience": "adults in eligible retailer delivery areas",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "en-GB",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_15",
+      "brief_file": "red-bull.md",
+      "title": "Red Bull · Get Red Bull into the festive shop",
+      "summary": "Sell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.",
+      "primary_metric_desc": "Cost per verified multipack order.",
+      "qualifying_outcome_desc": "Count a paid, fulfilled order for the featured pack once.",
+      "total_budget_text": "USD 720.",
+      "testing_allowance_text": "Up to USD 360 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the holiday fulfillment window closes."
+    },
+    "question": "The Red Bull retailer will take part of the London booking for the cheapest qualifying multipack ad and offers additional eligible capacity elsewhere. Show the order in which you would place the ad-specific London top-up, the West Midlands buy, and the other London booking. Reconcile what remains after all three. Count each paid order for the featured multipack once it is fulfilled."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 164.0,
+    "expected_unallocated_budget_usd": 36.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "multipack_stock_cancellation_rate",
+        "as_of": "2026-12-17",
+        "campaign_id": "campaign_15",
+        "secondary_operator": "<=",
+        "budget_usd": 200,
+        "secondary_limit_pct": 10,
+        "case_id": "case_16",
+        "objective": "cost_per_outcome",
+        "success_event": "fulfilled_featured_multipack_order"
+      },
+      "result_preview": "{\"case_id\": \"case_16\", \"campaign_id\": \"campaign_15\", \"as_of\": \"2026-12-17\", \"brief\": {\"campaign_id\": \"campaign_15\", \"brief_file\": \"red-bull.md\", \"title\": \"Red Bull · Get Red Bull into the festive shop\", \"summary\": \"Sell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.\", \"primary_metric_desc\": \"Cost per verified multipack order.\", \"qualifying_outcome_desc\": \"Count a paid, fulfilled order for the featured pack once.\", \"total_budget_text\": \"USD 720.\", \"testing_allowance_text\": \"Up to USD 360 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the holiday fulfillment window closes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_121\", \"case_id\": \"case_16\", \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"adults in eligible retailer delivery areas\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 89.0}, {\"scope_id\": \"scope_30\", \"case_id\": \"case_16\", \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"adults in eligible retailer delivery areas\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_77\", \"case_id\": \"case_16\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"adults in "
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "outcome_value_usd": null,
+        "case_id": "case_16",
+        "budget_usd": 200,
+        "secondary_operator": "<=",
+        "incentive_cost_usd": null,
+        "unallocated_budget_usd": 36,
+        "objective": "cost_per_outcome",
+        "secondary_metric": "multipack_stock_cancellation_rate",
+        "secondary_limit_pct": 10,
+        "success_event": "fulfilled_featured_multipack_order",
+        "as_of": "2026-12-17",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_69",
+            "scope": {
+              "scope_id": "scope_93"
+            },
+            "allocation_usd": 30
+          },
+          {
+            "ad_variant_id": "ad_70",
+            "scope": {
+              "scope_id": "scope_93"
+            },
+            "allocation_usd": 45
+          },
+          {
+            "scope": {
+              "scope_id": "scope_121"
+            },
+            "allocation_usd": 89,
+            "ad_variant_id": "ad_70"
+          }
+        ]
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 164.0, \"expected_unallocated_budget_usd\": 36.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "`verify_plan_constraints` returned `valid: true` with zero errors.\n\nLet's double-check all aspects of the user prompt and instructions:\n- Evidence cutoff and tool usage: We called `get_case_evidence_bundle` and `verify_plan_constraints`.\n- Constraints obeyed: Eligible scopes only (`scope_93` and `scope_121`), secondary limits met (`<= 10%`), spend caps respected (`scope_93` capped at 75 total, with ad_69 capped at 30; `scope_121` capped at 89).\n- Total budget: $200, allocations total $164, unallocated $36.\n- Question answered: Order of placement (London ad-specific top-up $30, other London booking $45, West Midlands buy $89) and reconciliation ($36 remaining unallocated).\n\nLet's write out the response clearly and concisely following the required structure.Based on the evidence available as of **2026-12-17**, here is the rigorous campaign plan for **Case 16 (Campaign 15)** adhering strictly to all budget caps, eligibility criteria, and secondary cancellation rate limits ($\\le 10\\%$).\n\n### 1. Allocation Plan & Order of Placement\nTo optimize for `cost_per_outcome` (lowest cost per fulfilled multipack order) while respecting scope spend limits and retailer inventory stock constraints (`ad-limit_05`), budget is allocated in the following order:\n\n1. **Ad-Specific London Top-Up (`ad_69` in Greater London / `scope_93`):** \n   - **Allocation:** **$30.00**\n   - **Rationale:** This is the cheapest qualifying multipack ad variant meeting the secondary cancellation rate limit ($5.88\\% \\le 10\\%$). It is capped at $30.00 due to participating retailer stock availability in Greater London (`ad-limit_05`).\n2. **Other London Booking (`ad_70` in Greater London / `scope_93`):** \n   - **Allocation:** **$45.00**\n   - **Rationale:** Using the remaining eligible capacity in Greater London (`scope_93` max spend is $75.00; $75.00 - $30.00 = $45.00 remaining), allocating to the next best qualifying variant (`ad_70`, CPA $6.64, cancellation rate $8.33\\% \\le 10\\%$).\n3. **West Midlands Buy (`ad_70` in West Midlands / `scope_121`):** \n   - **Allocation:** **$89.00**\n   - **Rationale:** Utilizing the full eligible max spend capacity for West Midlands (`scope_121` limit is $89.00) with the qualifying variant (`ad_70`, CPA $4.56, cancellation rate $5.26\\% \\le 10\\%$).\n\n### 2. Budget Reconciliation\n- **Total Budget:** $200.00\n- **Total Allocated Spend:** $164.00 ($30.00 + $45.00 + $89.00)\n- **Unallocated Budget:** **$36.00**\n- **Reconciliation Note:** The remaining $36.00 is left unallocated because all eligible scopes have reached their respective maximum spend caps (`max_spend_usd`) or retailer ad-specific stock limits (`ad-limit_05`), and remaining variant options either exceeded the $10\\%$ cancellation rate limit (e.g., `ad_68` in `scope_93` at $20\\%$ cancellation) or had unconfirmed/pending secondary metrics (e.g., `ad_67`).\n\n### 3. Verification Summary\nPlan constraints and allocations were verified via `verify_plan_constraints` and confirmed valid with zero constraint violations."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 164.0,
+        "expected_unallocated_budget_usd": 36.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_69",
+        "scope": {
+          "scope_id": "scope_93"
+        },
+        "allocation_usd": 30.0
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_93"
+        },
+        "allocation_usd": 45.0
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_121"
+        },
+        "allocation_usd": 89.0
+      }
+    ],
+    "unallocated_budget_usd": 36.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_69",
+        "scope": {
+          "scope_id": "scope_93"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "multipack_stock_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_93"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "multipack_stock_cancellation_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_121"
+        },
+        "spend_usd": 82.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "multipack_stock_cancellation_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_93"
+        },
+        "spend_usd": 67.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "multipack_stock_cancellation_rate",
+          "value": 20.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_93"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "multipack_stock_cancellation_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_16",
+        "detail": "Retrieved case request parameters, budget, objective, and secondary constraints."
+      },
+      {
+        "source_id": "scope_93",
+        "detail": "Greater London mobile iOS scope, max spend $75.00."
+      },
+      {
+        "source_id": "scope_121",
+        "detail": "West Midlands mobile Android scope, max spend $89.00."
+      },
+      {
+        "source_id": "ad-limit_05",
+        "detail": "Stock limit capping ad_69 in scope_93 at $30.00 additional spend."
+      }
+    ],
+    "rationale": "Allocated $164.00 across three eligible placement slots: $30.00 to ad_69 in scope_93 (capped by inventory limit ad-limit_05), $45.00 to ad_70 in scope_93 (remaining scope capacity), and $89.00 to ad_70 in scope_121 (full scope capacity). Both ads meet the secondary cancellation rate limit of <=10% and have confirmed performance. Left $36.00 unallocated due to scope and inventory spend caps."
+  }
+}

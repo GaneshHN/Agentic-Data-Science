@@ -1,0 +1,432 @@
+{
+  "case_id": "case_12",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_12",
+    "campaign_id": "campaign_11",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "budget_usd": 125.0,
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-18",
+    "decision_window_days": 2,
+    "outcome_value_usd": 26.0,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "playset_return_rate",
+      "operator": "<=",
+      "limit_pct": 13.0
+    },
+    "target_audiences": [
+      "eligible holiday playset shoppers"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_101",
+        "country": "US",
+        "region": "Midwest",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 75.0
+      },
+      {
+        "scope_id": "scope_46",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 89.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_102",
+        "country": "US",
+        "region": "Northeast",
+        "audience": "eligible holiday playset shoppers",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18–24"
+      },
+      {
+        "scope_id": "scope_41",
+        "country": "US",
+        "region": "Midwest",
+        "audience": "eligible holiday playset shoppers",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18–24"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_11",
+      "brief_file": "barnes-and-noble.md",
+      "title": "Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble",
+      "summary": "Sell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.",
+      "primary_metric_desc": "Net contribution from fulfilled playset orders after returns and ad spend.",
+      "qualifying_outcome_desc": "One paid, fulfilled Barnes & Noble order containing an eligible playset after the exercise return window.",
+      "total_budget_text": "USD 440.",
+      "testing_allowance_text": "Up to USD 220 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the last eligible gift-delivery date."
+    },
+    "question": "Barnes & Noble has $125 to commit before the playset shipping cutoff. Use the stated retained-order value to show net contribution per dollar of observed ad spend for each bookable winner. Give the buyer the order in which to reserve the eligible Northeast and Midwest inventory. Count paid, fulfilled orders for eligible playsets that customers keep through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "retained_eligible_playset_order",
+        "objective": "net_value",
+        "budget_usd": 125,
+        "outcome_value_usd": 26,
+        "secondary_operator": "<=",
+        "incentive_cost_usd": null,
+        "case_id": "case_12",
+        "secondary_limit_pct": 13,
+        "campaign_id": "campaign_11",
+        "as_of": "2026-12-16",
+        "secondary_metric": "playset_return_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_12\", \"campaign_id\": \"campaign_11\", \"as_of\": \"2026-12-16\", \"brief\": {\"campaign_id\": \"campaign_11\", \"brief_file\": \"barnes-and-noble.md\", \"title\": \"Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble\", \"summary\": \"Sell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.\", \"primary_metric_desc\": \"Net contribution from fulfilled playset orders after returns and ad spend.\", \"qualifying_outcome_desc\": \"One paid, fulfilled Barnes & Noble order containing an eligible playset after the exercise return window.\", \"total_budget_text\": \"USD 440.\", \"testing_allowance_text\": \"Up to USD 220 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the last eligible gift-delivery date.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_101\", \"case_id\": \"case_12\", \"country\": \"US\", \"region\": \"Midwest\", \"audience\": \"eligible holiday playset shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 75.0}, {\"scope_id\": \"scope_102\", \"case_id\": \"case_12\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"eligible holiday playset shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18–24\", "
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "success_event": "retained_eligible_playset_order",
+        "budget_usd": 125,
+        "outcome_value_usd": 26,
+        "as_of": "2026-12-16",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_53",
+            "allocation_usd": 75,
+            "scope": {
+              "scope_id": "scope_101"
+            }
+          },
+          {
+            "scope": {
+              "scope_id": "scope_46"
+            },
+            "allocation_usd": 50,
+            "ad_variant_id": "ad_53"
+          }
+        ],
+        "unallocated_budget_usd": 0,
+        "case_id": "case_12",
+        "objective": "net_value",
+        "secondary_limit_pct": 13,
+        "secondary_metric": "playset_return_rate",
+        "secondary_operator": "<=",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 125.0, \"expected_unallocated_budget_usd\": 0.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "Barnes & Noble has a total budget of **$125.00** to commit before the playset shipping cutoff under the `net_value` objective (success event: `retained_eligible_playset_order`, valued at $26.00 per retained order, subject to a maximum return rate of $\\le 13.0\\%$).\n\n### Campaign Findings & Net Contribution per Dollar\nAmong all tested ad variants and eligible delivery scopes, **Ad `ad_53`** (*Red Roof Country Home*) is the confirmed top-performing bookable winner meeting the secondary return rate constraint across both eligible regions:\n\n1. **Midwest (`scope_101` — Android, 18+)**:\n   - **Net Contribution per Dollar of Observed Ad Spend**: **$5.39** ($329.00 net value on $61.00 observed spend).\n   - **Playset Return Rate**: **6.25%** (1 return out of 16 delivered, well below the 13.0% limit; status: *confirmed*).\n   - **Status**: Eligible, confirmed winner.\n\n2. **Northeast (`scope_46` — iOS, 18+)**:\n   - **Net Contribution per Dollar of Observed Ad Spend**: **$4.70** ($343.00 net value on $73.00 observed spend).\n   - **Playset Return Rate**: **5.88%** (1 return out of 17 delivered, below the 13.0% limit; status: *confirmed*).\n   - **Status**: Eligible, confirmed winner.\n\n*(Note: Other ad variants such as `ad_51` and `ad_52` failed the secondary return rate limit or remain pending/ineligible in these scopes).*\n\n---\n\n### Recommended Inventory Reservation Order & Allocation Plan\nGiven the higher net contribution efficiency in the Midwest, the buyer should reserve inventory in the following order:\n\n1. **First, Midwest (`scope_101`)**: Allocate **$75.00** (reaching the scope's maximum spend cap) to **Ad `ad_53`**.\n2. **Second, Northeast (`scope_46`)**: Allocate the remaining **$50.00** (out of the $125 total budget) to **Ad `ad_53`**.\n\n* **Total Allocated Budget**: $125.00\n* **Unallocated Budget**: $0.00"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 76.0,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "net_value",
+          "value": 132.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": 11.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 76.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "net_value",
+          "value": 392.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": 18.18,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_52",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 72.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "net_value",
+          "value": 266.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "net_value",
+          "value": 329.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "net_value",
+          "value": 150.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": 11.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "net_value",
+          "value": 436.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": 17.39,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_52",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "net_value",
+          "value": 232.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "net_value",
+          "value": 343.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_458",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening headline copy"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "CTA label",
+          "Total arm spend"
+        ],
+        "finding": "Arm B generated 161 retained orders versus 98 for Arm A, but secondary metric remains pending/unavailable, so sufficient evidence is lacking.",
+        "decision_rule": "Require confirmed secondary metrics before declaring a winner.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_12",
+        "detail": "Retrieved case parameters, budget, objective, and secondary constraint."
+      },
+      {
+        "source_id": "scope_101",
+        "detail": "Midwest scope performance for eligible ads."
+      },
+      {
+        "source_id": "scope_46",
+        "detail": "Northeast scope performance for eligible ads."
+      },
+      {
+        "source_id": "ad_53",
+        "detail": "Confirmed winning ad variant meeting secondary return rate constraint across eligible scopes."
+      }
+    ],
+    "rationale": "Allocated $125 total budget between eligible scopes scope_101 ($75 max spend) and scope_46 ($50 remaining budget) on winning ad variant ad_53, which yielded confirmed net contribution per dollar of spend of $5.39 in the Midwest and $4.70 in the Northeast while successfully meeting the playset return rate constraint of <=13%."
+  }
+}

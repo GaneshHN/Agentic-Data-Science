@@ -1,0 +1,309 @@
+{
+  "case_id": "case_04",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-05-26",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_04",
+    "campaign_id": "campaign_03",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "budget_usd": 165.0,
+    "as_of": "2026-05-26",
+    "decision_deadline": "2026-05-28",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 14.0
+    },
+    "target_audiences": [
+      "new eligible iPhone customers"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_103",
+        "country": "US",
+        "region": "Boston",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 0.0
+      },
+      {
+        "scope_id": "scope_69",
+        "country": "US",
+        "region": "Seattle",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 81.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_04",
+        "country": "US",
+        "region": "Boston",
+        "audience": "commuters who have already placed an app order",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_32",
+        "country": "US",
+        "region": "Seattle",
+        "audience": "existing app users browsing afternoon pickup offers",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_03",
+      "brief_file": "starbucks.md",
+      "title": "Starbucks · From ad click to first app order",
+      "summary": "Get adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store. The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards.",
+      "primary_metric_desc": "Cost per first fulfilled in-app order from an attributed new install. Count each new customer once and exclude canceled, refunded and duplicate orders. Compare spend and orders from the same cohorts whose attribution and fulfillment windows have settled.",
+      "qualifying_outcome_desc": "A person clicks the ad, installs the app for the first time within 24 hours, and places their first paid in-app order within 48 hours of that install. The order must be fulfilled at a participating store. These are the exercise’s attribution windows.",
+      "total_budget_text": "USD 580.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff."
+    },
+    "question": "Store ops needs a Seattle Starbucks booking today. One uninstall report will arrive tomorrow. Using only today's evidence, choose the pickup ad and check whether tomorrow's pending variant would beat it on cost per fulfilled order if that variant cleared the uninstall limit. Boston is closed for this buy. For this buy, a new customer counts once their first paid app order from an attributed install is fulfilled."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 81.0,
+    "expected_unallocated_budget_usd": 84.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "first_fulfilled_attributed_app_order",
+        "secondary_limit_pct": 14,
+        "case_id": "case_04",
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "as_of": "2026-05-26",
+        "budget_usd": 165,
+        "incentive_cost_usd": null,
+        "secondary_metric": "seven_day_uninstall_rate",
+        "outcome_value_usd": null,
+        "campaign_id": "campaign_03"
+      },
+      "result_preview": "{\"case_id\": \"case_04\", \"campaign_id\": \"campaign_03\", \"as_of\": \"2026-05-26\", \"brief\": {\"campaign_id\": \"campaign_03\", \"brief_file\": \"starbucks.md\", \"title\": \"Starbucks · From ad click to first app order\", \"summary\": \"Get adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store. The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards.\", \"primary_metric_desc\": \"Cost per first fulfilled in-app order from an attributed new install. Count each new customer once and exclude canceled, refunded and duplicate orders. Compare spend and orders from the same cohorts whose attribution and fulfillment windows have settled.\", \"qualifying_outcome_desc\": \"A person clicks the ad, installs the app for the first time within 24 hours, and places their first paid in-app order within 48 hours of that install. The order must be fulfilled at a participating store. These are the exercise’s attribution windows.\", \"total_budget_text\": \"USD 580.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_04\", \"case_id\": \"case_04\", \"country\": \"US\", \"region\": \"Boston\", \"audience\": \"commuters who have already placed an app order\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": n"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "case_id": "case_04",
+        "unallocated_budget_usd": 84,
+        "allocations": [
+          {
+            "allocation_usd": 81,
+            "ad_variant_id": "ad_16",
+            "scope": {
+              "scope_id": "scope_69"
+            }
+          }
+        ],
+        "secondary_limit_pct": 14,
+        "success_event": "first_fulfilled_attributed_app_order",
+        "as_of": "2026-05-26",
+        "incentive_cost_usd": null,
+        "budget_usd": 165,
+        "secondary_metric": "seven_day_uninstall_rate",
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "outcome_value_usd": null
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 81.0, \"expected_unallocated_budget_usd\": 84.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "### Campaign Plan Summary & Analysis (`case_04`)\n\n#### Budget Allocation & Scope Eligibility\n- **Total Budget:** USD 165.00\n- **Eligible Placements:** \n  - `scope_103` (Boston, iOS, Facebook Feed, New Eligible iPhone Customers): Max spend USD 0.00 (Boston is closed for this buy).\n  - `scope_69` (Seattle, iOS, Facebook Feed, New Eligible iPhone Customers): Max spend USD 81.00.\n- **Ineligible Placements:** `scope_04` (Boston) and `scope_32` (Seattle) are excluded.\n- **Optimal Allocation:** \n  - Allocate **USD 81.00** (the full scope cap) to **`ad_16`** in **`scope_69`** (Seattle), which achieved a confirmed cost per first fulfilled order (CPA) of **USD 3.94** with a 7-day uninstall rate of **3.33%** (well below the 14.0% limit).\n  - Leave **USD 84.00** in **`unallocated_budget_usd`** due to placement spending caps (`scope_max_spend_usd = 81.00`), ensuring `USD 81.00 + USD 84.00 = USD 165.00`.\n\n---\n\n#### Addressing Specific Prompt Questions (Seattle Pickup Ad Analysis)\n1. **Choosing the pickup ad today (`as_of: 2026-05-26`):**\n   - Among confirmed eligible pickup ads in Seattle (`scope_69`), we evaluate **`ad_12`** (text ad: \"On a tight break?...\") and **`ad_13`** (video ad: \"On a tight break?...\").\n   - **`ad_12`** has a confirmed CPA of **USD 11.33** (6 outcomes, USD 68 spend) and a 7-day uninstall rate of **2.56%**.\n   - **`ad_13`** has a confirmed CPA of **USD 6.20** (10 outcomes, USD 62 spend) and a 7-day uninstall rate of **2.56%**.\n   - **Selection:** **`ad_13`** is chosen as the superior confirmed pickup ad because its cost per fulfilled order (USD 6.20) significantly outperforms `ad_12` (USD 11.33) while fully meeting the uninstall rate threshold ($\\le 14.0\\%$).\n\n2. **Checking tomorrow's pending variant (`ad_15`):**\n   - **`ad_15`** (\"Need a coffee break? We've got you...\") is a pickup video ad in Seattle (`scope_69`) with a recorded CPA of **USD 5.85** (13 outcomes, USD 76 spend). However, its 7-day uninstall rate report is currently **pending** (settling tomorrow, 2026-05-27).\n   - **Comparison:** If `ad_15` clears the uninstall limit ($\\le 14.0\\%$) when its report settles tomorrow, its cost per fulfilled order of **USD 5.85** **would beat** `ad_13`'s confirmed CPA of **USD 6.20**.\n\n---\n\n### Structured Decision Metrics JSON\n```json\n{\n  \"case_id\": \"case_04\",\n  \"campaign_id\": \"campaign_03\",\n  \"as_of\": \"2026-05-26\",\n  \"allocations\": [\n    {\n      \"scope_id\": \"scope_69\",\n      \"ad_variant_id\": \"ad_16\",\n      \"allocation_usd\": 81.0\n    }\n  ],\n  \"unallocated_budget_usd\": 84.0,\n  \"metrics\": [\n    {\n      \"scope_id\": \"scope_69\",\n      \"ad_id\": \"ad_16\",\n      \"spend_usd\": 67.0,\n      \"qualifying_outcomes\": 17,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 3.94,\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"value\": 3.33,\n        \"status\": \"confirmed\",\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"scope_id\": \"scope_69\",\n      \"ad_id\": \"ad_13\",\n      \"spend_usd\": 62.0,\n      \"qualifying_outcomes\": 10,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.2,\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"value\": 2.56,\n        \"status\": \"confirmed\",\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"scope_id\": \"scope_69\",\n      \"ad_id\": \"ad_12\",\n      \"spend_usd\": 68.0,\n      \"qualifying_outcomes\": 6,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 11.33,\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"value\": 2.56,\n        \"status\": \"confirmed\",\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"scope_id\": \"scope_69\",\n      \"ad_id\": \"ad_15\",\n      \"spend_usd\": 76.0,\n      \"qualifying_outcomes\": 13,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.85,\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"seven_day_uninstall_rate\",\n        \"operator\": \"<=\",\n        \"limit\": 14.0,\n        \"value\": null,\n        \"status\": \"pending\",\n        \"meets_limit\": null\n      }\n    }\n  ]\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 81.0,
+        "expected_unallocated_budget_usd": 84.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_16",
+        "scope": {
+          "scope_id": "scope_69"
+        },
+        "allocation_usd": 81.0
+      }
+    ],
+    "unallocated_budget_usd": 84.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_16",
+        "scope": {
+          "scope_id": "scope_69"
+        },
+        "spend_usd": 67.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 3.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_69"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 2.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_69"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 6,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 2.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_15",
+        "scope": {
+          "scope_id": "scope_69"
+        },
+        "spend_usd": 76.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_04",
+        "detail": "Case context, budget USD 165, and objective cost_per_outcome."
+      },
+      {
+        "source_id": "scope_69",
+        "detail": "Eligible Seattle placement with scope max spend USD 81."
+      },
+      {
+        "source_id": "scope_103",
+        "detail": "Boston placement with scope max spend USD 0 (closed for this buy)."
+      },
+      {
+        "source_id": "ad_16",
+        "detail": "Winning confirmed ad variant in scope_69 with CPA USD 3.94 and uninstall rate 3.33%."
+      },
+      {
+        "source_id": "ad_13",
+        "detail": "Confirmed pickup ad in scope_69 with CPA USD 6.20 and uninstall rate 2.56%."
+      },
+      {
+        "source_id": "ad_12",
+        "detail": "Confirmed pickup ad in scope_69 with CPA USD 11.33 and uninstall rate 2.56%."
+      },
+      {
+        "source_id": "ad_15",
+        "detail": "Pending pickup ad in scope_69 with CPA USD 5.85 and secondary uninstall report settling 2026-05-27."
+      }
+    ],
+    "rationale": "Store ops needs a Seattle Starbucks booking today. Boston is closed. Among confirmed eligible pickup ads in scope_69, ad_13 is chosen over ad_12 with a superior CPA of USD 6.20 vs USD 11.33. Tomorrow's pending variant (ad_15) has a CPA of USD 5.85, which would beat ad_13 on cost per fulfilled order if it clears the uninstall limit settling tomorrow. For the campaign budget allocation, USD 81.00 is allocated to ad_16 in scope_69 (respecting the USD 81.00 scope max spend cap), leaving USD 84.00 unallocated."
+  }
+}

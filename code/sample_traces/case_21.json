@@ -1,0 +1,264 @@
+{
+  "case_id": "case_21",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-30",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_21",
+    "campaign_id": "campaign_20",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "budget_usd": 154.0,
+    "as_of": "2026-09-30",
+    "decision_deadline": "2026-10-03",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "air_monarch_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "eligible Air Monarch IV shoppers"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_08",
+        "country": "US",
+        "region": "New York",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 71.0
+      },
+      {
+        "scope_id": "scope_68",
+        "country": "US",
+        "region": "California",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 99.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_89",
+        "country": "MX",
+        "region": "Guadalajara",
+        "audience": "gym members and recreational sports shoppers",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "es-MX",
+        "age_band": "25–44"
+      },
+      {
+        "scope_id": "scope_97",
+        "country": "BR",
+        "region": "São Paulo",
+        "audience": "shoppers looking for sneakers for everyday wear",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "pt-BR",
+        "age_band": "18–34"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_20",
+      "brief_file": "nike.md",
+      "title": "Nike · Sell the Air Monarch IV on and off the field",
+      "summary": "Sell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas.",
+      "primary_metric_desc": "Cost per retained Air Monarch IV order.",
+      "qualifying_outcome_desc": "One Air Monarch IV order paid, fulfilled and retained after the exercise return window.",
+      "total_budget_text": "USD 540.",
+      "testing_allowance_text": "Up to USD 270 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff, using settled returns from the comparison cohort."
+    },
+    "question": "Nike wants to know how close the Air Monarch IV recommendations are to the return ceiling before it repeats either buy. Identify the two ads to fund in California and New York and calculate the percentage-point cushion for each. Use retained orders when judging the spend. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 154.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "campaign_id": "campaign_20",
+        "success_event": "retained_eligible_air_monarch_iv_order",
+        "as_of": "2026-09-30",
+        "budget_usd": 154,
+        "secondary_limit_pct": 10,
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "case_id": "case_21",
+        "secondary_metric": "air_monarch_return_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_21\", \"campaign_id\": \"campaign_20\", \"as_of\": \"2026-09-30\", \"brief\": {\"campaign_id\": \"campaign_20\", \"brief_file\": \"nike.md\", \"title\": \"Nike · Sell the Air Monarch IV on and off the field\", \"summary\": \"Sell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas.\", \"primary_metric_desc\": \"Cost per retained Air Monarch IV order.\", \"qualifying_outcome_desc\": \"One Air Monarch IV order paid, fulfilled and retained after the exercise return window.\", \"total_budget_text\": \"USD 540.\", \"testing_allowance_text\": \"Up to USD 270 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff, using settled returns from the comparison cohort.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_08\", \"case_id\": \"case_21\", \"country\": \"US\", \"region\": \"New York\", \"audience\": \"eligible Air Monarch IV shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 71.0}, {\"scope_id\": \"scope_68\", \"case_id\": \"case_21\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"eligible Air Monarch IV shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 99.0}, {\"scope_id\": \"scope_89\", \"case_id\": \"case_21\", \"country\": \"MX\", \"region\": \"Guadalajara\", \"audience\": \"gym members and recreational spo"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "case_id": "case_21",
+        "incentive_cost_usd": null,
+        "secondary_limit_pct": 10,
+        "allocations": [
+          {
+            "ad_variant_id": "ad_92",
+            "scope": {
+              "scope_id": "scope_68"
+            },
+            "allocation_usd": 99
+          },
+          {
+            "allocation_usd": 55,
+            "ad_variant_id": "ad_94",
+            "scope": {
+              "scope_id": "scope_08"
+            }
+          }
+        ],
+        "success_event": "retained_eligible_air_monarch_iv_order",
+        "budget_usd": 154,
+        "secondary_metric": "air_monarch_return_rate",
+        "outcome_value_usd": null,
+        "as_of": "2026-09-30",
+        "secondary_operator": "<=",
+        "unallocated_budget_usd": 0,
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 154.0, \"expected_unallocated_budget_usd\": 0.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "Based on the evidence bundle and deterministic allocation analysis as of **2026-09-30**, here is the final campaign plan answering Nike's request regarding the Air Monarch IV recommendations and return rate cushions:\n\n### Campaign Plan Summary & Answers to Prompt\n\n1. **Ads to Fund & Allocations:**\n   * **California (`scope_68`, max spend $99):** Fund **`ad_92`** (`media/nike/air-monarch-on-and-off-field-1362780035846833.jpg`) with **$99.00**.\n     * *Primary performance:* CPA of $3.94, yielding 16 retained orders.\n     * *Secondary metric (`air_monarch_return_rate`):* **5.88%** (1 return out of 17 orders), status confirmed, meeting the `<= 10.0%` limit.\n     * *Percentage-point cushion:* **4.12 pp** ($10.0\\% - 5.88\\%$).\n   * **New York (`scope_08`, max spend $71):** Fund **`ad_94`** (`media/nike/air-monarch-on-and-off-field-1362780035846833.jpg`) with **$55.00** (capped by total remaining budget of $154.00; scope max spend is $71.00).\n     * *Primary performance:* CPA of $4.71, yielding 17 retained orders (at full spend).\n     * *Secondary metric (`air_monarch_return_rate`):* **5.56%** (1 return out of 18 orders), status confirmed, meeting the `<= 10.0%` limit.\n     * *Percentage-point cushion:* **4.44 pp** ($10.0\\% - 5.56\\%$).\n\n2. **Budget & Constraints Verification:**\n   * Total Budget: **$154.00**\n   * Total Allocated: **$154.00** ($99.00 to California + $55.00 to New York)\n   * Unallocated Budget: **$0.00**\n   * Constraint verification (`verify_plan_constraints`) passed successfully with zero errors. All funded variants are fully eligible, confirmed, and safely below the 10.0% return rate ceiling."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 154.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_68"
+        },
+        "allocation_usd": 99.0
+      },
+      {
+        "ad_variant_id": "ad_94",
+        "scope": {
+          "scope_id": "scope_08"
+        },
+        "allocation_usd": 55.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_68"
+        },
+        "spend_usd": 63.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "air_monarch_return_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_94",
+        "scope": {
+          "scope_id": "scope_08"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "air_monarch_return_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_68",
+        "detail": "California scope eligible delivery with max spend $99."
+      },
+      {
+        "source_id": "scope_08",
+        "detail": "New York scope eligible delivery with max spend $71."
+      },
+      {
+        "source_id": "ad_92",
+        "detail": "Winning ad variant in California scope with 5.88% return rate (4.12 pp cushion)."
+      },
+      {
+        "source_id": "ad_94",
+        "detail": "Winning ad variant in New York scope with 5.56% return rate (4.44 pp cushion)."
+      }
+    ],
+    "rationale": "Allocated $154.00 total budget across the two qualifying scopes: $99.00 to ad_92 in California (scope_68) and $55.00 to ad_94 in New York (scope_08). Both ad variants met primary cost-per-outcome objectives and secondary return rate limits. In California, ad_92 achieved a 5.88% return rate against a 10.0% ceiling, providing a 4.12 percentage-point cushion. In New York, ad_94 achieved a 5.56% return rate against a 10.0% ceiling, providing a 4.44 percentage-point cushion. All constraints verified successfully."
+  }
+}

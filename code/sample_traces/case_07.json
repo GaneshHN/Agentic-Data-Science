@@ -1,0 +1,300 @@
+{
+  "case_id": "case_07",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-10",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_07",
+    "campaign_id": "campaign_06",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "budget_usd": 200.0,
+    "as_of": "2026-03-10",
+    "decision_deadline": "2026-03-14",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "port_completion_failure_rate",
+      "operator": "<=",
+      "limit_pct": 14.0
+    },
+    "target_audiences": [
+      "eligible four-line households"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_48",
+        "country": "US",
+        "region": "Houston",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 78.0
+      },
+      {
+        "scope_id": "scope_92",
+        "country": "US",
+        "region": "Dallas–Fort Worth",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 65.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_31",
+        "country": "US",
+        "region": "Dallas–Fort Worth",
+        "audience": "eligible four-line households",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18–24"
+      },
+      {
+        "scope_id": "scope_52",
+        "country": "US",
+        "region": "Houston",
+        "audience": "eligible four-line households",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18–24"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_06",
+      "brief_file": "att.md",
+      "title": "AT&T · Switch the whole household",
+      "summary": "Get households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.",
+      "primary_metric_desc": "Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activation window has closed. For zero qualifying households, report spend and zero outcomes and leave the ratio blank.",
+      "qualifying_outcome_desc": "One eligible household activates four distinct lines on the promoted plan within seven days of an attributed ad click. Confirm that all four lines are active and that any required number transfers are complete. Count each household once.",
+      "total_budget_text": "USD 700.",
+      "testing_allowance_text": "Up to USD 350 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff."
+    },
+    "question": "The AT&T deck counts individual phone activity. Billing will credit a household after all four lines are active and the required ports are complete. Approve the Dallas–Fort Worth and Houston bookings from the $200 available. Give billing the combined historical household count for the booked ads and the transfer failure rate across their reviewed cohorts. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 143.0,
+    "expected_unallocated_budget_usd": 57.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "incentive_cost_usd": null,
+        "as_of": "2026-03-10",
+        "secondary_metric": "port_completion_failure_rate",
+        "outcome_value_usd": null,
+        "budget_usd": 200,
+        "success_event": "four_distinct_lines_active_and_ports_complete",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 14,
+        "objective": "cost_per_outcome",
+        "campaign_id": "campaign_06",
+        "case_id": "case_07"
+      },
+      "result_preview": "{\"case_id\": \"case_07\", \"campaign_id\": \"campaign_06\", \"as_of\": \"2026-03-10\", \"brief\": {\"campaign_id\": \"campaign_06\", \"brief_file\": \"att.md\", \"title\": \"AT&T · Switch the whole household\", \"summary\": \"Get households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.\", \"primary_metric_desc\": \"Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activation window has closed. For zero qualifying households, report spend and zero outcomes and leave the ratio blank.\", \"qualifying_outcome_desc\": \"One eligible household activates four distinct lines on the promoted plan within seven days of an attributed ad click. Confirm that all four lines are active and that any required number transfers are complete. Count each household once.\", \"total_budget_text\": \"USD 700.\", \"testing_allowance_text\": \"Up to USD 350 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_31\", \"case_id\": \"case_07\", \"country\": \"US\", \"region\": \"Dallas–Fort Worth\", \"audience\": \"eligible four-line households\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18–24\", \"eligible\": 0, \"max_spend_usd\": null}, {\"s"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "budget_usd": 200,
+        "secondary_metric": "port_completion_failure_rate",
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_28",
+            "scope": {
+              "scope_id": "scope_48"
+            },
+            "allocation_usd": 78
+          },
+          {
+            "ad_variant_id": "ad_31",
+            "scope": {
+              "scope_id": "scope_92"
+            },
+            "allocation_usd": 65
+          }
+        ],
+        "success_event": "four_distinct_lines_active_and_ports_complete",
+        "unallocated_budget_usd": 57,
+        "as_of": "2026-03-10",
+        "case_id": "case_07",
+        "secondary_limit_pct": 14
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 143.0, \"expected_unallocated_budget_usd\": 57.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "### Campaign Plan Summary (`case_07`, `campaign_06`)\n\n#### 1. Budget Allocation & Placements\n- **Total Budget:** $200.00 USD\n- **Allocated Spend:** $143.00 USD across 2 eligible scopes / winning ad variants meeting all primary performance and secondary constraints ($\\le 14\\%$ port completion failure rate):\n  - **Scope `scope_48` (Houston, Android, 18+):** Allocated **$78.00** (full max cap) to **Ad `ad_28`** (`bring-your-phone-still`, CTA: `Shop Now`).\n    - Historical Performance: 13 qualifying households, CPA $5.62, Port Completion Failure Rate **7.14%** (confirmed, meets limit).\n  - **Scope `scope_92` (Dallas–Fort Worth, iOS, 18+):** Allocated **$65.00** (full max cap) to **Ad `ad_31`** (`bring-your-phone-still`, CTA: `Shop Now`).\n    - Historical Performance: 13 qualifying households, CPA $5.08, Port Completion Failure Rate **7.14%** (confirmed, meets limit).\n- **Unallocated Budget:** **$57.00 USD** remains unallocated due to strict scope spend caps and ineligible / unconfirmed alternative variants (e.g., pending secondary reports or failed failure rates).\n\n#### 2. Billing & Historical Metrics Summary (Requested by Prompt)\n- **Combined Historical Household Count:** **26 households** (13 from Houston `scope_48` / `ad_28` and 13 from Dallas–Fort Worth `scope_92` / `ad_31`).\n- **Combined Transfer Failure Rate:** **7.14%** across their reviewed cohorts (numerator: 2, denominator: 28).\n- **Credit Rule:** Credit one eligible household when four distinct lines are active and all required number transfers are complete within seven days of the ad click."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 143.0,
+        "expected_unallocated_budget_usd": 57.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "allocation_usd": 78.0
+      },
+      {
+        "ad_variant_id": "ad_31",
+        "scope": {
+          "scope_id": "scope_92"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 57.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_31",
+        "scope": {
+          "scope_id": "scope_92"
+        },
+        "spend_usd": 66.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_317",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added opening line to caption"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Secondary metric pending/unavailable for arms, so sufficient evidence is false and no definitive winner can be claimed.",
+        "decision_rule": "Compare primary outcome cost per outcome conditional on secondary limit compliance.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_07",
+        "detail": "Retrieved case request context, eligible scopes, and secondary limits."
+      },
+      {
+        "source_id": "scope_48",
+        "detail": "Eligible scope in Houston (Android, 18+) with max spend $78.00."
+      },
+      {
+        "source_id": "scope_92",
+        "detail": "Eligible scope in Dallas–Fort Worth (iOS, 18+) with max spend $65.00."
+      },
+      {
+        "source_id": "delivery_110",
+        "detail": "Ad ad_28 delivery under scope_48 showing confirmed qualifying outcomes and successful secondary limit."
+      },
+      {
+        "source_id": "delivery_102",
+        "detail": "Ad ad_31 delivery under scope_92 showing confirmed qualifying outcomes and successful secondary limit."
+      },
+      {
+        "source_id": "ab-test_317",
+        "detail": "Historical A/B test analysis in Dallas–Fort Worth with pending secondary metrics."
+      }
+    ],
+    "rationale": "Approved bookings for Dallas–Fort Worth (scope_92, ad_31) and Houston (scope_48, ad_28) up to their maximum effective spend caps totaling $143.00, leaving $57.00 unallocated due to spend caps and unconfirmed/failing secondary limits on alternative variants. Combined historical household count for the booked ads is 26 qualifying households with a combined transfer failure rate of 7.14%, well within the 14% limit."
+  }
+}

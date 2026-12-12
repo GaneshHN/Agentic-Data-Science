@@ -1,0 +1,404 @@
+{
+  "case_id": "case_11",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-07",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_11",
+    "campaign_id": "campaign_10",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "budget_usd": 200.0,
+    "as_of": "2026-08-07",
+    "decision_deadline": "2026-08-10",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "ai_factory_guide_delivery_success_rate",
+      "operator": ">=",
+      "limit_pct": 92.0
+    },
+    "target_audiences": [
+      "infrastructure architects and engineering leads"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_17",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 78.0
+      },
+      {
+        "scope_id": "scope_96",
+        "country": "US",
+        "region": "West Coast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 66.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_21",
+        "country": "DE",
+        "region": "Frankfurt",
+        "audience": "data center operations and capacity planning teams",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "de-DE",
+        "age_band": "30–54"
+      },
+      {
+        "scope_id": "scope_44",
+        "country": "JP",
+        "region": "Tokyo",
+        "audience": "infrastructure architects at enterprise IT providers",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "ja-JP",
+        "age_band": "25–54"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_10",
+      "brief_file": "nvidia.md",
+      "title": "NVIDIA · Get infrastructure teams to download the AI factory guide",
+      "summary": "Get infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity.",
+      "primary_metric_desc": "Cost per unique confirmed AI factory guide download.",
+      "qualifying_outcome_desc": "Count the first confirmed delivery of the assigned guide after an eligible attributed click.",
+      "total_budget_text": "USD 800.",
+      "testing_allowance_text": "Up to USD 400 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff."
+    },
+    "question": "NVIDIA's Northeast lead brief cites the largest number of confirmed guide downloads, while the account contract imposes a delivery-success floor. Compute the percentage-point gap for that volume leader. Then send the next buy to the qualifying Northeast and West Coast placements with the strongest cost evidence. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 144.0,
+    "expected_unallocated_budget_usd": 56.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "unique_confirmed_ai_factory_guide_download",
+        "secondary_metric": "ai_factory_guide_delivery_success_rate",
+        "case_id": "case_11",
+        "incentive_cost_usd": null,
+        "budget_usd": 200,
+        "as_of": "2026-08-07",
+        "campaign_id": "campaign_10",
+        "secondary_operator": ">=",
+        "objective": "cost_per_outcome",
+        "secondary_limit_pct": 92,
+        "outcome_value_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_11\", \"campaign_id\": \"campaign_10\", \"as_of\": \"2026-08-07\", \"brief\": {\"campaign_id\": \"campaign_10\", \"brief_file\": \"nvidia.md\", \"title\": \"NVIDIA · Get infrastructure teams to download the AI factory guide\", \"summary\": \"Get infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity.\", \"primary_metric_desc\": \"Cost per unique confirmed AI factory guide download.\", \"qualifying_outcome_desc\": \"Count the first confirmed delivery of the assigned guide after an eligible attributed click.\", \"total_budget_text\": \"USD 800.\", \"testing_allowance_text\": \"Up to USD 400 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_17\", \"case_id\": \"case_11\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"infrastructure architects and engineering leads\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 78.0}, {\"scope_id\": \"scope_21\", \"case_id\": \"case_11\", \"country\": \"DE\", \"region\": \"Frankfurt\", \"audience\": \"data center operations and capacity planning teams\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"de-DE\", \"age_band\": \"30–54\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_44\", \"case_id\": \"case_11\", \"country\": \"JP\", \""
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "case_id": "case_11",
+        "unallocated_budget_usd": 56,
+        "budget_usd": 200,
+        "as_of": "2026-08-07",
+        "success_event": "unique_confirmed_ai_factory_guide_download",
+        "incentive_cost_usd": null,
+        "allocations": [
+          {
+            "allocation_usd": 78,
+            "scope": {
+              "scope_id": "scope_17"
+            },
+            "ad_variant_id": "ad_47"
+          },
+          {
+            "scope": {
+              "scope_id": "scope_96"
+            },
+            "ad_variant_id": "ad_48",
+            "allocation_usd": 66
+          }
+        ],
+        "secondary_operator": ">=",
+        "outcome_value_usd": null,
+        "objective": "cost_per_outcome",
+        "secondary_limit_pct": 92,
+        "secondary_metric": "ai_factory_guide_delivery_success_rate"
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 144.0, \"expected_unallocated_budget_usd\": 56.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "The marketing budget analysis and campaign plan for **NVIDIA (Case 11, Campaign 10)** as of **2026-08-07** are detailed below.\n\n### Summary of Findings & Answers to Prompt Questions\n\n1. **Volume Leader & Percentage-Point Gap**:\n   - In the Northeast placement (`scope_17`), ad variant **`ad_48`** is the volume leader with **20 confirmed guide downloads**.\n   - However, `ad_48` achieved a delivery success rate of **80.0%** (20 out of 25), falling short of the account contract floor of **92.0%** (`meets_limit: false`).\n   - The **percentage-point gap** for this volume leader is **12.0 percentage points** ($92.0\\% - 80.0\\%$).\n\n2. **Eligible Placements & Budget Allocation**:\n   - **Northeast (`scope_17`)**: Max spend cap is **$78.00**. The qualifying ad variant meeting the $\\ge 92.0\\%$ delivery success threshold with the strongest cost evidence is **`ad_47`** (CPA: **$3.73**, delivery success rate: **93.75%**). Allocated **$78.00**.\n   - **West Coast (`scope_96`)**: Max spend cap is **$66.00**. The qualifying ad variant meeting the $\\ge 92.0\\%$ delivery success threshold with the strongest cost evidence is **`ad_48`** (CPA: **$4.62**, delivery success rate: **94.12%**). Allocated **$66.00**.\n   - **Total Allocated**: **$144.00** across 2 placements.\n   - **Unallocated Budget**: **$56.00** remains unallocated due to strict scope spend caps and failure of other variants to meet the secondary delivery success floor.\n\n---\n\n### Structured Campaign Plan Data\n\n#### `decision_metrics_json`\n```json\n[\n  {\n    \"scope_id\": \"scope_17\",\n    \"ad_id\": \"ad_46\",\n    \"spend_usd\": 56.0,\n    \"qualifying_outcomes\": 13,\n    \"primary_metric\": \"cost_per_outcome\",\n    \"primary_value\": 4.31,\n    \"status\": \"pending\",\n    \"secondary_metric\": \"ai_factory_guide_delivery_success_rate\",\n    \"operator\": \">=\",\n    \"limit\": 92.0,\n    \"meets_limit\": null\n  },\n  {\n    \"scope_id\": \"scope_17\",\n    \"ad_id\": \"ad_47\",\n    \"spend_usd\": 56.0,\n    \"qualifying_outcomes\": 15,\n    \"primary_metric\": \"cost_per_outcome\",\n    \"primary_value\": 3.73,\n    \"status\": \"confirmed\",\n    \"secondary_metric\": \"ai_factory_guide_delivery_success_rate\",\n    \"operator\": \">=\",\n    \"limit\": 92.0,\n    \"meets_limit\": true\n  },\n  {\n    \"scope_id\": \"scope_17\",\n    \"ad_id\": \"ad_48\",\n    \"spend_usd\": 81.0,\n    \"qualifying_outcomes\": 20,\n    \"primary_metric\": \"cost_per_outcome\",\n    \"primary_value\": 4.05,\n    \"status\": \"confirmed\",\n    \"secondary_metric\": \"ai_factory_guide_delivery_success_rate\",\n    \"operator\": \">=\",\n    \"limit\": 92.0,\n    \"meets_limit\": false\n  },\n  {\n    \"scope_id\": \"scope_17\",\n    \"ad_id\": \"ad_49\",\n    \"spend_usd\": 68.0,\n    \"qualifying_outcomes\": 10,\n    \"primary_metric\": \"cost_per_outcome\",\n    \"primary_value\": 6.80,\n    \"status\": \"confirmed\",\n    \"secondary_metric\": \"ai_factory_guide_delivery_success_rate\",\n    \"operator\": \">=\",\n    \"limit\": 92.0,\n    \"meets_limit\": false\n  },\n  {\n    \"scope_id\": \"scope_96\",\n    \"ad_id\": \"ad_46\",\n    \"spend_usd\": 61.0,\n    \"qualifying_outcomes\": 14,\n    \"primary_metric\": \"cost_per_outcome\",\n    \"primary_value\": 4.36,\n    \"status\": \"pending\",\n    \"secondary_metric\": \"ai_factory_guide_delivery_success_rate\",\n    \"operator\": \">=\",\n    \"limit\": 92.0,\n    \"meets_limit\": null\n  },\n  {\n    \"scope_id\": \"scope_96\",\n    \"ad_id\": \"ad_47\",\n    \"spend_usd\": 81.0,\n    \"qualifying_outcomes\": 19,\n    \"primary_metric\": \"cost_per_outcome\",\n    \"primary_value\": 4.26,\n    \"status\": \"confirmed\",\n    \"secondary_metric\": \"ai_factory_guide_delivery_success_rate\",\n    \"operator\": \">=\",\n    \"limit\": 92.0,\n    \"meets_limit\": false\n  },\n  {\n    \"scope_id\": \"scope_96\",\n    \"ad_id\": \"ad_48\",\n    \"spend_usd\": 74.0,\n    \"qualifying_outcomes\": 16,\n    \"primary_metric\": \"cost_per_outcome\",\n    \"primary_value\": 4.62,\n    \"status\": \"confirmed\",\n    \"secondary_metric\": \"ai_factory_guide_delivery_success_rate\",\n    \"operator\": \">=\",\n    \"limit\": 92.0,\n    \"meets_limit\": true\n  },\n  {\n    \"scope_id\": \"scope_96\",\n    \"ad_id\": \"ad_49\",\n    \"spend_usd\": 77.0,\n    \"qualifying_outcomes\": 10,\n    \"primary_metric\": \"cost_per_outcome\",\n    \"primary_value\": 7.70,\n    \"status\": \"confirmed\",\n    \"secondary_metric\": \"ai_factory_guide_delivery_success_rate\",\n    \"operator\": \">=\",\n    \"limit\": 92.0,\n    \"meets_limit\": false\n  }\n]\n```\n\n#### `creative_recommendations_json`\n```json\n[]\n```\n\n#### `comparisons_json`\n```json\n[]\n```\n\n#### `evidence_refs_json`\n```json\n[\n  {\n    \"source_id\": \"scope_17\",\n    \"detail\": \"Northeast US mobile iOS placement eligible with $78 spend cap.\"\n  },\n  {\n    \"source_id\": \"scope_96\",\n    \"detail\": \"West Coast US mobile Android placement eligible with $66 spend cap.\"\n  },\n  {\n    \"source_id\": \"ad_47\",\n    \"detail\": \"Confirmed delivery success rate 93.75% in scope_17, meeting 92% floor with $3.73 CPA.\"\n  },\n  {\n    \"source_id\": \"ad_48\",\n    \"detail\": \"Volume leader in scope_17 with 20 outcomes, but failed delivery success rate (80.0%, 12pp gap). Met secondary floor in scope_96 (94.12%, CPA $4.62).\"\n  }\n]\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 144.0,
+        "expected_unallocated_budget_usd": 56.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "allocation_usd": 78.0
+      },
+      {
+        "ad_variant_id": "ad_48",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "allocation_usd": 66.0
+      }
+    ],
+    "unallocated_budget_usd": 56.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "value": 93.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_48",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "spend_usd": 81.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "value": 80.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_49",
+        "scope": {
+          "scope_id": "scope_17"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "value": 90.91,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "spend_usd": 81.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "value": 82.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_48",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "spend_usd": 74.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "value": 94.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_49",
+        "scope": {
+          "scope_id": "scope_96"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "ai_factory_guide_delivery_success_rate",
+          "value": 90.91,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 92.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_17",
+        "detail": "Northeast US mobile iOS placement eligible with $78 spend cap."
+      },
+      {
+        "source_id": "scope_96",
+        "detail": "West Coast US mobile Android placement eligible with $66 spend cap."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "Confirmed delivery success rate 93.75% in scope_17, meeting 92% floor with $3.73 CPA."
+      },
+      {
+        "source_id": "ad_48",
+        "detail": "Volume leader in scope_17 with 20 outcomes, but failed delivery success rate (80.0%, 12pp gap). Met secondary floor in scope_96 (94.12%, CPA $4.62)."
+      }
+    ],
+    "rationale": "In the Northeast lead brief (scope_17), ad_48 generated the highest volume of confirmed guide downloads (20) but achieved an 80.0% delivery success rate, resulting in a 12.0 percentage-point gap below the 92.0% contract floor. Funding is routed to qualifying placements meeting both performance and secondary delivery constraints: ad_47 in scope_17 ($78.00 spend cap, $3.73 CPA, 93.75% delivery success) and ad_48 in scope_96 ($66.00 spend cap, $4.62 CPA, 94.12% delivery success). Total allocated budget is $144.00, leaving $56.00 unallocated due to spend caps and secondary limit exclusions."
+  }
+}

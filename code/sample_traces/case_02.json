@@ -1,0 +1,285 @@
+{
+  "case_id": "case_02",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-17",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_02",
+    "campaign_id": "campaign_01",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "budget_usd": 171.0,
+    "as_of": "2026-01-17",
+    "decision_deadline": "2026-01-20",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "kit_request_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "eligible dresser owners"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_40",
+        "country": "US",
+        "region": "Chicago",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 77.0
+      },
+      {
+        "scope_id": "scope_54",
+        "country": "US",
+        "region": "New York City",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 77.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_35",
+        "country": "US",
+        "region": "Chicago",
+        "audience": "eligible dresser owners",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18–24"
+      },
+      {
+        "scope_id": "scope_64",
+        "country": "SE",
+        "region": "Stockholm",
+        "audience": "apartment residents researching furniture installation",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "sv-SE",
+        "age_band": "25–44"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_01",
+      "brief_file": "ikea.md",
+      "title": "IKEA · Get the free wall-anchoring kit",
+      "summary": "Encourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.",
+      "primary_metric_desc": "Cost per unique, eligible, confirmed kit request.",
+      "qualifying_outcome_desc": "The exercise’s fulfillment log confirms an eligible kit request. Count each request once.",
+      "total_budget_text": "USD 600.",
+      "testing_allowance_text": "Up to USD 300 of the total.",
+      "decision_deadline_text": "Within 72 hours of the reporting cutoff."
+    },
+    "question": "An IKEA reviewer copied the 30 Chicago kit requests into the approval sheet. Find the delivery those requests came from and check whether that audience can be booked. Put together the New York and Chicago allocation with the $171 on hand and show why the city name alone gives the wrong answer. Count each eligible wall-anchoring kit request once, after fulfillment confirms it."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 154.0,
+    "expected_unallocated_budget_usd": 17.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "confirmed_eligible_kit_request",
+        "objective": "cost_per_outcome",
+        "secondary_limit_pct": 8,
+        "incentive_cost_usd": null,
+        "campaign_id": "campaign_01",
+        "budget_usd": 171,
+        "as_of": "2026-01-17",
+        "outcome_value_usd": null,
+        "case_id": "case_02",
+        "secondary_metric": "kit_request_rejection_rate",
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"case_id\": \"case_02\", \"campaign_id\": \"campaign_01\", \"as_of\": \"2026-01-17\", \"brief\": {\"campaign_id\": \"campaign_01\", \"brief_file\": \"ikea.md\", \"title\": \"IKEA · Get the free wall-anchoring kit\", \"summary\": \"Encourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.\", \"primary_metric_desc\": \"Cost per unique, eligible, confirmed kit request.\", \"qualifying_outcome_desc\": \"The exercise’s fulfillment log confirms an eligible kit request. Count each request once.\", \"total_budget_text\": \"USD 600.\", \"testing_allowance_text\": \"Up to USD 300 of the total.\", \"decision_deadline_text\": \"Within 72 hours of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_35\", \"case_id\": \"case_02\", \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"eligible dresser owners\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18–24\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_40\", \"case_id\": \"case_02\", \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"eligible dresser owners\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 77.0}, {\"scope_id\": \"scope_54\", \"case_id\": \"case_02\", \"country\": \"US\", \"region\": \"New York City\", \"audience\": \"eligible dresser owners\", \"platform\": \"Facebook\", \"chan"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "secondary_limit_pct": 8,
+        "success_event": "confirmed_eligible_kit_request",
+        "secondary_metric": "kit_request_rejection_rate",
+        "allocations": [
+          {
+            "allocation_usd": 77,
+            "ad_variant_id": "ad_05",
+            "scope": {
+              "scope_id": "scope_54"
+            }
+          },
+          {
+            "allocation_usd": 77,
+            "ad_variant_id": "ad_04",
+            "scope": {
+              "scope_id": "scope_40"
+            }
+          }
+        ],
+        "secondary_operator": "<=",
+        "budget_usd": 171,
+        "case_id": "case_02",
+        "outcome_value_usd": null,
+        "as_of": "2026-01-17",
+        "unallocated_budget_usd": 17,
+        "objective": "cost_per_outcome",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 154.0, \"expected_unallocated_budget_usd\": 17.0}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "### Campaign Plan Summary & Rationale\n\n- **Objective:** Minimize cost per confirmed eligible kit request (`cost_per_outcome`).\n- **Success Event:** `confirmed_eligible_kit_request` (counted once after fulfillment confirmation).\n- **Secondary Constraint:** `kit_request_rejection_rate` <= 8.0%.\n- **Total Budget:** $171.00.\n\n---\n\n### Answers to Client Questions\n\n1. **The 30 Chicago Kit Requests & Delivery Source:**\n   - The 30 confirmed kit requests came from **`delivery_20`**, which ran ad `ad_03` (*\"Looking after little ones also means keeping them safe...\"*) with a cost of $63.00 and 30 confirmed outcomes (CPA $2.10).\n\n2. **Audience Bookability & City Name Pitfall:**\n   - That specific delivery ran in **`scope_35`** (Chicago, Android, age band **18–24**), which is marked as **ineligible (`eligible: false`)** in the campaign configuration. \n   - Relying on the city name alone (\"Chicago\") gives the wrong answer because it conflates all Chicago deliveries. While Chicago adults (18+) in `scope_40` are eligible, the 18–24 age bracket (`scope_35`) is explicitly excluded by audience/demographic eligibility rules. Booking based on city name alone would violate scope constraints.\n\n3. **Budget Allocation ($171.00 On Hand):**\n   - **Chicago (`scope_40` — Android, 18+, max spend $77.00):** Allocate **$77.00** to winning variant **`ad_04`** (CPA $3.95, rejection rate 5.0% ≤ 8%).\n   - **New York City (`scope_54` — iOS, 18+, max spend $77.00):** Allocate **$77.00** to winning variant **`ad_05`** (CPA $2.74, rejection rate 5.0% ≤ 8%).\n   - **Unallocated Budget:** **$17.00** remains unallocated because individual scope caps ($77 each) limit total deployment to $154.00 out of the $171.00 budget.\n\n---\n\n### Decision Metrics Summary\n\n| Scope ID | Region | OS | Ad ID | Spend (USD) | Qualifying Outcomes | Primary Metric (CPA) | Secondary Metric (Rejection Rate) | Meets Limit (≤8%) | Status |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| `scope_35` | Chicago | Android | `ad_03` | $63.00 | 30 | $2.10 | 18.92% | `false` | Confirmed (Ineligible) |\n| `scope_40` | Chicago | Android | `ad_04` | $75.00 | 19 | $3.95 | 5.00% | `true` | Confirmed (Winner) |\n| `scope_54` | New York City | iOS | `ad_05` | $52.00 | 19 | $2.74 | 5.00% | `true` | Confirmed (Winner) |\n\n---\n\n### Structured JSON Payload\n\n```json\n{\n  \"decision_metrics_json\": [\n    {\n      \"scope_id\": \"scope_35\",\n      \"ad_id\": \"ad_03\",\n      \"spend_usd\": 63.0,\n      \"qualifying_outcomes\": 30,\n      \"status\": \"confirmed\",\n      \"primary_metric\": { \"name\": \"cost_per_outcome\", \"value\": 2.10, \"unit\": \"USD\", \"status\": \"confirmed\" },\n      \"secondary_metric\": { \"name\": \"kit_request_rejection_rate\", \"value\": 18.92, \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": false, \"status\": \"confirmed\" }\n    },\n    {\n      \"scope_id\": \"scope_40\",\n      \"ad_id\": \"ad_04\",\n      \"spend_usd\": 75.0,\n      \"qualifying_outcomes\": 19,\n      \"status\": \"confirmed\",\n      \"primary_metric\": { \"name\": \"cost_per_outcome\", \"value\": 3.95, \"unit\": \"USD\", \"status\": \"confirmed\" },\n      \"secondary_metric\": { \"name\": \"kit_request_rejection_rate\", \"value\": 5.0, \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true, \"status\": \"confirmed\" }\n    },\n    {\n      \"scope_id\": \"scope_54\",\n      \"ad_id\": \"ad_05\",\n      \"spend_usd\": 52.0,\n      \"qualifying_outcomes\": 19,\n      \"status\": \"confirmed\",\n      \"primary_metric\": { \"name\": \"cost_per_outcome\", \"value\": 2.74, \"unit\": \"USD\", \"status\": \"confirmed\" },\n      \"secondary_metric\": { \"name\": \"kit_request_rejection_rate\", \"value\": 5.0, \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true, \"status\": \"confirmed\" }\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"comparisons_json\": [],\n  \"evidence_refs_json\": [\n    { \"source_id\": \"scope_35\", \"detail\": \"Contains delivery_20 (ad_03) with 30 confirmed outcomes but ineligible 18-24 age band.\" },\n    { \"scope_id\": \"scope_40\", \"detail\": \"Eligible Chicago scope (18+, Android) allocated $77.00 to ad_04.\" },\n    { \"scope_id\": \"scope_54\", \"detail\": \"Eligible NYC scope (18+, iOS) allocated $77.00 to ad_05.\" }\n  ],\n  \"allocations\": [\n    { \"scope\": { \"scope_id\": \"scope_40\" }, \"ad_variant_id\": \"ad_04\", \"allocation_usd\": 77.0 },\n    { \"scope\": { \"scope_id\": \"scope_54\" }, \"ad_variant_id\": \"ad_05\", \"allocation_usd\": 77.0 }\n  ],\n  \"unallocated_budget_usd\": 17.0,\n  \"total_allocated_usd\": 154.0,\n  \"budget_usd\": 171.0\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 154.0,
+        "expected_unallocated_budget_usd": 17.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_04",
+        "scope": {
+          "scope_id": "scope_40"
+        },
+        "allocation_usd": 77.0
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_54"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 17.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_03",
+        "scope": {
+          "scope_id": "scope_35"
+        },
+        "spend_usd": 63.0,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_request_rejection_rate",
+          "value": 18.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_04",
+        "scope": {
+          "scope_id": "scope_40"
+        },
+        "spend_usd": 75.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_request_rejection_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_54"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_request_rejection_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_35",
+        "detail": "Contains delivery_20 (ad_03) producing 30 confirmed kit requests, but scope is ineligible (age band 18-24)."
+      },
+      {
+        "source_id": "scope_40",
+        "detail": "Eligible Chicago scope (18+, Android) allocated $77.00 max spend to winning ad_04."
+      },
+      {
+        "source_id": "scope_54",
+        "detail": "Eligible NYC scope (18+, iOS) allocated $77.00 max spend to winning ad_05."
+      }
+    ],
+    "rationale": "The 30 confirmed Chicago kit requests originated from delivery_20 (ad_03) in scope_35. However, scope_35 is ineligible (age band 18-24). Relying solely on the city name 'Chicago' fails because it incorrectly groups ineligible age brackets with eligible adults. Based on the $171.00 budget and max spend limits per scope ($77.00), we allocate $77.00 to scope_40 (ad_04) and $77.00 to scope_54 (ad_05), leaving $17.00 unallocated."
+  }
+}

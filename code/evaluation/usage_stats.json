@@ -1,0 +1,53 @@
+{
+  "requests_count": 37,
+  "breakdown": [
+    {
+      "phase": "agent",
+      "provider": "Google Gemini API",
+      "model": "gemini-3.5-flash",
+      "calls": 6,
+      "input_tokens": 128494,
+      "cached_tokens": 45621,
+      "output_tokens": 4652,
+      "thoughts_tokens": 7334,
+      "total_tokens": 140480,
+      "estimated_cost_usd": 0.056196
+    },
+    {
+      "phase": "agent",
+      "provider": "Google Gemini API",
+      "model": "gemini-3.5-flash-lite",
+      "calls": 164,
+      "input_tokens": 2862321,
+      "cached_tokens": 1147782,
+      "output_tokens": 102691,
+      "thoughts_tokens": 68000,
+      "total_tokens": 3033012,
+      "estimated_cost_usd": 0.251208
+    },
+    {
+      "phase": "vlm_creative",
+      "provider": "Google Gemini API",
+      "model": "gemini-3.5-flash",
+      "calls": 1,
+      "input_tokens": 1145,
+      "cached_tokens": 0,
+      "output_tokens": 623,
+      "thoughts_tokens": 593,
+      "total_tokens": 2361,
+      "estimated_cost_usd": 0.003384
+    },
+    {
+      "phase": "vlm_creative",
+      "provider": "Google Gemini API",
+      "model": "gemini-3.5-flash-lite",
+      "calls": 15,
+      "input_tokens": 21828,
+      "cached_tokens": 0,
+      "output_tokens": 5978,
+      "thoughts_tokens": 0,
+      "total_tokens": 27806,
+      "estimated_cost_usd": 0.004574
+    }
+  ]
+}

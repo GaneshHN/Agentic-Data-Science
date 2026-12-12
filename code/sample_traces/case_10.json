@@ -1,0 +1,430 @@
+{
+  "case_id": "case_10",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-21",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_10",
+    "campaign_id": "campaign_09",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "budget_usd": 177.0,
+    "as_of": "2026-03-21",
+    "decision_deadline": "2026-03-24",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "fold8_switcher_return_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "eligible phone switcher households"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_36",
+        "country": "US",
+        "region": "Texas",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 77.0
+      },
+      {
+        "scope_id": "scope_42",
+        "country": "US",
+        "region": "California",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 103.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_01",
+        "country": "KR",
+        "region": "Seoul",
+        "audience": "working professionals considering a foldable phone",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "ko-KR",
+        "age_band": "25–44"
+      },
+      {
+        "scope_id": "scope_45",
+        "country": "AU",
+        "region": "Sydney",
+        "audience": "mobile shoppers comparing foldable phones for work and travel",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-AU",
+        "age_band": "25–54"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_09",
+      "brief_file": "samsung.md",
+      "title": "Samsung · Make the Galaxy switch feel easier",
+      "summary": "Increase Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.",
+      "primary_metric_desc": "Cost per retained Fold8 switcher order.",
+      "qualifying_outcome_desc": "Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle.",
+      "total_budget_text": "USD 620.",
+      "testing_allowance_text": "Up to USD 310 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the promotion changes."
+    },
+    "question": "A regional buyer can keep the Fold8 creative the same across both bookings if the local evidence supports it. Commit the current budget by market and tell me exactly which placement would still have room if finance released another dollar. Use the approved return cohorts in both markets. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media",
+    "verify_plan_constraints"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 177.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "incentive_cost_usd": null,
+        "budget_usd": 177,
+        "objective": "cost_per_outcome",
+        "outcome_value_usd": null,
+        "secondary_metric": "fold8_switcher_return_rate",
+        "as_of": "2026-03-21",
+        "success_event": "retained_eligible_fold8_switcher_order",
+        "secondary_limit_pct": 8,
+        "campaign_id": "campaign_09",
+        "case_id": "case_10",
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"case_id\": \"case_10\", \"campaign_id\": \"campaign_09\", \"as_of\": \"2026-03-21\", \"brief\": {\"campaign_id\": \"campaign_09\", \"brief_file\": \"samsung.md\", \"title\": \"Samsung · Make the Galaxy switch feel easier\", \"summary\": \"Increase Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.\", \"primary_metric_desc\": \"Cost per retained Fold8 switcher order.\", \"qualifying_outcome_desc\": \"Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle.\", \"total_budget_text\": \"USD 620.\", \"testing_allowance_text\": \"Up to USD 310 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the promotion changes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_01\", \"case_id\": \"case_10\", \"country\": \"KR\", \"region\": \"Seoul\", \"audience\": \"working professionals considering a foldable phone\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"ko-KR\", \"age_band\": \"25–44\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_36\", \"case_id\": \"case_10\", \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"eligible phone switcher households\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 77.0}, {\"scope_id\": \"scope_4"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "verify_plan_constraints",
+      "args": {
+        "budget_usd": 177,
+        "secondary_limit_pct": 8,
+        "secondary_operator": "<=",
+        "allocations": [
+          {
+            "ad_variant_id": "ad_41",
+            "scope": {
+              "scope_id": "scope_42"
+            },
+            "allocation_usd": 103
+          },
+          {
+            "scope": {
+              "scope_id": "scope_36"
+            },
+            "allocation_usd": 74,
+            "ad_variant_id": "ad_41"
+          }
+        ],
+        "as_of": "2026-03-21",
+        "secondary_metric": "fold8_switcher_return_rate",
+        "unallocated_budget_usd": 0,
+        "case_id": "case_10",
+        "success_event": "retained_eligible_fold8_switcher_order",
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"valid\": true, \"errors\": [], \"warnings\": [], \"total_allocated_usd\": 177.0, \"expected_unallocated_budget_usd\": 0.0}"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_41",
+        "focus_question": "What is shown in the opening shot and what key messaging elements are present regarding group chats and switching?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_41\", \"media_path\": \"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the opening shot and what key messaging elements are present regarding group chats and switching?\", \"analysis\": \"Here is a chronological, timestamped inventory of the video advertisement:\\n\\n- **00:00 - 00:01**: A therapist sitting in an office chair speaking to two men. On-screen text reads: \\\"Samsung presents\\\". Audio: \\\"What's holding you back?\\\"\\n- **00:01 - 00:03**: Cut to two men sitting on a blue sofa. The man on the right gestures with his hand. On-screen glitch/strike-through text appears reading \\\"Switchers\\\". Audio: \\\"He's worried about being the green bubble guy.\\\"\\n- **00:03 - 00:05**: Cut back to the therapist talking with her hands. Audio: \\\"No need to shame the green bubbles anymore.\\\"\\n- **00:05 - 00:07**: Cut back to the man on the sofa holding a phone, talking about photos and videos being clear. Audio: \\\"Photos and videos, they're clear.\\\"\\n- **00:07 - 00:09**: The other man on the sofa responds, asking about emoji reactions and the three dots at the bottom of the text. Audio: \\\"Emoji reactions? The three little dots at the bottom of my text.\\\"\\n- **00:09 - 00:11**: The first man affirms (\\\"Dot dot dot\\\") and pats the other man on the shoulder. Audio: \\\"Dot dot dot. Welcome to the team, buddy.\\\"\\n- **00:11 - 00:13**: Product shot of the all-new Galaxy Z Fold8 Ultra and Gal"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "Based on the evidence retrieved as of **2026-03-21**, here is the rigorous campaign plan for Samsung Campaign 09 (`case_10`), optimizing for cost per retained Fold8 switcher order under the 8.0% return rate ceiling (`fold8_switcher_return_rate <= 8.0%`).\n\n### Campaign Plan Summary & Budget Allocation ($177.00 Total)\n\n1. **Market Breakdown & Allocation**:\n   - **California (`scope_42` - iOS, Mobile, US)**: Allocated **$103.00** (fully utilizing the scope max spend cap of $103.00). Winning variant: **`ad_41`** (CPA: $4.57, return rate: 6.67% <= 8.0%, confirmed).\n   - **Texas (`scope_36` - Android, Mobile, US)**: Allocated **$74.00**. Winning variant: **`ad_41`** (CPA: $4.92, return rate: 7.14% <= 8.0%, confirmed).\n   - **Unallocated Budget**: **$0.00**.\n\n2. **Additional Capacity / Finance Question**:\n   - **Texas (`scope_36`)** still has room for **$3.00** if finance released another dollar (its max spend cap is $77.00, and current allocation is $74.00). California (`scope_42`) is fully saturated at its $103.00 spend cap.\n\n3. **Creative Consistency & Findings**:\n   - The regional buyer can keep the Fold8 creative (`ad_41`: *\"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8\"*) the same across both eligible markets, as local evidence confirms it meets performance and return rate thresholds (`<= 8.0%`) in both California and Texas.\n   - Other variants (`ad_42`, `ad_43`, `ad_45`) in these scopes either failed the secondary return rate limit (>8.0%) or had pending settlement dates after `as_of`.\n\n---\n\n### Structured Decision Metrics & Evidence\n\n- **`scope_42` (`ad_41`)**: Spend `$64.00` (delivery delivery_154), 14 qualifying outcomes, CPA `$4.57`, Return Rate `6.67%` (Operator `<=`, Limit `8.0%`, Meets Limit `true`, Status `confirmed`). Total scope allocation: `$103.00`.\n- **`scope_36` (`ad_41`)**: Spend `$64.00` (delivery delivery_162), 13 qualifying outcomes, CPA `$4.92`, Return Rate `7.14%` (Operator `<=`, Limit `8.0%`, Meets Limit `true`, Status `confirmed`). Total scope allocation: `$74.00`.\n- **Rejected Variants (`ad_42`, `ad_43`, `ad_45`)**: Excluded from allocation due to exceeding the 8.0% return rate threshold (e.g., `ad_42` in Texas at 12.5%, `ad_43` in California at 19.05%) or pending settlement status."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 177.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_42"
+        },
+        "allocation_usd": 103.0
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_36"
+        },
+        "allocation_usd": 74.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_42"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_36"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_42"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.06,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "value": 19.05,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_36"
+        },
+        "spend_usd": 59.0,
+        "qualifying_outcomes": 7,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "value": 12.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_43",
+        "scope": {
+          "scope_id": "scope_42"
+        },
+        "spend_usd": 66.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_43",
+        "scope": {
+          "scope_id": "scope_36"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "value": 19.05,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_45",
+        "scope": {
+          "scope_id": "scope_42"
+        },
+        "spend_usd": 62.0,
+        "qualifying_outcomes": 6,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "value": 14.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_45",
+        "scope": {
+          "scope_id": "scope_36"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "element": "Messaging & Concept",
+        "proposed_change": "Maintain ad_41 across both California (scope_42) and Texas (scope_36) markets as supported by local evidence.",
+        "reference": "00:01-00:03",
+        "reason": "ad_41 successfully meets the return rate limit (<8%) in both eligible markets while maintaining efficient cost per retained Fold8 switcher order.",
+        "source_id": "ad_41"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_10",
+        "detail": "Retrieved case request, budget, objective, and secondary constraint parameters."
+      },
+      {
+        "source_id": "scope_42",
+        "detail": "California eligible scope with max spend cap USD 103.0."
+      },
+      {
+        "source_id": "scope_36",
+        "detail": "Texas eligible scope with max spend cap USD 77.0."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Confirmed winning creative variant meeting return rate threshold in both markets."
+      },
+      {
+        "source_id": "secondary-report_171",
+        "detail": "Confirmed return rate report for ad_41 in scope_42 (6.67%, meets limit)."
+      },
+      {
+        "source_id": "secondary-report_180",
+        "detail": "Confirmed return rate report for ad_41 in scope_36 (7.14%, meets limit)."
+      }
+    ],
+    "rationale": "All $177.00 of the budget is committed to ad_41 across eligible markets: $103.00 in California (scope_42, hitting its max spend cap) and $74.00 in Texas (scope_36, which has $3.00 of remaining room up to its $77.00 cap). If finance released another dollar, Texas (scope_36) would still have room. Local evidence confirms ad_41 meets the secondary return rate limit of <=8.0% in both regions, whereas other variants failed or had pending status."
+  }
+}
