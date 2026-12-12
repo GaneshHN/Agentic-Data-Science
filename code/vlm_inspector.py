@@ -168,7 +168,11 @@ class VLMCreativeInspector:
                 return result
             except Exception as exc:
                 last_err = exc
+                status_code = getattr(exc, "code", None)
+                err_str = str(exc)
                 logger.warning("VLM attempt %d failed for %s: %s", attempt + 1, ad_id, type(exc).__name__)
+                if status_code in (400, 401, 403, 404) or "API_KEY_INVALID" in err_str:
+                    break
                 time.sleep(min(8.0, 1.5 * (2 ** attempt)))
 
         return {

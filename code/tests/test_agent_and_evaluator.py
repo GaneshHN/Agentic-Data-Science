@@ -180,6 +180,29 @@ class TestAgentAndEvaluator(unittest.TestCase):
         self.assertEqual(res["evidence_verdict"], "FAIL")
         self.assertEqual(res["decision_verdict"], "FAIL")
 
+    def test_agent_fails_fast_on_invalid_api_key_error(self) -> None:
+        class _AuthFailModels:
+            def __init__(self) -> None:
+                self.calls = 0
+
+            def generate_content(self, **kwargs):
+                self.calls += 1
+                err = RuntimeError("400 INVALID_ARGUMENT: API_KEY_INVALID")
+                err.code = 400
+                raise err
+
+        class _AuthFailClient:
+            def __init__(self) -> None:
+                self.models = _AuthFailModels()
+
+        with (DATASET_DIR / "sample_marketing_requests.csv").open("r", encoding="utf-8") as fh:
+            case_01 = next(csv.DictReader(fh))
+        client = _AuthFailClient()
+        agent = CampaignPlannerAgent(toolkit=MarketingDataToolkit(DATASET_DIR), client=client)
+        with self.assertRaises(RuntimeError):
+            agent.run_case(case_01)
+        self.assertEqual(client.models.calls, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

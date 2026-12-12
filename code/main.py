@@ -119,11 +119,11 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-    if not api_key:
+    api_key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
+    if not api_key or api_key in ("your_gemini_api_key_here", "your_key_here"):
         print(
-            "ERROR: GEMINI_API_KEY (or GOOGLE_API_KEY) is not set. "
-            "Set it in your environment or in a .env file before running.",
+            "ERROR: GEMINI_API_KEY (or GOOGLE_API_KEY) is missing or still set to a placeholder. "
+            "Replace it with a valid Gemini API key from https://aistudio.google.com/apikey in your environment or .env file.",
             file=sys.stderr,
         )
         sys.exit(1)

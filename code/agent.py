@@ -337,7 +337,16 @@ class CampaignPlannerAgent:
                 return resp
             except Exception as exc:
                 last_err = exc
+                status_code = getattr(exc, "code", None)
+                err_str = str(exc)
+                is_auth_or_bad_req = (
+                    status_code in (400, 401, 403, 404)
+                    or "API_KEY_INVALID" in err_str
+                    or "PERMISSION_DENIED" in err_str
+                )
                 logger.warning("Agent API call attempt %d failed: %s", attempt + 1, type(exc).__name__)
+                if is_auth_or_bad_req:
+                    raise RuntimeError(f"Non-retryable Gemini API error: {exc}") from exc
                 time.sleep(min(20.0, 2.0 * (2 ** attempt)))
         raise RuntimeError(f"Gemini agent request failed after retries: {last_err}")
 

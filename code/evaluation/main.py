@@ -155,7 +155,10 @@ def run_llm_judge(
                 ),
             )
             return JudgeVerdict.model_validate_json((resp.text or "").strip())
-        except Exception:
+        except Exception as exc:
+            status_code = getattr(exc, "code", None)
+            if status_code in (400, 401, 403, 404) or "API_KEY_INVALID" in str(exc):
+                break
             time.sleep(min(8.0, 1.5 * (2 ** attempt)))
     return JudgeVerdict(
         evidence_grounded=(audit["evidence_verdict"] != "FAIL"),
