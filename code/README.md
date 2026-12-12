@@ -42,20 +42,21 @@ Keep the supplied challenge files intact under `dataset/` (`marketing_requests.c
 ### 1. Run Automated Test Suite
 
 ```bash
-python -m pytest code/tests -v
+python -W error::ResourceWarning -m pytest code/tests -v
 ```
 
-### 2. Validate on 37 Sample Requests
+### 2. Validate on 37 Sample Requests (Verified 37/37 PASS)
 
 ```bash
-python code/main.py --input dataset/sample_marketing_requests.csv --output sample_pred.csv --trace-dir code/sample_traces
+python code/main.py --input dataset/sample_marketing_requests.csv --output sample_pred.csv --trace-dir code/sample_traces --resume
 python code/evaluation/main.py --input dataset/sample_marketing_requests.csv --output sample_pred.csv --trace-dir code/sample_traces --gold dataset/sample_output.csv --report code/evaluation/sample_evaluation.md
 ```
 
 ### 3. Reproduce Full `output.csv` (500 Requests)
 
 ```bash
-python code/main.py
+# Default --rpm 12 respects Free Tier RPM limits; use --rpm 0 --workers 8 for paid tiers.
+python code/main.py --resume
 ```
 
 ### 4. Run Independent Evaluator on Full Dataset
@@ -74,9 +75,10 @@ python code/package_submission.py --agent-trace-zip agent-trace.zip
 
 - **A/B Comparisons**: `get_ab_tests` and `comparison_engine.py` pool multi-delivery arms, check spend parity and measurement windows, flag confounding, refuse to crown winners on pending arms, and evaluate `fits_budget` / `fits_deadline` on proposed tests.
 - **Evaluator Reviews**: `code/evaluation/main.py` uses `IndependentPlanValidator` independently of the agent to audit Evidence Retrieval, Comparison Reasoning, and Decision Quality across every `case_id`.
-- **Nondeterminism**: All SQLite queries, metrics, budget optimizations, and constraint checks are 100% deterministic. Gemini LLM/VLM calls use low temperature (`0.0`–`0.1`) and VLM caching, though minor narrative phrasing variations can occur across runs.
+- **Nondeterminism & Costs**: All SQLite queries, metrics, budget optimizations, and constraint checks are 100% deterministic. Gemini LLM/VLM calls use low temperature (`0.0`–`0.1`) and VLM caching, though minor narrative phrasing variations can occur across runs (`~$0.0084`/request on `gemini-3.5-flash-lite` in the 37-case validation run).
 
-## Known Limitations
+## Verified Results & Known Limitations
 
-- Live execution of `code/main.py`, VLM creative inspection, and the LLM-as-a-Judge evaluator requires `GEMINI_API_KEY`.
-- Without `GEMINI_API_KEY`, only deterministic unit/integration tests and mocked-LLM end-to-end tests can execute.
+- **Tests**: `31 passed, 1 skipped` (`test_live_gemini_single_case_integration` skipped unless `GEMINI_API_KEY` is exported in the shell).
+- **37-Sample Live Run**: `37/37 PASS` (`WARN=0`, `FAIL=0`) in `code/evaluation/sample_evaluation.md`, `37/37` exact allocation & unallocated match with `dataset/sample_output.csv`, total estimated cost `$0.3090`.
+- **Limitations**: Live execution of `code/main.py`, VLM creative inspection, and the LLM-as-a-Judge evaluator requires `GEMINI_API_KEY`. On Free Tier keys (~12 RPM), use `--resume` across sessions if daily RPD quotas pause mid-run.
