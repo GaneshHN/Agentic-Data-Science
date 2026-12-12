@@ -10,6 +10,7 @@ import sqlite3
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import closing
 from pathlib import Path
 from typing import Any, Literal, Optional
 
@@ -59,7 +60,7 @@ class GroundTruthAuditor:
             ("video_segment_metrics.sqlite", "SELECT segment_report_id, reported_on AS dt FROM video_segment_metrics"),
         ]
         for db_name, sql in queries:
-            with sqlite3.connect(f"file:{self.dataset_dir / db_name}?mode=ro", uri=True) as conn:
+            with closing(sqlite3.connect(f"file:{self.dataset_dir / db_name}?mode=ro", uri=True)) as conn:
                 for sid, dt in conn.execute(sql).fetchall():
                     dates[str(sid)] = str(dt) if dt is not None else None
         return dates

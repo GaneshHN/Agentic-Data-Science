@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import logging
 import os
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -15,7 +16,6 @@ from dotenv import load_dotenv
 from google import genai
 from tqdm import tqdm
 
-# Ensure local imports resolve regardless of working directory
 CODE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = CODE_DIR.parent
 if str(CODE_DIR) not in sys.path:
@@ -23,6 +23,7 @@ if str(CODE_DIR) not in sys.path:
 
 from agent import CampaignPlannerAgent
 from data_tools import MarketingDataToolkit
+from request_parser import load_marketing_requests
 from schemas import CampaignPlanOutput
 from usage_tracker import UsageTracker
 from vlm_inspector import VLMCreativeInspector
@@ -38,6 +39,18 @@ OUTPUT_COLUMNS = [
     "evidence_refs_json",
     "rationale",
 ]
+
+
+def _setup_logging() -> None:
+    log_dir = CODE_DIR / "logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+        handlers=[
+            logging.FileHandler(log_dir / "agent.log", encoding="utf-8"),
+        ],
+    )
 
 
 def _compact_json(items: list[Any]) -> str:
@@ -77,6 +90,7 @@ def write_output_csv(rows_by_id: dict[str, dict[str, str]], ordered_ids: list[st
 def main() -> None:
     load_dotenv(REPO_ROOT / ".env")
     load_dotenv(CODE_DIR / ".env")
+    _setup_logging()
 
     parser = argparse.ArgumentParser(description="Run the campaign planning agent on marketing requests.")
     parser.add_argument(
@@ -113,10 +127,28 @@ def main() -> None:
         )
         sys.exit(1)
 
-    with args.input.open("r", encoding="utf-8") as fh:
-        requests_list = list(csv.DictReader(fh))
+    parsed_requests = load_marketing_requests(args.input)
     if args.limit is not None:
-        requests_list = requests_list[: args.limit]
+        parsed_requests = parsed_requests[: args.limit]
+
+    requests_list = [
+        {
+            "case_id": r.case_id,
+            "campaign_id": r.campaign_id,
+            "question": r.question,
+            "as_of": r.as_of,
+            "decision_deadline": r.decision_deadline or "",
+            "budget_usd": str(r.budget_usd),
+            "objective": r.objective,
+            "success_event": r.success_event,
+            "outcome_value_usd": "" if r.outcome_value_usd is None else str(r.outcome_value_usd),
+            "incentive_cost_usd": "" if r.incentive_cost_usd is None else str(r.incentive_cost_usd),
+            "secondary_metric": r.secondary_metric,
+            "secondary_operator": r.secondary_operator,
+            "secondary_limit_pct": str(r.secondary_limit_pct),
+        }
+        for r in parsed_requests
+    ]
 
     ordered_ids = [r["case_id"] for r in requests_list]
     usage_tracker = UsageTracker()
@@ -134,6 +166,10 @@ def main() -> None:
         usage_tracker=usage_tracker,
     )
     toolkit = MarketingDataToolkit(dataset_dir=REPO_ROOT / "dataset", vlm_inspector=vlm)
+    validation = toolkit.validate_data_sources()
+    if not validation["valid"]:
+        raise RuntimeError(f"Dataset validation failed: {validation['issues']}")
+
     agent = CampaignPlannerAgent(
         toolkit=toolkit,
         model=args.model,

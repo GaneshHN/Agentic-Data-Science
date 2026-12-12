@@ -6,3 +6,4 @@ code/.env
 .venv/
 *.zip
 code/cache/
+code/logs/

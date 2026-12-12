@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import threading
 import time
@@ -14,6 +15,8 @@ from google import genai
 from google.genai import types
 
 from usage_tracker import UsageTracker
+
+logger = logging.getLogger("orchestrate.vlm")
 
 
 DEFAULT_GENERAL_PROMPT = (
@@ -50,14 +53,18 @@ class VLMCreativeInspector:
     @property
     def client(self) -> genai.Client:
         if self._client is None:
-            self._client = genai.Client()
+            api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+            if not api_key:
+                raise RuntimeError("GEMINI_API_KEY is not set; cannot run live VLM inspection.")
+            self._client = genai.Client(api_key=api_key)
         return self._client
 
     def _load_cache(self) -> dict[str, Any]:
         if self.cache_path.exists():
             try:
                 return json.loads(self.cache_path.read_text(encoding="utf-8"))
-            except Exception:
+            except Exception as exc:
+                logger.warning("Failed to load VLM cache %s: %s", self.cache_path, exc)
                 return {}
         return {}
 
@@ -83,18 +90,36 @@ class VLMCreativeInspector:
             }
 
         full_path = self.dataset_dir / media_rel_path
-        if not full_path.exists():
+        if not full_path.exists() or not full_path.is_file():
             return {
                 "ad_id": ad_id,
                 "media_path": media_rel_path,
+                "media_type": "missing",
                 "error": f"Media file not found: {full_path}",
+            }
+
+        try:
+            file_bytes = full_path.read_bytes()
+        except Exception as exc:
+            return {
+                "ad_id": ad_id,
+                "media_path": media_rel_path,
+                "media_type": "unreadable",
+                "error": f"Failed to read media file: {exc}",
+            }
+
+        if not file_bytes:
+            return {
+                "ad_id": ad_id,
+                "media_path": media_rel_path,
+                "media_type": "empty",
+                "error": f"Media file is empty: {full_path}",
             }
 
         ext = full_path.suffix.lower()
         mime_type = "image/jpeg" if ext in (".jpg", ".jpeg") else "video/mp4" if ext == ".mp4" else "application/octet-stream"
         media_type = "image" if ext in (".jpg", ".jpeg") else "video" if ext == ".mp4" else "other"
 
-        file_bytes = full_path.read_bytes()
         file_hash = hashlib.sha256(file_bytes).hexdigest()[:12]
         focus_norm = (focus_question or "").strip()
         cache_key = f"{ad_id}|{self.model}|{file_hash}|{hashlib.sha256(focus_norm.encode('utf-8')).hexdigest()[:12]}"
@@ -126,6 +151,8 @@ class VLMCreativeInspector:
                 if self.usage_tracker is not None:
                     self.usage_tracker.record_response("vlm_creative", self.model, response)
                 text = (response.text or "").strip()
+                if not text:
+                    raise ValueError("VLM returned empty response text.")
                 result = {
                     "ad_id": ad_id,
                     "media_path": media_rel_path,
@@ -141,6 +168,7 @@ class VLMCreativeInspector:
                 return result
             except Exception as exc:
                 last_err = exc
+                logger.warning("VLM attempt %d failed for %s: %s", attempt + 1, ad_id, type(exc).__name__)
                 time.sleep(min(8.0, 1.5 * (2 ** attempt)))
 
         return {

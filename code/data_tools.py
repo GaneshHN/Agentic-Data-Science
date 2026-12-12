@@ -1,43 +1,84 @@
-"""Read-only SQLite/brief query tools and deterministic constraint verifier."""
+"""Read-only SQLite/brief query tools, performance engine, and constraint verifier."""
 
 from __future__ import annotations
 
-import os
 import re
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from typing import Any, Optional
 
+from comparison_engine import (
+    analyze_ab_comparison,
+    compare_candidate_alternatives,
+    evaluate_proposed_test_feasibility,
+)
+from metrics import (
+    compute_cpa,
+    compute_net_value,
+    compute_performance_bundle,
+    compute_secondary_rate_pct,
+    evaluate_secondary_limit,
+    format_timestamp_ms,
+)
+from request_parser import parse_campaign_brief
 from vlm_inspector import VLMCreativeInspector
 
 
-def _eval_operator(value: float, operator: str, limit: float) -> bool:
-    if operator == "<=":
-        return value <= limit + 1e-9
-    if operator == ">=":
-        return value >= limit - 1e-9
-    if operator == "<":
-        return value < limit
-    if operator == ">":
-        return value > limit
-    if operator == "==":
-        return abs(value - limit) <= 1e-9
-    raise ValueError(f"Unsupported operator: {operator}")
+EXPECTED_TABLES: dict[str, list[str]] = {
+    "ads.sqlite": ["ad_id", "campaign_id", "ad_copy", "cta", "media_path", "ad_source", "brand"],
+    "case_scopes.sqlite": ["scope_id", "case_id", "country", "region", "audience", "platform", "channel", "eligible", "max_spend_usd"],
+    "ad_limits.sqlite": ["limit_id", "scope_id", "ad_id", "max_spend_usd", "remaining_capacity", "effective_on", "reported_on", "reason"],
+    "delivery_report.sqlite": ["delivery_id", "scope_id", "delivery_date", "impressions", "clicks", "spend_usd", "ad_id"],
+    "outcome_reports.sqlite": ["report_id", "delivery_id", "event", "stage", "count", "reported_on", "settles_on"],
+    "secondary_reports.sqlite": ["report_id", "delivery_id", "metric", "numerator", "denominator", "window_days", "reported_on", "settles_on"],
+    "ab_tests.sqlite": ["comparison_id", "arm_id", "delivery_id", "assignment_method", "changed_element", "held_fixed", "reported_on"],
+    "video_segment_metrics.sqlite": ["segment_report_id", "delivery_id", "segment_start_ms", "segment_end_ms", "playbacks_at_start", "playbacks_at_end", "cta_clicks", "reported_on"],
+}
 
 
 class MarketingDataToolkit:
-    """Provides as_of-aware SQLite queries, campaign brief lookup, VLM inspection, and constraint checks."""
+    """Provides as_of-aware SQLite queries, brief lookup, metrics, comparisons, VLM, and constraint checks."""
 
     def __init__(self, dataset_dir: Path, vlm_inspector: Optional[VLMCreativeInspector] = None) -> None:
         self.dataset_dir = dataset_dir
         self.vlm_inspector = vlm_inspector
         self._brief_index = self._index_campaign_briefs()
 
-    def _connect(self, db_name: str) -> sqlite3.Connection:
+    def _connect(self, db_name: str) -> closing[sqlite3.Connection]:
         db_path = self.dataset_dir / db_name
+        if not db_path.exists():
+            raise FileNotFoundError(f"Database not found: {db_path}")
         conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, check_same_thread=False)
         conn.row_factory = sqlite3.Row
-        return conn
+        return closing(conn)
+
+    def validate_data_sources(self) -> dict[str, Any]:
+        """Verify all expected SQLite databases, tables, columns, and campaign briefs exist."""
+        issues: list[str] = []
+        table_counts: dict[str, int] = {}
+        for db_name, expected_cols in EXPECTED_TABLES.items():
+            db_path = self.dataset_dir / db_name
+            if not db_path.exists():
+                issues.append(f"Missing SQLite database: {db_name}")
+                continue
+            table_name = db_name.replace(".sqlite", "")
+            with self._connect(db_name) as conn:
+                cols = [r["name"] for r in conn.execute(f'PRAGMA table_info("{table_name}")').fetchall()]
+                if not cols:
+                    issues.append(f"Missing table '{table_name}' in {db_name}")
+                    continue
+                missing = [c for c in expected_cols if c not in cols]
+                if missing:
+                    issues.append(f"Table '{table_name}' missing columns: {missing}")
+                cnt = conn.execute(f'SELECT COUNT(*) FROM "{table_name}"').fetchone()[0]
+                table_counts[table_name] = int(cnt)
+        return {
+            "valid": len(issues) == 0,
+            "issues": issues,
+            "table_counts": table_counts,
+            "campaign_briefs_indexed": len(self._brief_index),
+        }
 
     def _index_campaign_briefs(self) -> dict[str, Path]:
         index: dict[str, Path] = {}
@@ -52,14 +93,17 @@ class MarketingDataToolkit:
         return index
 
     def get_campaign_brief(self, campaign_id: str) -> dict[str, Any]:
-        """Retrieve the client's campaign brief markdown (goal, audience, success criteria, budget)."""
+        """Retrieve and parse the client's campaign brief markdown."""
         path = self._brief_index.get(campaign_id)
         if path is None:
-            return {"campaign_id": campaign_id, "error": "Campaign brief not found."}
+            return {"campaign_id": campaign_id, "error": f"Campaign brief not found for '{campaign_id}'."}
+        content = path.read_text(encoding="utf-8")
+        parsed = parse_campaign_brief(campaign_id, path.name, content)
         return {
             "campaign_id": campaign_id,
             "brief_file": path.name,
-            "content": path.read_text(encoding="utf-8"),
+            "parsed": parsed.model_dump(exclude={"raw_content"}),
+            "content": content,
         }
 
     def _active_ad_limits_map(
@@ -177,7 +221,7 @@ class MarketingDataToolkit:
     ) -> dict[str, Any]:
         """
         Retrieve all deliveries for case_id up to as_of, join ads/outcomes/secondary metrics/limits,
-        pool multi-delivery (scope_id, ad_id) pairs, and compute primary & secondary metrics.
+        pool multi-delivery (scope_id, ad_id) pairs, and compute primary, secondary, and funnel metrics.
         """
         scopes_info = self.get_case_scopes_and_limits(case_id, as_of)
         scopes_by_id = {s["scope_id"]: s for s in scopes_info["scopes"]}
@@ -218,7 +262,6 @@ class MarketingDataToolkit:
         for d in deliveries:
             grouped.setdefault((d["scope_id"], d["ad_id"]), []).append(d)
 
-        val_per_outcome = float(outcome_value_usd or 0.0) - float(incentive_cost_usd or 0.0)
         candidates: list[dict[str, Any]] = []
 
         for (scope_id, ad_id), del_list in sorted(grouped.items()):
@@ -228,7 +271,6 @@ class MarketingDataToolkit:
             total_impr = sum(int(d["impressions"]) for d in del_list)
             total_clicks = sum(int(d["clicks"]) for d in del_list)
 
-            # Collect matching outcome reports and all funnel events
             matched_outcomes: list[dict[str, Any]] = []
             funnel_events: list[dict[str, Any]] = []
             for d in del_list:
@@ -241,7 +283,7 @@ class MarketingDataToolkit:
             if len(matched_outcomes) == len(del_list) and len(matched_outcomes) > 0:
                 if any(o["count"] is None for o in matched_outcomes):
                     outcome_status = "pending"
-                    qualifying_outcomes = None
+                    qualifying_outcomes: Optional[int] = None
                     outcome_settles_on = sorted({o["settles_on"] for o in matched_outcomes if o["settles_on"]})
                 else:
                     outcome_status = "confirmed"
@@ -256,22 +298,32 @@ class MarketingDataToolkit:
                 qualifying_outcomes = None
                 outcome_settles_on = []
 
-            # Compute primary metric
+            perf_bundle = compute_performance_bundle(
+                impressions=total_impr,
+                clicks=total_clicks,
+                cost_usd=total_spend,
+                conversions=qualifying_outcomes if outcome_status == "confirmed" else None,
+                outcome_value_usd=outcome_value_usd,
+                incentive_cost_usd=incentive_cost_usd,
+            )
+
             primary_unit = "USD" if objective in ("cost_per_outcome", "net_value") else "count"
             primary_val: Optional[float] = None
             primary_status = outcome_status
             if outcome_status == "confirmed" and qualifying_outcomes is not None:
                 if objective == "cost_per_outcome":
-                    if qualifying_outcomes > 0:
-                        primary_val = round(total_spend / qualifying_outcomes, 2)
-                    else:
+                    primary_val = compute_cpa(total_spend, qualifying_outcomes)
+                    if primary_val is None:
                         primary_status = "unavailable"
                 elif objective == "max_confirmed_outcomes":
                     primary_val = float(qualifying_outcomes)
                 elif objective == "net_value":
-                    primary_val = round(qualifying_outcomes * val_per_outcome - total_spend, 2)
+                    primary_val = compute_net_value(
+                        qualifying_outcomes, total_spend, outcome_value_usd, incentive_cost_usd
+                    )
+                    if primary_val is None:
+                        primary_status = "unavailable"
 
-            # Collect matching secondary reports
             matched_sec: list[dict[str, Any]] = []
             other_sec: list[dict[str, Any]] = []
             for d in del_list:
@@ -294,16 +346,15 @@ class MarketingDataToolkit:
                 else:
                     sec_num_sum = sum(int(s["numerator"]) for s in matched_sec)
                     sec_den_sum = sum(int(s["denominator"]) for s in matched_sec)
-                    if sec_den_sum > 0:
+                    sec_val = compute_secondary_rate_pct(sec_num_sum, sec_den_sum)
+                    if sec_val is not None:
                         sec_status = "confirmed"
-                        sec_val = round(100.0 * sec_num_sum / sec_den_sum, 2)
-                        sec_meets = _eval_operator(sec_val, secondary_operator, float(secondary_limit_pct))
+                        sec_meets = evaluate_secondary_limit(sec_val, secondary_operator, float(secondary_limit_pct))
                     else:
                         sec_status = "unavailable"
             else:
                 sec_status = "unavailable"
 
-            # Effective spend cap at as_of
             limit_row = active_limits.get((scope_id, ad_id))
             scope_cap = float(scope["max_spend_usd"]) if scope.get("max_spend_usd") is not None else None
             if not scope.get("eligible"):
@@ -346,6 +397,7 @@ class MarketingDataToolkit:
                 "pooled_impressions": total_impr,
                 "pooled_clicks": total_clicks,
                 "qualifying_outcomes": qualifying_outcomes,
+                "performance_bundle": perf_bundle,
                 "outcome_reports": matched_outcomes,
                 "funnel_reports": funnel_events,
                 "outcome_settles_on": outcome_settles_on,
@@ -390,15 +442,13 @@ class MarketingDataToolkit:
         case_id: str,
         campaign_id: str,
         as_of: str,
+        objective: str = "cost_per_outcome",
         success_event: Optional[str] = None,
         secondary_metric: Optional[str] = None,
         secondary_operator: Optional[str] = None,
         secondary_limit_pct: Optional[float] = None,
     ) -> dict[str, Any]:
-        """
-        Retrieve completed A/B comparisons reported by as_of that belong to this case's deliveries
-        or to the same campaign, with arm-level delivery, outcome, and secondary metrics.
-        """
+        """Retrieve completed A/B comparisons reported by as_of with deterministic validity/confounding analysis."""
         with self._connect("case_scopes.sqlite") as conn:
             case_scope_ids = [
                 r["scope_id"]
@@ -416,13 +466,15 @@ class MarketingDataToolkit:
             if case_scope_ids:
                 ph = ",".join("?" for _ in case_scope_ids)
                 for r in conn.execute(
-                    f"SELECT delivery_id FROM delivery_report WHERE scope_id IN ({ph})", case_scope_ids
+                    f"SELECT delivery_id FROM delivery_report WHERE scope_id IN ({ph}) AND delivery_date <= ?",
+                    [*case_scope_ids, as_of],
                 ).fetchall():
                     case_delivery_ids.add(r["delivery_id"])
             if campaign_ad_ids:
                 ph = ",".join("?" for _ in campaign_ad_ids)
                 for r in conn.execute(
-                    f"SELECT delivery_id FROM delivery_report WHERE ad_id IN ({ph})", campaign_ad_ids
+                    f"SELECT delivery_id FROM delivery_report WHERE ad_id IN ({ph}) AND delivery_date <= ?",
+                    [*campaign_ad_ids, as_of],
                 ).fetchall():
                     campaign_delivery_ids.add(r["delivery_id"])
 
@@ -468,14 +520,16 @@ class MarketingDataToolkit:
                 ).fetchall()
             }
         scope_ids = sorted({d["scope_id"] for d in del_map.values()})
-        s_ph = ",".join("?" for _ in scope_ids)
-        with self._connect("case_scopes.sqlite") as conn:
-            scope_map = {
-                r["scope_id"]: dict(r)
-                for r in conn.execute(
-                    f"SELECT * FROM case_scopes WHERE scope_id IN ({s_ph})", scope_ids
-                ).fetchall()
-            }
+        scope_map: dict[str, Any] = {}
+        if scope_ids:
+            s_ph = ",".join("?" for _ in scope_ids)
+            with self._connect("case_scopes.sqlite") as conn:
+                scope_map = {
+                    r["scope_id"]: dict(r)
+                    for r in conn.execute(
+                        f"SELECT * FROM case_scopes WHERE scope_id IN ({s_ph})", scope_ids
+                    ).fetchall()
+                }
         outcomes_map = self._latest_outcomes_for_deliveries(all_ab_del_ids, as_of)
         secondaries_map = self._latest_secondaries_for_deliveries(all_ab_del_ids, as_of)
 
@@ -511,12 +565,11 @@ class MarketingDataToolkit:
                     if len(matching_s) == len(del_ids) and matching_s and all(s["numerator"] is not None for s in matching_s):
                         num = sum(int(s["numerator"]) for s in matching_s)
                         den = sum(int(s["denominator"]) for s in matching_s)
-                        if den > 0:
-                            pooled_sec_pct = round(100.0 * num / den, 2)
-                            if secondary_operator and secondary_limit_pct is not None:
-                                pooled_sec_meets = _eval_operator(
-                                    pooled_sec_pct, secondary_operator, float(secondary_limit_pct)
-                                )
+                        pooled_sec_pct = compute_secondary_rate_pct(num, den)
+                        if pooled_sec_pct is not None and secondary_operator and secondary_limit_pct is not None:
+                            pooled_sec_meets = evaluate_secondary_limit(
+                                pooled_sec_pct, secondary_operator, float(secondary_limit_pct)
+                            )
                 arms_summary.append({
                     "arm_id": arm_id,
                     "delivery_ids": del_ids,
@@ -524,11 +577,7 @@ class MarketingDataToolkit:
                     "scopes": [scope_map.get(d["scope_id"]) for d in dels],
                     "pooled_spend_usd": arm_spend,
                     "pooled_success_event_count": pooled_event_count,
-                    "pooled_cost_per_outcome": (
-                        round(arm_spend / pooled_event_count, 2)
-                        if pooled_event_count and pooled_event_count > 0
-                        else None
-                    ),
+                    "pooled_cost_per_outcome": compute_cpa(arm_spend, pooled_event_count),
                     "pooled_secondary_pct": pooled_sec_pct,
                     "pooled_secondary_meets_limit": pooled_sec_meets,
                     "assignment_method": arm_rows[0]["assignment_method"],
@@ -539,18 +588,69 @@ class MarketingDataToolkit:
                     "secondary_reports": arm_secs,
                 })
 
-            comparisons_out.append({
+            comp_obj = {
                 "comparison_id": comp_id,
                 "involves_this_case_deliveries": involves_case_delivery,
+                "relevance_scope": "current_case" if involves_case_delivery else "same_campaign_historical",
                 "arms": arms_summary,
-            })
+            }
+            comp_obj["validity_analysis"] = analyze_ab_comparison(comp_obj, objective=objective)
+            comparisons_out.append(comp_obj)
 
-        # Prioritize comparisons directly tied to this case's deliveries first
         comparisons_out.sort(key=lambda c: (not c["involves_this_case_deliveries"], c["comparison_id"]))
         return {"case_id": case_id, "campaign_id": campaign_id, "as_of": as_of, "comparisons": comparisons_out}
 
+    def compare_alternatives(
+        self,
+        case_id: str,
+        as_of: str,
+        objective: str,
+        success_event: str,
+        secondary_metric: str,
+        secondary_operator: str,
+        secondary_limit_pct: float,
+        outcome_value_usd: Optional[float] = None,
+        incentive_cost_usd: Optional[float] = None,
+    ) -> dict[str, Any]:
+        """Deterministically compare and rank eligible alternatives per scope."""
+        perf = self.get_performance_by_scope(
+            case_id=case_id,
+            as_of=as_of,
+            objective=objective,
+            success_event=success_event,
+            secondary_metric=secondary_metric,
+            secondary_operator=secondary_operator,
+            secondary_limit_pct=secondary_limit_pct,
+            outcome_value_usd=outcome_value_usd,
+            incentive_cost_usd=incentive_cost_usd,
+        )
+        return compare_candidate_alternatives(perf["candidates"], objective=objective)
+
+    def check_proposed_test_feasibility(
+        self,
+        arm_cost_usd: float,
+        num_arms: int = 2,
+        one_time_fee_usd: float = 0.0,
+        available_for_test_usd: float = 0.0,
+        as_of: Optional[str] = None,
+        test_needed_by: Optional[str] = None,
+        delivery_days: int = 0,
+        reporting_wait_days: int = 0,
+    ) -> dict[str, Any]:
+        """Deterministically check whether a proposed future A/B test fits budget and timeline."""
+        return evaluate_proposed_test_feasibility(
+            arm_cost_usd=arm_cost_usd,
+            num_arms=num_arms,
+            one_time_fee_usd=one_time_fee_usd,
+            available_for_test_usd=available_for_test_usd,
+            as_of=as_of,
+            test_needed_by=test_needed_by,
+            delivery_days=delivery_days,
+            reporting_wait_days=reporting_wait_days,
+        )
+
     def get_ads_and_peer_benchmarks(self, campaign_id: str, as_of: str) -> dict[str, Any]:
-        """Return all client and peer ads for campaign_id plus any peer delivery/outcome/secondary metrics by as_of."""
+        """Return all client and peer ads for campaign_id plus peer delivery/outcome/secondary metrics by as_of."""
         with self._connect("ads.sqlite") as conn:
             ads = [
                 dict(r)
@@ -585,10 +685,19 @@ class MarketingDataToolkit:
             outcomes = self._latest_outcomes_for_deliveries(del_ids, as_of)
             secondaries = self._latest_secondaries_for_deliveries(del_ids, as_of)
             for d in peer_dels:
+                del_outcomes = outcomes.get(d["delivery_id"], [])
+                confirmed_outs = [o["count"] for o in del_outcomes if o["stage"] == "outcome" and o["count"] is not None]
+                primary_out = confirmed_outs[0] if len(confirmed_outs) == 1 else None
                 peer_performance.append({
                     "delivery": d,
                     "scope": scope_map.get(d["scope_id"]),
-                    "outcome_reports": outcomes.get(d["delivery_id"], []),
+                    "performance_bundle": compute_performance_bundle(
+                        impressions=d["impressions"],
+                        clicks=d["clicks"],
+                        cost_usd=d["spend_usd"],
+                        conversions=primary_out,
+                    ),
+                    "outcome_reports": del_outcomes,
                     "secondary_reports": secondaries.get(d["delivery_id"], []),
                 })
         return {
@@ -599,7 +708,7 @@ class MarketingDataToolkit:
         }
 
     def get_video_segments(self, ad_id_or_delivery_id: str, as_of: str) -> dict[str, Any]:
-        """Return timestamped video segment metrics (playbacks, dropoff, CTA clicks) reported by as_of."""
+        """Return timestamped video segment metrics (playbacks, retention, CTA clicks) reported by as_of."""
         delivery_ids: list[str] = []
         if ad_id_or_delivery_id.startswith("delivery_"):
             delivery_ids = [ad_id_or_delivery_id]
@@ -628,10 +737,10 @@ class MarketingDataToolkit:
                 ).fetchall()
             ]
         for r in rows:
-            s_ms = r["segment_start_ms"]
-            e_ms = r["segment_end_ms"]
-            r["start_timestamp"] = f"{int(s_ms // 60000):02d}:{(s_ms % 60000) / 1000:04.1f}".rstrip("0").rstrip(".")
-            r["end_timestamp"] = f"{int(e_ms // 60000):02d}:{(e_ms % 60000) / 1000:04.1f}".rstrip("0").rstrip(".")
+            s_ms = int(r["segment_start_ms"])
+            e_ms = int(r["segment_end_ms"])
+            r["start_timestamp"] = format_timestamp_ms(s_ms)
+            r["end_timestamp"] = format_timestamp_ms(e_ms)
             if r["playbacks_at_start"] > 0:
                 r["retention_pct"] = round(100.0 * r["playbacks_at_end"] / r["playbacks_at_start"], 2)
                 if r["cta_clicks"] is not None:
@@ -669,8 +778,9 @@ class MarketingDataToolkit:
         unallocated_budget_usd: float,
         outcome_value_usd: Optional[float] = None,
         incentive_cost_usd: Optional[float] = None,
+        decision_metrics: Optional[list[dict[str, Any]]] = None,
     ) -> dict[str, Any]:
-        """Deterministically verify allocations against eligibility, caps, budget, and secondary limits."""
+        """Deterministically verify allocations, caps, budget, secondary limits, and optional metric math."""
         perf = self.get_performance_by_scope(
             case_id=case_id,
             as_of=as_of,
@@ -747,6 +857,35 @@ class MarketingDataToolkit:
             errors.append(
                 f"unallocated_budget_usd ({unallocated_budget_usd}) does not equal budget - allocated ({expected_unalloc})."
             )
+
+        if decision_metrics:
+            for dm in decision_metrics:
+                ad_id = dm.get("ad_variant_id")
+                scope_id = (dm.get("scope") or {}).get("scope_id")
+                cand = cand_map.get((scope_id, ad_id))
+                if cand is None:
+                    continue
+                exp_p = cand["primary"]
+                exp_s = cand["secondary"]
+                p = dm.get("primary") or {}
+                s = dm.get("secondary") or {}
+                if exp_p["value"] is not None and p.get("value") is not None:
+                    if abs(float(p["value"]) - float(exp_p["value"])) > 0.15:
+                        errors.append(
+                            f"decision_metrics primary mismatch for ({ad_id}, {scope_id}): "
+                            f"got {p['value']}, expected {exp_p['value']}."
+                        )
+                if exp_s["value"] is not None and s.get("value") is not None:
+                    if abs(float(s["value"]) - float(exp_s["value"])) > 0.15:
+                        errors.append(
+                            f"decision_metrics secondary mismatch for ({ad_id}, {scope_id}): "
+                            f"got {s['value']}, expected {exp_s['value']}."
+                        )
+                    if s.get("meets_limit") is not None and s["meets_limit"] != exp_s["meets_limit"]:
+                        errors.append(
+                            f"decision_metrics meets_limit mismatch for ({ad_id}, {scope_id}): "
+                            f"got {s['meets_limit']}, expected {exp_s['meets_limit']}."
+                        )
 
         return {
             "valid": len(errors) == 0,
