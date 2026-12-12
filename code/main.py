@@ -26,6 +26,7 @@ from data_tools import MarketingDataToolkit
 from request_parser import load_marketing_requests
 from schemas import CampaignPlanOutput
 from usage_tracker import UsageTracker
+from validator import validate_output_csv
 from vlm_inspector import VLMCreativeInspector
 
 
@@ -205,12 +206,15 @@ def main() -> None:
                 rows_by_id[cid] = plan_to_csv_row(cid, res["plan"])
 
     write_output_csv(rows_by_id, ordered_ids, args.output)
+    csv_check = validate_output_csv(args.input, args.output, REPO_ROOT / "dataset")
     usage_tracker.save_json(usage_json_path)
     (CODE_DIR / "evaluation" / "usage_report.md").write_text(
         usage_tracker.render_markdown_report(),
         encoding="utf-8",
     )
-    print(f"Wrote {len(rows_by_id)} rows to {args.output}")
+    print(f"Wrote {len(rows_by_id)} rows to {args.output} (valid={csv_check['valid']})")
+    if not csv_check["valid"]:
+        print(f"Validation errors: {csv_check['errors']}", file=sys.stderr)
     print(f"Updated usage stats at {CODE_DIR / 'evaluation' / 'usage_report.md'}")
 
 

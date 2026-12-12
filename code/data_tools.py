@@ -13,6 +13,7 @@ from comparison_engine import (
     compare_candidate_alternatives,
     evaluate_proposed_test_feasibility,
 )
+from budget_optimizer import optimize_budget_allocation
 from metrics import (
     compute_cpa,
     compute_net_value,
@@ -625,6 +626,38 @@ class MarketingDataToolkit:
             incentive_cost_usd=incentive_cost_usd,
         )
         return compare_candidate_alternatives(perf["candidates"], objective=objective)
+
+    def recommend_budget_allocation(
+        self,
+        case_id: str,
+        as_of: str,
+        budget_usd: float,
+        objective: str,
+        success_event: str,
+        secondary_metric: str,
+        secondary_operator: str,
+        secondary_limit_pct: float,
+        outcome_value_usd: Optional[float] = None,
+        incentive_cost_usd: Optional[float] = None,
+    ) -> dict[str, Any]:
+        """Compute deterministic optimal budget allocations respecting eligibility, caps, and limits."""
+        perf = self.get_performance_by_scope(
+            case_id=case_id,
+            as_of=as_of,
+            objective=objective,
+            success_event=success_event,
+            secondary_metric=secondary_metric,
+            secondary_operator=secondary_operator,
+            secondary_limit_pct=secondary_limit_pct,
+            outcome_value_usd=outcome_value_usd,
+            incentive_cost_usd=incentive_cost_usd,
+        )
+        return optimize_budget_allocation(
+            budget_usd=budget_usd,
+            objective=objective,
+            candidates=perf["candidates"],
+            scopes_summary=perf["scopes_summary"],
+        )
 
     def check_proposed_test_feasibility(
         self,

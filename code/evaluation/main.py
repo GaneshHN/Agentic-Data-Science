@@ -1,4 +1,4 @@
-"""Whole-agent evaluator: deterministic DB/constraint audits + Gemini LLM-as-a-Judge."""
+"""Independent whole-agent evaluator (Phase 12): Evidence, Comparison Reasoning, and Decision Quality."""
 
 from __future__ import annotations
 
@@ -6,11 +6,9 @@ import argparse
 import csv
 import json
 import os
-import sqlite3
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from contextlib import closing
 from pathlib import Path
 from typing import Any, Literal, Optional
 
@@ -26,44 +24,23 @@ REPO_ROOT = CODE_DIR.parent
 if str(CODE_DIR) not in sys.path:
     sys.path.insert(0, str(CODE_DIR))
 
-from data_tools import MarketingDataToolkit
-from schemas import CampaignPlanOutput
+from validator import IndependentPlanValidator, validate_output_csv
 
 
 class JudgeVerdict(BaseModel):
     evidence_grounded: bool
-    reasoning_sound: bool
-    creative_and_ab_aligned: bool
+    comparison_reasoning_sound: bool
+    decision_quality_sound: bool
     verdict: Literal["PASS", "WARN", "FAIL"]
     notes: str = Field(description="Concise 1-2 sentence explanation of the evaluation verdict.")
 
 
 class GroundTruthAuditor:
-    """Checks evidence source_ids, cutoff dates, metric math, and allocation constraints against SQLite."""
+    """Evaluates evidence retrieval, comparison reasoning, and decision quality independently of the agent."""
 
     def __init__(self, dataset_dir: Path) -> None:
         self.dataset_dir = dataset_dir
-        self.toolkit = MarketingDataToolkit(dataset_dir=dataset_dir, vlm_inspector=None)
-        self._source_dates = self._index_source_dates()
-
-    def _index_source_dates(self) -> dict[str, Optional[str]]:
-        """Map every known source_id in the dataset to its reported_on/effective_on date (or None if timeless)."""
-        dates: dict[str, Optional[str]] = {}
-        queries = [
-            ("case_scopes.sqlite", "SELECT scope_id, NULL AS dt FROM case_scopes"),
-            ("ads.sqlite", "SELECT ad_id, NULL AS dt FROM ads"),
-            ("delivery_report.sqlite", "SELECT delivery_id, delivery_date AS dt FROM delivery_report"),
-            ("outcome_reports.sqlite", "SELECT report_id, reported_on AS dt FROM outcome_reports"),
-            ("secondary_reports.sqlite", "SELECT report_id, reported_on AS dt FROM secondary_reports"),
-            ("ad_limits.sqlite", "SELECT limit_id, reported_on AS dt FROM ad_limits"),
-            ("ab_tests.sqlite", "SELECT DISTINCT comparison_id, reported_on AS dt FROM ab_tests"),
-            ("video_segment_metrics.sqlite", "SELECT segment_report_id, reported_on AS dt FROM video_segment_metrics"),
-        ]
-        for db_name, sql in queries:
-            with closing(sqlite3.connect(f"file:{self.dataset_dir / db_name}?mode=ro", uri=True)) as conn:
-                for sid, dt in conn.execute(sql).fetchall():
-                    dates[str(sid)] = str(dt) if dt is not None else None
-        return dates
+        self.validator = IndependentPlanValidator(dataset_dir=dataset_dir)
 
     def audit_case(
         self,
@@ -73,180 +50,75 @@ class GroundTruthAuditor:
         gold_row: Optional[dict[str, str]] = None,
     ) -> dict[str, Any]:
         case_id = req["case_id"]
-        as_of = req["as_of"]
-        budget_usd = float(req["budget_usd"])
-        outcome_val = float(req["outcome_value_usd"]) if req.get("outcome_value_usd") else None
-        incentive_cost = float(req["incentive_cost_usd"]) if req.get("incentive_cost_usd") else None
-        sec_limit = float(req["secondary_limit_pct"])
+        val_res = self.validator.validate_row(req, pred_row)
 
-        errors: list[str] = []
-        warnings: list[str] = []
+        ev_errors = list(val_res["evidence_errors"])
+        ev_warnings = list(val_res["evidence_warnings"])
+        cp_errors = list(val_res["comparison_errors"])
+        cp_warnings = list(val_res["comparison_warnings"])
+        dc_errors = list(val_res["decision_errors"])
+        dc_warnings = list(val_res["decision_warnings"])
 
-        # 1. Schema & JSON parse check
-        try:
-            plan = CampaignPlanOutput(
-                allocations_json=json.loads(pred_row["allocations_json"]),
-                unallocated_budget_usd=float(pred_row["unallocated_budget_usd"]),
-                decision_metrics_json=json.loads(pred_row["decision_metrics_json"]),
-                creative_recommendations_json=json.loads(pred_row["creative_recommendations_json"]),
-                comparisons_json=json.loads(pred_row["comparisons_json"]),
-                evidence_refs_json=json.loads(pred_row["evidence_refs_json"]),
-                rationale=pred_row["rationale"],
-            )
-        except Exception as exc:
-            return {
-                "case_id": case_id,
-                "det_verdict": "FAIL",
-                "errors": [f"JSON/Schema validation error: {exc}"],
-                "warnings": [],
-                "gold_match": None,
-            }
-
-        # 2. Evidence & Trace checks
+        # Trace-level Evidence Retrieval checks (independent of agent's internal rationale)
         tools_called = set((trace or {}).get("tools_called") or [])
         if trace is None:
-            warnings.append("No agent trace file found.")
+            ev_warnings.append("No agent trace file found.")
         else:
             if "get_campaign_brief" not in tools_called:
-                warnings.append("Agent did not call get_campaign_brief.")
+                ev_warnings.append("Trace missing get_campaign_brief call.")
             if "get_performance_by_scope" not in tools_called:
-                errors.append("Agent did not call get_performance_by_scope.")
+                ev_errors.append("Trace missing get_performance_by_scope call.")
             q_lower = req["question"].lower()
             if any(w in q_lower for w in ("video", "image", "opening", "frame", "shot", "cup", "still")):
                 if "inspect_ad_media" not in tools_called and "get_video_segments" not in tools_called:
-                    warnings.append("Question references visual/video details without inspect_ad_media or get_video_segments.")
+                    ev_warnings.append("Visual/video question answered without inspect_ad_media or get_video_segments.")
+            if any(w in q_lower for w in ("a/b", "comparison", "ab test", "follow-up")) and "get_ab_tests" not in tools_called:
+                cp_warnings.append("A/B question answered without get_ab_tests call.")
 
-        # Validate every cited source_id exists and does not leak future data (> as_of)
-        for ref in plan.evidence_refs_json:
-            sid = ref.source_id
-            if sid == case_id or sid == req["campaign_id"]:
-                continue
-            if sid not in self._source_dates:
-                warnings.append(f"Cited unknown source_id '{sid}'.")
-            else:
-                dt = self._source_dates[sid]
-                if dt is not None and dt > as_of:
-                    errors.append(f"Temporal leakage: cited '{sid}' with date {dt} > as_of {as_of}.")
-
-        # 3. Decision & Constraint check
-        constraint_res = self.toolkit.verify_plan_constraints(
-            case_id=case_id,
-            as_of=as_of,
-            budget_usd=budget_usd,
-            objective=req["objective"],
-            success_event=req["success_event"],
-            secondary_metric=req["secondary_metric"],
-            secondary_operator=req["secondary_operator"],
-            secondary_limit_pct=sec_limit,
-            allocations=[a.model_dump() for a in plan.allocations_json],
-            unallocated_budget_usd=plan.unallocated_budget_usd,
-            outcome_value_usd=outcome_val,
-            incentive_cost_usd=incentive_cost,
-        )
-        errors.extend(constraint_res["errors"])
-        warnings.extend(constraint_res["warnings"])
-
-        # 4. Reasoning: Metric Math & A/B Comparison checks
-        perf = self.toolkit.get_performance_by_scope(
-            case_id=case_id,
-            as_of=as_of,
-            objective=req["objective"],
-            success_event=req["success_event"],
-            secondary_metric=req["secondary_metric"],
-            secondary_operator=req["secondary_operator"],
-            secondary_limit_pct=sec_limit,
-            outcome_value_usd=outcome_val,
-            incentive_cost_usd=incentive_cost,
-        )
-        cand_map = {(c["scope_id"], c["ad_id"]): c for c in perf["candidates"]}
-        for dm in plan.decision_metrics_json:
-            cand = cand_map.get((dm.scope.scope_id, dm.ad_variant_id))
-            if cand is None:
-                continue
-            exp_p = cand["primary"]
-            exp_s = cand["secondary"]
-            if dm.primary.status != exp_p["status"]:
-                warnings.append(
-                    f"Metric status mismatch for ({dm.ad_variant_id}, {dm.scope.scope_id}): "
-                    f"got primary={dm.primary.status}, expected={exp_p['status']}."
-                )
-            elif exp_p["value"] is not None and dm.primary.value is not None:
-                if abs(float(dm.primary.value) - float(exp_p["value"])) > 0.15:
-                    errors.append(
-                        f"Primary metric value mismatch for ({dm.ad_variant_id}, {dm.scope.scope_id}): "
-                        f"got {dm.primary.value}, expected {exp_p['value']}."
-                    )
-            if dm.secondary.status != exp_s["status"]:
-                warnings.append(
-                    f"Secondary status mismatch for ({dm.ad_variant_id}, {dm.scope.scope_id}): "
-                    f"got {dm.secondary.status}, expected {exp_s['status']}."
-                )
-            elif exp_s["value"] is not None and dm.secondary.value is not None:
-                if abs(float(dm.secondary.value) - float(exp_s["value"])) > 0.15:
-                    errors.append(
-                        f"Secondary metric value mismatch for ({dm.ad_variant_id}, {dm.scope.scope_id}): "
-                        f"got {dm.secondary.value}%, expected {exp_s['value']}%."
-                    )
-                if dm.secondary.meets_limit != exp_s["meets_limit"]:
-                    errors.append(
-                        f"Secondary meets_limit mismatch for ({dm.ad_variant_id}, {dm.scope.scope_id})."
-                    )
-
-        ab_data = self.toolkit.get_ab_tests(case_id=case_id, campaign_id=req["campaign_id"], as_of=as_of)
-        valid_comp_ids = {c["comparison_id"] for c in ab_data["comparisons"]}
-        for comp in plan.comparisons_json:
-            if comp.status == "analyzed":
-                if not comp.comparison_id or comp.comparison_id not in valid_comp_ids:
-                    errors.append(f"Analyzed comparison references invalid/future comparison_id '{comp.comparison_id}'.")
-            elif comp.status == "proposed":
-                if comp.estimated_cost_usd is not None and comp.available_for_test_usd is not None and comp.fits_budget is not None:
-                    expected_fits = comp.estimated_cost_usd <= comp.available_for_test_usd + 1e-6
-                    if comp.fits_budget != expected_fits:
-                        errors.append(
-                            f"Proposed test fits_budget={comp.fits_budget} contradicts "
-                            f"estimated_cost={comp.estimated_cost_usd} vs available={comp.available_for_test_usd}."
-                        )
-
-        # 5. Optional comparison with gold worked sample
+        # Optional comparison against gold sample (never used for scored cases)
         gold_match: Optional[dict[str, Any]] = None
         if gold_row is not None:
-            gold_allocs = {
-                (a["ad_variant_id"], a["scope"]["scope_id"]): float(a["allocation_usd"])
-                for a in json.loads(gold_row["allocations_json"])
-            }
-            pred_allocs = {
-                (a.ad_variant_id, a.scope.scope_id): float(a.allocation_usd)
-                for a in plan.allocations_json
-            }
-            exact_alloc = gold_allocs == pred_allocs
-            gold_unalloc = float(gold_row["unallocated_budget_usd"])
-            exact_unalloc = abs(plan.unallocated_budget_usd - gold_unalloc) <= 1e-3
-            if not exact_alloc:
-                warnings.append(f"Allocation differs from gold sample: pred={pred_allocs} vs gold={gold_allocs}.")
-            gold_match = {
-                "exact_alloc": exact_alloc,
-                "exact_unalloc": exact_unalloc,
-            }
+            try:
+                gold_allocs = {
+                    (a["ad_variant_id"], a["scope"]["scope_id"]): float(a["allocation_usd"])
+                    for a in json.loads(gold_row["allocations_json"])
+                }
+                pred_allocs = {
+                    (a["ad_variant_id"], a["scope"]["scope_id"]): float(a["allocation_usd"])
+                    for a in json.loads(pred_row["allocations_json"])
+                }
+                exact_alloc = gold_allocs == pred_allocs
+                exact_unalloc = abs(float(pred_row["unallocated_budget_usd"]) - float(gold_row["unallocated_budget_usd"])) <= 1e-3
+                if not exact_alloc:
+                    dc_warnings.append(f"Allocation differs from gold sample: pred={pred_allocs} vs gold={gold_allocs}.")
+                gold_match = {"exact_alloc": exact_alloc, "exact_unalloc": exact_unalloc}
+            except Exception:
+                gold_match = {"exact_alloc": False, "exact_unalloc": False}
 
-        det_verdict = "FAIL" if errors else ("WARN" if warnings else "PASS")
+        ev_v = "FAIL" if ev_errors else ("WARN" if ev_warnings else "PASS")
+        cp_v = "FAIL" if cp_errors else ("WARN" if cp_warnings else "PASS")
+        dc_v = "FAIL" if dc_errors else ("WARN" if dc_warnings else "PASS")
+
+        all_errors = ev_errors + cp_errors + dc_errors
+        all_warnings = ev_warnings + cp_warnings + dc_warnings
+        det_verdict = "FAIL" if all_errors else ("WARN" if all_warnings else "PASS")
+
+        perf_summary = [
+            {"scope_id": sid, "ad_id": aid, **pdata}
+            for (sid, aid), pdata in sorted(val_res.get("perf_summary", {}).items())
+        ]
+
         return {
             "case_id": case_id,
             "det_verdict": det_verdict,
-            "errors": errors,
-            "warnings": warnings,
+            "evidence_verdict": ev_v,
+            "comparison_verdict": cp_v,
+            "decision_verdict": dc_v,
+            "errors": all_errors,
+            "warnings": all_warnings,
             "tools_called": sorted(tools_called),
             "gold_match": gold_match,
-            "perf_summary": [
-                {
-                    "scope_id": c["scope_id"],
-                    "ad_id": c["ad_id"],
-                    "eligible": c["eligible"],
-                    "primary": c["primary"],
-                    "secondary": c["secondary"],
-                    "effective_max_spend_usd": c["effective_max_spend_usd"],
-                }
-                for c in perf["candidates"]
-            ],
+            "perf_summary": perf_summary,
         }
 
 
@@ -258,16 +130,17 @@ def run_llm_judge(
     audit: dict[str, Any],
 ) -> JudgeVerdict:
     prompt = (
-        "You are auditing an AI marketing-planner agent's decision.\n"
+        "You are an independent marketing-analytics evaluator auditing an agent's campaign plan.\n"
         f"Request:\n{json.dumps(req, indent=2, ensure_ascii=False)}\n\n"
-        f"Ground-Truth Scope Performance Summary (at as_of={req['as_of']}):\n"
+        f"Independent SQLite Ground Truth Summary (at as_of={req['as_of']}):\n"
         f"{json.dumps(audit.get('perf_summary', []), indent=2, ensure_ascii=False)}\n\n"
-        f"Deterministic Audit Result:\n{json.dumps({'det_verdict': audit['det_verdict'], 'errors': audit['errors'], 'warnings': audit['warnings']}, indent=2)}\n\n"
+        f"Deterministic Audit Result:\n"
+        f"{json.dumps({'det_verdict': audit['det_verdict'], 'errors': audit['errors'], 'warnings': audit['warnings']}, indent=2)}\n\n"
         f"Agent Output Row:\n{json.dumps(pred_row, indent=2, ensure_ascii=False)}\n\n"
-        "Judge strictly:\n"
-        "1. `evidence_grounded`: Did the agent rely on valid evidence up to as_of without fabricating numbers?\n"
-        "2. `reasoning_sound`: Does the rationale directly answer the client's question and match the metric math?\n"
-        "3. `creative_and_ab_aligned`: Are creative recommendations and A/B comparisons/proposals well-supported and aligned with the prompt?\n"
+        "Assess all three dimensions strictly:\n"
+        "1. `evidence_grounded`: Retrieved valid evidence <= as_of without fabricating numbers.\n"
+        "2. `comparison_reasoning_sound`: Alternatives, measurement windows, audiences, and A/B comparisons/proposals are fairly and accurately analyzed.\n"
+        "3. `decision_quality_sound`: Allocations, unallocated budget, limits, and rationale align with the client's objective and question.\n"
         "Set `verdict` to PASS, WARN, or FAIL (always FAIL if deterministic errors exist)."
     )
     for attempt in range(4):
@@ -285,11 +158,11 @@ def run_llm_judge(
         except Exception:
             time.sleep(min(8.0, 1.5 * (2 ** attempt)))
     return JudgeVerdict(
-        evidence_grounded=(audit["det_verdict"] != "FAIL"),
-        reasoning_sound=(audit["det_verdict"] != "FAIL"),
-        creative_and_ab_aligned=True,
+        evidence_grounded=(audit["evidence_verdict"] != "FAIL"),
+        comparison_reasoning_sound=(audit["comparison_verdict"] != "FAIL"),
+        decision_quality_sound=(audit["decision_verdict"] != "FAIL"),
         verdict=audit["det_verdict"],
-        notes="LLM judge unavailable; fell back to deterministic audit.",
+        notes="LLM judge unavailable; fell back to independent deterministic audit.",
     )
 
 
@@ -297,7 +170,7 @@ def main() -> None:
     load_dotenv(REPO_ROOT / ".env")
     load_dotenv(CODE_DIR / ".env")
 
-    parser = argparse.ArgumentParser(description="Evaluate generated output.csv and agent traces.")
+    parser = argparse.ArgumentParser(description="Independent evaluator for generated output.csv and agent traces.")
     parser.add_argument("--input", type=Path, default=REPO_ROOT / "dataset" / "marketing_requests.csv")
     parser.add_argument("--output", type=Path, default=REPO_ROOT / "output.csv")
     parser.add_argument("--trace-dir", type=Path, default=CODE_DIR / "traces")
@@ -310,8 +183,12 @@ def main() -> None:
 
     with args.input.open("r", encoding="utf-8") as fh:
         requests_list = list(csv.DictReader(fh))
-    with args.output.open("r", encoding="utf-8") as fh:
-        preds_by_id = {r["case_id"]: r for r in csv.DictReader(fh)}
+    preds_by_id: dict[str, dict[str, str]] = {}
+    if args.output.exists():
+        with args.output.open("r", encoding="utf-8") as fh:
+            preds_by_id = {r["case_id"]: r for r in csv.DictReader(fh)}
+
+    csv_validation = validate_output_csv(args.input, args.output, REPO_ROOT / "dataset")
 
     gold_by_id: dict[str, dict[str, str]] = {}
     if args.gold and args.gold.exists():
@@ -333,6 +210,9 @@ def main() -> None:
                 "case_id": cid,
                 "final_verdict": "FAIL",
                 "det_verdict": "FAIL",
+                "evidence_verdict": "FAIL",
+                "comparison_verdict": "FAIL",
+                "decision_verdict": "FAIL",
                 "errors": [f"Missing prediction row for {cid} in {args.output.name}."],
                 "warnings": [],
                 "tools_called": [],
@@ -357,6 +237,9 @@ def main() -> None:
             "case_id": cid,
             "final_verdict": final_verdict,
             "det_verdict": audit["det_verdict"],
+            "evidence_verdict": audit["evidence_verdict"],
+            "comparison_verdict": audit["comparison_verdict"],
+            "decision_verdict": audit["decision_verdict"],
             "errors": audit["errors"],
             "warnings": audit["warnings"],
             "tools_called": audit.get("tools_called", []),
@@ -377,13 +260,28 @@ def main() -> None:
     n_warn = sum(1 for r in results if r["final_verdict"] == "WARN")
     n_fail = sum(1 for r in results if r["final_verdict"] == "FAIL")
 
+    ev_pass = sum(1 for r in results if r["evidence_verdict"] == "PASS")
+    cp_pass = sum(1 for r in results if r["comparison_verdict"] == "PASS")
+    dc_pass = sum(1 for r in results if r["decision_verdict"] == "PASS")
+
     lines = [
-        "# Agent Evaluation Report",
+        "# Independent Agent Evaluation Report",
+        "",
+        "## Evaluation Architecture & Methodology",
+        "",
+        "This report is generated by `code/evaluation/main.py` using `IndependentPlanValidator` (`code/validator.py`), which queries SQLite databases directly and operates independently from the planning agent.",
+        "",
+        "- **A. Evidence Retrieval**: Verifies trace tool coverage, `evidence_refs_json` source ID existence, and strict `reported_on <= as_of` / `effective_on <= as_of` temporal cutoffs.",
+        "- **B. Comparison Reasoning**: Verifies primary/secondary metric math, status consistency (`confirmed` vs `pending` vs `unavailable`), `ab_tests` comparison IDs, and proposed test budget feasibility.",
+        "- **C. Decision Quality**: Verifies `case_scopes` eligibility, campaign ad ownership, `scope_max_spend_usd`, active `ad_limits`, secondary limit compliance, and `allocated + unallocated == budget_usd`.",
+        "",
+        "## Aggregate Results",
         "",
         f"- **Input Requests**: `{args.input.name}` ({n_total} cases)",
-        f"- **Evaluated Output**: `{args.output.name}`",
-        f"- **LLM Judge**: `{judge_model}`" if client else "- **LLM Judge**: disabled (`--skip-llm-judge` or no API key)",
-        f"- **PASS**: {n_pass} | **WARN**: {n_warn} | **FAIL**: {n_fail}",
+        f"- **Evaluated Output**: `{args.output.name}` (CSV valid={csv_validation['valid']})",
+        f"- **LLM Judge**: `{judge_model}`" if client else "- **LLM Judge**: disabled (`--skip-llm-judge` or missing `GEMINI_API_KEY`)",
+        f"- **Overall Verdicts**: **PASS**={n_pass} | **WARN**={n_warn} | **FAIL**={n_fail}",
+        f"- **Category PASS Counts**: Evidence={ev_pass}/{n_total} | Comparison Reasoning={cp_pass}/{n_total} | Decision Quality={dc_pass}/{n_total}",
     ]
 
     if gold_by_id:
@@ -395,8 +293,8 @@ def main() -> None:
         "",
         "## Per-Case Verdicts",
         "",
-        "| Case ID | Verdict | Deterministic | Tools Used | Reason & Findings |",
-        "| --- | --- | --- | --- | --- |",
+        "| Case ID | Overall | Evidence | Comparison | Decision | Tools Used | Reason & Findings |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
     ])
     for r in results:
         tools_str = ", ".join(r["tools_called"]) if r["tools_called"] else "none"
@@ -408,9 +306,11 @@ def main() -> None:
         if r["judge"] and r["judge"].get("notes"):
             notes_parts.append("Judge: " + r["judge"]["notes"])
         if not notes_parts:
-            notes_parts.append("All evidence, reasoning, and decision constraint checks passed.")
+            notes_parts.append("All evidence, comparison, and decision checks passed.")
         reason_clean = " | ".join(notes_parts).replace("\n", " ").replace("|", "/")
-        lines.append(f"| `{r['case_id']}` | **{r['final_verdict']}** | {r['det_verdict']} | `{tools_str}` | {reason_clean} |")
+        lines.append(
+            f"| `{r['case_id']}` | **{r['final_verdict']}** | {r['evidence_verdict']} | {r['comparison_verdict']} | {r['decision_verdict']} | `{tools_str}` | {reason_clean} |"
+        )
 
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text("\n".join(lines) + "\n", encoding="utf-8")

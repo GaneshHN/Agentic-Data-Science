@@ -157,6 +157,35 @@ class CampaignPlannerAgent:
                 ),
             ),
             types.FunctionDeclaration(
+                name="recommend_budget_allocation",
+                description="Compute deterministic constrained optimal budget allocations respecting eligibility, scope/ad caps, and secondary limits.",
+                parameters=types.Schema(
+                    type=types.Type.OBJECT,
+                    properties={
+                        "case_id": types.Schema(type=types.Type.STRING),
+                        "as_of": types.Schema(type=types.Type.STRING),
+                        "budget_usd": types.Schema(type=types.Type.NUMBER),
+                        "objective": types.Schema(type=types.Type.STRING),
+                        "success_event": types.Schema(type=types.Type.STRING),
+                        "secondary_metric": types.Schema(type=types.Type.STRING),
+                        "secondary_operator": types.Schema(type=types.Type.STRING),
+                        "secondary_limit_pct": types.Schema(type=types.Type.NUMBER),
+                        "outcome_value_usd": types.Schema(type=types.Type.NUMBER, nullable=True),
+                        "incentive_cost_usd": types.Schema(type=types.Type.NUMBER, nullable=True),
+                    },
+                    required=[
+                        "case_id",
+                        "as_of",
+                        "budget_usd",
+                        "objective",
+                        "success_event",
+                        "secondary_metric",
+                        "secondary_operator",
+                        "secondary_limit_pct",
+                    ],
+                ),
+            ),
+            types.FunctionDeclaration(
                 name="get_ab_tests",
                 description="Retrieve completed A/B comparisons reported by as_of with validity, parity, and confounding analysis.",
                 parameters=types.Schema(
