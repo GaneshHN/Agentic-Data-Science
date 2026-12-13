@@ -11,9 +11,12 @@ from typing import Any, Optional
 
 # Standard Gemini API pricing per 1M tokens (USD). Update if using different tiers.
 DEFAULT_PRICING_PER_1M: dict[str, dict[str, float]] = {
+    "gemini-4-hydrogen": {"input": 1.25, "cached_input": 0.125, "output": 10.00},
     "gemini-3.8-flash": {"input": 0.30, "cached_input": 0.03, "output": 2.50},
+    "gemini-3.7-flash": {"input": 0.30, "cached_input": 0.03, "output": 2.50},
     "gemini-3.5-flash-lite": {"input": 0.10, "cached_input": 0.01, "output": 0.40},
     "gemini-3.5-flash": {"input": 0.30, "cached_input": 0.03, "output": 2.50},
+    "gemini-3.1-flash-lite": {"input": 0.10, "cached_input": 0.01, "output": 0.40},
     "gemini-2.5-flash": {"input": 0.30, "cached_input": 0.03, "output": 2.50},
     "gemini-2.5-flash-lite": {"input": 0.10, "cached_input": 0.01, "output": 0.40},
     "gemini-2.5-pro": {"input": 1.25, "cached_input": 0.125, "output": 10.00},

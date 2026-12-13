@@ -201,24 +201,41 @@ def main() -> None:
                 pass
         pending_requests.append(req)
 
+    interrupted_err: Exception | None = None
     if pending_requests:
-        with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-            futures = {
-                pool.submit(agent.run_case, req, args.trace_dir): req["case_id"]
-                for req in pending_requests
-            }
-            for fut in tqdm(as_completed(futures), total=len(futures), desc="Planning campaigns"):
-                cid = futures[fut]
-                res = fut.result()
-                rows_by_id[cid] = plan_to_csv_row(cid, res["plan"])
+        try:
+            with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+                futures = {
+                    pool.submit(agent.run_case, req, args.trace_dir): req["case_id"]
+                    for req in pending_requests
+                }
+                for fut in tqdm(as_completed(futures), total=len(futures), desc="Planning campaigns"):
+                    cid = futures[fut]
+                    try:
+                        res = fut.result()
+                        rows_by_id[cid] = plan_to_csv_row(cid, res["plan"])
+                    except Exception as exc:
+                        interrupted_err = exc
+                        for pending_fut in futures:
+                            pending_fut.cancel()
+                        break
+        finally:
+            usage_tracker.save_json(usage_json_path)
+            (CODE_DIR / "evaluation" / "usage_report.md").write_text(
+                usage_tracker.render_markdown_report(),
+                encoding="utf-8",
+            )
+
+    if interrupted_err is not None:
+        print(
+            f"Stopped early after completing {len(rows_by_id)}/{len(ordered_ids)} cases due to error: {interrupted_err}",
+            file=sys.stderr,
+        )
+        print("Re-run with --resume to continue from saved traces.", file=sys.stderr)
+        sys.exit(1)
 
     write_output_csv(rows_by_id, ordered_ids, args.output)
     csv_check = validate_output_csv(args.input, args.output, REPO_ROOT / "dataset")
-    usage_tracker.save_json(usage_json_path)
-    (CODE_DIR / "evaluation" / "usage_report.md").write_text(
-        usage_tracker.render_markdown_report(),
-        encoding="utf-8",
-    )
     print(f"Wrote {len(rows_by_id)} rows to {args.output} (valid={csv_check['valid']})")
     if not csv_check["valid"]:
         print(f"Validation errors: {csv_check['errors']}", file=sys.stderr)

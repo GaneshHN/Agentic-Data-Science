@@ -457,11 +457,9 @@ class CampaignPlannerAgent:
             "Analyze the following marketing budget request and produce the final campaign plan.\n\n"
             f"Parsed Request Context:\n{json.dumps(parsed_context, indent=2, ensure_ascii=False)}\n\n"
             "Instructions:\n"
-            "1. Call the tools you need to inspect the brief, case scopes, ad limits, performance reports, "
-            "alternative rankings, A/B tests, creative copy/media, and video segments up to `as_of`.\n"
-            "2. Call `verify_plan_constraints` on your proposed allocations before giving your final answer.\n"
-            "3. When you have finished all tool checks and verification, output your concise analytical summary "
-            "(we will immediately convert your verified findings into the exact structured JSON schema)."
+            "1. Call `get_case_evidence_bundle` first. If visual/video/test-feasibility details matter, call `inspect_ad_media` for ALL relevant ads in parallel in a single turn (and `check_proposed_test_feasibility` if applicable).\n"
+            "2. Do NOT call `verify_plan_constraints` as a separate turn—deterministic verification runs automatically during synthesis.\n"
+            "3. Once you have retrieved the needed evidence, output a brief 1-sentence confirmation to proceed to structured JSON synthesis."
         )
 
         tool_config = types.GenerateContentConfig(
@@ -647,6 +645,52 @@ class CampaignPlannerAgent:
                 comparisons_json=[],
                 evidence_refs_json=[{"source_id": case_id, "detail": "Fallback after structured synthesis failure."}],
                 rationale="Unable to validate structured output; holding budget unallocated safely.",
+            )
+        elif not verification.get("valid"):
+            # Deterministically reconcile decision_metrics_json against SQLite ground truth if LLM mis-transcribed a metric
+            perf = self.toolkit.get_performance_by_scope(
+                case_id=case_id,
+                as_of=request_row["as_of"],
+                objective=request_row["objective"],
+                success_event=request_row["success_event"],
+                secondary_metric=request_row["secondary_metric"],
+                secondary_operator=request_row["secondary_operator"],
+                secondary_limit_pct=sec_limit,
+                outcome_value_usd=outcome_val,
+                incentive_cost_usd=incentive_cost,
+            )
+            cand_map = {(c["scope_id"], c["ad_id"]): c for c in perf["candidates"]}
+            for dm in plan.decision_metrics_json:
+                cand = cand_map.get((dm.scope.scope_id, dm.ad_variant_id))
+                if cand is None:
+                    continue
+                dm.spend_usd = cand["pooled_spend_usd"]
+                dm.qualifying_outcomes = cand["qualifying_outcomes"]
+                dm.primary.name = cand["primary"]["name"]
+                dm.primary.value = cand["primary"]["value"]
+                dm.primary.unit = cand["primary"]["unit"]
+                dm.primary.status = cand["primary"]["status"]
+                dm.secondary.name = cand["secondary"]["name"]
+                dm.secondary.value = cand["secondary"]["value"]
+                dm.secondary.unit = cand["secondary"]["unit"]
+                dm.secondary.status = cand["secondary"]["status"]
+                dm.secondary.operator = cand["secondary"]["operator"]
+                dm.secondary.limit = cand["secondary"]["limit"]
+                dm.secondary.meets_limit = cand["secondary"]["meets_limit"]
+            verification = self.toolkit.verify_plan_constraints(
+                case_id=case_id,
+                as_of=request_row["as_of"],
+                budget_usd=budget_usd,
+                objective=request_row["objective"],
+                success_event=request_row["success_event"],
+                secondary_metric=request_row["secondary_metric"],
+                secondary_operator=request_row["secondary_operator"],
+                secondary_limit_pct=sec_limit,
+                allocations=[a.model_dump() for a in plan.allocations_json],
+                unallocated_budget_usd=plan.unallocated_budget_usd,
+                outcome_value_usd=outcome_val,
+                incentive_cost_usd=incentive_cost,
+                decision_metrics=[m.model_dump() for m in plan.decision_metrics_json],
             )
 
         trace_payload = {
