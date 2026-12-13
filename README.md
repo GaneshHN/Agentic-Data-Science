@@ -4,6 +4,8 @@ Solution for **HackerRank Orchestrate · December 2026: *"Are the Campaigns Work
 
 An end-to-end multimodal tool-calling AI agent, deterministic performance/budget optimization engine, independent constraint validation layer, and hybrid evaluator built with Python and the **Google Gemini API (`google-genai`)**.
 
+> **Demo Video**: Watch the narrated 1080p walkthrough covering setup, CLI usage, worked examples (`case_01` Starbucks & `case_32` CHAGEE), and all features in [`demo_walkthrough_with_voiceover.mp4`](./demo_walkthrough_with_voiceover.mp4).
+
 ---
 
 ## Key Capabilities
