@@ -1,0 +1,310 @@
+{
+  "case_id": "case_195",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_195",
+    "campaign_id": "campaign_27",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "budget_usd": 160.0,
+    "as_of": "2026-05-05",
+    "decision_deadline": "2026-05-09",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "featured_bar_substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Shoppers browsing both featured Creme Bar flavors"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1390",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "35-44",
+        "max_spend_usd": 160.0
+      },
+      {
+        "scope_id": "scope_1391",
+        "country": "US",
+        "region": "Midwest",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "tablet",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "35-44",
+        "max_spend_usd": 160.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_27",
+      "brief_file": "hersheys.md",
+      "title": "Hershey’s · Sell the new HERSHEY’S Creme Bars",
+      "summary": "Sell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.",
+      "primary_metric_desc": "Cost per retained order containing a Creme Bar.",
+      "qualifying_outcome_desc": "Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.",
+      "total_budget_text": "USD 620.",
+      "testing_allowance_text": "Up to USD 310 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the next retailer promotion."
+    },
+    "question": "How should we split $160 across the two approved markets for retained orders containing a featured Creme Bar? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘could an isolated first-flavor shot improve qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 150.0,
+    "expected_unallocated_budget_usd": 10.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_operator": "<=",
+        "secondary_metric": "featured_bar_substitution_rate",
+        "budget_usd": 160,
+        "objective": "cost_per_outcome",
+        "case_id": "case_195",
+        "success_event": "retained_order_with_featured_creme_bar",
+        "secondary_limit_pct": 10,
+        "campaign_id": "campaign_27",
+        "as_of": "2026-05-05"
+      },
+      "result_preview": "{\"case_id\": \"case_195\", \"campaign_id\": \"campaign_27\", \"as_of\": \"2026-05-05\", \"brief\": {\"campaign_id\": \"campaign_27\", \"brief_file\": \"hersheys.md\", \"title\": \"Hershey’s · Sell the new HERSHEY’S Creme Bars\", \"summary\": \"Sell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.\", \"primary_metric_desc\": \"Cost per retained order containing a Creme Bar.\", \"qualifying_outcome_desc\": \"Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.\", \"total_budget_text\": \"USD 620.\", \"testing_allowance_text\": \"Up to USD 310 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the next retailer promotion.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1390\", \"case_id\": \"case_195\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Shoppers browsing both featured Creme Bar flavors\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 1, \"max_spend_usd\": 160.0}, {\"scope_id\": \"scope_1391\", \"case_id\": \"case_195\", \"country\": \"US\", \"region\": \"Midwest\", \"audience\": \"Shoppers browsing both featured Creme Bar flavors\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"tablet\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 1, \"max_spend_usd\": 160.0}], \"upcoming_ad_limits_reported_by_as_of\": [{\"limit_"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_127",
+        "focus_question": "Does this ad contain an isolated first-flavor shot?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_127\", \"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"Does this ad contain an isolated first-flavor shot?\", \"analysis\": \"This advertisement for Hershey’s Creme Bars features a series of quick, rhythmic cuts set in a subway car and station.\\n\\n### **Visual & Audio Inventory**\\n\\n*   **00:00–00:01:** A blonde woman in a yellow top and glasses holds a Hershey’s Salted Caramel Creme Bar. She takes a bite.\\n*   **00:01–00:02:** Close-up of the woman biting the chocolate bar.\\n*   **00:02–00:03:** The blonde woman dances in the subway car.\\n*   **00:03–00:05:** A woman with dark hair and bangs, wearing a black leather jacket and white top, dances in the subway car.\\n*   **00:05–00:07:** A woman with long dark hair and a man with a beard and glasses sit on a subway bench. The man holds a Hershey’s Affogato Creme Bar.\\n*   **00:07–00:08:** A woman in a black blazer dances while holding a pole in the subway car.\\n*   **00:08–00:11:** A woman with long, dark, wavy hair, wearing a black leather jacket and blue top, dances on a subway platform.\\n*   **00:11–00:14:** The final shot shows two hands holding up the two new products: a Hershey’s Salted Caramel Creme Bar (left) and a Hershey’s Affogato Creme Bar (right).\\n    *   **On-screen text:** \\\"NEW HERSHEY’S Creme Bars\\\"\\n    *   **Audio:** A rhythmic, upbeat pop track plays throughout the video.\\n\\n### **Product Details**\\n*   "
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and confirmed that the current campaign performance is constrained by secondary substitution limits, with `ad_127` and `ad_128` being the only eligible, compliant variants for the requested budget. I am now ready to synthesize the final plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": false,
+        "errors": [
+          "Allocation[0] (ad_127, scope_1390)=$80.0 exceeds effective cap $60.0."
+        ],
+        "warnings": [],
+        "total_allocated_usd": 160.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    },
+    {
+      "turn": "synthesis_2",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 150.0,
+        "expected_unallocated_budget_usd": 10.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1390"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1391"
+        },
+        "allocation_usd": 90.0
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1390"
+        },
+        "spend_usd": 60.0,
+        "qualifying_outcomes": 320,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_129",
+        "scope": {
+          "scope_id": "scope_1390"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 448,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 15.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1391"
+        },
+        "spend_usd": 90.0,
+        "qualifying_outcomes": 208,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "opening_shot",
+        "proposed_change": "Isolate a single flavor shot at the start of the video to test if it improves conversion clarity.",
+        "reference": "00:00-00:01",
+        "reason": "Current ads show both flavors simultaneously at the end; testing an isolated first-flavor shot may reduce substitution rates by clarifying product selection.",
+        "source_id": "ad_127"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_251",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening_line"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media_asset"
+        ],
+        "finding": "Arm 02 (treatment) outperformed Arm 01 (control) with a lower CPA of 3.70 vs 6.09, while both met the substitution rate limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "control_dual_flavor",
+          "treatment_isolated_flavor"
+        ],
+        "varied": [
+          "opening_shot_composition"
+        ],
+        "held_fixed": [
+          "ad_copy",
+          "cta",
+          "audience"
+        ],
+        "finding": null,
+        "decision_rule": "If treatment reduces substitution rate below 10% while maintaining CPA parity, roll out to all eligible scopes.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad_127",
+        "detail": "Confirmed performance in scope_1390; meets substitution limit."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "Confirmed performance in scope_1391; meets substitution limit."
+      },
+      {
+        "source_id": "ad_129",
+        "detail": "Excluded due to failing secondary substitution limit (15.38% > 10%)."
+      },
+      {
+        "source_id": "ad-limit_506",
+        "detail": "Active spend cap of $60.0 for ad_127."
+      },
+      {
+        "source_id": "ad-limit_507",
+        "detail": "Active spend cap of $90.0 for ad_128."
+      }
+    ],
+    "rationale": "Allocated $60 to ad_127 (scope_1390) and $90 to ad_128 (scope_1391) based on active ad limits and secondary substitution rate compliance. Ad_129 was excluded despite lower CPA because it failed the substitution rate limit (15.38% vs 10% cap). The remaining $10 is unallocated due to active ad-level spend caps. The proposed creative test for an isolated first-flavor shot is recommended to address the substitution rate challenge, as current assets show both flavors simultaneously."
+  }
+}

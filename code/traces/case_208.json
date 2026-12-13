@@ -1,0 +1,202 @@
+{
+  "case_id": "case_208",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_208",
+    "campaign_id": "campaign_06",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "budget_usd": 145.0,
+    "as_of": "2026-03-14",
+    "decision_deadline": "2026-03-18",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "number_transfer_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Households pricing a switch while keeping their four phones"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)",
+      "Facebook/facebook_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_766",
+        "country": "US",
+        "region": "Dallas–Fort Worth",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "45-54",
+        "max_spend_usd": 145.0
+      },
+      {
+        "scope_id": "scope_767",
+        "country": "US",
+        "region": "Dallas–Fort Worth",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "45-54",
+        "max_spend_usd": 0.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_768",
+        "country": "US",
+        "region": "Houston",
+        "audience": "Households pricing a switch while keeping their four phones",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "45-54"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_06",
+      "brief_file": "att.md",
+      "title": "AT&T · Switch the whole household",
+      "summary": "Get households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.",
+      "primary_metric_desc": "Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activation window has closed. For zero qualifying households, report spend and zero outcomes and leave the ratio blank.",
+      "qualifying_outcome_desc": "One eligible household activates four distinct lines on the promoted plan within seven days of an attributed ad click. Confirm that all four lines are active and that any required number transfers are complete. Count each household once.",
+      "total_budget_text": "USD 700.",
+      "testing_allowance_text": "Up to USD 350 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff."
+    },
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for households with four active lines and completed ports? Explain which breakdown matters. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 145.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_operator": "<=",
+        "budget_usd": 145,
+        "success_event": "four_distinct_lines_active_and_ports_complete",
+        "case_id": "case_208",
+        "as_of": "2026-03-14",
+        "secondary_metric": "number_transfer_failure_rate",
+        "secondary_limit_pct": 10,
+        "campaign_id": "campaign_06",
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"case_id\": \"case_208\", \"campaign_id\": \"campaign_06\", \"as_of\": \"2026-03-14\", \"brief\": {\"campaign_id\": \"campaign_06\", \"brief_file\": \"att.md\", \"title\": \"AT&T · Switch the whole household\", \"summary\": \"Get households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.\", \"primary_metric_desc\": \"Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activation window has closed. For zero qualifying households, report spend and zero outcomes and leave the ratio blank.\", \"qualifying_outcome_desc\": \"One eligible household activates four distinct lines on the promoted plan within seven days of an attributed ad click. Confirm that all four lines are active and that any required number transfers are complete. Count each household once.\", \"total_budget_text\": \"USD 700.\", \"testing_allowance_text\": \"Up to USD 350 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_766\", \"case_id\": \"case_208\", \"country\": \"US\", \"region\": \"Dallas–Fort Worth\", \"audience\": \"Households pricing a switch while keeping their four phones\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and am ready to proceed with the structured campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 145.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_766"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_766"
+        },
+        "spend_usd": 737.16,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 5.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_766"
+        },
+        "spend_usd": 737.16,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_766",
+        "detail": "Eligible scope for Dallas-Fort Worth mobile iOS users with $145 budget cap."
+      },
+      {
+        "source_id": "ad_28",
+        "detail": "Confirmed performance of $5.58 CPA, outperforming ad_29 ($8.78 CPA) in scope_766."
+      }
+    ],
+    "rationale": "The entire $145.00 budget is allocated to ad_28 within scope_766 (Facebook/iOS/Dallas-Fort Worth). This ad variant demonstrated the most efficient cost per outcome ($5.58) while maintaining a number transfer failure rate of 5.71%, well within the 10% limit. Other scopes were either ineligible (scope_768) or had a $0.00 spend cap (scope_767)."
+  }
+}

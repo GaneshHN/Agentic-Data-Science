@@ -1,0 +1,239 @@
+{
+  "case_id": "case_111",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_111",
+    "campaign_id": "campaign_30",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "budget_usd": 130.0,
+    "as_of": "2026-11-15",
+    "decision_deadline": "2026-11-18",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "workflow_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "New Copilot app users who viewed the sample workflow"
+    ],
+    "platform_preferences": [
+      "YouTube/youtube_in_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_370",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": 130.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_371",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "New Copilot app users who viewed the sample workflow",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18-24"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_30",
+      "brief_file": "github.md",
+      "title": "GitHub · Get more teams to complete a first GitHub Copilot app workflow",
+      "summary": "Get developers and maintainers in the US Northeast and on the West Coast to download the GitHub Copilot app and complete their first verified workflow in a practice organization.",
+      "primary_metric_desc": "Cost per first verified completed workflow.",
+      "qualifying_outcome_desc": "One first completed starter workflow after an attributed new installation, verified against the exercise’s expected output.",
+      "total_budget_text": "USD 530.",
+      "testing_allowance_text": "Up to USD 260 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after workflow verification closes."
+    },
+    "question": "Which creative earns the next $130 when the client is optimizing for first verified assigned workflows after install and caps the workflow verification failure rate at 12%? Count the first assigned workflow after an attributed new install if its output matches the expected result."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 130.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "as_of": "2026-11-15",
+        "outcome_value_usd": null,
+        "secondary_metric": "workflow_verification_failure_rate",
+        "secondary_operator": "<=",
+        "success_event": "first_verified_assigned_workflow_after_install",
+        "objective": "cost_per_outcome",
+        "secondary_limit_pct": 12,
+        "campaign_id": "campaign_30",
+        "incentive_cost_usd": null,
+        "case_id": "case_111",
+        "budget_usd": 130
+      },
+      "result_preview": "{\"case_id\": \"case_111\", \"campaign_id\": \"campaign_30\", \"as_of\": \"2026-11-15\", \"brief\": {\"campaign_id\": \"campaign_30\", \"brief_file\": \"github.md\", \"title\": \"GitHub · Get more teams to complete a first GitHub Copilot app workflow\", \"summary\": \"Get developers and maintainers in the US Northeast and on the West Coast to download the GitHub Copilot app and complete their first verified workflow in a practice organization.\", \"primary_metric_desc\": \"Cost per first verified completed workflow.\", \"qualifying_outcome_desc\": \"One first completed starter workflow after an attributed new installation, verified against the exercise’s expected output.\", \"total_budget_text\": \"USD 530.\", \"testing_allowance_text\": \"Up to USD 260 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after workflow verification closes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_370\", \"case_id\": \"case_111\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"New Copilot app users who viewed the sample workflow\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 130.0}, {\"scope_id\": \"scope_371\", \"case_id\": \"case_111\", \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"New Copilot app users who viewed the sample workflow\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 0, \"max"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved and analyzed all case evidence; proceeding to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 130.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "spend_usd": 440.05,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 13.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "spend_usd": 440.05,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_371"
+        },
+        "spend_usd": 550.05,
+        "qualifying_outcomes": 135,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 11.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "element": "ad_copy",
+        "proposed_change": "Add explicit instruction to verify output against expected results before completion.",
+        "reference": "Try the release-notes workflow in the GitHub Copilot app.",
+        "reason": "Ad 139 exceeds the workflow verification failure rate limit of 12% (achieving 13%), making it ineligible for funding.",
+        "source_id": "ad_139"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_370",
+        "detail": "Eligible placement scope for US Northeast iOS users."
+      },
+      {
+        "source_id": "scope_371",
+        "detail": "Ineligible placement scope for Android users on West Coast."
+      },
+      {
+        "source_id": "ad_139",
+        "detail": "Candidate ad variant exceeding secondary limit in scope_370."
+      },
+      {
+        "source_id": "ad_140",
+        "detail": "Candidate ad variant meeting secondary limit and successfully funded in scope_370."
+      },
+      {
+        "source_id": "secondary-report_946",
+        "detail": "Confirmed secondary metric report for ad_139 showing 13% failure rate."
+      },
+      {
+        "source_id": "secondary-report_947",
+        "detail": "Confirmed secondary metric report for ad_140 showing 10% failure rate."
+      }
+    ],
+    "rationale": "Allocated the full $130.00 budget to ad_140 under scope_370. Ad_140 meets the secondary constraint of a workflow verification failure rate <= 12% (achieving 10%), whereas ad_139 fails the constraint with a 13% failure rate. Scope_371 is ineligible due to platform/region restrictions."
+  }
+}

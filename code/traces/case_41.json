@@ -1,0 +1,236 @@
+{
+  "case_id": "case_41",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_41",
+    "campaign_id": "campaign_04",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "budget_usd": 135.0,
+    "as_of": "2026-12-12",
+    "decision_deadline": "2026-12-14",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "rejected_eligible_area_claim_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Adults near participating Secret Santa posters"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_140",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": 135.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_141",
+        "country": "GB",
+        "region": "West Midlands",
+        "audience": "Adults near participating Secret Santa posters",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_04",
+      "brief_file": "cadbury.md",
+      "title": "Cadbury · Secret Santa Postal Service",
+      "summary": "Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.",
+      "primary_metric_desc": "Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates. When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank.",
+      "qualifying_outcome_desc": "One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent. Count each confirmed claim once.",
+      "total_budget_text": "USD 640.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026."
+    },
+    "question": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and where could we repeat it? A gift claim counts once an eligible participant receives confirmation that their bar will be sent."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "rejected_eligible_area_claim_rate",
+        "campaign_id": "campaign_04",
+        "as_of": "2026-12-12",
+        "budget_usd": 135,
+        "success_event": "confirmed_eligible_gift_claim",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 8,
+        "outcome_value_usd": null,
+        "objective": "cost_per_outcome",
+        "case_id": "case_41",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_41\", \"campaign_id\": \"campaign_04\", \"as_of\": \"2026-12-12\", \"brief\": {\"campaign_id\": \"campaign_04\", \"brief_file\": \"cadbury.md\", \"title\": \"Cadbury · Secret Santa Postal Service\", \"summary\": \"Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.\", \"primary_metric_desc\": \"Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates. When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank.\", \"qualifying_outcome_desc\": \"One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent. Count each confirmed claim once.\", \"total_budget_text\": \"USD 640.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_140\", \"case_id\": \"case_41\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Adults near participating Secret Santa posters\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 135.0}, {\"scope_i"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have successfully retrieved and analyzed the evidence bundle and creative test results, and I am ready to generate the comprehensive JSON campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_147",
+        "scope": {
+          "scope_id": "scope_140"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_147",
+        "scope": {
+          "scope_id": "scope_140"
+        },
+        "spend_usd": 665.35,
+        "qualifying_outcomes": 175,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.86,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_140"
+        },
+        "spend_usd": 665.35,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_147",
+        "element": "ad_copy",
+        "proposed_change": "Prepend the opening line 'Find a participating Secret Santa poster to start your gift claim.' to the existing caption.",
+        "reference": "Find a participating Secret Santa poster to start your gift claim.",
+        "reason": "Improves clarity and increases confirmed gift claims significantly (CPA reduced from $8.64 to $3.80).",
+        "source_id": "ad_147"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_41",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm arm_02 (ad_147) achieved 175 confirmed claims at a CPA of $3.80 with a 6.86% rejected claim rate, outperforming control arm_01 (ad_21) which achieved 77 confirmed claims at a CPA of $8.64 with a 7.27% rejected claim rate. Both arms met the secondary limit of <= 8.0%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_41",
+        "detail": "Campaign context and budget limit of $135.00 for scope_140."
+      },
+      {
+        "source_id": "ab-test_41",
+        "detail": "A/B test results confirming ad_147 as the winning variant over ad_21."
+      },
+      {
+        "source_id": "ad_147",
+        "detail": "Winning ad variant creative details and confirmed performance metrics."
+      },
+      {
+        "source_id": "scope_140",
+        "detail": "Eligible placement scope in Greater London."
+      }
+    ],
+    "rationale": "The account team credits the single creative edit—adding the opening instruction line 'Find a participating Secret Santa poster to start your gift claim.'—for lowering the cost per confirmed free-gift claim from $8.64 (control ad_21) to $3.80 (treatment ad_147). We can claim an improvement of 98 additional confirmed gift claims and a 56% reduction in CPA while successfully meeting the secondary rejected claim rate limit (6.86% <= 8.0%). This creative edit can be repeated across eligible target audiences near participating Secret Santa posters on mobile iOS Facebook feeds in Greater London (scope_140). The entire available budget of $135.00 is allocated to ad_147 on scope_140."
+  }
+}

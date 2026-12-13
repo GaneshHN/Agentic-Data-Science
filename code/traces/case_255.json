@@ -1,0 +1,208 @@
+{
+  "case_id": "case_255",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_255",
+    "campaign_id": "campaign_13",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "budget_usd": 135.0,
+    "as_of": "2026-04-10",
+    "decision_deadline": "2026-04-13",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "two_channel_publication_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "Small teams with a launch post saved in their workspace"
+    ],
+    "platform_preferences": [
+      "Fanout/dashboard_before_channel_connection (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_798",
+        "country": "US",
+        "region": "US Eastern",
+        "platform": "Fanout",
+        "channel": "dashboard_before_channel_connection",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "25-44",
+        "max_spend_usd": 135.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_797",
+        "country": "US",
+        "region": "US Eastern",
+        "audience": "Small teams with a launch post saved in their workspace",
+        "platform": "Fanout",
+        "channel": "onboarding_after_channel_connection",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "25-44"
+      },
+      {
+        "scope_id": "scope_799",
+        "country": "US",
+        "region": "US Pacific",
+        "audience": "Small teams with a launch post saved in their workspace",
+        "platform": "Fanout",
+        "channel": "workspace_prompt",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "25-44"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_13",
+      "brief_file": "fanout.md",
+      "title": "Fanout · Publish the first cross-post",
+      "summary": "Help small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.",
+      "primary_metric_desc": "Cost per first confirmed cross-post.",
+      "qualifying_outcome_desc": "One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.",
+      "total_budget_text": "USD 560.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after the scheduled posts have had time to settle."
+    },
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for first verified two-channel cross-posts? Explain which breakdown matters. A workspace counts once its first announcement is confirmed live on both assigned channels."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "two_channel_publication_failure_rate",
+        "as_of": "2026-04-10",
+        "secondary_limit_pct": 12,
+        "secondary_operator": "<=",
+        "success_event": "first_confirmed_two_channel_cross_post",
+        "case_id": "case_255",
+        "objective": "cost_per_outcome",
+        "campaign_id": "campaign_13",
+        "budget_usd": 135
+      },
+      "result_preview": "{\"case_id\": \"case_255\", \"campaign_id\": \"campaign_13\", \"as_of\": \"2026-04-10\", \"brief\": {\"campaign_id\": \"campaign_13\", \"brief_file\": \"fanout.md\", \"title\": \"Fanout · Publish the first cross-post\", \"summary\": \"Help small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.\", \"primary_metric_desc\": \"Cost per first confirmed cross-post.\", \"qualifying_outcome_desc\": \"One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.\", \"total_budget_text\": \"USD 560.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after the scheduled posts have had time to settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_797\", \"case_id\": \"case_255\", \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"Small teams with a launch post saved in their workspace\", \"platform\": \"Fanout\", \"channel\": \"onboarding_after_channel_connection\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_798\", \"case_id\": \"case_255\", \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"Small teams with a launch post saved in their workspace\", \"platform\": \"Fanout\", \"channel\": \"dashboard_before_channel_connection\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": 1, \"max_spend_"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and am ready to proceed with the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_798"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_798"
+        },
+        "spend_usd": 256.68,
+        "qualifying_outcomes": 92,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_798"
+        },
+        "spend_usd": 256.68,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_3241",
+        "detail": "Performance data for ad_61 in scope_798 showing 92 outcomes."
+      },
+      {
+        "source_id": "secondary-report_1611",
+        "detail": "Secondary metric report for ad_61 in scope_798 showing 9.88% failure rate."
+      },
+      {
+        "source_id": "outcome-report_3240",
+        "detail": "Performance data for ad_58 in scope_798 showing 40 outcomes."
+      },
+      {
+        "source_id": "secondary-report_1610",
+        "detail": "Secondary metric report for ad_58 in scope_798 showing 9.38% failure rate."
+      }
+    ],
+    "rationale": "Ad_61 is the most efficient performer in the eligible scope_798, delivering a cost per outcome of $2.79 compared to $6.42 for ad_58. Both ads meet the secondary constraint of a <12% two-channel publication failure rate. Given the objective to minimize cost per outcome, the full $135.0 budget is allocated to ad_61 in scope_798."
+  }
+}

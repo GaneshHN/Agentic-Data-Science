@@ -1,0 +1,231 @@
+{
+  "case_id": "case_54",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_54",
+    "campaign_id": "campaign_09",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "budget_usd": 160.0,
+    "as_of": "2026-03-26",
+    "decision_deadline": "2026-03-29",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_fold8_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Phone switchers checking whether their chats and photos will transfer"
+    ],
+    "platform_preferences": [
+      "YouTube/youtube_in_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_336",
+        "country": "US",
+        "region": "California",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "35-54",
+        "max_spend_usd": 160.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_337",
+        "country": "KR",
+        "region": "Seoul",
+        "audience": "Phone switchers checking whether their chats and photos will transfer",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "35-54"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_09",
+      "brief_file": "samsung.md",
+      "title": "Samsung · Make the Galaxy switch feel easier",
+      "summary": "Increase Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.",
+      "primary_metric_desc": "Cost per retained Fold8 switcher order.",
+      "qualifying_outcome_desc": "Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle.",
+      "total_budget_text": "USD 620.",
+      "testing_allowance_text": "Up to USD 310 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the promotion changes."
+    },
+    "question": "Samsung can take one California Fold8 switcher booking before the return-window review. Which signed booking supports more retained orders after you check the returns ceiling? Count one paid and fulfilled Fold8 switcher order per eligible household if kept through the return window. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 150.0,
+    "expected_unallocated_budget_usd": 10.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "campaign_id": "campaign_09",
+        "secondary_limit_pct": 10,
+        "case_id": "case_54",
+        "success_event": "retained_eligible_fold8_switcher_order",
+        "outcome_value_usd": null,
+        "as_of": "2026-03-26",
+        "budget_usd": 160,
+        "secondary_operator": "<=",
+        "objective": "max_confirmed_outcomes",
+        "incentive_cost_usd": null,
+        "secondary_metric": "eligible_fold8_return_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_54\", \"campaign_id\": \"campaign_09\", \"as_of\": \"2026-03-26\", \"brief\": {\"campaign_id\": \"campaign_09\", \"brief_file\": \"samsung.md\", \"title\": \"Samsung · Make the Galaxy switch feel easier\", \"summary\": \"Increase Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.\", \"primary_metric_desc\": \"Cost per retained Fold8 switcher order.\", \"qualifying_outcome_desc\": \"Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle.\", \"total_budget_text\": \"USD 620.\", \"testing_allowance_text\": \"Up to USD 310 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the promotion changes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_336\", \"case_id\": \"case_54\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"Phone switchers checking whether their chats and photos will transfer\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": 1, \"max_spend_usd\": 160.0}, {\"scope_id\": \"scope_337\", \"case_id\": \"case_54\", \"country\": \"KR\", \"region\": \"Seoul\", \"audience\": \"Phone switchers checking whether their chats and photos will transfer\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence retrieved successfully; proceeding to structured campaign plan synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 150.0,
+        "expected_unallocated_budget_usd": 10.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "spend_usd": 1453.08,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 108.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "spend_usd": 1453.08,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 156.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_216",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort"
+        ],
+        "finding": "Arm arm_02 leads among arms passing the secondary limit.",
+        "decision_rule": "Select arm with highest confirmed primary outcomes meeting secondary limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_54",
+        "detail": "Retrieved case context, brief, and candidates."
+      },
+      {
+        "source_id": "scope_336",
+        "detail": "Eligible scope in California, US for YouTube in-feed mobile iOS."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Signed indivisible booking of $150 projecting 11 retained orders."
+      },
+      {
+        "source_id": "ad_42",
+        "detail": "Signed indivisible booking of $71 projecting 7 retained orders."
+      },
+      {
+        "source_id": "ad-limit_713",
+        "detail": "Active ad limit for ad_41 with max spend USD 150."
+      },
+      {
+        "source_id": "ad-limit_715",
+        "detail": "Active ad limit for ad_42 with max spend USD 71."
+      }
+    ],
+    "rationale": "Evaluating the two signed booking blocks for scope_336 within the USD 160.0 budget constraint: ad_41 requires a complete block of $150.0 and projects floor((150 / 1453.08) * 108) = 11 retained orders, with a confirmed return rate of 7.63% (meeting the <=10% limit). Ad_42 requires $71.0 and projects floor((71 / 1453.08) * 156) = 7 retained orders, with a return rate of 7.41% (meeting the limit). Since ad_41 supports more retained orders (11 vs 7) and fits within the $160.0 budget limit without partial blocks, we allocate $150.0 to ad_41 and leave $10.0 unallocated."
+  }
+}

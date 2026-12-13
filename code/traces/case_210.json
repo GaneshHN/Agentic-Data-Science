@@ -1,0 +1,262 @@
+{
+  "case_id": "case_210",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_210",
+    "campaign_id": "campaign_29",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "budget_usd": 125.0,
+    "as_of": "2026-10-06",
+    "decision_deadline": "2026-10-09",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_exercise_test_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "Developers who cloned the starter repo and opened setup"
+    ],
+    "platform_preferences": [
+      "YouTube/youtube_in_feed (Windows, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_427",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "device": "desktop",
+        "os": "Windows",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": null
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_428",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "Developers who cloned the starter repo and opened setup",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "os": "Windows",
+        "language": "en-US",
+        "age_band": "18-24"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_29",
+      "brief_file": "cursor.md",
+      "title": "Cursor · Get developers to review their first Cursor agent change",
+      "summary": "Get developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.",
+      "primary_metric_desc": "Cost per first verified agent-change review.",
+      "qualifying_outcome_desc": "Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.",
+      "total_budget_text": "USD 660.",
+      "testing_allowance_text": "Up to USD 330 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after the verification window."
+    },
+    "question": "The client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing agent changes. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero. Credit one review per eligible developer once the assigned change passes the tests and they submit the review."
+  },
+  "tools_called": [
+    "check_proposed_test_feasibility",
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "Allocation[1] (ad_135, scope_427) has non-confirmed primary status 'pending'."
+    ],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "first_exercise_test_failure_rate",
+        "case_id": "case_210",
+        "campaign_id": "campaign_29",
+        "objective": "cost_per_outcome",
+        "success_event": "first_submitted_review_of_passing_agent_change",
+        "as_of": "2026-10-06",
+        "budget_usd": 125,
+        "secondary_limit_pct": 12,
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"case_id\": \"case_210\", \"campaign_id\": \"campaign_29\", \"as_of\": \"2026-10-06\", \"brief\": {\"campaign_id\": \"campaign_29\", \"brief_file\": \"cursor.md\", \"title\": \"Cursor · Get developers to review their first Cursor agent change\", \"summary\": \"Get developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\", \"primary_metric_desc\": \"Cost per first verified agent-change review.\", \"qualifying_outcome_desc\": \"Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.\", \"total_budget_text\": \"USD 660.\", \"testing_allowance_text\": \"Up to USD 330 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after the verification window.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_427\", \"case_id\": \"case_210\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Developers who cloned the starter repo and opened setup\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"desktop\", \"os\": \"Windows\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": null}, {\"scope_id\": \"scope_428\", \"case_id\": \"case_210\", \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Developers who cloned the starter repo and opened setup\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"desktop\", \"os\": \"Windows\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_r"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is the visual content and messaging of ad_135?",
+        "ad_id": "ad_135"
+      },
+      "result_preview": "{\"ad_id\": \"ad_135\", \"media_path\": \"media/cursor/review-agent-work-faster-1594766782215046.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the visual content and messaging of ad_135?\", \"analysis\": \"This marketing asset is a 27-second promotional video for \\\"Cursor,\\\" an AI-powered code editor.\\n\\n### **Visual Inventory**\\n*   **Characters:** Two men, both wearing dark-colored sweaters.\\n*   **Setting:** An office or studio space with a wooden table in the foreground. Behind the men is a white wall featuring a framed piece of art (a green, abstract figure) and a black chalkboard with a hand-drawn diagram of a computer network.\\n*   **Props:** A dark-colored laptop (Apple MacBook) used by the speaker on the right.\\n*   **UI/Graphics:**\\n    *   **00:07–00:24:** The laptop screen displays a code editor interface (Cursor) with a split-screen view showing multiple AI model outputs and code snippets.\\n    *   **00:25–00:27:** A white screen appears with a black, geometric cube logo and the text \\\"CURSOR\\\" in a bold, sans-serif font.\\n\\n### **Chronological Breakdown**\\n*   **00:00–00:03:** The man on the left asks, \\\"So, agents can now use a computer. Uh, what changes?\\\"\\n*   **00:03–00:06:** The man on the right begins to answer, explaining the concept of \\\"firing tasks off.\\\"\\n*   **00:06–00:12:** The man on the right opens his laptop and gestures toward the screen, explaining that instead of planning work in small chunks, users can \\\"do mo"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "check_proposed_test_feasibility",
+      "args": {
+        "delivery_days": 3,
+        "one_time_fee_usd": 0,
+        "available_for_test_usd": 330,
+        "arm_cost_usd": 62,
+        "reporting_wait_days": 3,
+        "num_arms": 2
+      },
+      "result_preview": "{\"estimated_cost_usd\": 124.0, \"available_for_test_usd\": 330.0, \"fits_budget\": true, \"earliest_settle_date\": null, \"fits_deadline\": null}"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "I have analyzed the campaign performance and creative assets. I am ready to proceed with the structured plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [
+          "Allocation[1] (ad_135, scope_427) has non-confirmed primary status 'pending'."
+        ],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_427"
+        },
+        "allocation_usd": 62.0
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_427"
+        },
+        "allocation_usd": 63.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_427"
+        },
+        "spend_usd": 698.05,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_427"
+        },
+        "spend_usd": 587.85,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "ad_copy",
+        "proposed_change": "Add an opening line: 'Run the starter tests before submitting your first agent-change review.'",
+        "reference": "ad_185",
+        "reason": "Historical A/B tests (ab-test_427, ab-test_503) show that adding this specific instructional line significantly improves conversion rates while maintaining secondary metric compliance.",
+        "source_id": "ad_185"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_135_control",
+          "ad_135_revised"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media_asset",
+          "cta",
+          "audience"
+        ],
+        "finding": null,
+        "decision_rule": "Compare cost_per_outcome for the revised copy against the control; proceed if failure rate remains < 12%.",
+        "estimated_cost_usd": 124.0,
+        "available_for_test_usd": 63.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_90",
+        "detail": "Confirmed active spend cap of $62.00 for ad_136 in scope_427."
+      },
+      {
+        "source_id": "outcome-report_1979",
+        "detail": "Confirmed zero outcomes for ad_135 in scope_427, triggering the creative test recommendation."
+      },
+      {
+        "source_id": "ab-test_427",
+        "detail": "Historical evidence that adding the 'Run the starter tests' line improves performance."
+      }
+    ],
+    "rationale": "Allocated $62.00 to ad_136, which is the only confirmed performer meeting the secondary constraint within the current scope. The remaining $63.00 is allocated to a proposed creative test for ad_135, as it currently has zero outcomes. While the estimated cost for a full test is $124.00, we are constrained by the $125.00 total budget; the $63.00 will initiate the test, though it may require additional funding to reach statistical significance."
+  }
+}

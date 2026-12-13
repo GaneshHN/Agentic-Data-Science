@@ -1,0 +1,255 @@
+{
+  "case_id": "case_200",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_200",
+    "campaign_id": "campaign_18",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "budget_usd": 160.0,
+    "as_of": "2026-07-04",
+    "decision_deadline": "2026-07-08",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "New Amazon Grocery customers checking ZIP-code delivery"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_200",
+        "country": "US",
+        "region": "Atlanta",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "55+",
+        "max_spend_usd": 160.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_201",
+        "country": "US",
+        "region": "Chicago",
+        "audience": "New Amazon Grocery customers checking ZIP-code delivery",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "55+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_18",
+      "brief_file": "amazon.md",
+      "title": "Amazon · Win the first Amazon Grocery basket",
+      "summary": "Get shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.",
+      "primary_metric_desc": "Cost per fulfilled first grocery order.",
+      "qualifying_outcome_desc": "One paid, fulfilled first grocery order per eligible customer.",
+      "total_budget_text": "USD 640.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and after orders from the comparison window settle."
+    },
+    "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer."
+  },
+  "tools_called": [
+    "check_proposed_test_feasibility",
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "Allocation[0] (ad_170, scope_200) has non-confirmed secondary status 'pending'."
+    ],
+    "total_allocated_usd": 160.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "as_of": "2026-07-04",
+        "secondary_limit_pct": 10,
+        "objective": "cost_per_outcome",
+        "secondary_metric": "substitution_rate",
+        "secondary_operator": "<=",
+        "budget_usd": 160,
+        "success_event": "fulfilled_eligible_first_grocery_order",
+        "case_id": "case_200",
+        "campaign_id": "campaign_18"
+      },
+      "result_preview": "{\"case_id\": \"case_200\", \"campaign_id\": \"campaign_18\", \"as_of\": \"2026-07-04\", \"brief\": {\"campaign_id\": \"campaign_18\", \"brief_file\": \"amazon.md\", \"title\": \"Amazon · Win the first Amazon Grocery basket\", \"summary\": \"Get shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.\", \"primary_metric_desc\": \"Cost per fulfilled first grocery order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled first grocery order per eligible customer.\", \"total_budget_text\": \"USD 640.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and after orders from the comparison window settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_200\", \"case_id\": \"case_200\", \"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"New Amazon Grocery customers checking ZIP-code delivery\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"55+\", \"eligible\": 1, \"max_spend_usd\": 160.0}, {\"scope_id\": \"scope_201\", \"case_id\": \"case_200\", \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"New Amazon Grocery customers checking ZIP-code delivery\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"55+\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_200\", \"ad_id\": \""
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_170",
+        "focus_question": "What is the exact opening line of the ad copy and the CTA?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_170\", \"media_path\": \"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the exact opening line of the ad copy and the CTA?\", \"analysis\": \"This marketing creative is a 15-second video advertisement for Amazon Grocery. Below is the detailed inventory of the visual and audio elements.\\n\\n### **Visual Inventory**\\n\\n**Key Subjects & Items:**\\n*   **Person:** A woman with long brown hair, wearing a black collared shirt, blue jeans, and a brown leather belt.\\n*   **Children:** A group of children wearing light blue and white sports jerseys with the number \\\"4\\\" on the front.\\n*   **Grocery Items:** A variety of fresh produce and pantry items, including:\\n    *   Fresh herbs (parsley/cilantro)\\n    *   Cherry tomatoes on the vine\\n    *   A loaf of bread\\n    *   Apples (red and green)\\n    *   Strawberries\\n    *   Cucumbers\\n    *   Sandwiches\\n    *   Juice boxes\\n    *   A jar of peanut butter\\n    *   A jar of jelly\\n*   **Branding:** Amazon Grocery paper bags with the Amazon logo and \\\"amazon grocery\\\" text.\\n\\n**UI Elements:**\\n*   **Smartphone Screen:** Displays the Amazon app interface with the text \\\"Low prices, every day.\\\" and an illustration of an Amazon Grocery paper bag.\\n\\n---\\n\\n### **Chronological Breakdown**\\n\\n*   **00:00–00:02:** The woman walks out of a front door onto a porch. Three Amazon Grocery paper bags are sitting on a doormat.\\n    *   **Audio:"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "check_proposed_test_feasibility",
+      "args": {
+        "delivery_days": 4,
+        "available_for_test_usd": 320,
+        "num_arms": 2,
+        "arm_cost_usd": 80
+      },
+      "result_preview": "{\"estimated_cost_usd\": 160.0, \"available_for_test_usd\": 320.0, \"fits_budget\": true, \"earliest_settle_date\": null, \"fits_deadline\": null}"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "I have completed the evidence retrieval and analysis. I am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [
+          "Allocation[0] (ad_170, scope_200) has non-confirmed secondary status 'pending'."
+        ],
+        "total_allocated_usd": 160.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_170",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_170",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "spend_usd": 790.32,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "spend_usd": 790.32,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_170",
+        "element": "opening_line",
+        "proposed_change": "Retain the current opening line: 'Check grocery delivery for your ZIP code before building a basket.'",
+        "reference": "00:00-00:04",
+        "reason": "Historical A/B test (ab-test_196) confirms this treatment (ad_170) significantly outperforms the control (ad_81) in cost per outcome ($5.10 vs $8.63) while maintaining a substitution rate below the 10% limit.",
+        "source_id": "ad_170"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_196",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening_line"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "media_asset",
+          "offer"
+        ],
+        "finding": "Treatment (ad_170) achieved a lower cost per outcome ($5.10) compared to control (ad_81) at $8.63, with both arms meeting the substitution rate limit.",
+        "decision_rule": "Select the arm with the lowest cost per outcome that meets the secondary substitution rate limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_196",
+        "detail": "Historical test confirming ad_170 as the superior variant for Atlanta."
+      },
+      {
+        "source_id": "outcome-report_1326",
+        "detail": "Outcome report for ad_170 showing 132 fulfilled orders."
+      },
+      {
+        "source_id": "secondary-report_728",
+        "detail": "Pending secondary report for ad_170 in current case."
+      }
+    ],
+    "rationale": "The team can proceed with the creative edit (ad_170) in Atlanta. Historical evidence from ab-test_196 confirms that the treatment (ad_170) significantly outperforms the control (ad_81) in cost per outcome ($5.10 vs $8.63) while successfully meeting the substitution rate limit of <10%. Although the current case's secondary metric for ad_170 is pending, the historical performance provides sufficient confidence to allocate the full $160.00 budget to this variant."
+  }
+}

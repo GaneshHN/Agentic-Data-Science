@@ -1,0 +1,269 @@
+{
+  "case_id": "case_165",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_165",
+    "campaign_id": "campaign_29",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "budget_usd": 125.0,
+    "as_of": "2026-10-06",
+    "decision_deadline": "2026-10-09",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_exercise_test_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "Developers setting up the assigned Cursor starter repo"
+    ],
+    "platform_preferences": [
+      "LinkedIn/linkedin_feed (macOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1388",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "device": "desktop",
+        "os": "macOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 125.0
+      },
+      {
+        "scope_id": "scope_1389",
+        "country": "US",
+        "region": "West Coast",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "device": "desktop",
+        "os": "macOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 125.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_29",
+      "brief_file": "cursor.md",
+      "title": "Cursor · Get developers to review their first Cursor agent change",
+      "summary": "Get developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.",
+      "primary_metric_desc": "Cost per first verified agent-change review.",
+      "qualifying_outcome_desc": "Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.",
+      "total_budget_text": "USD 660.",
+      "testing_allowance_text": "Up to USD 330 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after the verification window."
+    },
+    "question": "The client has $125 left. How many dollars can go into next week’s budget to support first submitted reviews of passing agent changes, and how would you test the second variant later? The shared cap covers ad_135 and ad_136 together. The shared cap published and effective on 2026-09-29 was $133. The shared cap published and effective on 2026-10-05 is $125. The draft creative question is ‘should the ad show a passing test result before the demo preview?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one review per eligible developer once the assigned change passes the tests and they submit the review."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 125,
+        "outcome_value_usd": null,
+        "secondary_operator": "<=",
+        "campaign_id": "campaign_29",
+        "incentive_cost_usd": null,
+        "success_event": "first_submitted_review_of_passing_agent_change",
+        "case_id": "case_165",
+        "objective": "cost_per_outcome",
+        "secondary_limit_pct": 12,
+        "secondary_metric": "first_exercise_test_failure_rate",
+        "as_of": "2026-10-06"
+      },
+      "result_preview": "{\"case_id\": \"case_165\", \"campaign_id\": \"campaign_29\", \"as_of\": \"2026-10-06\", \"brief\": {\"campaign_id\": \"campaign_29\", \"brief_file\": \"cursor.md\", \"title\": \"Cursor · Get developers to review their first Cursor agent change\", \"summary\": \"Get developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\", \"primary_metric_desc\": \"Cost per first verified agent-change review.\", \"qualifying_outcome_desc\": \"Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.\", \"total_budget_text\": \"USD 660.\", \"testing_allowance_text\": \"Up to USD 330 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after the verification window.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1388\", \"case_id\": \"case_165\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Developers setting up the assigned Cursor starter repo\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"macOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 125.0}, {\"scope_id\": \"scope_1389\", \"case_id\": \"case_165\", \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Developers setting up the assigned Cursor starter repo\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"macOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 125.0}], \"upcoming_ad_limits_reported_"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved and analyzed the evidence bundle, ad performance, ad limits, and historical A/B tests for campaign_29, and I am ready to generate the structured campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1388"
+        },
+        "allocation_usd": 72.0
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1389"
+        },
+        "allocation_usd": 53.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1388"
+        },
+        "spend_usd": 438.06,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1389"
+        },
+        "spend_usd": 438.06,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_185",
+        "element": "opening copy line",
+        "proposed_change": "Add opening line 'Run the starter tests before submitting your first agent-change review.' to assess passing test results before demo preview.",
+        "reference": "00:00-00:03",
+        "reason": "Addresses whether showing passing test results before demo preview improves review conversion rates while keeping test failure rates under the 12% limit.",
+        "source_id": "ad_185"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_427",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm arm_02 (ad_185) achieved 78 outcomes at $2.72 per outcome with 10.87% test failure rate, passing the <=12% secondary limit and outperforming control arm_01 (36 outcomes at $5.90, 10.68% failure rate).",
+        "decision_rule": "Select variant with lower cost per outcome among arms meeting the secondary failure rate limit of <=12%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "showing passing test result before demo preview in creative"
+        ],
+        "held_fixed": [
+          "target audience",
+          "placement",
+          "budget"
+        ],
+        "finding": null,
+        "decision_rule": "Test ad_135 against ad_185 once approved; adopt variant if cost per outcome is lower and first_exercise_test_failure_rate <= 12%.",
+        "estimated_cost_usd": 125.0,
+        "available_for_test_usd": 330.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_165",
+        "detail": "Client request details, budget of $125, success event, and secondary constraint."
+      },
+      {
+        "source_id": "ad-limit_502",
+        "detail": "Max spend limit of $72 for ad_135 in scope_1388."
+      },
+      {
+        "source_id": "ad-limit_503",
+        "detail": "Max spend limit of $53 for ad_136 in scope_1389."
+      },
+      {
+        "source_id": "ad-limit_504",
+        "detail": "Next week's upcoming max spend limit of $125 for ad_135 in scope_1388 effective on 2026-10-10."
+      },
+      {
+        "source_id": "ab-test_427",
+        "detail": "Historical A/B test showing ad_185 variant superiority over ad_135 control."
+      }
+    ],
+    "rationale": "The current $125 budget is fully allocated across the two eligible placements: $72 to ad_135 (scope_1388, Northeast) and $53 to ad_136 (scope_1389, West Coast), leaving $0.00 unallocated. Both ads meet the secondary constraint of first_exercise_test_failure_rate <= 12.0% (9.09% and 10.47% respectively). For next week's budget, ad_135 has an upcoming limit allocation of $125.00 effective 2026-10-10 (ad-limit_504). To test the second variant (showing passing test results before the demo preview, such as ad_185), deploy a controlled A/B test comparing control ad_135 against treatment ad_185 within the $330 campaign testing allowance."
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "case_id": "case_295",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_295",
+    "campaign_id": "campaign_01",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "budget_usd": 120.0,
+    "as_of": "2026-01-30",
+    "decision_deadline": "2026-02-02",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "kit_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "Dresser owners who opened the model checker"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_828",
+        "country": "US",
+        "region": "New York City",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "45-54",
+        "max_spend_usd": 120.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_829",
+        "country": "US",
+        "region": "New York City",
+        "audience": "Dresser owners who opened the model checker",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "45-54"
+      },
+      {
+        "scope_id": "scope_830",
+        "country": "US",
+        "region": "Chicago",
+        "audience": "Dresser owners who opened the model checker",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "45-54"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_01",
+      "brief_file": "ikea.md",
+      "title": "IKEA · Get the free wall-anchoring kit",
+      "summary": "Encourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.",
+      "primary_metric_desc": "Cost per unique, eligible, confirmed kit request.",
+      "qualifying_outcome_desc": "The exercise’s fulfillment log confirms an eligible kit request. Count each request once.",
+      "total_budget_text": "USD 600.",
+      "testing_allowance_text": "Up to USD 300 of the total.",
+      "decision_deadline_text": "Within 72 hours of the reporting cutoff."
+    },
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for verified eligible kit requests? Explain which breakdown matters. Count each eligible wall-anchoring kit request once, after fulfillment confirms it."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 120.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "cost_per_outcome",
+        "campaign_id": "campaign_01",
+        "success_event": "confirmed_eligible_kit_request",
+        "secondary_limit_pct": 12,
+        "secondary_operator": "<=",
+        "secondary_metric": "kit_eligibility_rejection_rate",
+        "case_id": "case_295",
+        "as_of": "2026-01-30",
+        "budget_usd": 120
+      },
+      "result_preview": "{\"case_id\": \"case_295\", \"campaign_id\": \"campaign_01\", \"as_of\": \"2026-01-30\", \"brief\": {\"campaign_id\": \"campaign_01\", \"brief_file\": \"ikea.md\", \"title\": \"IKEA · Get the free wall-anchoring kit\", \"summary\": \"Encourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.\", \"primary_metric_desc\": \"Cost per unique, eligible, confirmed kit request.\", \"qualifying_outcome_desc\": \"The exercise’s fulfillment log confirms an eligible kit request. Count each request once.\", \"total_budget_text\": \"USD 600.\", \"testing_allowance_text\": \"Up to USD 300 of the total.\", \"decision_deadline_text\": \"Within 72 hours of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_828\", \"case_id\": \"case_295\", \"country\": \"US\", \"region\": \"New York City\", \"audience\": \"Dresser owners who opened the model checker\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 1, \"max_spend_usd\": 120.0}, {\"scope_id\": \"scope_829\", \"case_id\": \"case_295\", \"country\": \"US\", \"region\": \"New York City\", \"audience\": \"Dresser owners who opened the model checker\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_830\", \"case_id\": \"case_295\", \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"Dresse"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the necessary evidence and am ready to proceed with the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 120.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_828"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_828"
+        },
+        "spend_usd": 441.21,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.24,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_828"
+        },
+        "spend_usd": 441.21,
+        "qualifying_outcomes": 63,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_828",
+        "detail": "Only eligible scope for the requested NYC mobile iOS audience."
+      },
+      {
+        "source_id": "ad_01",
+        "detail": "Confirmed lower cost per outcome (3.71 USD) compared to ad_05 (7.00 USD) within scope_828."
+      }
+    ],
+    "rationale": "The campaign budget of 120.0 USD is allocated entirely to scope_828 (NYC, mobile, iOS) using ad_01, which demonstrated the most efficient cost per outcome (3.71 USD) while maintaining a kit eligibility rejection rate of 9.24%, well within the 12% limit. Other scopes (scope_829, scope_830) were ineligible per the request constraints. Ad_01 outperformed ad_05 in the same scope, justifying the full allocation."
+  }
+}

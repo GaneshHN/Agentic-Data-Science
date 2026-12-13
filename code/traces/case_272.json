@@ -1,0 +1,223 @@
+{
+  "case_id": "case_272",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_272",
+    "campaign_id": "campaign_02",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "budget_usd": 125.0,
+    "as_of": "2026-12-18",
+    "decision_deadline": "2026-12-21",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "late_gift_fulfillment_rate",
+      "operator": "<=",
+      "limit_pct": 6.0
+    },
+    "target_audiences": [
+      "Gift shoppers checking stock for same-day Apple pickup"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iPadOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_463",
+        "country": "US",
+        "region": "Twin Cities",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "tablet",
+        "os": "iPadOS",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": 125.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_464",
+        "country": "MX",
+        "region": "Monterrey",
+        "audience": "Gift shoppers checking stock for same-day Apple pickup",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18-24"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_02",
+      "brief_file": "target.md",
+      "title": "Target · Sell more Apple gifts",
+      "summary": "Sell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watch and eligible accessories for shoppers in the Twin Cities and Chicago who can receive their order by the promised date.",
+      "primary_metric_desc": "Net fulfilled units of featured Apple products sold through Target, within the campaign budget.",
+      "qualifying_outcome_desc": "One paid, fulfilled unit of a featured SKU attributed to the campaign. Count units using Target’s order lines and deduct cancellations and returns when the reporting window settles.",
+      "total_budget_text": "USD 650.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within 72 hours of the reporting cutoff or earlier if the next holiday fulfillment window closes first."
+    },
+    "question": "The client asks why checkout starts and gross orders and the final result disagree. Where should the next $125 go? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "net_fulfilled_featured_apple_unit",
+        "secondary_limit_pct": 6,
+        "secondary_metric": "late_gift_fulfillment_rate",
+        "secondary_operator": "<=",
+        "budget_usd": 125,
+        "objective": "max_confirmed_outcomes",
+        "case_id": "case_272",
+        "as_of": "2026-12-18",
+        "campaign_id": "campaign_02"
+      },
+      "result_preview": "{\"case_id\": \"case_272\", \"campaign_id\": \"campaign_02\", \"as_of\": \"2026-12-18\", \"brief\": {\"campaign_id\": \"campaign_02\", \"brief_file\": \"target.md\", \"title\": \"Target · Sell more Apple gifts\", \"summary\": \"Sell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watch and eligible accessories for shoppers in the Twin Cities and Chicago who can receive their order by the promised date.\", \"primary_metric_desc\": \"Net fulfilled units of featured Apple products sold through Target, within the campaign budget.\", \"qualifying_outcome_desc\": \"One paid, fulfilled unit of a featured SKU attributed to the campaign. Count units using Target’s order lines and deduct cancellations and returns when the reporting window settles.\", \"total_budget_text\": \"USD 650.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within 72 hours of the reporting cutoff or earlier if the next holiday fulfillment window closes first.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_463\", \"case_id\": \"case_272\", \"country\": \"US\", \"region\": \"Twin Cities\", \"audience\": \"Gift shoppers checking stock for same-day Apple pickup\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"tablet\", \"os\": \"iPadOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 125.0}, {\"scope_id\": \"scope_464\", \"case_id\": \"case_272\", \"country\": \"MX\", \"region\": \"Monterrey\", \"audience\": \"Gift shoppers checking stock for same-day Apple"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the campaign evidence and confirmed that `ad_11` is the optimal choice for the $125 allocation in `scope_463` based on its superior performance and adherence to the secondary fulfillment constraint.\n\n```json\n{\n  \"decision_metrics_json\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope_id\": \"scope_463\",\n      \"spend_usd\": 125.0,\n      \"qualifying_outcomes\": 195,\n      \"status\": \"confirmed\",\n      \"operator\": \"<=\",\n      \"limit\": 6.0,\n      \"meets_limit\": true,\n      \"late_gift_fulfillment_rate\": 4.17\n    },\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope_id\": \"scope_463\",\n      \"spend_usd\": 0.0,\n      \"qualifying_outcomes\": 143,\n      \"status\": \"confirmed\",\n      \"operator\": \"<=\",\n      \"limit\": 6.0,\n      \"meets_limit\": true,\n      \"late_gift_fulfillment_rate\": 3.85\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"reference\": \"N/A\",\n      \"source_id\": \"ad_11\",\n      \"reason\": \"Currently the highest performing creative in the eligible scope; no immediate edits required.\"\n    }\n  ],\n  \"comparisons_json\": [\n    {\n      \"comparison_id\": \"ab-test_550\",\n      \"status\": \"analyzed\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Opening line of ad copy\"\n      ],\n      \"held_fixed\": [\n        \"Audience, platform, placement, dates, media, offer, body copy, CTA, spend\"\n      ],\n      \"finding\": \"Arm B (ad_145) outperformed the control (ad_09) in net fulfilled units (154 vs 91) while maintaining the secondary fulfillment constraint.\"\n    }\n  ],\n  \"evidence_refs_json\": [\n    {\n      \"source_id\": \"scope_463\",\n      \"detail\": \"Eligible scope for Twin Cities Instagram feed.\"\n    },\n    {\n      \"source_id\": \"outcome-report_2103\",\n      \"detail\": \"Performance data for ad_11 showing 195 outcomes.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1089\",\n      \"detail\": \"Secondary metric report for ad_11 confirming 4.17% fulfillment rate.\"\n    }\n  ],\n  \"rationale\": \"The discrepancy between checkout starts and final results is due to the campaign's definition of a 'qualifying outcome,' which requires a paid, fulfilled unit after deducting cancellations and returns. Ad_11 is the most effective creative in the eligible scope (scope_463), delivering 195 outcomes at a lower CPA than ad_09, while comfortably meeting the <6% late fulfillment rate constraint. Therefore, the entire $125 budget is allocated to ad_11.\"\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_463"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_463"
+        },
+        "spend_usd": 125.0,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 195.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_463"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 143.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Ad Copy",
+        "proposed_change": "Maintain current high-performing copy for ad_11.",
+        "reference": "ad_11",
+        "reason": "Ad_11 is the top performer in the eligible scope.",
+        "source_id": "ad_11"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening line of ad copy"
+        ],
+        "held_fixed": [
+          "Audience, platform, placement, dates, media, offer, body copy, CTA, spend"
+        ],
+        "finding": "Arm B (ad_145) outperformed the control (ad_09) in net fulfilled units (154 vs 91) while maintaining the secondary fulfillment constraint.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_463",
+        "detail": "Eligible scope for Twin Cities Instagram feed."
+      },
+      {
+        "source_id": "outcome-report_2103",
+        "detail": "Performance data for ad_11 showing 195 outcomes."
+      },
+      {
+        "source_id": "secondary-report_1089",
+        "detail": "Secondary metric report for ad_11 confirming 4.17% fulfillment rate."
+      }
+    ],
+    "rationale": "The discrepancy between checkout starts and final results is due to the campaign's definition of a 'qualifying outcome,' which requires a paid, fulfilled unit after deducting cancellations and returns. Ad_11 is the most effective creative in the eligible scope (scope_463), delivering 195 outcomes at a lower CPA than ad_09, while comfortably meeting the <6% late fulfillment rate constraint. Therefore, the entire $125 budget is allocated to ad_11."
+  }
+}

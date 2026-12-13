@@ -1,0 +1,259 @@
+{
+  "case_id": "case_313",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_313",
+    "campaign_id": "campaign_18",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "budget_usd": 160.0,
+    "as_of": "2026-07-01",
+    "decision_deadline": "2026-07-05",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "New Amazon Grocery customers checking ZIP-code delivery"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (Android, en-US)",
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1403",
+        "country": "US",
+        "region": "Atlanta",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "35-54",
+        "max_spend_usd": 160.0
+      },
+      {
+        "scope_id": "scope_1404",
+        "country": "US",
+        "region": "Chicago",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "tablet",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "35-54",
+        "max_spend_usd": 100.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_18",
+      "brief_file": "amazon.md",
+      "title": "Amazon · Win the first Amazon Grocery basket",
+      "summary": "Get shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.",
+      "primary_metric_desc": "Cost per fulfilled first grocery order.",
+      "qualifying_outcome_desc": "One paid, fulfilled first grocery order per eligible customer.",
+      "total_budget_text": "USD 640.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and after orders from the comparison window settle."
+    },
+    "question": "How should we split $160 across the two approved markets for fulfilled first grocery orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘should the ZIP availability check appear before the basket example?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled first grocery order per eligible customer."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 160.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 160,
+        "secondary_operator": "<=",
+        "as_of": "2026-07-01",
+        "success_event": "fulfilled_eligible_first_grocery_order",
+        "secondary_metric": "substitution_rate",
+        "objective": "cost_per_outcome",
+        "case_id": "case_313",
+        "campaign_id": "campaign_18",
+        "secondary_limit_pct": 10
+      },
+      "result_preview": "{\"case_id\": \"case_313\", \"campaign_id\": \"campaign_18\", \"as_of\": \"2026-07-01\", \"brief\": {\"campaign_id\": \"campaign_18\", \"brief_file\": \"amazon.md\", \"title\": \"Amazon · Win the first Amazon Grocery basket\", \"summary\": \"Get shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.\", \"primary_metric_desc\": \"Cost per fulfilled first grocery order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled first grocery order per eligible customer.\", \"total_budget_text\": \"USD 640.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and after orders from the comparison window settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1403\", \"case_id\": \"case_313\", \"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"New Amazon Grocery customers checking ZIP-code delivery\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": 1, \"max_spend_usd\": 160.0}, {\"scope_id\": \"scope_1404\", \"case_id\": \"case_313\", \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"New Amazon Grocery customers checking ZIP-code delivery\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"tablet\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": 1, \"max_spend_usd\": 100.0}], \"upcoming_ad_limits_reported_by_as_of\": [{\"limit_id\": \"ad-limit_532\", \"scope_id\": \"scope"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the campaign evidence and am ready to synthesize the final plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 160.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1403"
+        },
+        "allocation_usd": 95.0
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1404"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1403"
+        },
+        "spend_usd": 1321.46,
+        "qualifying_outcomes": 322,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_84",
+        "scope": {
+          "scope_id": "scope_1403"
+        },
+        "spend_usd": 1321.46,
+        "qualifying_outcomes": 434,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 14.95,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1404"
+        },
+        "spend_usd": 1321.46,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Copy structure",
+        "proposed_change": "Place the ZIP code availability check as the opening line of the ad copy.",
+        "reference": "Comparison of ad_81 vs ad_170",
+        "reason": "Historical test ab-test_196 confirmed that placing the ZIP check first significantly improved performance while maintaining secondary metric compliance.",
+        "source_id": "ab-test_196"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_196",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening line of ad copy"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Platform",
+          "Placement",
+          "Media asset",
+          "Offer",
+          "CTA"
+        ],
+        "finding": "Arm 02 (ZIP check first) outperformed Arm 01 with a CPA of $5.10 vs $8.63, both meeting the 10% substitution rate limit.",
+        "decision_rule": "Adopt the winning treatment (ZIP check first) for all future creative iterations.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_196",
+        "detail": "Historical test confirming the efficacy of the ZIP-check-first copy structure."
+      },
+      {
+        "source_id": "ad-limit_530",
+        "detail": "Spend cap for ad_81 in scope_1403."
+      },
+      {
+        "source_id": "ad-limit_531",
+        "detail": "Spend cap for ad_82 in scope_1404."
+      }
+    ],
+    "rationale": "The $160 budget is allocated to maximize outcomes within confirmed secondary limits. Scope_1403 (Atlanta) is allocated $95 for ad_81, and scope_1404 (Chicago) is allocated $65 for ad_82. Ad_84 was excluded due to failing the substitution rate limit (14.95% > 10%). The proposed creative comparison (ZIP check first) is supported by historical test ab-test_196, which showed superior performance for this structure; therefore, this structure should be prioritized in all active ads."
+  }
+}

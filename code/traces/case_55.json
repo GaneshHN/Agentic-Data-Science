@@ -1,0 +1,313 @@
+{
+  "case_id": "case_55",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_55",
+    "campaign_id": "campaign_10",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "budget_usd": 120.0,
+    "as_of": "2026-08-19",
+    "decision_deadline": "2026-08-22",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Infrastructure teams pricing their first DGX deployment"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_338",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-44",
+        "max_spend_usd": 120.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_339",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "Infrastructure teams pricing their first DGX deployment",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "25-44"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_10",
+      "brief_file": "nvidia.md",
+      "title": "NVIDIA · Get infrastructure teams to download the AI factory guide",
+      "summary": "Get infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity.",
+      "primary_metric_desc": "Cost per unique confirmed AI factory guide download.",
+      "qualifying_outcome_desc": "Count the first confirmed delivery of the assigned guide after an eligible attributed click.",
+      "total_budget_text": "USD 800.",
+      "testing_allowance_text": "Up to USD 400 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff."
+    },
+    "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 60.0,
+    "expected_unallocated_budget_usd": 60.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 120,
+        "secondary_limit_pct": 8,
+        "secondary_metric": "failed_guide_delivery_rate",
+        "case_id": "case_55",
+        "as_of": "2026-08-19",
+        "outcome_value_usd": null,
+        "campaign_id": "campaign_10",
+        "secondary_operator": "<=",
+        "success_event": "unique_confirmed_ai_factory_guide_download",
+        "incentive_cost_usd": null,
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"case_id\": \"case_55\", \"campaign_id\": \"campaign_10\", \"as_of\": \"2026-08-19\", \"brief\": {\"campaign_id\": \"campaign_10\", \"brief_file\": \"nvidia.md\", \"title\": \"NVIDIA · Get infrastructure teams to download the AI factory guide\", \"summary\": \"Get infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity.\", \"primary_metric_desc\": \"Cost per unique confirmed AI factory guide download.\", \"qualifying_outcome_desc\": \"Count the first confirmed delivery of the assigned guide after an eligible attributed click.\", \"total_budget_text\": \"USD 800.\", \"testing_allowance_text\": \"Up to USD 400 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_338\", \"case_id\": \"case_55\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Infrastructure teams pricing their first DGX deployment\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": 1, \"max_spend_usd\": 120.0}, {\"scope_id\": \"scope_339\", \"case_id\": \"case_55\", \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Infrastructure teams pricing their first DGX deployment\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": []"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I am ready to synthesize the final campaign plan for case_55, incorporating the confirmed allocation for ad_47, the creative recommendations and test proposal for ad_46 based on its zero settled outcomes, and all required JSON structures."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 60.0,
+        "expected_unallocated_budget_usd": 60.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "spend_usd": 316.95,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "spend_usd": 266.9,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_339"
+        },
+        "spend_usd": 133.45,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "element": "Ad copy opening line",
+        "proposed_change": "Add the opening caption: 'Start here if you are planning AI factory infrastructure.'",
+        "reference": "ad_157",
+        "reason": "Ad 46 has a settled count of zero unique confirmed outcomes in the Northeast scope, whereas adding an opening line in historical tests (ad_157 / ad_158) successfully proved to drive lower cost per outcome.",
+        "source_id": "ad_157"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_424",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad copy opening line added in Arm B ('Start here if you are planning AI factory infrastructure.')"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "CTA label",
+          "Total arm spend"
+        ],
+        "finding": "Arm arm_02 (ad_157) achieved 108 unique confirmed AI factory guide downloads at $5.04 CPA with a 7.07% failed delivery rate, outperforming control arm arm_01 (ad_46) which achieved 52 downloads at $10.47 CPA with a 7.14% failed delivery rate. Both met the secondary limit <=8%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_77",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad copy opening line added and CTA changed to 'See Details' in Arm B"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "Total arm spend"
+        ],
+        "finding": "Arm arm_02 (ad_158) achieved 162 unique confirmed AI factory guide downloads at $4.45 CPA with a 7.14% failed delivery rate, outperforming control arm arm_01 (ad_46) at $9.23 CPA. Both met the secondary limit <=8%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_46 (Control)",
+          "ad_157 (Treatment with opening line)"
+        ],
+        "varied": [
+          "Opening line in ad copy"
+        ],
+        "held_fixed": [
+          "Media asset, audience, placement, and CTA"
+        ],
+        "finding": null,
+        "decision_rule": "Adopt the winning treatment variant if CPA is lower and the secondary failed guide delivery rate remains <= 8.0%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_55",
+        "detail": "Retrieved brief, scopes, and candidate ads for case 55."
+      },
+      {
+        "source_id": "scope_338",
+        "detail": "Eligible placement in Northeast for mobile iOS with active spend cap of USD 120.0."
+      },
+      {
+        "source_id": "scope_339",
+        "detail": "Ineligible placement on West Coast Android."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "Candidate ad with confirmed CPA of $5.28, meeting secondary limit and active ad limit of $60."
+      },
+      {
+        "source_id": "ad_46",
+        "detail": "Candidate ad with zero settled qualifying outcomes in Northeast, prompting recommendation for creative revision."
+      },
+      {
+        "source_id": "ab-test_424",
+        "detail": "Historical A/B test proving effectiveness of adding an opening line to ad_46."
+      }
+    ],
+    "rationale": "We allocate $60.00 to ad_47 on scope_338, which is the maximum allowed by its active ad limit ($60.00). The remaining $60.00 of the campaign budget of $120.00 is left unallocated due to placement/ad spending caps. Ad_46 has a settled count of zero unique confirmed AI factory guide downloads in the current Northeast cohort, so we recommend a creative revision introducing the proven opening line from past tests (ad_157/158) to address the disappointing launch."
+  }
+}

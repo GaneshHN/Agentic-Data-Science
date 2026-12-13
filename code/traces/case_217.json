@@ -1,0 +1,227 @@
+{
+  "case_id": "case_217",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_217",
+    "campaign_id": "campaign_28",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "budget_usd": 120.0,
+    "as_of": "2026-08-29",
+    "decision_deadline": "2026-09-01",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_sandbox_publish_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "New advertiser teams preparing a first sandbox campaign"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1172",
+        "country": "US",
+        "region": "Texas",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 120.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1171",
+        "country": "US",
+        "region": "Texas",
+        "audience": "New advertiser teams preparing a first sandbox campaign",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_1173",
+        "country": "US",
+        "region": "New York",
+        "audience": "New advertiser teams preparing a first sandbox campaign",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_28",
+      "brief_file": "linkedin.md",
+      "title": "LinkedIn · Get B2B marketers to launch their first LinkedIn ad",
+      "summary": "Get B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.",
+      "primary_metric_desc": "Cost per verified first campaign published.",
+      "qualifying_outcome_desc": "One first campaign per eligible organization reaches published status in the sandbox.",
+      "total_budget_text": "USD 510.",
+      "testing_allowance_text": "Up to USD 250 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after publishing outcomes settle."
+    },
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first sandbox campaigns published? Use delivery_2089 as the reference extract for this review. Count each eligible organization once when its first campaign is verified as published in the sandbox."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 120.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "campaign_id": "campaign_28",
+        "as_of": "2026-08-29",
+        "case_id": "case_217",
+        "secondary_limit_pct": 10,
+        "budget_usd": 120,
+        "success_event": "verified_first_sandbox_campaign_published",
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "secondary_metric": "first_sandbox_publish_failure_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_217\", \"campaign_id\": \"campaign_28\", \"as_of\": \"2026-08-29\", \"brief\": {\"campaign_id\": \"campaign_28\", \"brief_file\": \"linkedin.md\", \"title\": \"LinkedIn · Get B2B marketers to launch their first LinkedIn ad\", \"summary\": \"Get B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\", \"primary_metric_desc\": \"Cost per verified first campaign published.\", \"qualifying_outcome_desc\": \"One first campaign per eligible organization reaches published status in the sandbox.\", \"total_budget_text\": \"USD 510.\", \"testing_allowance_text\": \"Up to USD 250 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after publishing outcomes settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1171\", \"case_id\": \"case_217\", \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"New advertiser teams preparing a first sandbox campaign\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_1172\", \"case_id\": \"case_217\", \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"New advertiser teams preparing a first sandbox campaign\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 120.0}, {\"scope_id\": \"scope_1173\", \"case_id\": \"case_217\", \"country\": "
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the campaign evidence and am ready to proceed with the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 120.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "spend_usd": 516.88,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "spend_usd": 516.88,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_565",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption"
+        ],
+        "held_fixed": [
+          "media",
+          "body copy",
+          "CTA"
+        ],
+        "finding": "Arm arm_02 (ad_184) outperformed arm_01 (ad_131) in cost per outcome (5.6 vs 11.2) while maintaining a failure rate below the 10% limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1172",
+        "detail": "Eligible scope for Texas, Facebook feed, desktop."
+      },
+      {
+        "source_id": "ab-test_565",
+        "detail": "Historical benchmark showing ad_184 (arm_02) as the winner over ad_131 (arm_01)."
+      },
+      {
+        "source_id": "outcome-report_4383",
+        "detail": "Confirmed performance for ad_131 in scope_1172."
+      }
+    ],
+    "rationale": "The past campaign report (ab-test_565) provides a valid benchmark, identifying ad_184 as a superior performer compared to ad_131. However, ad_184 is not currently active in the eligible scope_1172 for this specific request. Within the eligible scope_1172, ad_131 is the most cost-effective confirmed option (CPA 7.18) compared to ad_132 (CPA 9.23). Both meet the secondary failure rate constraint of <10%. Therefore, the full $120 budget is allocated to ad_131 in scope_1172 to maximize outcomes."
+  }
+}

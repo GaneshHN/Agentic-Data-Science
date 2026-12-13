@@ -1,0 +1,257 @@
+{
+  "case_id": "case_305",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_305",
+    "campaign_id": "campaign_01",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "budget_usd": 120.0,
+    "as_of": "2026-01-29",
+    "decision_deadline": "2026-02-01",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "kit_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "Dresser owners checking whether their model qualifies"
+    ],
+    "platform_preferences": [
+      "Google Ads/google_display (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1229",
+        "country": "US",
+        "region": "New York City",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "45-54",
+        "max_spend_usd": 120.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1230",
+        "country": "US",
+        "region": "Chicago",
+        "audience": "Dresser owners checking whether their model qualifies",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "45-54"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_01",
+      "brief_file": "ikea.md",
+      "title": "IKEA · Get the free wall-anchoring kit",
+      "summary": "Encourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.",
+      "primary_metric_desc": "Cost per unique, eligible, confirmed kit request.",
+      "qualifying_outcome_desc": "The exercise’s fulfillment log confirms an eligible kit request. Count each request once.",
+      "total_budget_text": "USD 600.",
+      "testing_allowance_text": "Up to USD 300 of the total.",
+      "decision_deadline_text": "Within 72 hours of the reporting cutoff."
+    },
+    "question": "IKEA has a single New York wall-anchoring placement under review. Inspect the delivered safety artwork and apply the current trafficking note. State what the existing comparison supports and a next edit that can be tested inside the clearance. Count each eligible wall-anchoring kit request once after fulfillment confirms it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 120.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 120,
+        "success_event": "confirmed_eligible_kit_request",
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "campaign_id": "campaign_01",
+        "as_of": "2026-01-29",
+        "case_id": "case_305",
+        "secondary_metric": "kit_eligibility_rejection_rate",
+        "secondary_limit_pct": 12
+      },
+      "result_preview": "{\"case_id\": \"case_305\", \"campaign_id\": \"campaign_01\", \"as_of\": \"2026-01-29\", \"brief\": {\"campaign_id\": \"campaign_01\", \"brief_file\": \"ikea.md\", \"title\": \"IKEA · Get the free wall-anchoring kit\", \"summary\": \"Encourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.\", \"primary_metric_desc\": \"Cost per unique, eligible, confirmed kit request.\", \"qualifying_outcome_desc\": \"The exercise’s fulfillment log confirms an eligible kit request. Count each request once.\", \"total_budget_text\": \"USD 600.\", \"testing_allowance_text\": \"Up to USD 300 of the total.\", \"decision_deadline_text\": \"Within 72 hours of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1229\", \"case_id\": \"case_305\", \"country\": \"US\", \"region\": \"New York City\", \"audience\": \"Dresser owners checking whether their model qualifies\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 1, \"max_spend_usd\": 120.0}, {\"scope_id\": \"scope_1230\", \"case_id\": \"case_305\", \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"Dresser owners checking whether their model qualifies\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_1"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is the visual content of this ad? Does it show a dresser or a family context?",
+        "ad_id": "ad_213"
+      },
+      "result_preview": "{\"ad_id\": \"ad_213\", \"media_path\": \"media/ikea/free-kit-family-context-1336231831609815.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the visual content of this ad? Does it show a dresser or a family context?\", \"analysis\": \"This is a static image advertisement. Below is the inventory of its visual elements:\\n\\n**Subjects and People**\\n*   **Adult:** One woman, centered in the frame, facing forward. She has dark skin, short dark hair, and is wearing a maroon cardigan over a blue floral-patterned top and dark pants. She is holding a black power drill with both hands, arms crossed. She is wearing a gold necklace, a ring on her left hand, and a turquoise ring on her right hand.\\n*   **Child:** One young child, positioned in the lower-left foreground, sitting on the floor. The child has dark, curly hair and is wearing a brown and white striped long-sleeved shirt and blue jeans. The child is playing with a collection of colorful wooden building blocks.\\n\\n**Objects and Setting**\\n*   **Furniture:** A white, four-drawer dresser is positioned behind the woman, slightly to the left.\\n*   **Lighting:** A small, white, mushroom-shaped table lamp is sitting on top of the dresser, illuminated.\\n*   **Floor:** The floor is a solid, light-gray surface.\\n*   **Background:** The background is a plain, neutral light-gray wall.\\n*   **Toys:** A pile of wooden blocks in various colors (green, blue, yellow, red, and natural wood) is scattered on the floo"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have completed the evidence retrieval and creative inspection for the IKEA wall-anchoring campaign. I am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 120.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1229"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1229"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 49,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 8.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_212",
+        "scope": {
+          "scope_id": "scope_1229"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 19.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "element": "CTA",
+        "proposed_change": "Change CTA from 'Learn More' to 'Get Your Free Kit' to increase direct conversion intent.",
+        "reference": "CTA button",
+        "reason": "The current 'Learn More' CTA is generic; a benefit-driven CTA may improve the conversion rate while maintaining the current eligibility rejection rate.",
+        "source_id": "ad_213"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_305",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_id"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery_dates",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm 01 (ad_213) outperformed Arm 02 (ad_212) with a CPA of $14.07 vs $19.15, both meeting the secondary rejection rate limit.",
+        "decision_rule": "Select the arm with the lowest cost per outcome that meets the secondary constraint.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (ad_213)",
+          "Test (ad_213 with 'Get Your Free Kit' CTA)"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "ad_copy",
+          "media_asset",
+          "audience",
+          "placement"
+        ],
+        "finding": null,
+        "decision_rule": "Test for 3 days to determine if a more direct CTA reduces CPA without increasing the rejection rate above 12%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_305",
+        "detail": "Confirmed winner ad_213 based on lower CPA ($14.07) and passing secondary limit (8.82%)."
+      },
+      {
+        "source_id": "ad_213",
+        "detail": "Visual inspection confirms ad shows woman with drill and child with blocks, suitable for safety messaging."
+      }
+    ],
+    "rationale": "Allocated the full $120.00 budget to ad_213, which is the confirmed winner from ab-test_305 with a CPA of $14.07 and a rejection rate of 8.82%, well within the 12% limit. ad_212 was rejected due to higher CPA ($19.15). A follow-up A/B test is proposed to optimize the CTA from 'Learn More' to 'Get Your Free Kit' to further drive outcomes."
+  }
+}

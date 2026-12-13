@@ -1,0 +1,223 @@
+{
+  "case_id": "case_283",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_283",
+    "campaign_id": "campaign_09",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "budget_usd": 160.0,
+    "as_of": "2026-03-28",
+    "decision_deadline": "2026-03-31",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_fold8_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Fold8 shoppers checking how to move photos and files"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1210",
+        "country": "US",
+        "region": "California",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 160.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1211",
+        "country": "US",
+        "region": "Texas",
+        "audience": "Fold8 shoppers checking how to move photos and files",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_09",
+      "brief_file": "samsung.md",
+      "title": "Samsung · Make the Galaxy switch feel easier",
+      "summary": "Increase Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.",
+      "primary_metric_desc": "Cost per retained Fold8 switcher order.",
+      "qualifying_outcome_desc": "Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle.",
+      "total_budget_text": "USD 620.",
+      "testing_allowance_text": "Up to USD 310 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the promotion changes."
+    },
+    "question": "Can we use Google Pixel to set an engagement target for the next creative test? Which client spend still makes sense for retained Fold8 switcher orders? Use delivery_2143 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 160.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "retained_eligible_fold8_switcher_order",
+        "secondary_limit_pct": 10,
+        "case_id": "case_283",
+        "secondary_operator": "<=",
+        "budget_usd": 160,
+        "objective": "cost_per_outcome",
+        "as_of": "2026-03-28",
+        "campaign_id": "campaign_09",
+        "secondary_metric": "eligible_fold8_return_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_283\", \"campaign_id\": \"campaign_09\", \"as_of\": \"2026-03-28\", \"brief\": {\"campaign_id\": \"campaign_09\", \"brief_file\": \"samsung.md\", \"title\": \"Samsung · Make the Galaxy switch feel easier\", \"summary\": \"Increase Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.\", \"primary_metric_desc\": \"Cost per retained Fold8 switcher order.\", \"qualifying_outcome_desc\": \"Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle.\", \"total_budget_text\": \"USD 620.\", \"testing_allowance_text\": \"Up to USD 310 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the promotion changes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1210\", \"case_id\": \"case_283\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"Fold8 shoppers checking how to move photos and files\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 160.0}, {\"scope_id\": \"scope_1211\", \"case_id\": \"case_283\", \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"Fold8 shoppers checking how to move photos and files\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_41",
+        "focus_question": "What is the visual content and opening shot of this ad?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_41\", \"media_path\": \"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the visual content and opening shot of this ad?\", \"analysis\": \"This marketing asset is a 15-second commercial for the Samsung Galaxy Z Fold8 and Z Fold8 Ultra, focusing on the integration of RCS messaging.\\n\\n### **Visual & Audio Inventory**\\n\\n**00:00 – 00:02**\\n*   **Visual:** A woman with long brown hair sits in a beige armchair, gesturing with her hands while speaking. The background is a home office/study with a bookshelf and a framed picture.\\n*   **On-Screen Text:** \\\"SAMSUNG presents\\\"\\n*   **Audio:** Woman: \\\"What's holding you back?\\\"\\n\\n**00:02 – 00:04**\\n*   **Visual:** A man with blonde hair sits on a blue couch, looking distressed. Another man sits next to him, placing a hand on his shoulder.\\n*   **On-Screen Text:** \\\"Witcher\\\" (stylized logo)\\n*   **Audio:** Man 1: \\\"He's worried about being the green bubble guy.\\\"\\n\\n**00:04 – 00:06**\\n*   **Visual:** Cut back to the woman in the armchair.\\n*   **Audio:** Woman: \\\"No need to shame the green bubbles anymore.\\\"\\n\\n**00:06 – 00:08**\\n*   **Visual:** Close-up of the man on the couch holding a smartphone.\\n*   **Audio:** Man 1: \\\"Photos and videos, they're clear.\\\"\\n\\n**00:08 – 00:10**\\n*   **Visual:** The man on the couch gives a thumbs-up.\\n*   **Audio:** Man 2: \\\"Emoji reactions? The three little dots at the bottom of my text?\\\"\\n\\n**00"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_44",
+        "focus_question": "What is the visual content of this peer ad?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_44\", \"media_path\": \"media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the visual content of this peer ad?\", \"analysis\": \"This is a static image advertisement. Below is the inventory of its visual elements:\\n\\n**Subject and Product**\\n*   **Main Subject:** A close-up, slightly angled view of a wearable device (smartwatch) with a dark, rounded-square screen.\\n*   **Product Feature:** A single, vertical, glowing cyan/teal oval light is visible on the right side of the watch face. To the left of this light, there are faint, dark, vertical silhouettes or reflections visible on the screen surface.\\n*   **Device Color:** The watch casing/band appears to be a deep, matte reddish-brown or terracotta color.\\n\\n**Setting and Background**\\n*   **Background:** A solid, flat, light-pink or dusty-rose colored background.\\n*   **Framing:** The watch is positioned centrally, cropped so that the top and bottom of the band extend off the frame, focusing the viewer's attention on the watch face and the notification overlay.\\n\\n**UI Elements and Text**\\n*   **Notification Overlay:** A green, rounded-rectangular speech bubble (mimicking a WhatsApp message interface) is positioned over the lower portion of the watch face.\\n*   **On-Screen Text:** Inside the green speech bubble, the text reads: \\\"You're glowing\\\".\\n*   **Timestamp/Status:** To the right of the text, inside the "
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and completed the creative inspection; I am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 160.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1210"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1210"
+        },
+        "spend_usd": 1349.4,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Visual/Messaging",
+        "proposed_change": "Incorporate a 'glowing' notification UI element similar to the Pixel peer ad to highlight the ease of messaging transitions.",
+        "reference": "ad_44 visual detail",
+        "reason": "The peer ad (ad_44) effectively uses a glowing UI element to signal messaging connectivity; applying this to the Fold8 switcher creative could visually reinforce the 'keep your chats' value proposition.",
+        "source_id": "ad_44"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (Current Messaging)",
+          "Treatment (Glowing UI Messaging)"
+        ],
+        "varied": [
+          "Visual UI elements"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer"
+        ],
+        "finding": null,
+        "decision_rule": "Winner determined by lower cost per retained Fold8 switcher order while maintaining return rate <= 10%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2143",
+        "detail": "Reference delivery for Google Pixel peer performance analysis."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Confirmed high-performing incumbent ad for Fold8 switcher orders."
+      },
+      {
+        "source_id": "ad_44",
+        "detail": "Peer creative featuring glowing UI elements for messaging features."
+      }
+    ],
+    "rationale": "The allocation of the full $160.00 budget to ad_41 in scope_1210 is justified by its confirmed performance (CPA $6.92) and secondary metric compliance (7.69% return rate vs 10% limit). Google Pixel's engagement data (delivery_2143) shows high interaction rates, but the Fold8 switcher campaign should focus on the 'keep your chats' messaging which is already performing well. A new creative test is proposed to integrate visual UI cues inspired by the Pixel peer ad to further improve engagement."
+  }
+}

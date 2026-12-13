@@ -1,0 +1,245 @@
+{
+  "case_id": "case_101",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_101",
+    "campaign_id": "campaign_22",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "budget_usd": 135.0,
+    "as_of": "2026-07-24",
+    "decision_deadline": "2026-07-26",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "paid_pickup_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Local tea shoppers checking what they can order for pickup"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1113",
+        "country": "US",
+        "region": "Los Angeles",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-34",
+        "max_spend_usd": 135.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1114",
+        "country": "US",
+        "region": "Orange County",
+        "audience": "Local tea shoppers checking what they can order for pickup",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "25-34"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_22",
+      "brief_file": "chagee.md",
+      "title": "CHAGEE · Sell the new tiramisu teas",
+      "summary": "Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.",
+      "primary_metric_desc": "Cost per fulfilled featured-drink order.",
+      "qualifying_outcome_desc": "One fulfilled paid order for either featured drink, deduplicated by order ID.",
+      "total_budget_text": "USD 480.",
+      "testing_allowance_text": "Up to USD 240 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the next pickup promotion begins."
+    },
+    "question": "LA store ops has sent the final pickup availability note for CHAGEE. Which image can we put into the placement today, and what visual element should carry over to a refresh? Use the current cancellation review as well. A paid order counts once after a shop fulfills the featured tiramisu drink."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "as_of": "2026-07-24",
+        "secondary_operator": "<=",
+        "campaign_id": "campaign_22",
+        "objective": "cost_per_outcome",
+        "case_id": "case_101",
+        "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+        "outcome_value_usd": null,
+        "secondary_metric": "paid_pickup_cancellation_rate",
+        "incentive_cost_usd": null,
+        "budget_usd": 135,
+        "secondary_limit_pct": 8
+      },
+      "result_preview": "{\"case_id\": \"case_101\", \"campaign_id\": \"campaign_22\", \"as_of\": \"2026-07-24\", \"brief\": {\"campaign_id\": \"campaign_22\", \"brief_file\": \"chagee.md\", \"title\": \"CHAGEE · Sell the new tiramisu teas\", \"summary\": \"Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\", \"primary_metric_desc\": \"Cost per fulfilled featured-drink order.\", \"qualifying_outcome_desc\": \"One fulfilled paid order for either featured drink, deduplicated by order ID.\", \"total_budget_text\": \"USD 480.\", \"testing_allowance_text\": \"Up to USD 240 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the next pickup promotion begins.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1113\", \"case_id\": \"case_101\", \"country\": \"US\", \"region\": \"Los Angeles\", \"audience\": \"Local tea shoppers checking what they can order for pickup\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_spend_usd\": 135.0}, {\"scope_id\": \"scope_1114\", \"case_id\": \"case_101\", \"country\": \"US\", \"region\": \"Orange County\", \"audience\": \"Local tea shoppers checking what they can order for pickup\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_101",
+        "focus_question": "What is shown in the image regarding the cup, flavor, and composition?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_101\", \"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the image regarding the cup, flavor, and composition?\", \"analysis\": \"Based on the advertisement asset provided, here is a precise, factual inventory of all visible elements:\\n\\n### **1. Image Inventory**\\n\\n*   **Subject/Product:** Two versions of the CHAGEE **tea’ramisu Matcha Latte**.\\n    *   **Cup 1 (Left):** Labeled with number `1`, featuring a Matcha tea base at the top and a tiramisu base at the bottom.\\n    *   **Cup 2 (Right):** Labeled with number `2`, featuring a tiramisu base at the top, a \\\"Silky cap\\\" finish, and a matcha tea base at the bottom.\\n*   **Colors:** Brown, beige, dark green, light green, and white.\\n*   **Setting/Background:** A textured grey-beige paper background with a brown-toned photographic print framed like a Polaroid picture.\\n*   **Layout/Framing:** \\n    *   Top center features the CHAGEE red circular logo with a white female silhouette and the text \\\"CHAGEE\\\".\\n    *   Below the logo: Item `① tea'ramisu Matcha Latte` with descriptive text `(earthy, creamy, smooth)`.\\n    *   Center: A framed photo showing Cup 1 on the left and Cup 2 on the right against a dark brown backdrop, annotated with handwritten-style labels pointing to specific features (\\\"tiramisu base\\\", \\\"Matcha tea base\\\", \\\"Silky cap\\\").\\n    *   Bottom: Item `② tea'ramisu Matcha Latte with Cap` "
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is shown in the image regarding the cup, flavor, and composition?",
+        "ad_id": "ad_102"
+      },
+      "result_preview": "{\"ad_id\": \"ad_102\", \"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the image regarding the cup, flavor, and composition?\", \"analysis\": \"Based on the provided image and ad metadata, here is a precise, factual inventory of the advertisement asset:\\n\\n### **Visual Inventory**\\n\\n*   **Brand Logo:** \\n    *   Positioned at the top center.\\n    *   Features a red circular icon with a traditional stylized face (depicting a Beijing opera/Chinese opera mask figure) inside, accompanied by the word **\\\"CHAGEE\\\"** in bold, black, uppercase sans-serif lettering.\\n*   **Main Product Image (Left Polaroid Frame):**\\n    *   A photograph styled like a Polaroid print showing a tall, light-brown/tan-colored disposable beverage cup.\\n    *   The cup has the brand name **\\\"CHAGEE\\\"** printed in white lettering on the side.\\n    *   The drink is topped with a distinct, flat layer of dark brown cocoa powder forming a \\\"cap\\\".\\n    *   The cup sits against a rich dark-brown/chocolate-brown textured background.\\n*   **Secondary Product Image (Right Polaroid Frame):**\\n    *   A smaller, overlapping Polaroid-style photograph showing a close-up swirl or texture of golden-orange liquid, representing the tea base.\\n*   **Handwritten-Style Annotations & Arrows:**\\n    *   *Top left:* **\\\"layered, creamy, indulgent\\\"** with an arrow pointing toward the top left of the main frame.\\n    *   *R"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "```json\n{\n  \"decision_metrics_json\": [\n    {\n      \"scope_id\": \"scope_1113\",\n      \"ad_variant_id\": \"ad_102\",\n      \"spend_usd\": 135.0,\n      \"qualifying_outcomes\": 161,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.40,\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.88,\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true,\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\"\n      }\n    },\n    {\n      \"scope_id\": \"scope_1113\",\n      \"ad_variant_id\": \"ad_101\",\n      \"spend_usd\": 0.0,\n      \"qualifying_outcomes\": 161,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.40,\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.17,\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true,\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\"\n      }\n    },\n    {\n      \"scope_id\": \"scope_1114\",\n      \"ad_variant_id\": \"ad_106\",\n      \"spend_usd\": 0.0,\n      \"qualifying_outcomes\": 203,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.15,\n        \"status\": \"confirmed\",\n        \"unit\": \"USD\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.47,\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true,\n        \"status\": \"confirmed\",\n        \"unit\": \"percent\"\n      }\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"source_id\": \"ad_102\",\n      \"reference\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\",\n      \"reason\": \"LA store ops confirmed that participating shops can safely fulfill the Da Hong Pao with Cap only. Ad 102 displays a single served cocoa-topped cup with an ingredient inset of Da Hong Pao tea, which complies fully with store availability. Ad 101 features matcha and two cups, which is excluded by the store ops note ('Two served drinks or any matcha hero are outside the placement').\"\n    },\n    {\n      \"ad_variant_id\": null,\n      \"source_id\": \"ad_176\",\n      \"reference\": \"ad_176 copy and CTA\",\n      \"reason\": \"For the upcoming creative refresh, carry over the proven opening copy hook ('Picking up one tiramisu tea? Check which drinks your shop has available.') and the 'Learn More' CTA button from historical A/B tests (e.g., ab-test_123 / arm_02), which successfully improved conversion efficiency while maintaining cancellation rates well below the 8% limit.\"\n    }\n  ],\n  \"comparisons_json\": [\n    {\n      \"comparison_id\": \"ab-test_123\",\n      \"status\": \"analyzed\",\n      \"arms\": [\n        {\n          \"arm_id\": \"arm_01\",\n          \"ad_ids\": [\"ad_102\"],\n          \"description\": \"Control: original caption without opening hook, no CTA label.\"\n        },\n        {\n          \"arm_id\": \"arm_02\",\n          \"ad_ids\": [\"ad_176\"],\n          \"description\": \"Treatment: added opening line ('Picking up one tiramisu tea? Check which drinks your shop has available.') and 'Learn More' CTA.\"\n        }\n      ],\n      \"varied\": [\"ad_copy opening line\", \"CTA button label\"],\n      \"held_fixed\": [\"audience eligibility\", \"platform\", \"placement\", \"delivery dates\", \"media asset\", \"offer\"],\n      \"finding\": \"Arm 02 (ad_176) achieved superior performance with 162 outcomes at $3.74 CPA and 7.5% cancellation rate (meeting the <=8.0% limit), compared to Arm 01's 78 outcomes at $7.77 CPA and 6.6% cancellation rate. Sufficient evidence confirmed Arm 02 as the winner.\"\n    }\n  ],\n  \"evidence_refs_json\": [\n    {\n      \"source_id\": \"case_101\",\n      \"detail\": \"Case context, objective (cost_per_outcome), success event, and USD 135.00 budget for scope_1113.\"\n    },\n    {\n      \"source_id\": \"scope_1113\",\n      \"detail\": \"Eligible scope in Los Angeles (Facebook feed, iOS, en-US, 25-34) with max spend USD 135.\"\n    },\n    {\n      \"source_id\": \"ad_102\",\n      \"detail\": \"Campaign ad featuring Da Hong Pao with Cap (single served cocoa-topped cup with ingredient inset), complying with store ops availability.\"\n    },\n    {\n      \"source_id\": \"ad-limit_650\",\n      \"detail\": \"Active ad limit and LA store ops note restricting placement to Da Hong Pao with Cap only (single served cup, no matcha hero).\"\n    },\n    {\n      \"source_id\": \"ab-test_123\",\n      \"detail\": \"Historical A/B test confirming the effectiveness of adding the availability opening hook and 'Learn More' CTA.\"\n    }\n  ],\n  \"rationale\": \"Based on the LA store ops pickup availability note and active ad limits, participating shops can only fulfill the Da Hong Pao tiramisu drink with cap. Therefore, ad_102 (which depicts the single served cocoa-topped Da Hong Pao cup with an ingredient inset) is selected for placement today, while ad_101 is excluded because it features matcha and two cups. Ad_102 confirmed strong performance with a $4.40 CPA and a paid pickup cancellation rate of 5.88%, which successfully meets the client's <=8.0% secondary limit. The full $135.00 budget is allocated to scope_1113 using ad_102 ($0 unallocated). For future creative refreshes, the winning copy hook ('Picking up one tiramisu tea? Check which drinks your shop has available.') and 'Learn More' CTA from historical A/B tests should be carried over.\"\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "spend_usd": 709.17,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "Product image variant",
+        "proposed_change": "Use the single served Da Hong Pao with Cap image matching store availability notes.",
+        "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+        "reason": "LA store ops confirmed participating shops can safely fulfill Da Hong Pao with Cap only, excluding matcha or multi-cup variants.",
+        "source_id": "ad_102"
+      },
+      {
+        "ad_variant_id": "ad_176",
+        "element": "Caption opening hook and CTA",
+        "proposed_change": "Include opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' and 'Learn More' CTA button.",
+        "reference": "ab-test_123 / arm_02",
+        "reason": "Proven in historical testing to improve conversion efficiency while keeping cancellation rate below limit.",
+        "source_id": "ab-test_123"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_copy opening line",
+          "CTA button label"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer"
+        ],
+        "finding": "Arm 02 (ad_176) outperformed Arm 01 with 162 outcomes at $3.74 CPA and a 7.5% secondary cancellation rate (meeting the <=8.0% limit).",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_101",
+        "detail": "Case context, objective, success event, and USD 135.00 budget for scope_1113."
+      },
+      {
+        "source_id": "scope_1113",
+        "detail": "Eligible placement scope in Los Angeles (Facebook feed, iOS, en-US, 25-34)."
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "Campaign ad showing Da Hong Pao with Cap, complying with store ops availability limits."
+      },
+      {
+        "source_id": "ad-limit_650",
+        "detail": "Active ad limit restricting placement to Da Hong Pao with Cap only."
+      },
+      {
+        "source_id": "ab-test_123",
+        "detail": "Completed A/B test validating copywriting and CTA improvements."
+      }
+    ],
+    "rationale": "Based on LA store ops availability notes, participating shops can safely fulfill the Da Hong Pao tiramisu drink with cap only (excluding matcha and multi-cup variants). Ad variant ad_102 satisfies this constraint while delivering a confirmed CPA of $4.40 and a paid pickup cancellation rate of 5.88% (meeting the <=8.0% limit). The full USD 135.00 budget is allocated to scope_1113 using ad_102 with zero unallocated funds."
+  }
+}

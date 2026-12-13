@@ -1,0 +1,206 @@
+{
+  "case_id": "case_173",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_173",
+    "campaign_id": "campaign_15",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "budget_usd": 145.0,
+    "as_of": "2026-12-19",
+    "decision_deadline": "2026-12-22",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "stock_related_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Holiday hosts checking Red Bull multipack availability"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (web, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_736",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-GB",
+        "age_band": "25-44",
+        "max_spend_usd": 145.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_735",
+        "country": "GB",
+        "region": "Greater London",
+        "audience": "Holiday hosts checking Red Bull multipack availability",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "25-44"
+      },
+      {
+        "scope_id": "scope_737",
+        "country": "GB",
+        "region": "West Midlands",
+        "audience": "Holiday hosts checking Red Bull multipack availability",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "25-44"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_15",
+      "brief_file": "red-bull.md",
+      "title": "Red Bull · Get Red Bull into the festive shop",
+      "summary": "Sell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.",
+      "primary_metric_desc": "Cost per verified multipack order.",
+      "qualifying_outcome_desc": "Count a paid, fulfilled order for the featured pack once.",
+      "total_budget_text": "USD 720.",
+      "testing_allowance_text": "Up to USD 360 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the holiday fulfillment window closes."
+    },
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled featured multipack orders? Explain which breakdown matters. Count each paid order for the featured multipack once it is fulfilled."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 145.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "case_id": "case_173",
+        "outcome_value_usd": null,
+        "incentive_cost_usd": null,
+        "as_of": "2026-12-19",
+        "campaign_id": "campaign_15",
+        "budget_usd": 145,
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 8,
+        "success_event": "fulfilled_featured_multipack_order",
+        "secondary_metric": "stock_related_cancellation_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_173\", \"campaign_id\": \"campaign_15\", \"as_of\": \"2026-12-19\", \"brief\": {\"campaign_id\": \"campaign_15\", \"brief_file\": \"red-bull.md\", \"title\": \"Red Bull · Get Red Bull into the festive shop\", \"summary\": \"Sell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.\", \"primary_metric_desc\": \"Cost per verified multipack order.\", \"qualifying_outcome_desc\": \"Count a paid, fulfilled order for the featured pack once.\", \"total_budget_text\": \"USD 720.\", \"testing_allowance_text\": \"Up to USD 360 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the holiday fulfillment window closes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_735\", \"case_id\": \"case_173\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Holiday hosts checking Red Bull multipack availability\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"25-44\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_736\", \"case_id\": \"case_173\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Holiday hosts checking Red Bull multipack availability\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-GB\", \"age_band\": \"25-44\", \"eligible\": 1, \"max_spend_usd\": 145.0}, {\"scope_id\": \"scope_737\", \"case_id\": \"case_173\", \"country\": \"GB\", \"region\": \"West Mi"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence retrieved successfully; proceeding to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 145.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_736"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_736"
+        },
+        "spend_usd": 929.6,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_736"
+        },
+        "spend_usd": 929.6,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_173",
+        "detail": "Case context and placement eligibility for campaign_15."
+      },
+      {
+        "source_id": "scope_736",
+        "detail": "Eligible desktop web placement in Greater London with max spend USD 145.0."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "Ad variant achieving a confirmed cost per outcome of USD 4.43 and stock-related cancellation rate of 5.38%."
+      }
+    ],
+    "rationale": "The entire USD 145.0 budget is allocated to ad_68 on eligible scope_736 (Greater London desktop web). Ad_68 achieves a superior cost per outcome of USD 4.43 (compared to USD 11.62 for ad_67) while safely meeting the secondary constraint of a stock-related cancellation rate <= 8.0% (actual 5.38%). All other scopes (scope_735 and scope_737) are ineligible."
+  }
+}

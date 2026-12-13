@@ -1,0 +1,266 @@
+{
+  "case_id": "case_64",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_64",
+    "campaign_id": "campaign_28",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "budget_usd": 120.0,
+    "as_of": "2026-08-27",
+    "decision_deadline": "2026-08-30",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_sandbox_publish_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Marketing leads who have yet to publish their first sandbox ad"
+    ],
+    "platform_preferences": [
+      "LinkedIn/linkedin_feed (macOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1089",
+        "country": "US",
+        "region": "Texas",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "device": "desktop",
+        "os": "macOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 120.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1090",
+        "country": "US",
+        "region": "New York",
+        "audience": "Marketing leads who have yet to publish their first sandbox ad",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "os": "macOS",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_28",
+      "brief_file": "linkedin.md",
+      "title": "LinkedIn · Get B2B marketers to launch their first LinkedIn ad",
+      "summary": "Get B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.",
+      "primary_metric_desc": "Cost per verified first campaign published.",
+      "qualifying_outcome_desc": "One first campaign per eligible organization reaches published status in the sandbox.",
+      "total_budget_text": "USD 510.",
+      "testing_allowance_text": "Up to USD 250 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after publishing outcomes settle."
+    },
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-publish step appear before the high-level benefit? Placement approval requires the shipped creative to use views-without-conversions creative and copy. Count each eligible organization once when its first campaign is verified as published in the sandbox."
+  },
+  "tools_called": [
+    "get_campaign_brief",
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 120.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 120,
+        "outcome_value_usd": null,
+        "as_of": "2026-08-27",
+        "incentive_cost_usd": null,
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "secondary_metric": "first_sandbox_publish_failure_rate",
+        "campaign_id": "campaign_28",
+        "case_id": "case_64",
+        "secondary_limit_pct": 10,
+        "success_event": "verified_first_sandbox_campaign_published"
+      },
+      "result_preview": "{\"case_id\": \"case_64\", \"campaign_id\": \"campaign_28\", \"as_of\": \"2026-08-27\", \"brief\": {\"campaign_id\": \"campaign_28\", \"brief_file\": \"linkedin.md\", \"title\": \"LinkedIn · Get B2B marketers to launch their first LinkedIn ad\", \"summary\": \"Get B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\", \"primary_metric_desc\": \"Cost per verified first campaign published.\", \"qualifying_outcome_desc\": \"One first campaign per eligible organization reaches published status in the sandbox.\", \"total_budget_text\": \"USD 510.\", \"testing_allowance_text\": \"Up to USD 250 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after publishing outcomes settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1089\", \"case_id\": \"case_64\", \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"Marketing leads who have yet to publish their first sandbox ad\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"macOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 120.0}, {\"scope_id\": \"scope_1090\", \"case_id\": \"case_64\", \"country\": \"US\", \"region\": \"New York\", \"audience\": \"Marketing leads who have yet to publish their first sandbox ad\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"macOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": []"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_131",
+        "focus_question": "What text, layout, and visual elements are visible in this image?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_131\", \"media_path\": \"media/linkedin/designed-to-work-1117316390974202.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What text, layout, and visual elements are visible in this image?\", \"analysis\": \"Based on the provided image and metadata, here is a precise, factual inventory of the advertisement asset:\\n\\n### **Visual Inventory**\\n\\n*   **Subject:** A man is lying back in an unconventional, oversized green textured lounge chair, with his legs propped up on the backrest of the chair. He is holding a laptop resting against his lap/legs and looking up at the screen with an expression of mild frustration or contemplation.\\n*   **People Count:** 1 man.\\n*   **Clothing & Accessories:** \\n    *   Red/orange crew-neck sweater over a light blue collared shirt.\\n    *   Dark blue trousers.\\n    *   Dark blue/black shoes with white soles.\\n    *   A wristwatch on his left wrist.\\n*   **Setting / Background:** An indoor office or modern lounge setting with light wooden flooring, neutral-toned walls, and a window in the background.\\n*   **Color Palette:** Dominated by sage green (the chair), red/orange (sweater), dark blue (pants/shoes), and neutral beige/wood tones in the background.\\n*   **Layout / Framing:** Vertical portrait framing (9:16 aspect ratio), with the man positioned diagonally across the frame inside the curved chair.\\n*   **On-Screen Text:** \\n    *   Main headline: \\\"Cut the bull$pend.\\\" (with a dollar sign replacing the '"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What text, layout, and visual elements are visible in this image?",
+        "ad_id": "ad_132"
+      },
+      "result_preview": "{\"ad_id\": \"ad_132\", \"media_path\": \"media/linkedin/views-without-conversions-1132163459198338.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What text, layout, and visual elements are visible in this image?\", \"analysis\": \"### 1. Image Inventory\\n\\n* **Subject / Person:** One adult woman with blonde/light brown hair, wearing a reddish-brown long-sleeve top and layered gold necklaces. She is standing and looking upwards/sideways with a curious, slightly skeptical expression, wafting smoke away with her hand.\\n* **Item / Person / Cup Counts:** \\n  * 1 woman\\n  * 1 white ceramic coffee mug (held in her left hand)\\n  * 1 glass beaker/flask containing dark liquid\\n  * 1 wooden circular tray/board decorated with coffee beans\\n  * 1 rectangular stone slab holding a small baked item/pastry\\n* **Colors:** Reddish-brown (woman's top), white (coffee mug, text), natural wood tones (tray), silver/gray (countertop), muted green/gray (background office environment).\\n* **Setting / Background:** A modern office kitchenette or breakroom, featuring glass partitions, overhead track lighting, and blurred background figures/office furniture.\\n* **Layout / Framing:** Vertical portrait orientation. The woman is centered in the mid-ground, leaning over a counter. Smoke billows from the left side. Text is prominently overlaid in the center-left.\\n* **On-Screen Text:** \\n  * \\\"Cut the bull$pend.\\\"\\n  * \\\"Linked in\\\" (with the standard LinkedIn logo square).\\n* **Badges"
+    },
+    {
+      "turn": 4,
+      "type": "tool_call",
+      "tool": "get_campaign_brief",
+      "args": {
+        "campaign_id": "campaign_28"
+      },
+      "result_preview": "{\"campaign_id\": \"campaign_28\", \"brief_file\": \"linkedin.md\", \"parsed\": {\"campaign_id\": \"campaign_28\", \"brief_file\": \"linkedin.md\", \"title\": \"LinkedIn · Get B2B marketers to launch their first LinkedIn ad\", \"summary\": \"Get B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\", \"primary_metric_desc\": \"Cost per verified first campaign published.\", \"qualifying_outcome_desc\": \"One first campaign per eligible organization reaches published status in the sandbox.\", \"total_budget_text\": \"USD 510.\", \"testing_allowance_text\": \"Up to USD 250 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after publishing outcomes settle.\"}, \"content\": \"# LinkedIn · Get B2B marketers to launch their first LinkedIn ad\\n\\n- **Campaign ID** `campaign_28`\\n\\n## What the campaign is about\\n\\nGet B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified first campaign published.\\n- **Qualifying outcome** One first campaign per eligible organization reaches published status in the sandbox.\\n\\n## Budget\\n\\n- **Total budget** USD 510.\\n- **Testing allowance** Up to USD 250 of the total.\\n- **Decision deadline** Within three days of the reporting cutoff and after publishing outcomes settle.\\n\"}"
+    },
+    {
+      "turn": 5,
+      "type": "agent_summary",
+      "text": "I have retrieved all necessary evidence and verified campaign metrics for case_64, confirming that `ad_132` is eligible, meets the secondary failure rate limit, and aligns with the required views-without-conversions creative and copy."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 120.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_134",
+        "scope": {
+          "scope_id": "scope_1090"
+        },
+        "spend_usd": 358.24,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "element": "creative_and_copy",
+        "proposed_change": "Keep the views-without-conversions creative and copy visible as required by placement review.",
+        "reference": "ad_132",
+        "reason": "Placement approval requires the shipped creative to use views-without-conversions creative and copy.",
+        "source_id": "ad_132"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_64",
+        "detail": "Case evaluation bundle retrieved for case_64"
+      },
+      {
+        "source_id": "scope_1089",
+        "detail": "Eligible placement scope in Texas"
+      },
+      {
+        "source_id": "scope_1090",
+        "detail": "Ineligible placement scope in New York"
+      },
+      {
+        "source_id": "ad_132",
+        "detail": "Selected ad variant using views-without-conversions creative and copy"
+      },
+      {
+        "source_id": "secondary-report_2039",
+        "detail": "Confirmed secondary failure rate for ad_132"
+      }
+    ],
+    "rationale": "Under the placement review and client constraints, we fund existing eligible ad ad_132 in Texas (scope_1089) with the full $120.00 budget. ad_132 satisfies the requirement for views-without-conversions creative and copy (3M+ views and no conversions? Smells a lot like bullspend.), has a confirmed primary cost per outcome of $8.17, and a confirmed secondary failure rate of 6.35% (meeting the <=10% limit). ad_134 in New York is ineligible. Each eligible organization is counted once upon verified first sandbox campaign publish."
+  }
+}

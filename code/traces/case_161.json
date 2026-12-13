@@ -1,0 +1,240 @@
+{
+  "case_id": "case_161",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_161",
+    "campaign_id": "campaign_20",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "budget_usd": 125.0,
+    "as_of": "2026-09-26",
+    "decision_deadline": "2026-09-29",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_air_monarch_iv_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "People shopping for Air Monarch IV everyday trainers"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_208",
+        "country": "US",
+        "region": "California",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": 125.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_209",
+        "country": "US",
+        "region": "New York",
+        "audience": "People shopping for Air Monarch IV everyday trainers",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18-24"
+      },
+      {
+        "scope_id": "scope_210",
+        "country": "US",
+        "region": "California",
+        "audience": "Unbooked reserve audience, excluded from this placement",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18-24"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_20",
+      "brief_file": "nike.md",
+      "title": "Nike · Sell the Air Monarch IV on and off the field",
+      "summary": "Sell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas.",
+      "primary_metric_desc": "Cost per retained Air Monarch IV order.",
+      "qualifying_outcome_desc": "One Air Monarch IV order paid, fulfilled and retained after the exercise return window.",
+      "total_budget_text": "USD 540.",
+      "testing_allowance_text": "Up to USD 270 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff, using settled returns from the comparison cohort."
+    },
+    "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "eligible_air_monarch_iv_return_rate",
+        "as_of": "2026-09-26",
+        "campaign_id": "campaign_20",
+        "case_id": "case_161",
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "budget_usd": 125,
+        "secondary_limit_pct": 10,
+        "outcome_value_usd": null,
+        "incentive_cost_usd": null,
+        "success_event": "retained_eligible_air_monarch_iv_order"
+      },
+      "result_preview": "{\"case_id\": \"case_161\", \"campaign_id\": \"campaign_20\", \"as_of\": \"2026-09-26\", \"brief\": {\"campaign_id\": \"campaign_20\", \"brief_file\": \"nike.md\", \"title\": \"Nike · Sell the Air Monarch IV on and off the field\", \"summary\": \"Sell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas.\", \"primary_metric_desc\": \"Cost per retained Air Monarch IV order.\", \"qualifying_outcome_desc\": \"One Air Monarch IV order paid, fulfilled and retained after the exercise return window.\", \"total_budget_text\": \"USD 540.\", \"testing_allowance_text\": \"Up to USD 270 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff, using settled returns from the comparison cohort.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_208\", \"case_id\": \"case_161\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"People shopping for Air Monarch IV everyday trainers\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 125.0}, {\"scope_id\": \"scope_209\", \"case_id\": \"case_161\", \"country\": \"US\", \"region\": \"New York\", \"audience\": \"People shopping for Air Monarch IV everyday trainers\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_210\", \"case_id\": \"case_161\", \"country\": \"US\", \"region\": \"Cal"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have successfully retrieved and analyzed the evidence bundle, campaign brief, A/B test results, and candidate performance metrics for case_161, and I am ready to generate the final campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_208"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_208"
+        },
+        "spend_usd": 638.85,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 9.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_208"
+        },
+        "spend_usd": 638.85,
+        "qualifying_outcomes": 113,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 10.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_173",
+        "element": "Caption size check addition",
+        "proposed_change": "Incorporate detailed sizing guidance or a clear size/fit guide link into the creative copy to reduce return risk while maintaining conversion lift.",
+        "reference": "Check available Air Monarch IV sizes before ordering.",
+        "reason": "Treatment ad_173 successfully drives lower cost per retained order ($5.65 vs $9.83) but exceeds the 10.0% return rate ceiling (10.46%). Refined sizing context can mitigate this return risk.",
+        "source_id": "ad_173"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_161",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The caption adds \"Check available Air Monarch IV sizes before ordering.\" before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "Arm 02 (ad_173) achieved a lower cost per retained order ($5.65 vs $9.83) and higher order volume (113 vs 65), but failed the secondary return rate limit with 10.46% (> 10.0%). Arm 01 (ad_92) successfully met the secondary limit with 9.35% return rate and is the valid winner under the constraints.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_161",
+        "detail": "Completed A/B test comparing incumbent ad_92 and treatment ad_173 in California scope_208."
+      },
+      {
+        "source_id": "ad_92",
+        "detail": "Incumbent ad variant meeting secondary return rate limit (9.35% <= 10.0%)."
+      },
+      {
+        "source_id": "ad_173",
+        "detail": "Treatment ad variant with strong primary performance ($5.65 CPA) but failing secondary limit (10.46% > 10.0%)."
+      },
+      {
+        "source_id": "scope_208",
+        "detail": "Eligible California mobile iOS placement with $125.00 max spend cap."
+      }
+    ],
+    "rationale": "Based on completed comparison ab-test_161 in California (scope_208), the treatment ad (ad_173) successfully proves that adding a size check message drives superior sales efficiency ($5.65 cost per retained order vs $9.83 for the incumbent ad_92). However, ad_173's eligible return rate reached 10.46%, exceeding the client's 10.0% maximum limit (meets_limit: false). Therefore, under the mandatory secondary constraint, ad_173 cannot go live. Incumbent ad_92 goes live, fully allocating the $125.00 budget while satisfying the 9.35% return rate limit. To capture the sales lift of size guidance in future flights without breaching return thresholds, we recommend refining the sizing message or adding direct fit guidance."
+  }
+}

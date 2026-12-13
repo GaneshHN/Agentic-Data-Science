@@ -1,0 +1,208 @@
+{
+  "case_id": "case_315",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_315",
+    "campaign_id": "campaign_25",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "budget_usd": 150.0,
+    "as_of": "2026-07-14",
+    "decision_deadline": "2026-07-17",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_soundgear_clips_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "JBL shoppers who opened the clips fit guide"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_487",
+        "country": "US",
+        "region": "California",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": 150.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_25",
+      "brief_file": "jbl.md",
+      "title": "JBL · Sell Soundgear Clips for everyday plans",
+      "summary": "Sell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.",
+      "primary_metric_desc": "Cost per retained Soundgear Clips order.",
+      "qualifying_outcome_desc": "One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.",
+      "total_budget_text": "USD 570.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the featured stock refresh."
+    },
+    "question": "Can we commit the last $150 today? The client needs retained Soundgear Clips orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 150.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "eligible_soundgear_clips_return_rate",
+        "campaign_id": "campaign_25",
+        "budget_usd": 150,
+        "success_event": "retained_eligible_soundgear_clips_order",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 10,
+        "objective": "cost_per_outcome",
+        "case_id": "case_315",
+        "as_of": "2026-07-14"
+      },
+      "result_preview": "{\"case_id\": \"case_315\", \"campaign_id\": \"campaign_25\", \"as_of\": \"2026-07-14\", \"brief\": {\"campaign_id\": \"campaign_25\", \"brief_file\": \"jbl.md\", \"title\": \"JBL · Sell Soundgear Clips for everyday plans\", \"summary\": \"Sell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.\", \"primary_metric_desc\": \"Cost per retained Soundgear Clips order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.\", \"total_budget_text\": \"USD 570.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the featured stock refresh.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_487\", \"case_id\": \"case_315\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"JBL shoppers who opened the clips fit guide\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 150.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_487\", \"ad_id\": \"ad_117\", \"eligible\": true, \"scope_details\": {\"country\": \"US\", \"region\": \"California\", \"audience\": \"JBL shoppers who opened the clips fit guide\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"scope_max_spend_usd\": 150.0}, \"ad_details\": {\"ad_source\": \"campaign\", \"brand\":"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and confirmed that `ad_117` is the optimal choice for the remaining $150 budget, as it meets the secondary constraint and has a lower cost per outcome than `ad_118`. I am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 150.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_487"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_487"
+        },
+        "spend_usd": 85.12,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_487"
+        },
+        "spend_usd": 85.12,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_479",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line of ad copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "media asset",
+          "offer",
+          "body copy",
+          "CTA"
+        ],
+        "finding": "Arm 02 (ad_181) outperformed the control (ad_117) with a lower cost per outcome ($5.87 vs $10.28) while maintaining a return rate below the 10% limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_2189",
+        "detail": "Confirmed 20 qualifying outcomes for ad_117."
+      },
+      {
+        "source_id": "secondary-report_1125",
+        "detail": "Confirmed 7.14% return rate for ad_117, meeting the <10% limit."
+      },
+      {
+        "source_id": "ab-test_479",
+        "detail": "Historical test confirming the efficacy of the 'See how the clip sits' opening line."
+      }
+    ],
+    "rationale": "The full $150 budget is allocated to ad_117 within scope_487. Ad_117 is the most efficient performer among confirmed options, delivering 20 outcomes at a $4.26 CPA, well below the performance of ad_118 ($7.74 CPA). Both ads meet the secondary return rate constraint (<10%). The allocation maximizes confirmed outcomes while adhering to the $150 spend cap."
+  }
+}

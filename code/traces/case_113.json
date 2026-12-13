@@ -1,0 +1,320 @@
+{
+  "case_id": "case_113",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_113",
+    "campaign_id": "campaign_13",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "budget_usd": 174.0,
+    "as_of": "2026-04-07",
+    "decision_deadline": "2026-04-10",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "two_channel_publication_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "eligible small marketing workspaces"
+    ],
+    "platform_preferences": [
+      "Fanout/workspace_prompt (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_311",
+        "country": "US",
+        "region": "US Eastern",
+        "platform": "Fanout",
+        "channel": "workspace_prompt",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 101.0
+      },
+      {
+        "scope_id": "scope_312",
+        "country": "US",
+        "region": "US Pacific",
+        "platform": "Fanout",
+        "channel": "workspace_prompt",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 64.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_13",
+      "brief_file": "fanout.md",
+      "title": "Fanout · Publish the first cross-post",
+      "summary": "Help small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.",
+      "primary_metric_desc": "Cost per first confirmed cross-post.",
+      "qualifying_outcome_desc": "One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.",
+      "total_budget_text": "USD 560.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after the scheduled posts have had time to settle."
+    },
+    "question": "Fanout wants first-time workspaces to publish to both channels. Recommend a text-only A/B test for the workspace prompt. Use the mature evidence to fund the approved rollout placements in US Eastern and US Pacific up to their applicable caps. Assess a separate test slot in US Eastern using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. A workspace counts once its first announcement is confirmed live on both assigned channels."
+  },
+  "tools_called": [
+    "check_proposed_test_feasibility",
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 109.0,
+    "expected_unallocated_budget_usd": 65.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "case_id": "case_113",
+        "secondary_limit_pct": 12,
+        "secondary_metric": "two_channel_publication_failure_rate",
+        "outcome_value_usd": null,
+        "incentive_cost_usd": null,
+        "objective": "cost_per_outcome",
+        "budget_usd": 174,
+        "secondary_operator": "<=",
+        "as_of": "2026-04-07",
+        "success_event": "first_confirmed_two_channel_cross_post",
+        "campaign_id": "campaign_13"
+      },
+      "result_preview": "{\"case_id\": \"case_113\", \"campaign_id\": \"campaign_13\", \"as_of\": \"2026-04-07\", \"brief\": {\"campaign_id\": \"campaign_13\", \"brief_file\": \"fanout.md\", \"title\": \"Fanout · Publish the first cross-post\", \"summary\": \"Help small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.\", \"primary_metric_desc\": \"Cost per first confirmed cross-post.\", \"qualifying_outcome_desc\": \"One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.\", \"total_budget_text\": \"USD 560.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after the scheduled posts have had time to settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_311\", \"case_id\": \"case_113\", \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"eligible small marketing workspaces\", \"platform\": \"Fanout\", \"channel\": \"workspace_prompt\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 101.0}, {\"scope_id\": \"scope_312\", \"case_id\": \"case_113\", \"country\": \"US\", \"region\": \"US Pacific\", \"audience\": \"eligible small marketing workspaces\", \"platform\": \"Fanout\", \"channel\": \"workspace_prompt\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 64.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "check_proposed_test_feasibility",
+      "args": {
+        "arm_cost_usd": 32.5,
+        "one_time_fee_usd": 0,
+        "available_for_test_usd": 65,
+        "num_arms": 2,
+        "as_of": "2026-04-07",
+        "test_needed_by": "2026-04-10",
+        "reporting_wait_days": 3,
+        "delivery_days": 3
+      },
+      "result_preview": "{\"estimated_cost_usd\": 65.0, \"available_for_test_usd\": 65.0, \"fits_budget\": true, \"earliest_settle_date\": \"2026-04-13\", \"fits_deadline\": false}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved the complete evidence bundle and verified that the remaining $65.00 budget can fund a 2-arm A/B test in US Eastern ($32.50 per arm, exceeding the $24 minimum), but it cannot settle by the April 10, 2026 decision deadline."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 109.0,
+        "expected_unallocated_budget_usd": 65.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_311"
+        },
+        "allocation_usd": 45.0
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_312"
+        },
+        "allocation_usd": 64.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_311"
+        },
+        "spend_usd": 109.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.43,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_311"
+        },
+        "spend_usd": 109.0,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 14.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_312"
+        },
+        "spend_usd": 109.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_163",
+        "element": "copy_and_cta",
+        "proposed_change": "Open the preview and check both publishing destinations, change CTA to Learn More.",
+        "reference": "ad_163",
+        "reason": "Historical A/B test ab-test_438 and ab-test_47 showed arm_02 (ad_162/ad_163 style) outperformed control while meeting the failure rate limit.",
+        "source_id": "ad_163"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_438",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Headline caption opening and CTA label (Schedule a test post vs Learn More)"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, and total arm spend"
+        ],
+        "finding": "Arm arm_02 achieved 156 qualifying outcomes at a pooled cost per outcome of $3.83 and 10.81% secondary failure rate (passing <=12%), outperforming control arm_01 ($8.30 CPA, 11.24% failure rate).",
+        "decision_rule": "Select treatment arm if primary cost per outcome improves and secondary failure rate remains <= 12%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_47",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Headline caption opening"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend"
+        ],
+        "finding": "Arm arm_02 achieved 104 qualifying outcomes at $4.36 CPA and 10.75% failure rate (passing <=12%), outperforming control arm_01 ($9.44 CPA, 11.24% failure rate).",
+        "decision_rule": "Select treatment arm if primary cost per outcome improves and secondary failure rate remains <= 12%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (ad_58)",
+          "Treatment (ad_63 or new text variant)"
+        ],
+        "varied": [
+          "Workspace prompt opening text / preview instructions"
+        ],
+        "held_fixed": [
+          "Placement, budget, targeting"
+        ],
+        "finding": null,
+        "decision_rule": "Switch to treatment if cost per confirmed cross-post is lower and failure rate <= 12% by the deadline.",
+        "estimated_cost_usd": 65.0,
+        "available_for_test_usd": 65.0,
+        "fits_budget": true,
+        "fits_deadline": false
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_311",
+        "detail": "US Eastern rollout placement cap and candidate performance."
+      },
+      {
+        "source_id": "scope_312",
+        "detail": "US Pacific rollout placement cap and candidate performance."
+      },
+      {
+        "source_id": "ad-limit_46",
+        "detail": "Active ad limit cap of $45 for ad_58 in scope_311."
+      },
+      {
+        "source_id": "ab-test_438",
+        "detail": "Historical A/B test demonstrating treatment effectiveness."
+      },
+      {
+        "source_id": "ab-test_47",
+        "detail": "Historical A/B test confirming treatment superiority."
+      }
+    ],
+    "rationale": "We allocate $45.00 to ad_58 in US Eastern (scope_311) up to its active ad limit cap and $64.00 to ad_61 in US Pacific (scope_312) up to its cap, ensuring all deployed variants meet the <=12% secondary failure rate limit. Ad_61 in US Eastern is excluded because its failure rate of 14.75% violates the limit. The remaining $65.00 balance could fund a 2-arm A/B test in US Eastern ($32.50 per arm, satisfying the $24 minimum), but it fails the April 10, 2026 decision deadline as settlement requires 6 days. Thus, $65.00 remains unallocated."
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "case_id": "case_214",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_214",
+    "campaign_id": "campaign_19",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "budget_usd": 120.0,
+    "as_of": "2026-11-20",
+    "decision_deadline": "2026-11-23",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_order_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "New app shoppers who saved an eligible clothing item"
+    ],
+    "platform_preferences": [
+      "Facebook/app_acquisition (Android, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_778",
+        "country": "IN",
+        "region": "Hyderabad",
+        "platform": "Facebook",
+        "channel": "app_acquisition",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-IN",
+        "age_band": "25-44",
+        "max_spend_usd": 120.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_777",
+        "country": "IN",
+        "region": "Hyderabad",
+        "audience": "New app shoppers who saved an eligible clothing item",
+        "platform": "Facebook",
+        "channel": "app_acquisition",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "25-44"
+      },
+      {
+        "scope_id": "scope_779",
+        "country": "IN",
+        "region": "Pune",
+        "audience": "New app shoppers who saved an eligible clothing item",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-IN",
+        "age_band": "25-44"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_19",
+      "brief_file": "flipkart.md",
+      "title": "Flipkart · Turn a Flipkart app visit into a first order",
+      "summary": "Get eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.",
+      "primary_metric_desc": "Cost per completed first app order.",
+      "qualifying_outcome_desc": "The first paid, delivered eligible app order after an attributed ad click.",
+      "total_budget_text": "USD 670.",
+      "testing_allowance_text": "Up to USD 330 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the app offer changes."
+    },
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for first paid delivered eligible app orders? Explain which breakdown matters. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 120.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "first_paid_delivered_eligible_app_order",
+        "as_of": "2026-11-20",
+        "case_id": "case_214",
+        "campaign_id": "campaign_19",
+        "secondary_limit_pct": 10,
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "secondary_metric": "first_order_delivery_failure_rate",
+        "budget_usd": 120
+      },
+      "result_preview": "{\"case_id\": \"case_214\", \"campaign_id\": \"campaign_19\", \"as_of\": \"2026-11-20\", \"brief\": {\"campaign_id\": \"campaign_19\", \"brief_file\": \"flipkart.md\", \"title\": \"Flipkart · Turn a Flipkart app visit into a first order\", \"summary\": \"Get eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\", \"primary_metric_desc\": \"Cost per completed first app order.\", \"qualifying_outcome_desc\": \"The first paid, delivered eligible app order after an attributed ad click.\", \"total_budget_text\": \"USD 670.\", \"testing_allowance_text\": \"Up to USD 330 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the app offer changes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_777\", \"case_id\": \"case_214\", \"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"New app shoppers who saved an eligible clothing item\", \"platform\": \"Facebook\", \"channel\": \"app_acquisition\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"25-44\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_778\", \"case_id\": \"case_214\", \"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"New app shoppers who saved an eligible clothing item\", \"platform\": \"Facebook\", \"channel\": \"app_acquisition\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-IN\", \"age_band\": \"25-44\", \"eligible\": 1, \"max_spend_usd\": 120.0}, {\"scope_id\": \"scope_779\", \"case_id\": \"case_214\", \"country\": \"IN\", \"region\": "
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and am ready to synthesize the campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 120.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_778"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_778"
+        },
+        "spend_usd": 956.3,
+        "qualifying_outcomes": 230,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_778"
+        },
+        "spend_usd": 956.3,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_778",
+        "detail": "Only eligible scope for the requested audience and platform."
+      },
+      {
+        "source_id": "ad_86",
+        "detail": "Most efficient ad variant in scope_778 with a CPA of 4.16 USD."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "Less efficient ad variant in scope_778 with a CPA of 9.56 USD."
+      }
+    ],
+    "rationale": "The campaign budget of 120 USD is allocated entirely to ad_86 within scope_778. This placement is the only eligible scope for the requested audience and platform. Within this scope, ad_86 significantly outperforms ad_85 in cost-per-outcome (4.16 USD vs 9.56 USD) while maintaining a first_order_delivery_failure_rate of 7.73%, which is well within the 10% limit."
+  }
+}

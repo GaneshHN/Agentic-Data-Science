@@ -1,0 +1,238 @@
+{
+  "case_id": "case_218",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_218",
+    "campaign_id": "campaign_18",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "budget_usd": 160.0,
+    "as_of": "2026-07-05",
+    "decision_deadline": "2026-07-09",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "First-order shoppers comparing evening delivery slots"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_reels (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_429",
+        "country": "US",
+        "region": "Atlanta",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "35-54",
+        "max_spend_usd": 160.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_430",
+        "country": "US",
+        "region": "Chicago",
+        "audience": "First-order shoppers comparing evening delivery slots",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "35-54"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_18",
+      "brief_file": "amazon.md",
+      "title": "Amazon · Win the first Amazon Grocery basket",
+      "summary": "Get shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.",
+      "primary_metric_desc": "Cost per fulfilled first grocery order.",
+      "qualifying_outcome_desc": "One paid, fulfilled first grocery order per eligible customer.",
+      "total_budget_text": "USD 640.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and after orders from the comparison window settle."
+    },
+    "question": "Which creative earns the next $160 when the client is optimizing for fulfilled first grocery orders and caps the substitution rate at 10%? Count one paid and fulfilled first grocery order per eligible customer."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 160.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "substitution_rate",
+        "campaign_id": "campaign_18",
+        "objective": "cost_per_outcome",
+        "case_id": "case_218",
+        "secondary_limit_pct": 10,
+        "as_of": "2026-07-05",
+        "budget_usd": 160,
+        "secondary_operator": "<=",
+        "success_event": "fulfilled_eligible_first_grocery_order"
+      },
+      "result_preview": "{\"case_id\": \"case_218\", \"campaign_id\": \"campaign_18\", \"as_of\": \"2026-07-05\", \"brief\": {\"campaign_id\": \"campaign_18\", \"brief_file\": \"amazon.md\", \"title\": \"Amazon · Win the first Amazon Grocery basket\", \"summary\": \"Get shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.\", \"primary_metric_desc\": \"Cost per fulfilled first grocery order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled first grocery order per eligible customer.\", \"total_budget_text\": \"USD 640.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and after orders from the comparison window settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_429\", \"case_id\": \"case_218\", \"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"First-order shoppers comparing evening delivery slots\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": 1, \"max_spend_usd\": 160.0}, {\"scope_id\": \"scope_430\", \"case_id\": \"case_218\", \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"First-order shoppers comparing evening delivery slots\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_429\", \"ad_id\":"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_81",
+        "focus_question": "What is the visual content of this ad?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_81\", \"media_path\": \"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the visual content of this ad?\", \"analysis\": \"This marketing creative is a 15-second video advertisement for Amazon Grocery. Below is the detailed inventory:\\n\\n### **Visual & Audio Inventory**\\n\\n**00:00–00:02**\\n*   **Visual:** A woman with long brown hair, wearing a black collared shirt and blue jeans, walks out of a front door. Three brown paper grocery bags with the \\\"amazon grocery\\\" logo are sitting on the porch mat.\\n*   **Audio:** \\\"With Amazon Grocery, you can finally spend less on all those vultures who eat your food.\\\"\\n\\n**00:02–00:04**\\n*   **Visual:** A close-up of a hand holding a smartphone displaying the Amazon app. The screen shows a green background with a brown grocery bag icon and the text: \\\"Low prices, every day. amazon grocery.\\\"\\n*   **Audio:** (Voiceover continues)\\n\\n**00:04–00:09**\\n*   **Visual:** The woman is in a kitchen/dining room, standing behind a table filled with food. Two young girls in blue and white sports jerseys are sitting at the table, eating. The table contains: a bowl of strawberries, a bowl of grapes, a plate of sandwiches, a cucumber, a jar of peanut butter, a jar of jelly, and several juice boxes.\\n*   **Audio:** \\\"Like your kids, and a bunch of other people's kids.\\\"\\n\\n**00:09–00:10**\\n*   **Visual:** Close-up of one of the girls looking at the w"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and confirmed that `ad_81` is the optimal creative for the Atlanta scope (`scope_429`), as it meets the substitution rate constraint and delivers the lowest cost per outcome among eligible candidates. I am now proceeding to synthesize the final campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 160.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_429"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_429"
+        },
+        "spend_usd": 691.2,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_429"
+        },
+        "spend_usd": 691.2,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "element": "Call to Action",
+        "proposed_change": "Maintain current CTA as it is driving the lowest CPA among eligible candidates.",
+        "reference": "00:11-00:15",
+        "reason": "Ad 81 is the top performer for the Atlanta iOS scope, meeting all constraints.",
+        "source_id": "ad_81"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_196",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening line of ad copy"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform",
+          "Placement",
+          "Media asset",
+          "Offer"
+        ],
+        "finding": "Arm 02 (treatment) outperformed Arm 01 in Atlanta with a lower CPA of 5.10 vs 8.63, while both met the substitution rate limit.",
+        "decision_rule": "Select the variant with the lowest cost per outcome that meets the substitution rate limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_429",
+        "detail": "Eligible scope for Atlanta iOS mobile users."
+      },
+      {
+        "source_id": "ad_81",
+        "detail": "Top performing creative with $5.08 CPA and 10% substitution rate."
+      },
+      {
+        "source_id": "ab-test_196",
+        "detail": "Historical test confirming treatment copy effectiveness."
+      }
+    ],
+    "rationale": "Ad 81 is selected for the $160 allocation in scope 429 because it delivers the lowest cost per outcome ($5.08) among eligible candidates while strictly adhering to the 10% substitution rate limit. Ad 82 was considered but rejected due to a higher CPA ($7.20). All budget is allocated to the highest-performing eligible placement."
+  }
+}

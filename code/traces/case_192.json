@@ -1,0 +1,303 @@
+{
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_192",
+    "campaign_id": "campaign_25",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "budget_usd": 150.0,
+    "as_of": "2026-07-16",
+    "decision_deadline": "2026-07-19",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_soundgear_clips_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Shoppers comparing open-ear earbuds for calls"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1161",
+        "country": "US",
+        "region": "California",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "45-54",
+        "max_spend_usd": 150.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1162",
+        "country": "US",
+        "region": "Florida",
+        "audience": "Shoppers comparing open-ear earbuds for calls",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "45-54"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_25",
+      "brief_file": "jbl.md",
+      "title": "JBL · Sell Soundgear Clips for everyday plans",
+      "summary": "Sell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.",
+      "primary_metric_desc": "Cost per retained Soundgear Clips order.",
+      "qualifying_outcome_desc": "One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.",
+      "total_budget_text": "USD 570.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the featured stock refresh."
+    },
+    "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 150.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "retained_eligible_soundgear_clips_order",
+        "secondary_metric": "eligible_soundgear_clips_return_rate",
+        "outcome_value_usd": null,
+        "incentive_cost_usd": null,
+        "secondary_limit_pct": 10,
+        "as_of": "2026-07-16",
+        "budget_usd": 150,
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "case_id": "case_192",
+        "campaign_id": "campaign_25"
+      },
+      "result_preview": "{\"case_id\": \"case_192\", \"campaign_id\": \"campaign_25\", \"as_of\": \"2026-07-16\", \"brief\": {\"campaign_id\": \"campaign_25\", \"brief_file\": \"jbl.md\", \"title\": \"JBL · Sell Soundgear Clips for everyday plans\", \"summary\": \"Sell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.\", \"primary_metric_desc\": \"Cost per retained Soundgear Clips order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.\", \"total_budget_text\": \"USD 570.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the featured stock refresh.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1161\", \"case_id\": \"case_192\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"Shoppers comparing open-ear earbuds for calls\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 1, \"max_spend_usd\": 150.0}, {\"scope_id\": \"scope_1162\", \"case_id\": \"case_192\", \"country\": \"US\", \"region\": \"Florida\", \"audience\": \"Shoppers comparing open-ear earbuds for calls\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_1161\", \"ad_id\": \"ad_200\", \"eligible\": true, \""
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is the framing of the actual clips and the color/position of the open-ear clip while the wearer is moving?",
+        "ad_id": "ad_200"
+      },
+      "result_preview": "{\"ad_id\": \"ad_200\", \"media_path\": \"media/jbl/soundgear-sisters-training-1022795287549995.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is the framing of the actual clips and the color/position of the open-ear clip while the wearer is moving?\", \"analysis\": \"Here is a precise, factual inventory of everything visible and audible in the video asset:\\n\\n### **1. On-Screen Text / Captions**\\n- *00:00 - 00:03:* \\\"Signed up for 5K with my runner sister... accidentally joined training camp\\\"\\n- *00:04 - 00:11:* (No on-screen text caption, spoken dialogue only)\\n- *00:12 - 00:15:* \\\"...her two seconds later\\\"\\n- *00:16 - 00:53:* (No further on-screen text captions; spoken dialogue, background music, and ambient sound only)\\n\\n---\\n\\n### **2. Chronological Scene-by-Scene Breakdown**\\n\\n- **00:00 - 00:03**\\n  - **Visual:** A woman in a pink matching athletic set and running vest walking outdoors on a sunny suburban street lined with trees and houses, gesturing with her hands and holding sunglasses/phone.\\n  - **Audio/Voiceover:** \\\"You're wasting a lot of energy going like this. Tighten your core, shoulders back, keep your arms close to you.\\\"\\n\\n- **00:03 - 00:04**\\n  - **Visual:** Two women indoors in a hotel room wearing athletic apparel. One woman in pink is on her phone while another woman in a black zip-up top speaks to the camera.\\n  - **Audio/Voiceover:** \\\"That y'all said?\\\"\\n\\n- **00:04 - 00:11**\\n  - **Visual:** The woman in black speak"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_201",
+        "focus_question": "What is the visual presentation and side-on view of the blue open-ear clip while the wearer is moving?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_201\", \"media_path\": \"media/jbl/soundgear-sisters-training-1022795287549995.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is the visual presentation and side-on view of the blue open-ear clip while the wearer is moving?\", \"analysis\": \"Here is the exhaustive inventory of visual and audio elements for the ad creative:\\n\\n### **Ad Metadata & Overview**\\n- **Ad Copy:** See how JBL Soundgear Clips sit on the ear during an everyday workout.\\n- **CTA:** Shop now\\n\\n---\\n\\n### **Chronological Video Breakdown**\\n\\n- **00:00 - 00:03:** \\n  - **Visual:** A woman in activewear walking/running down a suburban street on a sunny day, speaking to the camera while holding sunglasses and a phone.\\n  - **On-Screen Text:** \\\"Signed up for a 5K with my runner sister... accidentally joined training camp\\\"\\n  - **Audio/VO:** \\\"It wastes a lot of energy going like this: tighten your core, shoulders back, keep your arms close to you...\\\"\\n\\n- **00:03 - 00:05:** \\n  - **Visual:** Two women indoors in a hotel room wearing wireless earbuds, laughing and posing together.\\n  - **Audio/VO:** \\\"...that y'all said?\\\"\\n\\n- **00:05 - 00:11:** \\n  - **Visual:** Woman in a black zip-up jacket speaking to the camera in a hotel room, gesturing with hands. In the background, her sister in pink activewear waves her hand and checks her phone.\\n  - **Audio/VO:** \\\"We're in Salt Lake City, we're about to do a 5K. I brought my sister. She's queen of running. I don't "
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "Evidence retrieved successfully, and I am ready to proceed to structured JSON synthesis for the final campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 150.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_1162"
+        },
+        "spend_usd": 512.52,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "caption",
+        "proposed_change": "Add an opening line to the caption: 'See how the clip sits around your ear before choosing a pair.'",
+        "reference": "00:26-00:29",
+        "reason": "Test a single caption hook modification while keeping media asset, audience, placement, offer, destination, and CTA fixed.",
+        "source_id": "video-segment_562"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_192",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "presentation variants (ad_201 vs ad_200)"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm arm_01 (ad_201) won the trial with 69 qualifying outcomes, a CPA of $9.94, and a confirmed return rate of 6.35% (meeting the <=10% limit). Arm arm_02 (ad_200) achieved 51 outcomes, a CPA of $13.45, and a return rate of 6.67%.",
+        "decision_rule": "Select the arm with lower cost per confirmed outcome meeting the secondary return rate limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_01 (ad_201 control)",
+          "arm_02 (ad_201 with updated caption hook)"
+        ],
+        "varied": [
+          "caption opening line"
+        ],
+        "held_fixed": [
+          "audience scope_1161",
+          "placement instagram_feed",
+          "media asset ad_201",
+          "offer",
+          "destination",
+          "CTA 'Shop now'"
+        ],
+        "finding": null,
+        "decision_rule": "Adopt the new caption if Arm B achieves a lower CPA while keeping return rate <= 10%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_192",
+        "detail": "Case parameters, budget $150.00, and placement scope_1161 in California."
+      },
+      {
+        "source_id": "ab-test_192",
+        "detail": "Completed A/B test establishing arm_01 (ad_201) as the winner with 69 outcomes, $9.94 CPA, and 6.35% return rate."
+      },
+      {
+        "source_id": "ad_201",
+        "detail": "Winning ad variant featuring side-on view of the blue open-ear clip while moving and approved caption/CTA."
+      },
+      {
+        "source_id": "ad-limit_826",
+        "detail": "Active ad limit authorizing up to $150.00 spend on ad_201 in scope_1161."
+      }
+    ],
+    "rationale": "We allocate the entire $150.00 budget to ad_201 in California scope_1161, which won the completed trial (ab-test_192) with 69 outcomes, a superior CPA of $9.94, and a confirmed return rate of 6.35% (meeting the <=10% secondary limit). The completed trial established that arm_01 (ad_201) outperforms arm_02 (ad_200) in efficiency while maintaining safety thresholds. Ad_201 can go live today, featuring the side-on view of the blue open-ear clip while moving (timestamp 00:26-00:29) and caption 'See how JBL Soundgear Clips sit on the ear during an everyday workout.' We propose a follow-up A/B test adding an opening caption line ('See how the clip sits around your ear before choosing a pair.') while keeping the audience, placement, video asset, offer, and CTA fixed."
+  }
+}

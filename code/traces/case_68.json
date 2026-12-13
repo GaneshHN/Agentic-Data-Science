@@ -1,0 +1,301 @@
+{
+  "case_id": "case_68",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_68",
+    "campaign_id": "campaign_20",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "budget_usd": 125.0,
+    "as_of": "2026-09-27",
+    "decision_deadline": "2026-09-30",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_air_monarch_iv_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Air Monarch IV shoppers checking size availability"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1092",
+        "country": "US",
+        "region": "California",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 125.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1093",
+        "country": "US",
+        "region": "New York",
+        "audience": "Air Monarch IV shoppers checking size availability",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_20",
+      "brief_file": "nike.md",
+      "title": "Nike · Sell the Air Monarch IV on and off the field",
+      "summary": "Sell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas.",
+      "primary_metric_desc": "Cost per retained Air Monarch IV order.",
+      "qualifying_outcome_desc": "One Air Monarch IV order paid, fulfilled and retained after the exercise return window.",
+      "total_budget_text": "USD 540.",
+      "testing_allowance_text": "Up to USD 270 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff, using settled returns from the comparison cohort."
+    },
+    "question": "Can we use New Balance to set an engagement target for the next creative test? Which client spend still makes sense for retained eligible Air Monarch IV orders? Use delivery_1977 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "as_of": "2026-09-27",
+        "secondary_metric": "eligible_air_monarch_iv_return_rate",
+        "campaign_id": "campaign_20",
+        "incentive_cost_usd": null,
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 10,
+        "objective": "cost_per_outcome",
+        "outcome_value_usd": null,
+        "success_event": "retained_eligible_air_monarch_iv_order",
+        "case_id": "case_68",
+        "budget_usd": 125
+      },
+      "result_preview": "{\"case_id\": \"case_68\", \"campaign_id\": \"campaign_20\", \"as_of\": \"2026-09-27\", \"brief\": {\"campaign_id\": \"campaign_20\", \"brief_file\": \"nike.md\", \"title\": \"Nike · Sell the Air Monarch IV on and off the field\", \"summary\": \"Sell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas.\", \"primary_metric_desc\": \"Cost per retained Air Monarch IV order.\", \"qualifying_outcome_desc\": \"One Air Monarch IV order paid, fulfilled and retained after the exercise return window.\", \"total_budget_text\": \"USD 540.\", \"testing_allowance_text\": \"Up to USD 270 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff, using settled returns from the comparison cohort.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1092\", \"case_id\": \"case_68\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"Air Monarch IV shoppers checking size availability\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 125.0}, {\"scope_id\": \"scope_1093\", \"case_id\": \"case_68\", \"country\": \"US\", \"region\": \"New York\", \"audience\": \"Air Monarch IV shoppers checking size availability\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_1092\", \"ad_id"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is shown in the image, text overlay, and CTA for this New Balance peer ad?",
+        "ad_id": "ad_95"
+      },
+      "result_preview": "{\"ad_id\": \"ad_95\", \"media_path\": \"media/new-balance/holiday-footwear-in-store-29554070647538336.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the image, text overlay, and CTA for this New Balance peer ad?\", \"analysis\": \"Based on the provided advertisement asset, here is an exhaustive visual inventory:\\n\\n### **Image Inventory**\\n\\n* **Subject / Main Focus:** Three shopping bags of varying sizes and colors, filled with tissue paper, featuring the New Balance logo.\\n* **Item Count:** \\n  * 3 shopping bags (Left: small white, Middle: medium-large red, Right: medium-large grey/purple).\\n  * 1 New Balance brand logo at the top center.\\n* **Colors:** \\n  * Background: Soft beige / cream solid backdrop with soft shadows.\\n  * Logo & Headline Text: Black.\\n  * Left bag: White exterior with red \\\"new balance\\\" text, filled with bright red tissue paper.\\n  * Middle bag: Red exterior with white \\\"new balance\\\" text, featuring red handles and filled with white tissue paper.\\n  * Right bag: Grey/purple-ish exterior with white \\\"new balance\\\" text, filled with white tissue paper.\\n* **Layout / Framing:** Centered composition. The New Balance logo is positioned at the top, followed by the main headline text centered vertically, with the three shopping bags sitting in a horizontal row below in the foreground, and fine print legal copy at the bottom.\\n* **Visible On-Screen Text:**\\n  * **Top Logo:** *New Balance* (stylized \\\"NB\\\" icon)\\n  *"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is shown in the image and text overlay for this Nike ad?",
+        "ad_id": "ad_92"
+      },
+      "result_preview": "{\"ad_id\": \"ad_92\", \"media_path\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the image and text overlay for this Nike ad?\", \"analysis\": \"Based on the provided image and ad metadata, here is a precise, factual inventory:\\n\\n### Visual Inventory\\n\\n* **Subject:** A single Nike Air Monarch IV sneaker shown from the lateral (outer) side profile.\\n* **Colors:** Predominantly white leather upper with navy blue accents (including the Nike Swoosh logo, inner collar, outsole, and heel branding).\\n* **Item Count:** Exactly 1 sneaker.\\n* **Product Details:** \\n  * White leather construction with perforated ventilation holes on the toe box.\\n  * Navy blue Nike Swoosh on the side panel, outlined in grey/silver.\\n  * \\\"AIR\\\" branding visible on the midsole near the heel in navy blue.\\n  * A pull tab on the heel collar.\\n* **Setting/Background:** Clean, solid white background with a subtle soft drop shadow beneath the sneaker.\\n* **Layout/Framing:** Centered, side-profile product shot taking up the lower-middle portion of the frame with ample negative space above.\\n* **Text, Badges, Offers, or UI:** None visible directly on the image asset itself.\", \"cached\": false}"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "Proceeding to structured JSON synthesis based on the retrieved evidence."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "spend_usd": 885.82,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "spend_usd": 885.82,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_1093"
+        },
+        "spend_usd": 1043.38,
+        "qualifying_outcomes": 325,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "element": "Copy and Promotional Framing",
+        "proposed_change": "Incorporate limited-time promotional urgency or holiday seasonal savings messaging (e.g. 'Up to 40% off select styles') inspired by peer ad ad_95.",
+        "reference": "ad_95 headline 'Up to 40% off select styles. Valid in participating stores now through December 28, 2026.'",
+        "reason": "Peer ad ad_95 successfully drives strong engagement and in-store footwear sales by highlighting clear discount framing and valid promotional dates.",
+        "source_id": "ad_95"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_161",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The caption adds 'Check available Air Monarch IV sizes before ordering.' before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ],
+        "finding": "Arm arm_01 led among passing arms with pooled CPA $9.83 and return rate 9.35% (meeting the <=10% limit), whereas arm_02 failed the secondary limit at 10.46% return rate.",
+        "decision_rule": "Select the arm that satisfies the secondary return rate limit <= 10.0% with the optimal primary cost per retained outcome.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_01_control",
+          "arm_02_treatment"
+        ],
+        "varied": [
+          "Add promotional savings framing inspired by peer ad ad_95"
+        ],
+        "held_fixed": [
+          "Audience, placement, mobile iOS Facebook feed, delivery dates"
+        ],
+        "finding": null,
+        "decision_rule": "Test whether adding a promotional discount tag improves CTR and conversion rate without breaching the 10.0% return rate limit.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 125.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_68",
+        "detail": "Campaign case brief and parameter settings for campaign_20."
+      },
+      {
+        "source_id": "scope_1092",
+        "detail": "Eligible placement scope in California, US on Facebook feed (iOS, mobile, 18+)."
+      },
+      {
+        "source_id": "scope_1093",
+        "detail": "Ineligible placement scope in New York, US on Android."
+      },
+      {
+        "source_id": "ad_92",
+        "detail": "Winning Nike ad variant delivering retained Air Monarch IV orders at $4.54 CPA and 6.25% return rate."
+      },
+      {
+        "source_id": "ad_95",
+        "detail": "New Balance peer ad featuring holiday footwear promotion and discount framing."
+      },
+      {
+        "source_id": "delivery_1977",
+        "detail": "Reference New Balance peer delivery in California yielding 972 clicks, 42,723 impressions, and 72 store sales at $8.38 CPA."
+      }
+    ],
+    "rationale": "We cannot directly use New Balance (peer ad ad_95 / delivery_1977) to set engagement targets for Nike's online retained Air Monarch IV orders because New Balance tracks in-store retail sales and different funnel metrics (e.g. verified in-store sales at $8.38 CPA vs. Nike's retained online orders). However, peer delivery_1977 and ad_95 provide useful traffic and creative benchmarks (achieving 972 clicks and 2.28% CTR in California). For client spend, scope_1092 (California) is the sole eligible placement and is allocated the full $125.00 budget on winning ad variant ad_92, which achieved a confirmed cost per retained order of $4.54 and a return rate of 6.25% (well within the <=10% secondary limit). New York scope_1093 is ineligible. Inspired by peer ad ad_95, we recommend testing a promotional discount framing ('Up to 40% off') to further drive click-through and conversion."
+  }
+}

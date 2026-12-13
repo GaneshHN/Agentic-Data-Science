@@ -1,0 +1,235 @@
+{
+  "case_id": "case_299",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_299",
+    "campaign_id": "campaign_29",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "budget_usd": 125.0,
+    "as_of": "2026-10-10",
+    "decision_deadline": "2026-10-13",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_exercise_test_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "Developers reviewing how to run the starter repo tests"
+    ],
+    "platform_preferences": [
+      "LinkedIn/linkedin_feed (Linux, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_478",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "device": "desktop",
+        "os": "Linux",
+        "language": "en-US",
+        "age_band": "25-34",
+        "max_spend_usd": 125.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_479",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "Developers reviewing how to run the starter repo tests",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "os": "Linux",
+        "language": "en-US",
+        "age_band": "25-34"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_29",
+      "brief_file": "cursor.md",
+      "title": "Cursor · Get developers to review their first Cursor agent change",
+      "summary": "Get developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.",
+      "primary_metric_desc": "Cost per first verified agent-change review.",
+      "qualifying_outcome_desc": "Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.",
+      "total_budget_text": "USD 660.",
+      "testing_allowance_text": "Up to USD 330 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after the verification window."
+    },
+    "question": "Which creative earns the next $125 when the client is optimizing for first submitted reviews of passing agent changes and caps the first exercise test failure rate at 12%? Credit one review per eligible developer once the assigned change passes the tests and they submit the review."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "first_exercise_test_failure_rate",
+        "as_of": "2026-10-10",
+        "secondary_limit_pct": 12,
+        "campaign_id": "campaign_29",
+        "secondary_operator": "<=",
+        "budget_usd": 125,
+        "success_event": "first_submitted_review_of_passing_agent_change",
+        "case_id": "case_299",
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"case_id\": \"case_299\", \"campaign_id\": \"campaign_29\", \"as_of\": \"2026-10-10\", \"brief\": {\"campaign_id\": \"campaign_29\", \"brief_file\": \"cursor.md\", \"title\": \"Cursor · Get developers to review their first Cursor agent change\", \"summary\": \"Get developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\", \"primary_metric_desc\": \"Cost per first verified agent-change review.\", \"qualifying_outcome_desc\": \"Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.\", \"total_budget_text\": \"USD 660.\", \"testing_allowance_text\": \"Up to USD 330 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after the verification window.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_478\", \"case_id\": \"case_299\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Developers reviewing how to run the starter repo tests\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"Linux\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_spend_usd\": 125.0}, {\"scope_id\": \"scope_479\", \"case_id\": \"case_299\", \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Developers reviewing how to run the starter repo tests\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"Linux\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is the visual content of this ad?",
+        "ad_id": "ad_135"
+      },
+      "result_preview": "{\"ad_id\": \"ad_135\", \"media_path\": \"media/cursor/review-agent-work-faster-1594766782215046.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the visual content of this ad?\", \"analysis\": \"This marketing asset is a 27-second promotional video for \\\"Cursor,\\\" an AI-powered code editor.\\n\\n### **Visual Inventory**\\n*   **Characters:** Two men, both wearing dark-colored sweaters.\\n*   **Setting:** An office or studio space with a wooden table in the foreground. Behind the men is a white wall featuring a framed piece of art (a green, abstract figure) and a black chalkboard with a hand-drawn diagram of a computer network.\\n*   **Props:** A dark-colored laptop (Apple MacBook) used by the speaker on the right.\\n*   **UI/Graphics:**\\n    *   **00:07–00:24:** The laptop screen displays a code editor interface (Cursor) with a split-screen view showing multiple AI model outputs and code snippets.\\n    *   **00:25–00:27:** A white screen appears with a black, geometric cube logo and the text \\\"CURSOR\\\" in a bold, sans-serif font.\\n\\n### **Chronological Breakdown**\\n*   **00:00–00:03:** The man on the left asks, \\\"So, agents can now use a computer. Uh, what changes?\\\"\\n*   **00:03–00:06:** The man on the right begins to answer, explaining the concept of \\\"firing tasks off.\\\"\\n*   **00:06–00:12:** The man on the right opens his laptop and gestures toward the screen, explaining that instead of planning work in small chunks, users can \\\"do more\\\" by firin"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved the necessary evidence and confirmed the performance metrics for the eligible placements. I am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_478"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_478"
+        },
+        "spend_usd": 688.24,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 12.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_478"
+        },
+        "spend_usd": 688.24,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "CTA",
+        "proposed_change": "Test CTA 'Open the starter exercise' against 'Learn More' to improve conversion rate, as historical tests (ab-test_503) showed 'Learn More' outperformed in similar cohorts.",
+        "reference": "00:24-00:27",
+        "reason": "Historical A/B test data indicates 'Learn More' drives higher outcome volume while maintaining secondary constraint compliance.",
+        "source_id": "ad_135"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_503",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "media_asset",
+          "body_copy"
+        ],
+        "finding": "Arm 02 (CTA: 'Learn More') achieved 104 outcomes at $3.12 CPA vs Arm 01 (CTA: 'Open the starter exercise') at 48 outcomes at $6.76 CPA, both meeting the 12% failure rate limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_478",
+        "detail": "Eligible scope for Northeast US LinkedIn feed."
+      },
+      {
+        "source_id": "ad_135",
+        "detail": "Best performing ad variant in scope_478 based on CPA."
+      },
+      {
+        "source_id": "ab-test_503",
+        "detail": "Historical test confirming CTA impact on conversion volume."
+      }
+    ],
+    "rationale": "Ad 135 is the most efficient performer in the eligible Northeast scope (scope_478) with a confirmed CPA of $4.47 and a failure rate of 12%, meeting all constraints. The full $125 budget is allocated to this variant. While historical tests suggest 'Learn More' as a CTA could improve volume, ad_135 is currently the most reliable confirmed performer for this specific placement."
+  }
+}

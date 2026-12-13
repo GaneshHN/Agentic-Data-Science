@@ -1,0 +1,255 @@
+{
+  "case_id": "case_275",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_275",
+    "campaign_id": "campaign_17",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "budget_usd": 155.0,
+    "as_of": "2026-04-26",
+    "decision_deadline": "2026-04-30",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "dealer_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 18.0
+    },
+    "target_audiences": [
+      "eligible owner-operators and small fleets"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_257",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en",
+        "age_band": "18+",
+        "max_spend_usd": 130.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_258",
+        "country": "GB",
+        "region": "West Midlands",
+        "audience": "eligible owner-operators and small fleets",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_17",
+      "brief_file": "renault.md",
+      "title": "Renault · Get small fleets to a Kangoo test drive",
+      "summary": "Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.",
+      "primary_metric_desc": "Cost per attended eligible test drive.",
+      "qualifying_outcome_desc": "One attended test drive in the featured trim per eligible business.",
+      "total_budget_text": "USD 810.",
+      "testing_allowance_text": "Up to USD 420 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the next dealer appointment release."
+    },
+    "question": "The Renault dealer group needs a brief for one new still-image ad for Greater London. What should a small-fleet owner see in the image, and what should the ad say? Review Renault’s existing ads and Ford Pro UK’s creative. Explain which detail is worth borrowing and how the idea might help bring buyers to an eligible Kangoo E-Tech test drive. Give your spend recommendation for the current ads separately. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 130.0,
+    "expected_unallocated_budget_usd": 25.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "case_id": "case_275",
+        "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+        "secondary_limit_pct": 18,
+        "secondary_metric": "dealer_no_show_rate",
+        "as_of": "2026-04-26",
+        "campaign_id": "campaign_17",
+        "budget_usd": 155,
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"case_id\": \"case_275\", \"campaign_id\": \"campaign_17\", \"as_of\": \"2026-04-26\", \"brief\": {\"campaign_id\": \"campaign_17\", \"brief_file\": \"renault.md\", \"title\": \"Renault · Get small fleets to a Kangoo test drive\", \"summary\": \"Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.\", \"primary_metric_desc\": \"Cost per attended eligible test drive.\", \"qualifying_outcome_desc\": \"One attended test drive in the featured trim per eligible business.\", \"total_budget_text\": \"USD 810.\", \"testing_allowance_text\": \"Up to USD 420 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the next dealer appointment release.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_257\", \"case_id\": \"case_275\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"eligible owner-operators and small fleets\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 130.0}, {\"scope_id\": \"scope_258\", \"case_id\": \"case_275\", \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"eligible owner-operators and small fleets\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_257\", \"ad_id\": \"ad_7"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_76",
+        "focus_question": "What is shown in the image?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_76\", \"media_path\": \"media/renault/kangoo-electric-test-drive-958576530566999.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is shown in the image?\", \"analysis\": \"This is a static image advertisement. Below is the inventory of its visual elements:\\n\\n**Subject:**\\n*   A white Renault Kangoo E-Tech Electric van, positioned at a three-quarter angle facing toward the right of the frame.\\n\\n**Setting/Background:**\\n*   The van is parked on an asphalt surface.\\n*   To the left is a solid, muted green wall.\\n*   To the right is a blue brick building with a window featuring a blue awning.\\n*   The sky is a clear, bright blue.\\n*   The lighting creates a distinct diagonal shadow line across the foreground, separating the bright, sunlit area where the van is parked from a dark, shadowed area in the immediate foreground.\\n\\n**On-Screen Text:**\\n*   \\\"RENAULT KANGOO E-TECH ELECTRIC\\\" (positioned in the upper-left area, white sans-serif font).\\n\\n**Logos/Badges:**\\n*   The Renault \\\"diamond\\\" logo is prominently displayed in the lower-right quadrant of the image, rendered in white lines against the dark foreground.\\n\\n**Layout/Framing:**\\n*   Vertical orientation (9:16 aspect ratio).\\n*   The van is the central focus, framed by the architectural elements of the background.\\n*   The composition uses the diagonal shadow to lead the eye toward the vehicle.\\n\\n**Audio:**\\n*   None (static image).\", \"cached\": false}"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is shown in the image?",
+        "ad_id": "ad_77"
+      },
+      "result_preview": "{\"ad_id\": \"ad_77\", \"media_path\": \"media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is shown in the image?\", \"analysis\": \"This is a static digital advertisement for the Ford Ranger Plug-In Hybrid.\\n\\n### **Visual Inventory**\\n\\n**1. Subject & Product:**\\n*   **Vehicle:** A single orange Ford Ranger Plug-In Hybrid pickup truck.\\n*   **Positioning:** The truck is positioned in the upper half of the frame, angled slightly toward the left, parked on a wet, reflective surface.\\n*   **Details:** The truck features black wheels, black grille, and black trim.\\n\\n**2. Setting/Background:**\\n*   **Environment:** A rugged, mountainous landscape under a cloudy, overcast sky. The terrain appears to be a damp, rocky, or gravel-covered area.\\n\\n**3. Layout & Framing:**\\n*   **Composition:** The image is split horizontally. The top half features the vehicle in its environment; the bottom half is a solid black background containing the primary text and branding.\\n\\n**4. On-Screen Text & Badges:**\\n*   **Badges (Top Left):**\\n    *   A circular badge: \\\"2026 Ford Ranger PHEV\\\"\\n    *   A rectangular badge: \\\"WHAT CAR? VAN OF THE YEAR AWARDS 2026\\\" with the sub-text \\\"BEST PICK-UP TRUCK FORD RANGER\\\"\\n*   **Primary Headline (Center):** \\\"DO MORE. BOOK A 72HR TEST DRIVE.\\\" (Text is in large, bold, blue sans-serif font).\\n*   **Product Name (Bottom Left):** \\\"FORD RANGER® PLUG-IN HYBRID\\\"\\n*   **Disc"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "I have retrieved the campaign evidence and inspected the creative assets. I am ready to proceed with the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 130.0,
+        "expected_unallocated_budget_usd": 25.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 25.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "spend_usd": 120.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 13.64,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "spend_usd": 120.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 33.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Visual",
+        "proposed_change": "Show the Kangoo E-Tech in a real-world, professional work environment (e.g., loading goods at a city storefront) rather than a static studio-like setting.",
+        "reference": "ad_77",
+        "reason": "Ford Pro UK's creative (ad_77) uses environmental context to signal utility; borrowing this 'in-action' approach helps small-fleet owners visualize the van's fit for their specific workday.",
+        "source_id": "ad_77"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "Copy",
+        "proposed_change": "Include a clear, time-bound incentive or specific benefit (e.g., 'Book a 48-hour trial to see how it fits your route').",
+        "reference": "ad_77",
+        "reason": "Peer ads (ad_77) successfully use specific trial durations to drive action; this reduces friction for busy owner-operators.",
+        "source_id": "ad_77"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_632",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA label",
+          "Opening copy"
+        ],
+        "held_fixed": [
+          "media asset",
+          "offer",
+          "audience"
+        ],
+        "finding": "Arm 02 (new copy) outperformed the control with a CPA of 4.44 vs 9.61, both meeting the secondary limit.",
+        "decision_rule": "Prioritize copy that explicitly invites the user to 'Ask a participating dealer' to book.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_257",
+        "detail": "Eligible scope for Greater London with $130 cap."
+      },
+      {
+        "source_id": "ad_76",
+        "detail": "Confirmed winner for Greater London with CPA 6.32 and no-show rate 13.64%."
+      },
+      {
+        "source_id": "ad_77",
+        "detail": "Peer creative showing effective use of environmental context and specific trial offers."
+      }
+    ],
+    "rationale": "Allocated $130 to ad_76 in scope_257 as it is the only confirmed performer meeting the secondary no-show limit (13.64% < 18%). ad_75 failed the secondary limit (33.33%). $25 remains unallocated due to scope caps. For the new creative, I recommend shifting from the current static product shot to an 'in-action' environmental shot inspired by Ford Pro UK's successful Ranger creative, paired with a specific trial-based CTA to improve conversion intent."
+  }
+}

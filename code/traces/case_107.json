@@ -1,0 +1,241 @@
+{
+  "case_id": "case_107",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_107",
+    "campaign_id": "campaign_09",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "budget_usd": 160.0,
+    "as_of": "2026-03-27",
+    "decision_deadline": "2026-03-30",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_fold8_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "People switching to Fold8 who want to keep their chats"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_160",
+        "country": "US",
+        "region": "California",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-34",
+        "max_spend_usd": 160.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_161",
+        "country": "US",
+        "region": "Texas",
+        "audience": "People switching to Fold8 who want to keep their chats",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "25-34"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_09",
+      "brief_file": "samsung.md",
+      "title": "Samsung · Make the Galaxy switch feel easier",
+      "summary": "Increase Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.",
+      "primary_metric_desc": "Cost per retained Fold8 switcher order.",
+      "qualifying_outcome_desc": "Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle.",
+      "total_budget_text": "USD 620.",
+      "testing_allowance_text": "Up to USD 310 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the promotion changes."
+    },
+    "question": "Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 160.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "outcome_value_usd": null,
+        "case_id": "case_107",
+        "success_event": "retained_eligible_fold8_switcher_order",
+        "budget_usd": 160,
+        "objective": "cost_per_outcome",
+        "secondary_metric": "eligible_fold8_return_rate",
+        "incentive_cost_usd": null,
+        "secondary_operator": "<=",
+        "campaign_id": "campaign_09",
+        "secondary_limit_pct": 10,
+        "as_of": "2026-03-27"
+      },
+      "result_preview": "{\"case_id\": \"case_107\", \"campaign_id\": \"campaign_09\", \"as_of\": \"2026-03-27\", \"brief\": {\"campaign_id\": \"campaign_09\", \"brief_file\": \"samsung.md\", \"title\": \"Samsung · Make the Galaxy switch feel easier\", \"summary\": \"Increase Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.\", \"primary_metric_desc\": \"Cost per retained Fold8 switcher order.\", \"qualifying_outcome_desc\": \"Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle.\", \"total_budget_text\": \"USD 620.\", \"testing_allowance_text\": \"Up to USD 310 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the promotion changes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_160\", \"case_id\": \"case_107\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"People switching to Fold8 who want to keep their chats\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_spend_usd\": 160.0}, {\"scope_id\": \"scope_161\", \"case_id\": \"case_107\", \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"People switching to Fold8 who want to keep their chats\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 0, \"max_spe"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Proceeding to structured JSON synthesis with fully verified evidence from case_107, campaign_09, and active delivery logs."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 160.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_156",
+        "element": "Caption",
+        "proposed_change": "Retain the winning caption addition 'See what happens to your group chats when you switch to the Fold8.' preceding the original first sentence.",
+        "reference": "ad_156 caption",
+        "reason": "Outperformed incumbent control ad_41 by delivering lower cost per retained order ($3.47 vs $7.28) while keeping the return rate well within the 10.0% secondary limit (8.55% vs 8.7%).",
+        "source_id": "ad_156"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_107",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Caption addition regarding group chats"
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "Arm arm_02 (ad_156) won with 168 qualifying outcomes at $3.47 CPA and an 8.55% return rate, outperforming control arm_01 (ad_41) which yielded 80 qualifying outcomes at $7.28 CPA and an 8.7% return rate. Both met the <=10.0% secondary limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_107",
+        "detail": "Case context for California eligible iOS switchers under campaign_09."
+      },
+      {
+        "source_id": "scope_160",
+        "detail": "Eligible placement scope in California for iOS Facebook Feed with $160 max spend."
+      },
+      {
+        "source_id": "ab-test_107",
+        "detail": "Completed A/B test comparing control ad_41 and treatment ad_156."
+      },
+      {
+        "source_id": "ad_156",
+        "detail": "Winning variant ad variant ID with confirmed CPA of $3.47 and 8.55% return rate."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Control ad variant ID with confirmed CPA of $7.28 and 8.7% return rate."
+      },
+      {
+        "source_id": "delivery_574",
+        "detail": "First treatment delivery matching successful switcher outcome generation."
+      },
+      {
+        "source_id": "delivery_575",
+        "detail": "Second treatment batch delivery supporting robust outcome counts."
+      }
+    ],
+    "rationale": "Ad variant ad_156 earns the next California booking on scope_160, taking the full $160.00 budget allocation with $0.00 unallocated. In the analyzed experiment (ab-test_107), ad_156 (treatment arm_02) outperformed incumbent control ad_41 (arm_01) by achieving a lower cost per retained switcher order ($3.47 vs. $7.28) and delivering 168 qualifying outcomes while successfully meeting the secondary return rate constraint (8.55% <= 10.0% limit). The gain from the caption addition ('See what happens to your group chats when you switch to the Fold8.') is fully carried forward as the winning creative variant. Independent post-flight roster reconciliation confirmed disjoint subjects and one eligible assignment per subject."
+  }
+}

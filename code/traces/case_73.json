@@ -1,0 +1,260 @@
+{
+  "case_id": "case_73",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_73",
+    "campaign_id": "campaign_29",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "budget_usd": 125.0,
+    "as_of": "2026-10-10",
+    "decision_deadline": "2026-10-13",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_exercise_test_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "Developers preparing their first tested agent change"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1100",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 125.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1099",
+        "country": "US",
+        "region": "Northeast",
+        "audience": "Developers preparing their first tested agent change",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_1101",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "Developers preparing their first tested agent change",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_29",
+      "brief_file": "cursor.md",
+      "title": "Cursor · Get developers to review their first Cursor agent change",
+      "summary": "Get developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.",
+      "primary_metric_desc": "Cost per first verified agent-change review.",
+      "qualifying_outcome_desc": "Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.",
+      "total_budget_text": "USD 660.",
+      "testing_allowance_text": "Up to USD 330 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after the verification window."
+    },
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes? Use delivery_1988 as the reference extract for this review. Credit one review per eligible developer once the assigned change passes the tests and they submit the review."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_limit_pct": 12,
+        "case_id": "case_73",
+        "secondary_operator": "<=",
+        "outcome_value_usd": null,
+        "as_of": "2026-10-10",
+        "success_event": "first_submitted_review_of_passing_agent_change",
+        "incentive_cost_usd": null,
+        "objective": "cost_per_outcome",
+        "secondary_metric": "first_exercise_test_failure_rate",
+        "campaign_id": "campaign_29",
+        "budget_usd": 125
+      },
+      "result_preview": "{\"case_id\": \"case_73\", \"campaign_id\": \"campaign_29\", \"as_of\": \"2026-10-10\", \"brief\": {\"campaign_id\": \"campaign_29\", \"brief_file\": \"cursor.md\", \"title\": \"Cursor · Get developers to review their first Cursor agent change\", \"summary\": \"Get developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\", \"primary_metric_desc\": \"Cost per first verified agent-change review.\", \"qualifying_outcome_desc\": \"Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.\", \"total_budget_text\": \"USD 660.\", \"testing_allowance_text\": \"Up to USD 330 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after the verification window.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1099\", \"case_id\": \"case_73\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Developers preparing their first tested agent change\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_1100\", \"case_id\": \"case_73\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Developers preparing their first tested agent change\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 125.0}, {\"scope_id\": \"scope_1101\", \"case_id\": \"case"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence has been fully retrieved and analyzed, confirming that ineligible scope `scope_1099` (`delivery_1988`) is unavailable while eligible scope `scope_1100` supports optimal allocation on ad `ad_135`."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1100"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1099"
+        },
+        "spend_usd": 352.28,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1100"
+        },
+        "spend_usd": 373.04,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1100"
+        },
+        "spend_usd": 373.04,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_427",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_copy opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA"
+        ],
+        "finding": "Arm arm_02 (ad_185) achieved 78 outcomes at $2.72 per outcome with 10.87% failure rate, outperforming control arm_01 (ad_135) at $5.90 per outcome.",
+        "decision_rule": "Select arm with lower cost per outcome meeting secondary limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_73",
+        "detail": "Client campaign brief, objectives, budget, and scope eligibility."
+      },
+      {
+        "source_id": "scope_1099",
+        "detail": "Ineligible placement referencing delivery_1988 with unavailable performance."
+      },
+      {
+        "source_id": "scope_1100",
+        "detail": "Eligible Northeast Facebook desktop feed scope with confirmed performance for ad_135 and ad_136."
+      },
+      {
+        "source_id": "delivery_1988",
+        "detail": "Reference extract for scope_1099 showing unavailable status."
+      }
+    ],
+    "rationale": "The past campaign report reference extract delivery_1988 corresponds to scope_1099, which is ineligible (eligible == false) and has unavailable metrics for this client request. Therefore, it does not provide a usable benchmark or spend target for this campaign. Spend should be directed entirely to eligible scope scope_1100 using ad variant ad_135, which achieved a confirmed cost per outcome of $4.91 and a test failure rate of 10.0%, fully meeting the <=12% secondary constraint within the $125.00 budget."
+  }
+}

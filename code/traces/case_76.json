@@ -1,0 +1,252 @@
+{
+  "case_id": "case_76",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_76",
+    "campaign_id": "campaign_04",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "budget_usd": 135.0,
+    "as_of": "2026-12-11",
+    "decision_deadline": "2026-12-13",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "approved_poster_share_of_qr_entries",
+      "operator": ">=",
+      "limit_pct": 88.0
+    },
+    "target_audiences": [
+      "Adults near a participating poster who viewed the claim instructions"
+    ],
+    "platform_preferences": [
+      "YouTube/youtube_in_feed (iOS, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_353",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "35-54",
+        "max_spend_usd": 135.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_354",
+        "country": "IE",
+        "region": "Dublin",
+        "audience": "Adults near a participating poster who viewed the claim instructions",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "35-54"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_04",
+      "brief_file": "cadbury.md",
+      "title": "Cadbury · Secret Santa Postal Service",
+      "summary": "Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.",
+      "primary_metric_desc": "Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates. When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank.",
+      "qualifying_outcome_desc": "One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent. Count each confirmed claim once.",
+      "total_budget_text": "USD 640.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026."
+    },
+    "question": "Cadbury wants the London budget to support the participating Secret Santa poster network. Check the source audit before comparing cost per confirmed gift claim. Count only eligible claims confirmed for dispatch. The audited rate must be at least 88%. Divide audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "campaign_id": "campaign_04",
+        "secondary_operator": ">=",
+        "success_event": "confirmed_eligible_gift_claim",
+        "as_of": "2026-12-11",
+        "budget_usd": 135,
+        "case_id": "case_76",
+        "incentive_cost_usd": null,
+        "secondary_metric": "approved_poster_share_of_qr_entries",
+        "secondary_limit_pct": 88,
+        "outcome_value_usd": null,
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"case_id\": \"case_76\", \"campaign_id\": \"campaign_04\", \"as_of\": \"2026-12-11\", \"brief\": {\"campaign_id\": \"campaign_04\", \"brief_file\": \"cadbury.md\", \"title\": \"Cadbury · Secret Santa Postal Service\", \"summary\": \"Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.\", \"primary_metric_desc\": \"Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates. When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank.\", \"qualifying_outcome_desc\": \"One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent. Count each confirmed claim once.\", \"total_budget_text\": \"USD 640.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_353\", \"case_id\": \"case_76\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Adults near a participating poster who viewed the claim instructions\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"35-54\", \"eligible\": 1, \"max_spen"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence retrieved successfully; proceeding to structure the campaign plan and output the final JSON bundle."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "spend_usd": 1234.08,
+        "qualifying_outcomes": 288,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 83.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 88.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "spend_usd": 1234.08,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 88.18,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 88.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_354"
+        },
+        "spend_usd": 1234.08,
+        "qualifying_outcomes": 368,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": ">=",
+          "limit": 88.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_41",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "delivery dates",
+          "media asset",
+          "offer"
+        ],
+        "finding": "Test ab-test_41 evaluated copy and CTA changes on Facebook but had insufficient evidence for secondary metrics by as_of.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_76",
+        "detail": "Retrieved primary campaign and placement details for scope_353."
+      },
+      {
+        "source_id": "scope_353",
+        "detail": "Eligible YouTube in-feed iOS Greater London placement with $135 cap."
+      },
+      {
+        "source_id": "scope_354",
+        "detail": "Ineligible Dublin placement (scope_354)."
+      },
+      {
+        "source_id": "ad_21",
+        "detail": "Ad variant failed secondary constraint (83.33% < 88%)."
+      },
+      {
+        "source_id": "ad_23",
+        "detail": "Ad variant met secondary constraint (88.18% >= 88%)."
+      }
+    ],
+    "rationale": "The campaign request specifies USD 135.00 budget for Greater London (scope_353) on YouTube in-feed iOS. Two ad variants (ad_21 and ad_23) were tested in this placement. While ad_21 achieved a lower cost per outcome ($4.29 vs $6.43), its secondary audited rate (approved_poster_share_of_qr_entries) was 83.33%, failing the 88% minimum limit. Ad_23 achieved 88.18%, successfully meeting the limit. Therefore, the entire USD 135.00 budget is allocated to ad_23 on scope_353."
+  }
+}

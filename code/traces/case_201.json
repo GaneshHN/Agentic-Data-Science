@@ -1,0 +1,282 @@
+{
+  "case_id": "case_201",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_201",
+    "campaign_id": "campaign_09",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "budget_usd": 160.0,
+    "as_of": "2026-03-25",
+    "decision_deadline": "2026-03-28",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_fold8_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Fold8 shoppers who opened the Smart Switch guide"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (Android, en-US)",
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_760",
+        "country": "US",
+        "region": "California",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 80.0
+      },
+      {
+        "scope_id": "scope_761",
+        "country": "US",
+        "region": "Texas",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 35.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_09",
+      "brief_file": "samsung.md",
+      "title": "Samsung · Make the Galaxy switch feel easier",
+      "summary": "Increase Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.",
+      "primary_metric_desc": "Cost per retained Fold8 switcher order.",
+      "qualifying_outcome_desc": "Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle.",
+      "total_budget_text": "USD 620.",
+      "testing_allowance_text": "Up to USD 310 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the promotion changes."
+    },
+    "question": "The latest performance deck credits one creative for retained Fold8 switcher orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 115.0,
+    "expected_unallocated_budget_usd": 45.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "as_of": "2026-03-25",
+        "case_id": "case_201",
+        "secondary_operator": "<=",
+        "budget_usd": 160,
+        "secondary_metric": "eligible_fold8_return_rate",
+        "success_event": "retained_eligible_fold8_switcher_order",
+        "secondary_limit_pct": 10,
+        "campaign_id": "campaign_09",
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"case_id\": \"case_201\", \"campaign_id\": \"campaign_09\", \"as_of\": \"2026-03-25\", \"brief\": {\"campaign_id\": \"campaign_09\", \"brief_file\": \"samsung.md\", \"title\": \"Samsung · Make the Galaxy switch feel easier\", \"summary\": \"Increase Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.\", \"primary_metric_desc\": \"Cost per retained Fold8 switcher order.\", \"qualifying_outcome_desc\": \"Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle.\", \"total_budget_text\": \"USD 620.\", \"testing_allowance_text\": \"Up to USD 310 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the promotion changes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_760\", \"case_id\": \"case_201\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"Fold8 shoppers who opened the Smart Switch guide\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 80.0}, {\"scope_id\": \"scope_761\", \"case_id\": \"case_201\", \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"Fold8 shoppers who opened the Smart Switch guide\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 35.0"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is the primary message and visual content of this ad?",
+        "ad_id": "ad_41"
+      },
+      "result_preview": "{\"ad_id\": \"ad_41\", \"media_path\": \"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the primary message and visual content of this ad?\", \"analysis\": \"This marketing asset is a 15-second commercial for the Samsung Galaxy Z Fold8 and Z Fold8 Ultra, focusing on the integration of RCS messaging.\\n\\n### **Visual & Audio Inventory**\\n\\n**00:00 – 00:02**\\n*   **Visual:** A woman with long brown hair sits in a beige armchair, gesturing with her hands while speaking. The background is a home office/study with a bookshelf and a framed picture.\\n*   **On-Screen Text:** \\\"SAMSUNG presents\\\"\\n*   **Audio:** Woman: \\\"What's holding you back?\\\"\\n\\n**00:02 – 00:04**\\n*   **Visual:** A man with blonde hair sits on a blue couch, looking distressed. Another man sits next to him, placing a hand on his shoulder.\\n*   **On-Screen Text:** \\\"Witcher\\\" (stylized logo)\\n*   **Audio:** Man 1: \\\"He's worried about being the green bubble guy.\\\"\\n\\n**00:04 – 00:06**\\n*   **Visual:** Cut back to the woman in the armchair.\\n*   **Audio:** Woman: \\\"No need to shame the green bubbles anymore.\\\"\\n\\n**00:06 – 00:08**\\n*   **Visual:** Close-up of the man on the couch holding a smartphone.\\n*   **Audio:** Man 1: \\\"Photos and videos, they're clear.\\\"\\n\\n**00:08 – 00:10**\\n*   **Visual:** The man on the couch gives a thumbs-up.\\n*   **Audio:** Man 2: \\\"Emoji reactions? The three little dots at the bottom of my text?\\\"\\n\\n*"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is the primary message and visual content of this ad?",
+        "ad_id": "ad_42"
+      },
+      "result_preview": "{\"ad_id\": \"ad_42\", \"media_path\": \"media/samsung/fold8-quick-share-2640137879781161.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the primary message and visual content of this ad?\", \"analysis\": \"This marketing asset is a 15-second video advertisement for the Samsung Galaxy Z Fold8.\\n\\n### **Visual & Audio Inventory**\\n\\n**00:00-00:02**\\n*   **Visual:** A woman with long, dark, wavy hair wearing a pale yellow cardigan and blue jeans sits on a dark blue couch. She is holding a smartphone. A man in a green button-down shirt sits next to her.\\n*   **On-Screen Text:** \\\"SAMSUNG presents\\\", \\\"switchers\\\"\\n*   **Audio:** Female voiceover: \\\"You're afraid of switching your phone?\\\"\\n\\n**00:02-00:04**\\n*   **Visual:** The man in the green shirt looks uncomfortable and fans himself with his hand.\\n*   **Audio:** Man: \\\"It's hot in here.\\\"\\n\\n**00:04-00:05**\\n*   **Visual:** The woman looks at the man, then cuts to a woman with long brown hair wearing a dark, textured long-sleeve top.\\n*   **Audio:** Woman (on couch): \\\"What's the deal?\\\"\\n\\n**00:05-00:07**\\n*   **Visual:** The man in the green shirt is now standing, gesturing with his hands.\\n*   **Audio:** Man: \\\"I just want to be free to AirDrop my friends. I want to be free to share my photos.\\\"\\n\\n**00:07-00:09**\\n*   **Visual:** Close-up of hands holding a lavender-colored Samsung Galaxy Z Fold8 in its unfolded, tablet-like state.\\n*   **Audio:** Woman (on couch): \\\"But this has Quick Sh"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved the performance data and creative assets for the campaign. I am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 115.0,
+        "expected_unallocated_budget_usd": 45.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_760"
+        },
+        "allocation_usd": 80.0
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_761"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 45.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_760"
+        },
+        "spend_usd": 1242.56,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_760"
+        },
+        "spend_usd": 1242.56,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_761"
+        },
+        "spend_usd": 1320.16,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 16.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_42",
+        "element": "Call to Action",
+        "proposed_change": "Update CTA to emphasize 'Switching' rather than 'Learn More' to align with the campaign objective of increasing switcher orders.",
+        "reference": "00:12-00:14",
+        "reason": "The current CTA is generic; aligning with the switcher value proposition may improve conversion rates.",
+        "source_id": "ad_42"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_216",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "dates",
+          "offer"
+        ],
+        "finding": "Arm 01 (ad_194) outperformed Arm 02 (ad_195) in retained orders while both met the return rate limit.",
+        "decision_rule": "Select the variant with the lowest cost per outcome that meets the return rate constraint.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_3105",
+        "detail": "Confirmed 224 outcomes for ad_41 in scope_760."
+      },
+      {
+        "source_id": "secondary-report_1545",
+        "detail": "Confirmed 7.06% return rate for ad_41, meeting the 10% limit."
+      },
+      {
+        "source_id": "outcome-report_3109",
+        "detail": "Confirmed 80 outcomes for ad_42 in scope_761."
+      },
+      {
+        "source_id": "secondary-report_1547",
+        "detail": "Confirmed 7.25% return rate for ad_42, meeting the 10% limit."
+      }
+    ],
+    "rationale": "Allocated the full USD 80.00 to ad_41 in scope_760 due to its superior cost-per-outcome (USD 5.55) compared to ad_42 (USD 9.71). Allocated the full USD 35.00 to ad_42 in scope_761 as it is the only eligible variant for that scope meeting the return rate constraint. USD 45.00 remains unallocated as no other eligible placements or variants meet the performance criteria within the provided budget."
+  }
+}

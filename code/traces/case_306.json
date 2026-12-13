@@ -1,0 +1,236 @@
+{
+  "case_id": "case_306",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-19",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_306",
+    "campaign_id": "campaign_14",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "budget_usd": 140.0,
+    "as_of": "2026-09-19",
+    "decision_deadline": "2026-09-21",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "install_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 5.0
+    },
+    "target_audiences": [
+      "Adult football fans checking the fantasy contest format"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1232",
+        "country": "US",
+        "region": "designated area A",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 140.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1231",
+        "country": "US",
+        "region": "designated area A",
+        "audience": "Adult football fans checking the fantasy contest format",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_1233",
+        "country": "US",
+        "region": "designated area B",
+        "audience": "Adult football fans checking the fantasy contest format",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_14",
+      "brief_file": "draftkings.md",
+      "title": "DraftKings · Get football fans through their first app session",
+      "summary": "Get eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time. The exercise ends at the first app open.",
+      "primary_metric_desc": "Cost per eligible first app open.",
+      "qualifying_outcome_desc": "One attributed first app open after an eligible new install.",
+      "total_budget_text": "USD 600.",
+      "testing_allowance_text": "Up to USD 300 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the designated game window."
+    },
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for eligible attributed first app opens? Use delivery_2172 as the reference extract for this review. Count one eligible first app open following a new install attributed to the ad."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 140.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "install_eligibility_rejection_rate",
+        "success_event": "eligible_attributed_first_app_open",
+        "as_of": "2026-09-19",
+        "secondary_limit_pct": 5,
+        "secondary_operator": "<=",
+        "campaign_id": "campaign_14",
+        "objective": "cost_per_outcome",
+        "budget_usd": 140,
+        "case_id": "case_306"
+      },
+      "result_preview": "{\"case_id\": \"case_306\", \"campaign_id\": \"campaign_14\", \"as_of\": \"2026-09-19\", \"brief\": {\"campaign_id\": \"campaign_14\", \"brief_file\": \"draftkings.md\", \"title\": \"DraftKings · Get football fans through their first app session\", \"summary\": \"Get eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time. The exercise ends at the first app open.\", \"primary_metric_desc\": \"Cost per eligible first app open.\", \"qualifying_outcome_desc\": \"One attributed first app open after an eligible new install.\", \"total_budget_text\": \"USD 600.\", \"testing_allowance_text\": \"Up to USD 300 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the designated game window.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1231\", \"case_id\": \"case_306\", \"country\": \"US\", \"region\": \"designated area A\", \"audience\": \"Adult football fans checking the fantasy contest format\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_1232\", \"case_id\": \"case_306\", \"country\": \"US\", \"region\": \"designated area A\", \"audience\": \"Adult football fans checking the fantasy contest format\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 140.0}, {\"scope_id\": \"scope_1233\", \"case_id\": \"case_306\""
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "The past campaign data provides a reliable benchmark, and I am ready to proceed with the structured plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 140.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1232"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1232"
+        },
+        "spend_usd": 1292.2,
+        "qualifying_outcomes": 266,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1232"
+        },
+        "spend_usd": 1292.2,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "element": "CTA",
+        "proposed_change": "Change CTA from 'Install Now' to 'Learn More' to align with historical winners.",
+        "reference": "ad_165",
+        "reason": "Historical AB tests (ab-test_486) show that variants with 'Learn More' CTAs achieved significantly lower CPA (3.25 vs 6.75) while maintaining eligibility.",
+        "source_id": "ad_165"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_486",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Arm 02 (Learn More) outperformed Arm 01 (Install Now) with a CPA of 3.25 vs 6.75, confirming the benchmark for CTA optimization.",
+        "decision_rule": "Prioritize variants with 'Learn More' CTA.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_4556",
+        "detail": "Confirmed CPA for ad_63 in scope_1232."
+      },
+      {
+        "source_id": "secondary-report_2209",
+        "detail": "Confirmed rejection rate for ad_63 in scope_1232."
+      },
+      {
+        "source_id": "ab-test_486",
+        "detail": "Historical benchmark showing Learn More CTA efficiency."
+      }
+    ],
+    "rationale": "The past campaign data provides a strong, usable benchmark confirming that 'Learn More' CTAs consistently drive lower CPA while meeting eligibility constraints. Within the eligible scope_1232, ad_63 is the most efficient performer (CPA 4.86) that meets the secondary rejection rate limit (2.56% <= 5%). The full $140 budget is allocated to ad_63 to maximize outcomes, with a recommendation to test a 'Learn More' CTA variant based on historical performance."
+  }
+}

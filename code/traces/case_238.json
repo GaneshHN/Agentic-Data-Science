@@ -1,0 +1,181 @@
+{
+  "case_id": "case_238",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_238",
+    "campaign_id": "campaign_21",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "budget_usd": 130.0,
+    "as_of": "2026-10-14",
+    "decision_deadline": "2026-10-18",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Early-access subscribers with no PUMA app purchase"
+    ],
+    "platform_preferences": [
+      "Google Ads/google_display (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_444",
+        "country": "US",
+        "region": "Colorado",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "35-44",
+        "max_spend_usd": 130.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_21",
+      "brief_file": "puma.md",
+      "title": "PUMA · Turn early-access interest into a first PUMA app order",
+      "summary": "Turn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.",
+      "primary_metric_desc": "Cost per fulfilled first app order.",
+      "qualifying_outcome_desc": "One paid, fulfilled first order after an attributed new installation.",
+      "total_budget_text": "USD 740.",
+      "testing_allowance_text": "Up to USD 370 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the featured drop expires."
+    },
+    "question": "Can we commit the last $130 today? The client needs fulfilled first app orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Use the first paid app order after an ad-attributed new install, once the order is fulfilled."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 130.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "case_id": "case_238",
+        "secondary_metric": "seven_day_uninstall_rate",
+        "success_event": "fulfilled_first_app_order_from_new_install",
+        "secondary_operator": "<=",
+        "budget_usd": 130,
+        "campaign_id": "campaign_21",
+        "as_of": "2026-10-14",
+        "objective": "cost_per_outcome",
+        "secondary_limit_pct": 10
+      },
+      "result_preview": "{\"case_id\": \"case_238\", \"campaign_id\": \"campaign_21\", \"as_of\": \"2026-10-14\", \"brief\": {\"campaign_id\": \"campaign_21\", \"brief_file\": \"puma.md\", \"title\": \"PUMA · Turn early-access interest into a first PUMA app order\", \"summary\": \"Turn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.\", \"primary_metric_desc\": \"Cost per fulfilled first app order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled first order after an attributed new installation.\", \"total_budget_text\": \"USD 740.\", \"testing_allowance_text\": \"Up to USD 370 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the featured drop expires.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_444\", \"case_id\": \"case_238\", \"country\": \"US\", \"region\": \"Colorado\", \"audience\": \"Early-access subscribers with no PUMA app purchase\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 1, \"max_spend_usd\": 130.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_444\", \"ad_id\": \"ad_97\", \"eligible\": true, \"scope_details\": {\"country\": \"US\", \"region\": \"Colorado\", \"audience\": \"Early-access subscribers with no PUMA app purchase\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"scope_"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the necessary evidence and confirmed that `ad_97` is the optimal choice for the remaining $130 budget, as it meets the performance and secondary constraint requirements. I will now proceed to synthesize the final campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 130.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_444"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_444"
+        },
+        "spend_usd": 120.13,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_444"
+        },
+        "spend_usd": 120.13,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.95,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_444",
+        "detail": "Eligible scope for Colorado mobile iOS Google Display."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "Confirmed performance of 20 outcomes at $6.01 CPA, meeting secondary limit."
+      },
+      {
+        "source_id": "ad_98",
+        "detail": "Confirmed performance of 11 outcomes at $10.92 CPA, meeting secondary limit."
+      }
+    ],
+    "rationale": "The remaining $130 budget is allocated to ad_97, which is the clear winner with a CPA of $6.01 compared to ad_98's $10.92. Both ads meet the secondary constraint of <10% uninstall rate. ad_97 has already generated 20 confirmed outcomes, exceeding the client's requirement of at least 9 outcomes before funding."
+  }
+}

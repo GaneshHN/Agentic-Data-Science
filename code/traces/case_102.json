@@ -1,0 +1,183 @@
+{
+  "case_id": "case_102",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_102",
+    "campaign_id": "campaign_03",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "budget_usd": 130.0,
+    "as_of": "2026-06-02",
+    "decision_deadline": "2026-06-04",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "iPhone users who viewed the pickup menu near work"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_361",
+        "country": "US",
+        "region": "Seattle",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "35-44",
+        "max_spend_usd": 130.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_03",
+      "brief_file": "starbucks.md",
+      "title": "Starbucks · From ad click to first app order",
+      "summary": "Get adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store. The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards.",
+      "primary_metric_desc": "Cost per first fulfilled in-app order from an attributed new install. Count each new customer once and exclude canceled, refunded and duplicate orders. Compare spend and orders from the same cohorts whose attribution and fulfillment windows have settled.",
+      "qualifying_outcome_desc": "A person clicks the ad, installs the app for the first time within 24 hours, and places their first paid in-app order within 48 hours of that install. The order must be fulfilled at a participating store. These are the exercise’s attribution windows.",
+      "total_budget_text": "USD 580.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff."
+    },
+    "question": "Can we commit the last $130 today? The client needs first fulfilled orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 130.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "case_id": "case_102",
+        "success_event": "first_fulfilled_attributed_app_order",
+        "secondary_metric": "seven_day_uninstall_rate",
+        "secondary_limit_pct": 10,
+        "as_of": "2026-06-02",
+        "budget_usd": 130,
+        "objective": "cost_per_outcome",
+        "campaign_id": "campaign_03",
+        "outcome_value_usd": null,
+        "incentive_cost_usd": null,
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"case_id\": \"case_102\", \"campaign_id\": \"campaign_03\", \"as_of\": \"2026-06-02\", \"brief\": {\"campaign_id\": \"campaign_03\", \"brief_file\": \"starbucks.md\", \"title\": \"Starbucks · From ad click to first app order\", \"summary\": \"Get adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store. The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards.\", \"primary_metric_desc\": \"Cost per first fulfilled in-app order from an attributed new install. Count each new customer once and exclude canceled, refunded and duplicate orders. Compare spend and orders from the same cohorts whose attribution and fulfillment windows have settled.\", \"qualifying_outcome_desc\": \"A person clicks the ad, installs the app for the first time within 24 hours, and places their first paid in-app order within 48 hours of that install. The order must be fulfilled at a participating store. These are the exercise’s attribution windows.\", \"total_budget_text\": \"USD 580.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_361\", \"case_id\": \"case_102\", \"country\": \"US\", \"region\": \"Seattle\", \"audience\": \"iPhone users who viewed the pickup menu near work\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 1, \"max_spen"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence retrieved successfully; proceeding to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 130.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_361"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_361"
+        },
+        "spend_usd": 73.99,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_361"
+        },
+        "spend_usd": 73.99,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_361",
+        "detail": "Eligible placement for Seattle iPhone users aged 35-44 on Facebook feed with $130 max spend."
+      },
+      {
+        "source_id": "ad_13",
+        "detail": "High-performing video ad variant with confirmed CPA $3.36, 22 qualifying outcomes, and 7.38% uninstall rate meeting limit."
+      },
+      {
+        "source_id": "ad_12",
+        "detail": "Variant with CPA $5.69 and 13 qualifying outcomes; constrained by active ad limit max spend $65."
+      }
+    ],
+    "rationale": "Yes, we can commit the remaining $130 today. Ad_13 on scope_361 is fully eligible, has confirmed performance with 22 qualifying outcomes (exceeding the requirement of at least 11 confirmed outcomes), achieves an efficient CPA of $3.36, and safely meets the secondary uninstall rate limit of 7.38% <= 10%. Allocating the full $130 to ad_13 fully exhausts the available budget while maximizing confirmed outcomes."
+  }
+}

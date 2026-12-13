@@ -1,0 +1,285 @@
+{
+  "case_id": "case_162",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_162",
+    "campaign_id": "campaign_17",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "budget_usd": 155.0,
+    "as_of": "2026-04-24",
+    "decision_deadline": "2026-04-28",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "dealer_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 18.0
+    },
+    "target_audiences": [
+      "Local tradespeople weighing an electric van test drive"
+    ],
+    "platform_preferences": [
+      "Google Ads/google_display (iOS, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1146",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "25-44",
+        "max_spend_usd": 155.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1147",
+        "country": "GB",
+        "region": "West Midlands",
+        "audience": "Local tradespeople weighing an electric van test drive",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "25-44"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_17",
+      "brief_file": "renault.md",
+      "title": "Renault · Get small fleets to a Kangoo test drive",
+      "summary": "Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.",
+      "primary_metric_desc": "Cost per attended eligible test drive.",
+      "qualifying_outcome_desc": "One attended test drive in the featured trim per eligible business.",
+      "total_budget_text": "USD 810.",
+      "testing_allowance_text": "Up to USD 420 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the next dealer appointment release."
+    },
+    "question": "The Renault client is opening a Greater London consideration slot. Use its signed creative and destination conditions to decide which existing unit to reserve. Say what the caption and button need to retain. Credit an eligible business once it attends a Kangoo E-Tech drive in the featured trim."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 155.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 155,
+        "secondary_limit_pct": 18,
+        "campaign_id": "campaign_17",
+        "secondary_metric": "dealer_no_show_rate",
+        "objective": "cost_per_outcome",
+        "incentive_cost_usd": null,
+        "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+        "outcome_value_usd": null,
+        "secondary_operator": "<=",
+        "case_id": "case_162",
+        "as_of": "2026-04-24"
+      },
+      "result_preview": "{\"case_id\": \"case_162\", \"campaign_id\": \"campaign_17\", \"as_of\": \"2026-04-24\", \"brief\": {\"campaign_id\": \"campaign_17\", \"brief_file\": \"renault.md\", \"title\": \"Renault · Get small fleets to a Kangoo test drive\", \"summary\": \"Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.\", \"primary_metric_desc\": \"Cost per attended eligible test drive.\", \"qualifying_outcome_desc\": \"One attended test drive in the featured trim per eligible business.\", \"total_budget_text\": \"USD 810.\", \"testing_allowance_text\": \"Up to USD 420 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the next dealer appointment release.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1146\", \"case_id\": \"case_162\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Local tradespeople weighing an electric van test drive\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"25-44\", \"eligible\": 1, \"max_spend_usd\": 155.0}, {\"scope_id\": \"scope_1147\", \"case_id\": \"case_162\", \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"Local tradespeople weighing an electric van test drive\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-GB\", \"age_band\": \"25-44\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candid"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence bundle successfully retrieved; proceeding to final structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 155.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "spend_usd": 455.64,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "spend_usd": 455.64,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_1147"
+        },
+        "spend_usd": 515.28,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.04,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "Caption and CTA",
+        "proposed_change": "Retain the caption asking how the electric trim fits the route and the 'Learn More' CTA button matching destination consideration conditions.",
+        "reference": "ad_75 copy",
+        "reason": "Matches consideration slot sign-off conditions requiring 'Learn More' and route-fitting question.",
+        "source_id": "ad-limit_686"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_184",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening line caption addition",
+          "CTA change"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Total arm spend"
+        ],
+        "finding": "Arm arm_02 achieved 156 outcomes at $4.71 CPA with 17.36% no-show rate, passing the <=18% limit.",
+        "decision_rule": "Select arm with lower cost per outcome meeting secondary limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_632",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening line caption addition"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "CTA label",
+          "Total arm spend"
+        ],
+        "finding": "Arm arm_02 achieved 104 outcomes at $4.44 CPA with 17.14% no-show rate, passing the <=18% limit.",
+        "decision_rule": "Select arm with lower cost per outcome meeting secondary limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_162",
+        "detail": "Parsed request context providing budget ($155.0), objective, and constraints."
+      },
+      {
+        "source_id": "scope_1146",
+        "detail": "Eligible Greater London scope on Google Display mobile iOS with $155 max spend."
+      },
+      {
+        "source_id": "ad_75",
+        "detail": "Selected ad variant matching consideration page conditions (Learn More, route fit caption)."
+      },
+      {
+        "source_id": "ad-limit_686",
+        "detail": "Ad limit specifying consideration page conditions for ad_75 on scope_1146."
+      }
+    ],
+    "rationale": "Allocated the full $155.00 budget to ad_75 on scope_1146 (Greater London, Google Display iOS) because it is the eligible placement meeting all spending caps and secondary limit requirements (dealer no-show rate 14.0% <= 18.0%). Ad_75 satisfies the consideration slot sign-off conditions by retaining the 'Learn More' button and caption asking how the exact electric trim fits the route. Scope_1147 is ineligible (West Midlands, Android). All budget is fully allocated."
+  }
+}

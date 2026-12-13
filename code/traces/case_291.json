@@ -1,0 +1,202 @@
+{
+  "case_id": "case_291",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_291",
+    "campaign_id": "campaign_27",
+    "objective": "net_value",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "budget_usd": 160.0,
+    "as_of": "2026-05-07",
+    "decision_deadline": "2026-05-11",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": 0.65,
+    "secondary_constraint": {
+      "metric": "featured_bar_substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Shoppers browsing both featured Creme Bar flavors"
+    ],
+    "platform_preferences": [
+      "YouTube/youtube_in_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_475",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": 160.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_476",
+        "country": "CA",
+        "region": "Toronto",
+        "audience": "Shoppers browsing both featured Creme Bar flavors",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18-24"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_27",
+      "brief_file": "hersheys.md",
+      "title": "Hershey’s · Sell the new HERSHEY’S Creme Bars",
+      "summary": "Sell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.",
+      "primary_metric_desc": "Cost per retained order containing a Creme Bar.",
+      "qualifying_outcome_desc": "Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.",
+      "total_budget_text": "USD 620.",
+      "testing_allowance_text": "Up to USD 310 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the next retailer promotion."
+    },
+    "question": "A Hershey’s Northeast retail partner has approved one Creme Bar placement. Use the signed basket contribution, offer credit and media cost to choose which version to reserve, while protecting the featured bar substitution rate. Count one paid and fulfilled order if it retains a featured Creme Bar after returns and substitutions. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "Allocation[0] (ad_128, scope_475) has non-confirmed primary status 'unavailable'."
+    ],
+    "total_allocated_usd": 160.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_limit_pct": 10,
+        "secondary_operator": "<=",
+        "incentive_cost_usd": 0.65,
+        "campaign_id": "campaign_27",
+        "budget_usd": 160,
+        "success_event": "retained_order_with_featured_creme_bar",
+        "as_of": "2026-05-07",
+        "secondary_metric": "featured_bar_substitution_rate",
+        "objective": "net_value",
+        "case_id": "case_291"
+      },
+      "result_preview": "{\"case_id\": \"case_291\", \"campaign_id\": \"campaign_27\", \"as_of\": \"2026-05-07\", \"brief\": {\"campaign_id\": \"campaign_27\", \"brief_file\": \"hersheys.md\", \"title\": \"Hershey’s · Sell the new HERSHEY’S Creme Bars\", \"summary\": \"Sell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.\", \"primary_metric_desc\": \"Cost per retained order containing a Creme Bar.\", \"qualifying_outcome_desc\": \"Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.\", \"total_budget_text\": \"USD 620.\", \"testing_allowance_text\": \"Up to USD 310 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the next retailer promotion.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_475\", \"case_id\": \"case_291\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Shoppers browsing both featured Creme Bar flavors\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 160.0}, {\"scope_id\": \"scope_476\", \"case_id\": \"case_291\", \"country\": \"CA\", \"region\": \"Toronto\", \"audience\": \"Shoppers browsing both featured Creme Bar flavors\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candi"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and am ready to proceed with the analysis and plan synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [
+          "Allocation[0] (ad_128, scope_475) has non-confirmed primary status 'unavailable'."
+        ],
+        "total_allocated_usd": 160.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "spend_usd": 160.0,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "net_value",
+          "value": 88.4,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 46,
+        "primary": {
+          "name": "net_value",
+          "value": 49.3,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_763",
+        "detail": "Confirmed contribution of $7.55 per order for ad_128."
+      },
+      {
+        "source_id": "ad-limit_761",
+        "detail": "Confirmed contribution of $5.20 per order for ad_127."
+      },
+      {
+        "source_id": "secondary-report_1107",
+        "detail": "Confirmed substitution rate of 7.46% for ad_128."
+      },
+      {
+        "source_id": "secondary-report_1106",
+        "detail": "Confirmed substitution rate of 7.69% for ad_127."
+      }
+    ],
+    "rationale": "I evaluated ad_127 and ad_128 for scope_475. Both variants meet the secondary substitution rate limit of 10%. Using historical performance, ad_128 projects 36 outcomes (160 * 0.2284) and ad_127 projects 46 outcomes (160 * 0.2907). Applying the net value formula (outcomes * (contribution - incentive) - spend), ad_128 yields a net value of $88.40 (36 * ($7.55 - $0.65) - $160), while ad_127 yields $49.30 (46 * ($5.20 - $0.65) - $160). Therefore, ad_128 is the optimal choice for the $160 budget."
+  }
+}

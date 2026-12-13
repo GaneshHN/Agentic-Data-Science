@@ -1,0 +1,195 @@
+{
+  "case_id": "case_63",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_63",
+    "campaign_id": "campaign_06",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "budget_usd": 145.0,
+    "as_of": "2026-03-13",
+    "decision_deadline": "2026-03-17",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "number_transfer_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Shoppers checking whether all four phones can switch together"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_345",
+        "country": "US",
+        "region": "Dallas–Fort Worth",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "35-54",
+        "max_spend_usd": null
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_346",
+        "country": "MX",
+        "region": "Monterrey",
+        "audience": "Shoppers checking whether all four phones can switch together",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "35-54"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_06",
+      "brief_file": "att.md",
+      "title": "AT&T · Switch the whole household",
+      "summary": "Get households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.",
+      "primary_metric_desc": "Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activation window has closed. For zero qualifying households, report spend and zero outcomes and leave the ratio blank.",
+      "qualifying_outcome_desc": "One eligible household activates four distinct lines on the promoted plan within seven days of an attributed ad click. Confirm that all four lines are active and that any required number transfers are complete. Count each household once.",
+      "total_budget_text": "USD 700.",
+      "testing_allowance_text": "Up to USD 350 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff."
+    },
+    "question": "AT&T can book just one activation block in Dallas–Fort Worth. Which produces more completed four-line households before the cutoff for this offer? Use the signed block quotes and keep the household transfer-failure ceiling. Credit one eligible household when four distinct lines are active and required transfers finish within seven days of the ad click. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 131.0,
+    "expected_unallocated_budget_usd": 14.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "incentive_cost_usd": null,
+        "as_of": "2026-03-13",
+        "case_id": "case_63",
+        "outcome_value_usd": null,
+        "success_event": "four_distinct_lines_active_and_ports_complete",
+        "secondary_metric": "number_transfer_failure_rate",
+        "budget_usd": 145,
+        "secondary_limit_pct": 10,
+        "campaign_id": "campaign_06",
+        "secondary_operator": "<=",
+        "objective": "max_confirmed_outcomes"
+      },
+      "result_preview": "{\"case_id\": \"case_63\", \"campaign_id\": \"campaign_06\", \"as_of\": \"2026-03-13\", \"brief\": {\"campaign_id\": \"campaign_06\", \"brief_file\": \"att.md\", \"title\": \"AT&T · Switch the whole household\", \"summary\": \"Get households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.\", \"primary_metric_desc\": \"Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activation window has closed. For zero qualifying households, report spend and zero outcomes and leave the ratio blank.\", \"qualifying_outcome_desc\": \"One eligible household activates four distinct lines on the promoted plan within seven days of an attributed ad click. Confirm that all four lines are active and that any required number transfers are complete. Count each household once.\", \"total_budget_text\": \"USD 700.\", \"testing_allowance_text\": \"Up to USD 350 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_345\", \"case_id\": \"case_63\", \"country\": \"US\", \"region\": \"Dallas–Fort Worth\", \"audience\": \"Shoppers checking whether all four phones can switch together\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligib"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence retrieved successfully; proceeding to synthesize the campaign plan with `ad_28` selected as the single activation block producing 15 projected outcomes."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 131.0,
+        "expected_unallocated_budget_usd": 14.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "allocation_usd": 131.0
+      }
+    ],
+    "unallocated_budget_usd": 14.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 48.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 64.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_345",
+        "detail": "Eligible placement in Dallas-Fort Worth on Instagram feed iOS."
+      },
+      {
+        "source_id": "ad_28",
+        "detail": "Signed activation block of $131 producing 15 projected outcomes (floor((131/414.16)*48))."
+      },
+      {
+        "source_id": "ad_29",
+        "detail": "Alternative activation block of $62 producing 9 projected outcomes (floor((62/414.16)*64))."
+      }
+    ],
+    "rationale": "AT&T can book a single activation block in Dallas-Fort Worth within the $145.00 budget. Comparing the two available blocks, ad_28 requires $131.00 and projects 15 completed four-line households (floor((131.0 / 414.16) * 48)), while ad_29 requires $62.00 and projects 9 completed four-line households (floor((62.0 / 414.16) * 64)). Booking ad_28 produces more qualifying outcomes while fully meeting the secondary number-transfer failure rate limit of <=10% (actual 7.69%). The remaining $14.00 is left unallocated."
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "case_id": "case_211",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_211",
+    "campaign_id": "campaign_11",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "budget_usd": 125.0,
+    "as_of": "2026-12-19",
+    "decision_deadline": "2026-12-22",
+    "decision_window_days": 3,
+    "outcome_value_usd": 26.0,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Gift buyers who saved a Calico Critters playset"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)",
+      "Facebook/facebook_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_769",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 0.0
+      },
+      {
+        "scope_id": "scope_770",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 125.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_771",
+        "country": "US",
+        "region": "Midwest",
+        "audience": "Gift buyers who saved a Calico Critters playset",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_11",
+      "brief_file": "barnes-and-noble.md",
+      "title": "Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble",
+      "summary": "Sell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.",
+      "primary_metric_desc": "Net contribution from fulfilled playset orders after returns and ad spend.",
+      "qualifying_outcome_desc": "One paid, fulfilled Barnes & Noble order containing an eligible playset after the exercise return window.",
+      "total_budget_text": "USD 440.",
+      "testing_allowance_text": "Up to USD 220 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the last eligible gift-delivery date."
+    },
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained eligible playsets? Explain which breakdown matters. Count paid, fulfilled orders for eligible playsets that customers keep through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "case_id": "case_211",
+        "secondary_limit_pct": 8,
+        "objective": "net_value",
+        "secondary_operator": "<=",
+        "budget_usd": 125,
+        "secondary_metric": "late_gift_delivery_rate",
+        "as_of": "2026-12-19",
+        "campaign_id": "campaign_11",
+        "success_event": "retained_eligible_playset_order"
+      },
+      "result_preview": "{\"case_id\": \"case_211\", \"campaign_id\": \"campaign_11\", \"as_of\": \"2026-12-19\", \"brief\": {\"campaign_id\": \"campaign_11\", \"brief_file\": \"barnes-and-noble.md\", \"title\": \"Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble\", \"summary\": \"Sell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.\", \"primary_metric_desc\": \"Net contribution from fulfilled playset orders after returns and ad spend.\", \"qualifying_outcome_desc\": \"One paid, fulfilled Barnes & Noble order containing an eligible playset after the exercise return window.\", \"total_budget_text\": \"USD 440.\", \"testing_allowance_text\": \"Up to USD 220 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the last eligible gift-delivery date.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_769\", \"case_id\": \"case_211\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Gift buyers who saved a Calico Critters playset\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 0.0}, {\"scope_id\": \"scope_770\", \"case_id\": \"case_211\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Gift buyers who saved a Calico Critters playset\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \""
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and am ready to proceed with the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_770"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_770"
+        },
+        "spend_usd": 1570.38,
+        "qualifying_outcomes": 364,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_770"
+        },
+        "spend_usd": 1570.38,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_458",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA"
+        ],
+        "finding": "Arm 02 (treatment) outperformed Arm 01 (control) with a lower cost per outcome (4.52 vs 7.43) while maintaining secondary metric compliance.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_770",
+        "detail": "Eligible scope for desktop web traffic in the Northeast with $125.00 capacity."
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "Highest performing ad variant in scope_770 with a CPA of $4.31 and 4.55% late delivery rate."
+      },
+      {
+        "source_id": "ab-test_458",
+        "detail": "Historical test confirming treatment ad copy effectiveness."
+      }
+    ],
+    "rationale": "The entire $125.00 budget is allocated to ad_51 within scope_770. This placement is the most efficient option, delivering a CPA of $4.31 compared to $8.63 for ad_50, while comfortably meeting the late_gift_delivery_rate constraint of 4.55% (limit 8.0%). Scope_769 has a $0 spend cap, and scope_771 is ineligible for this campaign."
+  }
+}

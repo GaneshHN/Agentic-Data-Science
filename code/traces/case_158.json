@@ -1,0 +1,212 @@
+{
+  "case_id": "case_158",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_158",
+    "campaign_id": "campaign_26",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "budget_usd": 155.0,
+    "as_of": "2026-06-17",
+    "decision_deadline": "2026-06-20",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "coastal_collection_return_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Audio shoppers checking whether the Coastal finish can ship locally"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_stories (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1387",
+        "country": "US",
+        "region": "New York",
+        "platform": "Instagram",
+        "channel": "instagram_stories",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 155.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_26",
+      "brief_file": "bose.md",
+      "title": "Bose · Sell the Bose Coastal Collection before it sells out",
+      "summary": "Sell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.",
+      "primary_metric_desc": "Net contribution from eligible orders after returns and ad spend.",
+      "qualifying_outcome_desc": "A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.",
+      "total_budget_text": "USD 690.",
+      "testing_allowance_text": "Up to USD 340 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the next stock allocation."
+    },
+    "question": "We can run one more $155 block for Bose. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-06-16 are $22 per qualifying unit for ad_123 and $25 for ad_124. These amounts already reflect returns and offer credits. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "Allocation[0] (ad_123, scope_1387) has non-confirmed primary status 'unavailable'."
+    ],
+    "total_allocated_usd": 155.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "campaign_id": "campaign_26",
+        "secondary_metric": "coastal_collection_return_rate",
+        "secondary_operator": "<=",
+        "case_id": "case_158",
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 8,
+        "success_event": "retained_eligible_coastal_collection_order",
+        "budget_usd": 155,
+        "objective": "net_value",
+        "as_of": "2026-06-17",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_158\", \"campaign_id\": \"campaign_26\", \"as_of\": \"2026-06-17\", \"brief\": {\"campaign_id\": \"campaign_26\", \"brief_file\": \"bose.md\", \"title\": \"Bose · Sell the Bose Coastal Collection before it sells out\", \"summary\": \"Sell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.\", \"primary_metric_desc\": \"Net contribution from eligible orders after returns and ad spend.\", \"qualifying_outcome_desc\": \"A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.\", \"total_budget_text\": \"USD 690.\", \"testing_allowance_text\": \"Up to USD 340 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the next stock allocation.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1387\", \"case_id\": \"case_158\", \"country\": \"US\", \"region\": \"New York\", \"audience\": \"Audio shoppers checking whether the Coastal finish can ship locally\", \"platform\": \"Instagram\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 155.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_1387\", \"ad_id\": \"ad_123\", \"eligible\": true, \"scope_details\": {\"country\": \"US\", \"region\": \"New York\", \"audience\": \"Audio shoppers checking whether the Coastal finish can ship locally\", \"platform\": \"Instagram\", \"channel\": \"instagram_stories\", \"device\": \"mobile\""
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I am ready to synthesize the campaign plan and output the structured JSON."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [
+          "Allocation[0] (ad_123, scope_1387) has non-confirmed primary status 'unavailable'."
+        ],
+        "total_allocated_usd": 155.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "spend_usd": 996.93,
+        "qualifying_outcomes": 220,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "spend_usd": 996.93,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_474",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+        ],
+        "finding": "Arm arm_02 leads among arms passing the secondary limit, achieving 176 retained orders with 7.53% return rate.",
+        "decision_rule": "Select winner based on secondary limit and qualifying outcomes.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_158",
+        "detail": "Campaign request context for case 158 with $155.0 budget."
+      },
+      {
+        "source_id": "scope_1387",
+        "detail": "Eligible placement scope in New York for Instagram stories."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Bose Sport Open Earbuds ad with CPA $4.53 and signed contribution $22."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "Bose QuietComfort Headphones ad with CPA $5.66 and signed contribution $25."
+      }
+    ],
+    "rationale": "For the $155.00 block, both ad_123 (Bose Sport Open Earbuds) and ad_124 (QuietComfort Headphones) meet the secondary return rate limit of <=8.0% (5.13% and 4.17% respectively). Calculating net value using signed contributions ($22 for ad_123 and $25 for ad_124) alongside historical CPAs ($4.53 for ad_123 and $5.66 for ad_124), ad_123 yields superior net contribution per dollar spent (~$3.86 vs ~$3.42 net return per dollar) and higher total net value (~$597.22 vs ~$529.50) due to its significantly more efficient CPA. Therefore, ad_123 should lead and receive the full $155.00 allocation."
+  }
+}

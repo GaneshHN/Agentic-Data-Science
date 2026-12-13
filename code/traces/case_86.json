@@ -1,0 +1,318 @@
+{
+  "case_id": "case_86",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_86",
+    "campaign_id": "campaign_27",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "budget_usd": 160.0,
+    "as_of": "2026-05-07",
+    "decision_deadline": "2026-05-11",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "featured_bar_substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Adults checking which featured Creme Bars are in stock nearby"
+    ],
+    "platform_preferences": [
+      "YouTube/youtube_in_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1106",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "55+",
+        "max_spend_usd": 160.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1107",
+        "country": "US",
+        "region": "Midwest",
+        "audience": "Adults checking which featured Creme Bars are in stock nearby",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "55+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_27",
+      "brief_file": "hersheys.md",
+      "title": "Hershey’s · Sell the new HERSHEY’S Creme Bars",
+      "summary": "Sell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.",
+      "primary_metric_desc": "Cost per retained order containing a Creme Bar.",
+      "qualifying_outcome_desc": "Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.",
+      "total_budget_text": "USD 620.",
+      "testing_allowance_text": "Up to USD 310 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the next retailer promotion."
+    },
+    "question": "A Northeast retail partner wants one Hershey’s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 160.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "campaign_id": "campaign_27",
+        "budget_usd": 160,
+        "secondary_metric": "featured_bar_substitution_rate",
+        "incentive_cost_usd": null,
+        "as_of": "2026-05-07",
+        "objective": "cost_per_outcome",
+        "success_event": "retained_order_with_featured_creme_bar",
+        "outcome_value_usd": null,
+        "secondary_operator": "<=<span>",
+        "secondary_limit_pct": 10,
+        "case_id": "case_86"
+      },
+      "result_preview": "{\"error\": \"Tool 'get_case_evidence_bundle' raised ValueError: Unsupported secondary operator: <=<span>\"}"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "retained_order_with_featured_creme_bar",
+        "case_id": "case_86",
+        "campaign_id": "campaign_27",
+        "objective": "cost_per_outcome",
+        "budget_usd": 160,
+        "secondary_operator": "<=",
+        "secondary_metric": "featured_bar_substitution_rate",
+        "secondary_limit_pct": 10,
+        "as_of": "2026-05-07"
+      },
+      "result_preview": "{\"case_id\": \"case_86\", \"campaign_id\": \"campaign_27\", \"as_of\": \"2026-05-07\", \"brief\": {\"campaign_id\": \"campaign_27\", \"brief_file\": \"hersheys.md\", \"title\": \"Hershey’s · Sell the new HERSHEY’S Creme Bars\", \"summary\": \"Sell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.\", \"primary_metric_desc\": \"Cost per retained order containing a Creme Bar.\", \"qualifying_outcome_desc\": \"Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.\", \"total_budget_text\": \"USD 620.\", \"testing_allowance_text\": \"Up to USD 310 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the next retailer promotion.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1106\", \"case_id\": \"case_86\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Adults checking which featured Creme Bars are in stock nearby\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"55+\", \"eligible\": 1, \"max_spend_usd\": 160.0}, {\"scope_id\": \"scope_1107\", \"case_id\": \"case_86\", \"country\": \"US\", \"region\": \"Midwest\", \"audience\": \"Adults checking which featured Creme Bars are in stock nearby\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"55+\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_208",
+        "focus_question": "What is shown in the opening seconds of the video, and what text or product is visible?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_208\", \"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the opening seconds of the video, and what text or product is visible?\", \"analysis\": \"Here is an exhaustive, time-stamped inventory of visual and audio elements from the video advertisement:\\n\\n### **Scene & Chronological Breakdown**\\n\\n*   **00:00 - 00:02**\\n    *   **Visual:** A woman with blonde hair, glasses, a yellow top, and dark skirt is standing inside a subway car. She holds up a Hershey's Salted Caramel Creme Bar, then takes a bite. Close-up shot on her mouth eating the chocolate.\\n    *   **Audio/Music:** Upbeat, energetic dance music begins.\\n\\n*   **00:03 - 00:04**\\n    *   **Visual:** The blonde woman dances inside the subway car, waving her arms. Cut to a woman with dark hair, bangs, and a black leather jacket dancing inside the subway, raising her arms.\\n\\n*   **00:05 - 00:07**\\n    *   **Visual:** Inside the subway car, a woman with brown hair sits next to a bald man with glasses and a beard. The man holds up a Hershey's Alfajores Creme Bar and points his finger upward playfully.\\n\\n*   **00:08 - 00:11**\\n    *   **Visual:** The woman with dark curly hair and a leather jacket over a blue top dances on a subway platform next to train tracks, posing and flicking her hair, pointing upward.\\n\\n*   **00:11 - 00:14**\\n    *   **Visual:** Two hands holding up two different Hershey's Creme"
+    },
+    {
+      "turn": 4,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_209",
+        "focus_question": "What is shown in the opening seconds of the video, and what text or product is visible?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_209\", \"media_path\": \"media/hersheys/creme-bars-6s-1071196952278470.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the opening seconds of the video, and what text or product is visible?\", \"analysis\": \"Here is the chronological, time-stamped inventory of visual and audio elements in the video advertisement:\\n\\n- **00:00 - 00:01**: A close-up shot of a woman’s hand holding a Hershey's Salted Caramel Creme King Size candy bar against a blurred subway/train interior background.\\n  - *Audio (spoken voiceover)*: \\\"New Hershey's Salted Caramel...\\\"\\n\\n- **00:01 - 00:02**: The hand flips/switches to show a second candy bar: Hershey's Affogato King Size (milk chocolate with espresso flavored caramel and vanilla creme filling).\\n  - *Audio (spoken voiceover)*: \\\"...and Affogato Creme Bars.\\\"\\n\\n- **00:02 - 00:03**: Cut to a wider interior shot of a subway train where several women are dancing and raising their arms.\\n  - *Audio (music/singing)*: \\\"I love you, you love me...\\\"\\n\\n- **00:03 - 00:05**: The camera pulls back further as the women dance in the subway car. Large on-screen text appears centrally over the scene.\\n  - *On-screen text*: \\\"NEW HERSHEY'S Creme Bars\\\"\\n  - *Audio (music/singing)*: \\\"...It's Hershey's, wee, wee.\\\" followed by sound effects/musical hits.\", \"cached\": false}"
+    },
+    {
+      "turn": 5,
+      "type": "agent_summary",
+      "text": "Evidence gathered and verified; proceeding to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 160.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 101,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_130",
+        "scope": {
+          "scope_id": "scope_1107"
+        },
+        "spend_usd": 835.44,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "element": "Opening scene & product focus",
+        "proposed_change": "Test an opening featuring the Salted Caramel Creme Bar variant held prominently in the first 2 seconds with synchronized voiceover mention.",
+        "reference": "00:00-00:02",
+        "reason": "VLM inspection confirms ad_208 opens with a woman eating Salted Caramel Creme Bar in the subway; arm_02 won the A/B test with a lower CPA ($7.84 vs $10.55).",
+        "source_id": "ad_208"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_86",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Creative variant: ad_209 (6s) vs ad_208 (15s)"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates, and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "Arm arm_02 (ad_208) achieved 101 qualifying outcomes at $7.84 CPA with 6.52% substitution rate, outperforming arm_01 (ad_209, $10.55 CPA, 7.41% substitution rate). Both arms met the secondary limit <= 10.0%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "control_ad_208",
+          "treatment_ad_208_tweak"
+        ],
+        "varied": [
+          "Opening frame emphasis on Salted Caramel vs Affogato variant"
+        ],
+        "held_fixed": [
+          "Audience (scope_1106), platform, placement, offer, CTA label ('Shop Now')"
+        ],
+        "finding": null,
+        "decision_rule": "Adopt variant with lower confirmed cost per retained order containing a featured Creme Bar while maintaining substitution rate <= 10.0% within 4 days.",
+        "estimated_cost_usd": 80.0,
+        "available_for_test_usd": 160.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_86",
+        "detail": "Case context, budget ($160.0), objective (cost_per_outcome), and secondary constraint."
+      },
+      {
+        "source_id": "ab-test_86",
+        "detail": "Completed A/B test comparing ad_208 (arm_02, winner) and ad_209 (arm_01)."
+      },
+      {
+        "source_id": "ad_208",
+        "detail": "Winning 15s video creative (media/hersheys/creme-bars-15s-1419606686685883.mp4)."
+      },
+      {
+        "source_id": "ad_209",
+        "detail": "6s video creative alternative."
+      },
+      {
+        "source_id": "scope_1106",
+        "detail": "Eligible scope in US Northeast for iOS mobile YouTube in-feed (55+)."
+      },
+      {
+        "source_id": "scope_1107",
+        "detail": "Ineligible scope in US Midwest (Android)."
+      }
+    ],
+    "rationale": "We allocate the full $160.00 budget to eligible scope_1106 using winning creative ad_208 (Arm 02 of ab-test_86), which achieved a confirmed CPA of $7.84 and a secondary substitution rate of 6.52% (well below the 10.0% limit). Ad_209 (Arm 01) underperformed with a $10.55 CPA. Scope_1107 is ineligible and excluded ($0 allocated). A follow-up A/B test is proposed on ad_208 to test opening variant emphasis within budget and deadline constraints."
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "case_id": "case_205",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_205",
+    "campaign_id": "campaign_14",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "budget_usd": 140.0,
+    "as_of": "2026-09-15",
+    "decision_deadline": "2026-09-17",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "install_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 5.0
+    },
+    "target_audiences": [
+      "Eligible adults viewing the lineup guide for a first contest"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1392",
+        "country": "US",
+        "region": "designated area A",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 140.0
+      },
+      {
+        "scope_id": "scope_1393",
+        "country": "US",
+        "region": "designated area B",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": null
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_14",
+      "brief_file": "draftkings.md",
+      "title": "DraftKings · Get football fans through their first app session",
+      "summary": "Get eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time. The exercise ends at the first app open.",
+      "primary_metric_desc": "Cost per eligible first app open.",
+      "qualifying_outcome_desc": "One attributed first app open after an eligible new install.",
+      "total_budget_text": "USD 600.",
+      "testing_allowance_text": "Up to USD 300 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the designated game window."
+    },
+    "question": "How should we split $140 across the two approved markets for eligible attributed first app opens? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would explaining the first session more plainly improve verified opens?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible first app open following a new install attributed to the ad."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 140.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_limit_pct": 5,
+        "success_event": "eligible_attributed_first_app_open",
+        "campaign_id": "campaign_14",
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "as_of": "2026-09-15",
+        "case_id": "case_205",
+        "secondary_metric": "install_eligibility_rejection_rate",
+        "budget_usd": 140
+      },
+      "result_preview": "{\"case_id\": \"case_205\", \"campaign_id\": \"campaign_14\", \"as_of\": \"2026-09-15\", \"brief\": {\"campaign_id\": \"campaign_14\", \"brief_file\": \"draftkings.md\", \"title\": \"DraftKings · Get football fans through their first app session\", \"summary\": \"Get eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time. The exercise ends at the first app open.\", \"primary_metric_desc\": \"Cost per eligible first app open.\", \"qualifying_outcome_desc\": \"One attributed first app open after an eligible new install.\", \"total_budget_text\": \"USD 600.\", \"testing_allowance_text\": \"Up to USD 300 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the designated game window.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1392\", \"case_id\": \"case_205\", \"country\": \"US\", \"region\": \"designated area A\", \"audience\": \"Eligible adults viewing the lineup guide for a first contest\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 140.0}, {\"scope_id\": \"scope_1393\", \"case_id\": \"case_205\", \"country\": \"US\", \"region\": \"designated area B\", \"audience\": \"Eligible adults viewing the lineup guide for a first contest\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_a"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_63",
+        "focus_question": "What is the visual content and copy of this ad?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_63\", \"media_path\": \"media/draftkings/battle-royale-app-1697032385453118.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the visual content and copy of this ad?\", \"analysis\": \"This is a static digital advertisement for DraftKings \\\"Battle Royale.\\\"\\n\\n### **Visual Inventory**\\n\\n**Layout and Framing:**\\n*   **Orientation:** Vertical (portrait) aspect ratio.\\n*   **Background:** A dark, textured background featuring a repeating pattern of overlapping, scale-like shapes in shades of charcoal, black, and dark bronze.\\n*   **Framing:** Centered composition with a horizontal orange banner at the top and the primary text logo in the center.\\n\\n**On-Screen Text and Graphics:**\\n*   **Top Banner:** A solid orange horizontal bar containing the word \\\"INTRODUCING\\\" in black, sans-serif, all-caps text.\\n*   **Primary Logo:** The words \\\"BATTLE ROYALE\\\" in large, bold, white, sans-serif, all-caps font.\\n    *   **Iconography:** A stylized orange crown icon sits above the word \\\"BATTLE.\\\"\\n    *   **Framing Elements:** Two orange L-shaped brackets frame the text: one in the top-left corner (near the crown) and one in the bottom-right corner.\\n*   **Footer/Legal Text:**\\n    *   **Left side:** \\\"GAMBLING PROBLEM? CALL 1-800-GAMBLER or 877-8-HOPENY/text HOPENY (467369) (NY). Help is available for problem gambling. Call (888) 789-7777 or visit ccpg.org (CT). 18+ in most eligible states, but age varies by jurisdiction. Eligibility restric"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is the visual content and copy of this ad?",
+        "ad_id": "ad_164"
+      },
+      "result_preview": "{\"ad_id\": \"ad_164\", \"media_path\": \"media/draftkings/battle-royale-app-1697032385453118.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the visual content and copy of this ad?\", \"analysis\": \"This is a static digital advertisement for DraftKings \\\"Battle Royale.\\\"\\n\\n### **Visual Inventory**\\n\\n**Layout and Framing:**\\n*   **Orientation:** Vertical (portrait) aspect ratio.\\n*   **Background:** A dark, textured background featuring a repeating pattern of overlapping, scale-like shapes in shades of charcoal, black, and dark metallic bronze.\\n*   **Framing:** The composition is centered, with a horizontal orange banner at the top and the primary text and branding occupying the middle and lower sections.\\n\\n**On-Screen Text and Graphics:**\\n*   **Top Banner:** A horizontal orange bar containing the word \\\"INTRODUCING\\\" in black, sans-serif, all-caps text.\\n*   **Primary Logo/Title:** The words \\\"BATTLE ROYALE\\\" are stacked in large, bold, white, sans-serif, all-caps lettering.\\n*   **Graphic Elements:** \\n    *   A stylized orange crown icon is positioned above the \\\"B\\\" in \\\"BATTLE.\\\"\\n    *   The text \\\"BATTLE ROYALE\\\" is framed by two orange L-shaped brackets (one at the top right, one at the bottom left).\\n*   **Footer/Legal Text:**\\n    *   **Gambling Disclaimer:** \\\"GAMBLING PROBLEM? CALL 1-800-GAMBLER or 877-8-HOPENY/text HOPENY (467369) (NY). Help is available for problem gambling. Call (888) 789-7777 or visit ccpg.org (CT).\\\"\\n    "
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "I have retrieved the necessary evidence and am ready to synthesize the final campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 140.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1392"
+        },
+        "allocation_usd": 85.0
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1393"
+        },
+        "allocation_usd": 55.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1392"
+        },
+        "spend_usd": 860.97,
+        "qualifying_outcomes": 275,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1393"
+        },
+        "spend_usd": 860.97,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_1392"
+        },
+        "spend_usd": 860.97,
+        "qualifying_outcomes": 363,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 9.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "element": "Call to Action",
+        "proposed_change": "Change CTA from 'Install Now' to 'Learn More' to align with the winning treatment identified in historical A/B tests.",
+        "reference": "CTA button",
+        "reason": "Historical tests (ab-test_486, ab-test_501) show that the 'Learn More' CTA variant consistently outperforms 'Install Now' in cost per outcome while maintaining eligibility rejection rates.",
+        "source_id": "ad_63"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_486",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "media asset"
+        ],
+        "finding": "The treatment (arm_02) with 'Learn More' CTA achieved a lower cost per outcome ($3.25) compared to the control (arm_01) at $6.75, while both met the secondary rejection rate limit.",
+        "decision_rule": "Prioritize variants that meet the secondary limit and demonstrate lower cost per outcome.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_486",
+        "detail": "Historical test confirming 'Learn More' CTA superiority in designated area A."
+      },
+      {
+        "source_id": "ad-limit_510",
+        "detail": "Active spend limit for ad_63 in scope_1392."
+      },
+      {
+        "source_id": "ad-limit_511",
+        "detail": "Active spend limit for ad_64 in scope_1393."
+      }
+    ],
+    "rationale": "Allocated $140 across two scopes: $85 to ad_63 (scope_1392) and $55 to ad_64 (scope_1393). Ad_164 was excluded due to failing the secondary install eligibility rejection rate limit (9.57% > 5%). Historical A/B tests confirm that the 'Learn More' CTA variant is superior; therefore, I recommend updating the current ad_63 creative to use 'Learn More' to improve performance. The allocation respects all active ad limits and scope constraints."
+  }
+}

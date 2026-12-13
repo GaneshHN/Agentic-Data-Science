@@ -1,0 +1,310 @@
+{
+  "case_id": "case_62",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-07",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_62",
+    "campaign_id": "campaign_29",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "budget_usd": 125.0,
+    "as_of": "2026-10-07",
+    "decision_deadline": "2026-10-10",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_exercise_test_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "Developers preparing their first tested agent change"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_674",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "35-44",
+        "max_spend_usd": 20.0
+      },
+      {
+        "scope_id": "scope_675",
+        "country": "US",
+        "region": "West Coast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "35-44",
+        "max_spend_usd": 75.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_29",
+      "brief_file": "cursor.md",
+      "title": "Cursor · Get developers to review their first Cursor agent change",
+      "summary": "Get developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.",
+      "primary_metric_desc": "Cost per first verified agent-change review.",
+      "qualifying_outcome_desc": "Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.",
+      "total_budget_text": "USD 660.",
+      "testing_allowance_text": "Up to USD 330 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after the verification window."
+    },
+    "question": "Which additional spend can we actually use for first submitted reviews of passing agent changes before the next operating cutoff? Credit one review per eligible developer once the assigned change passes the tests and they submit the review."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 62.0,
+    "expected_unallocated_budget_usd": 63.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "campaign_id": "campaign_29",
+        "success_event": "first_submitted_review_of_passing_agent_change",
+        "case_id": "case_62",
+        "secondary_metric": "first_exercise_test_failure_rate",
+        "secondary_limit_pct": 12,
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "incentive_cost_usd": null,
+        "outcome_value_usd": null,
+        "budget_usd": 125,
+        "as_of": "2026-10-07"
+      },
+      "result_preview": "{\"case_id\": \"case_62\", \"campaign_id\": \"campaign_29\", \"as_of\": \"2026-10-07\", \"brief\": {\"campaign_id\": \"campaign_29\", \"brief_file\": \"cursor.md\", \"title\": \"Cursor · Get developers to review their first Cursor agent change\", \"summary\": \"Get developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\", \"primary_metric_desc\": \"Cost per first verified agent-change review.\", \"qualifying_outcome_desc\": \"Count one review per eligible developer when the assigned change passes the exercise tests and the review is submitted.\", \"total_budget_text\": \"USD 660.\", \"testing_allowance_text\": \"Up to USD 330 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after the verification window.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_674\", \"case_id\": \"case_62\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Developers preparing their first tested agent change\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 1, \"max_spend_usd\": 20.0}, {\"scope_id\": \"scope_675\", \"case_id\": \"case_62\", \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Developers preparing their first tested agent change\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 1, \"max_spend_usd\": 75.0}], \"upcoming_ad_limits_reported_by_as_of\": "
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence retrieved successfully, proceeding to structured campaign plan synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 62.0,
+        "expected_unallocated_budget_usd": 63.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_675"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_674"
+        },
+        "spend_usd": 447.55,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.72,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_675"
+        },
+        "spend_usd": 447.55,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_246",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "presentation",
+          "cta"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm arm_01 leads among arms passing the secondary limit with pooled cost per outcome of USD 7.17.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_379",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "presentation",
+          "cta"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm arm_01 leads among arms passing the secondary limit with pooled cost per outcome of USD 10.75.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_427",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "body copy",
+          "cta",
+          "arm spend"
+        ],
+        "finding": "Arm arm_02 leads among arms passing the secondary limit with pooled cost per outcome of USD 2.72.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_503",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line",
+          "cta"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "body copy",
+          "arm spend"
+        ],
+        "finding": "Arm arm_02 leads among arms passing the secondary limit with pooled cost per outcome of USD 3.12.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_62",
+        "detail": "Campaign request base case and parameters."
+      },
+      {
+        "source_id": "scope_674",
+        "detail": "Northeast placement scope with active ad limit spend cap of USD 0 by as_of cutoff."
+      },
+      {
+        "source_id": "scope_675",
+        "detail": "West Coast placement scope with active ad limit spend cap of USD 62."
+      },
+      {
+        "source_id": "ad-limit_138",
+        "detail": "Active ad limit for ad_135 on scope_674 setting max spend to USD 0."
+      },
+      {
+        "source_id": "ad-limit_140",
+        "detail": "Active ad limit for ad_136 on scope_675 setting max spend to USD 62."
+      }
+    ],
+    "rationale": "Out of the total USD 125.0 budget, scope_674 (Northeast) has an active ad limit capacity of USD 0 as of the reporting cutoff (with next release on 2026-10-11, past the decision deadline). Scope_675 (West Coast) has an active approved ad limit capacity of USD 62.00 for ad_136, which meets the secondary failure rate constraint of <=12.0% with a confirmed value of 10.34%. Therefore, USD 62.00 is allocated to ad_136 on scope_675, leaving USD 63.00 unallocated due to strict active spend cap constraints."
+  }
+}

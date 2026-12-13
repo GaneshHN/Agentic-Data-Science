@@ -1,0 +1,250 @@
+{
+  "case_id": "case_226",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_226",
+    "campaign_id": "campaign_17",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "budget_usd": 155.0,
+    "as_of": "2026-04-26",
+    "decision_deadline": "2026-04-30",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "dealer_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 18.0
+    },
+    "target_audiences": [
+      "Small fleet buyers who opened a participating dealer page"
+    ],
+    "platform_preferences": [
+      "Google Ads/google_display (iOS, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_433",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "45-54",
+        "max_spend_usd": 155.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_434",
+        "country": "GB",
+        "region": "West Midlands",
+        "audience": "Small fleet buyers who opened a participating dealer page",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "45-54"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_17",
+      "brief_file": "renault.md",
+      "title": "Renault · Get small fleets to a Kangoo test drive",
+      "summary": "Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.",
+      "primary_metric_desc": "Cost per attended eligible test drive.",
+      "qualifying_outcome_desc": "One attended test drive in the featured trim per eligible business.",
+      "total_budget_text": "USD 810.",
+      "testing_allowance_text": "Up to USD 420 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the next dealer appointment release."
+    },
+    "question": "Which creative earns the next $155 when the client is optimizing for attended eligible Kangoo E-Tech test drives and caps the dealer no-show rate at 18%? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 155.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "dealer_no_show_rate",
+        "budget_usd": 155,
+        "secondary_limit_pct": 18,
+        "objective": "cost_per_outcome",
+        "campaign_id": "campaign_17",
+        "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+        "secondary_operator": "<=",
+        "as_of": "2026-04-26",
+        "case_id": "case_226"
+      },
+      "result_preview": "{\"case_id\": \"case_226\", \"campaign_id\": \"campaign_17\", \"as_of\": \"2026-04-26\", \"brief\": {\"campaign_id\": \"campaign_17\", \"brief_file\": \"renault.md\", \"title\": \"Renault · Get small fleets to a Kangoo test drive\", \"summary\": \"Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.\", \"primary_metric_desc\": \"Cost per attended eligible test drive.\", \"qualifying_outcome_desc\": \"One attended test drive in the featured trim per eligible business.\", \"total_budget_text\": \"USD 810.\", \"testing_allowance_text\": \"Up to USD 420 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the next dealer appointment release.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_433\", \"case_id\": \"case_226\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Small fleet buyers who opened a participating dealer page\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"45-54\", \"eligible\": 1, \"max_spend_usd\": 155.0}, {\"scope_id\": \"scope_434\", \"case_id\": \"case_226\", \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"Small fleet buyers who opened a participating dealer page\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"tablet\", \"os\": \"Android\", \"language\": \"en-GB\", \"age_band\": \"45-54\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"ca"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the necessary evidence and confirmed that `ad_76` is the only eligible creative that meets the dealer no-show rate constraint of 18% for the specified scope. I will now proceed to synthesize the final campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 155.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_433"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_433"
+        },
+        "spend_usd": 485.05,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_433"
+        },
+        "spend_usd": 485.05,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 19.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "element": "CTA",
+        "proposed_change": "Test 'See Details' CTA to align with high-performing historical treatment from ab-test_184.",
+        "reference": null,
+        "reason": "Historical A/B tests indicate that 'See Details' consistently outperforms 'Learn More' in conversion efficiency for this audience.",
+        "source_id": null
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_184",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA label",
+          "opening copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Arm 02 (See Details) outperformed Arm 01 (Learn More) with a lower CPA of 4.71 vs 10.20, while maintaining a compliant no-show rate.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_632",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening copy"
+        ],
+        "held_fixed": [
+          "CTA label",
+          "audience",
+          "platform",
+          "placement"
+        ],
+        "finding": "Arm 02 (Ask a participating dealer...) outperformed Arm 01 (Could the Kangoo...) with a CPA of 4.44 vs 9.61.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "secondary-report_1042",
+        "detail": "Confirms ad_76 meets the 18% no-show rate limit at 16%."
+      },
+      {
+        "source_id": "secondary-report_1041",
+        "detail": "Confirms ad_75 fails the 18% no-show rate limit at 19%."
+      },
+      {
+        "source_id": "ab-test_184",
+        "detail": "Historical evidence showing CTA 'See Details' is superior for conversion."
+      }
+    ],
+    "rationale": "The budget of $155.00 is allocated entirely to ad_76 within scope_433. While ad_75 has a lower CPA, it fails the mandatory dealer no-show rate constraint (19% > 18%). ad_76 is the only eligible creative that satisfies the secondary constraint, ensuring compliance with the client's quality requirements."
+  }
+}

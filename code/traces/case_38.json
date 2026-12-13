@@ -1,0 +1,275 @@
+{
+  "case_id": "case_38",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_38",
+    "campaign_id": "campaign_15",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "budget_usd": 145.0,
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "stock_related_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Shoppers adding drinks to a festive grocery order"
+    ],
+    "platform_preferences": [
+      "YouTube/youtube_in_feed (iOS, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_329",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "18-24",
+        "max_spend_usd": null
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_330",
+        "country": "GB",
+        "region": "West Midlands",
+        "audience": "Shoppers adding drinks to a festive grocery order",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "18-24"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_15",
+      "brief_file": "red-bull.md",
+      "title": "Red Bull · Get Red Bull into the festive shop",
+      "summary": "Sell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.",
+      "primary_metric_desc": "Cost per verified multipack order.",
+      "qualifying_outcome_desc": "Count a paid, fulfilled order for the featured pack once.",
+      "total_budget_text": "USD 720.",
+      "testing_allowance_text": "Up to USD 360 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the holiday fulfillment window closes."
+    },
+    "question": "Which creative earns the next $145 when the client is optimizing for fulfilled featured multipack orders and caps the stock-related cancellation rate at 8%? Count each paid order for the featured multipack once it is fulfilled."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 145.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 145,
+        "campaign_id": "campaign_15",
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "case_id": "case_38",
+        "success_event": "fulfilled_featured_multipack_order",
+        "incentive_cost_usd": null,
+        "outcome_value_usd": null,
+        "secondary_metric": "stock_related_cancellation_rate",
+        "secondary_limit_pct": 8,
+        "as_of": "2026-12-20"
+      },
+      "result_preview": "{\"case_id\": \"case_38\", \"campaign_id\": \"campaign_15\", \"as_of\": \"2026-12-20\", \"brief\": {\"campaign_id\": \"campaign_15\", \"brief_file\": \"red-bull.md\", \"title\": \"Red Bull · Get Red Bull into the festive shop\", \"summary\": \"Sell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.\", \"primary_metric_desc\": \"Cost per verified multipack order.\", \"qualifying_outcome_desc\": \"Count a paid, fulfilled order for the featured pack once.\", \"total_budget_text\": \"USD 720.\", \"testing_allowance_text\": \"Up to USD 360 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the holiday fulfillment window closes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_329\", \"case_id\": \"case_38\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Shoppers adding drinks to a festive grocery order\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": null}, {\"scope_id\": \"scope_330\", \"case_id\": \"case_38\", \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"Shoppers adding drinks to a festive grocery order\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-GB\", \"age_band\": \"18-24\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_329\", \"ad_id\":"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is shown in the video and what are the visual details?",
+        "ad_id": "ad_67"
+      },
+      "result_preview": "{\"ad_id\": \"ad_67\", \"media_path\": \"media/red-bull/festive-plans-1-1141689365129194.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the video and what are the visual details?\", \"analysis\": \"Here is a precise, chronological inventory of the visual and audio elements from the video and image asset:\\n\\n### **Visual Inventory (Image / Keyframe)**\\n- **Subjects:** Two anthropomorphic reindeer and two humans partying/dancing.\\n- **Left Reindeer:** Wearing a Santa hat, sunglasses, and a cowbell around its neck; dancing on hind legs.\\n- **Right Reindeer:** Wearing a red skirt/harness with jingle bells; dancing on hind legs.\\n- **Left Human (Woman):** Wearing reindeer antlers and a pink/red outfit; holding a Red Bull can.\\n- **Right Human (Man):** Wearing angel wings and a yellow sweater; holding a Red Bull can.\\n- **Setting/Background:** Festive holiday setting with string lights and musical notes floating around.\\n- **Branding / Product:** Red Bull cans shown in characters' hands and prominently displayed in a miniature sleigh at the end.\\n- **Flavors Shown:** Red Bull Zero and Red Bull The Pink Edition (Forest Fruits, Sugarfree).\\n- **On-Screen Text:** \\\"Red Bull gives you wiings.\\\"\\n\\n---\\n\\n### **Video Timestamped Breakdown (00:00 - 00:05)**\\n\\n- **00:00 – 00:02:** \\n  - **Visual:** Animated scene showing two reindeer and two humans dancing together under string lights with musical notes floating around. Characters are holding Red "
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is shown in this video and what are the visual details?",
+        "ad_id": "ad_68"
+      },
+      "result_preview": "{\"ad_id\": \"ad_68\", \"media_path\": \"media/red-bull/festive-plans-2-4732549503647523.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in this video and what are the visual details?\", \"analysis\": \"Here is the exhaustive visual and audio inventory for the provided advertisement:\\n\\n### **1. Video & Audio Chronological Breakdown (00:00 - 00:05)**\\n* **00:00 - 00:02:** \\n  * **Visuals:** An animated illustration showing two people and two reindeer dancing festively underneath Christmas string lights and music notes. The characters hold Red Bull cans.\\n  * **Audio:** Upbeat, cheerful Christmas pop-rock music with vocals singing: *\\\"Bring on the weekend, it's Christmas time...\\\"*\\n* **00:02 - 00:03:** \\n  * **Visuals:** A close-up shot panning down to the back of an animated reindeer wearing a pink scarf, holding a can of Red Bull.\\n  * **Audio:** Music and vocals continue.\\n* **00:03 - 00:05:** \\n  * **Visuals:** A product shot showing a pink sleigh carrying two Red Bull cans: a Red Bull Zero (silver/red can) and a Red Bull The Pink Edition Sugarfree (pink can with forest fruits flavor). \\n  * **On-Screen Text:** Below the sleigh, bold black text reads: *\\\"Red Bull gives you wiiings.\\\"*\\n  * **Audio:** A chime sound effect plays alongside the final musical notes.\\n\\n---\\n\\n### **2. Image Inventory (Static Frames / End Card)**\\n* **Subjects:** A miniature pink sleigh containing two Red Bull energy drink cans.\\n* **Item Count:** \\n  * 1 Pi"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence bundle and creative inspection details and am ready to proceed to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 145.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "spend_usd": 1007.36,
+        "qualifying_outcomes": 384,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "spend_usd": 1007.36,
+        "qualifying_outcomes": 304,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_330"
+        },
+        "spend_usd": 1259.2,
+        "qualifying_outcomes": 480,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_415",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening caption text"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "CTA label",
+          "Total arm spend"
+        ],
+        "finding": "Arm arm_02 achieved 138 fulfilled orders vs 84 for control (arm_01) with pooled cost per outcome $4.24 vs $6.96, and both met the secondary limit.",
+        "decision_rule": "Arm with lowest cost per outcome meeting secondary limit wins.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_38",
+        "detail": "Client case context and budget request of $145.00 for scope_329."
+      },
+      {
+        "source_id": "scope_329",
+        "detail": "Eligible placement in Greater London, YouTube in_feed, iOS, 18-24."
+      },
+      {
+        "source_id": "scope_330",
+        "detail": "Ineligible placement in West Midlands, Android."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Ad variant achieving $2.62 cost per outcome and 8.0% stock-related cancellation rate in scope_329."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "Ad variant achieving $3.31 cost per outcome and 6.0% stock-related cancellation rate in scope_329."
+      }
+    ],
+    "rationale": "To maximize fulfilled featured multipack orders while keeping the stock-related cancellation rate at or below 8%, we allocate the full $145.00 budget to ad_67 on scope_329. Ad_67 outperforms ad_68 on cost per outcome ($2.62 vs $3.31) while meeting the 8% secondary constraint (cancellation rate of 8.0% <= 8.0%). Scope_330 is ineligible and receives $0.00. Total allocated budget equals $145.00 with $0.00 unallocated."
+  }
+}

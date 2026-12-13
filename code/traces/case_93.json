@@ -1,0 +1,270 @@
+{
+  "case_id": "case_93",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-06",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_93",
+    "campaign_id": "campaign_08",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "budget_usd": 155.0,
+    "as_of": "2026-11-06",
+    "decision_deadline": "2026-11-10",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "invalid_estimate_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Android owners looking up which phones qualify for trade-in"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1108",
+        "country": "US",
+        "region": "California",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-34",
+        "max_spend_usd": 155.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1109",
+        "country": "US",
+        "region": "New York",
+        "audience": "Android owners looking up which phones qualify for trade-in",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "25-34"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_08",
+      "brief_file": "apple.md",
+      "title": "Apple · Get more shoppers to price a phone trade-in",
+      "summary": "Encourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.",
+      "primary_metric_desc": "Cost per completed eligible trade-in estimate.",
+      "qualifying_outcome_desc": "Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.",
+      "total_budget_text": "USD 780.",
+      "testing_allowance_text": "Up to USD 390 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the modeled trade-in values change."
+    },
+    "question": "The California trade-in placement needs one existing iPhone render. Check the actual product image against the active inventory requirement, summarize the past readout, and suggest a controlled next test. Count one verified trade-in estimate for an eligible model and condition according to the request. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 155.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "invalid_estimate_rate",
+        "secondary_limit_pct": 8,
+        "campaign_id": "campaign_08",
+        "case_id": "case_93",
+        "as_of": "2026-11-06",
+        "outcome_value_usd": null,
+        "secondary_operator": "<=",
+        "budget_usd": 155,
+        "success_event": "first_completed_eligible_trade_in_estimate",
+        "incentive_cost_usd": null,
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"case_id\": \"case_93\", \"campaign_id\": \"campaign_08\", \"as_of\": \"2026-11-06\", \"brief\": {\"campaign_id\": \"campaign_08\", \"brief_file\": \"apple.md\", \"title\": \"Apple · Get more shoppers to price a phone trade-in\", \"summary\": \"Encourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.\", \"primary_metric_desc\": \"Cost per completed eligible trade-in estimate.\", \"qualifying_outcome_desc\": \"Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.\", \"total_budget_text\": \"USD 780.\", \"testing_allowance_text\": \"Up to USD 390 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the modeled trade-in values change.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1108\", \"case_id\": \"case_93\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"Android owners looking up which phones qualify for trade-in\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_spend_usd\": 155.0}, {\"scope_id\": \"scope_1109\", \"case_id\": \"case_93\", \"country\": \"US\", \"region\": \"New York\", \"audience\": \"Android owners looking up which phones qualify for trade-in\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_r"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_214",
+        "focus_question": "What product image is shown and does it meet active inventory requirements?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_214\", \"media_path\": \"media/apple/android-trade-in-1059952120380116.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What product image is shown and does it meet active inventory requirements?\", \"analysis\": \"Based on the provided image and ad metadata, here is a precise visual inventory of the asset:\\n\\n### **1. Image Subject & Products**\\n* **Primary Subject:** Two smartphones, depicted in black finish.\\n* **Item Count:** \\n  * 1 phone shown from the rear/back angle.\\n  * 1 phone shown from the front angle.\\n* **Colors:** Black / Space Gray (monochromatic aesthetic).\\n* **Product Details:** \\n  * The rear-facing phone features a prominent, raised horizontal camera island containing a triple-lens camera system, a flash module, and sensor components, with the Apple logo centered below on the matte back glass.\\n  * The front-facing phone displays a continuous glass screen with a pill-shaped cutout (Dynamic Island) at the top center and an abstract, curved geometric grey/black wallpaper pattern.\\n\\n### **2. Setting & Background**\\n* **Background:** Solid, pure white background.\\n* **Lighting/Shadows:** Subtle soft shadowing directly beneath and between the two devices to create depth and separation from the white background.\\n\\n### **3. Layout & Framing**\\n* **Composition:** Center-aligned product shot. The rear view of the phone overlaps slightly with the front view positioned to its right.\\n* **Framing:** Vertical portrait orientat"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What product image is shown and does it meet active inventory requirements?",
+        "ad_id": "ad_215"
+      },
+      "result_preview": "{\"ad_id\": \"ad_215\", \"media_path\": \"media/apple/iphone-trade-in-1446205074020714.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What product image is shown and does it meet active inventory requirements?\", \"analysis\": \"Based on the image provided, here is a precise, factual inventory of everything visible:\\n\\n### Subject and Products\\n* **Primary Subject:** Two smartphones shown side-by-side against a plain background.\\n* **Left Phone (Back View):** \\n  * Features a white/silver frosted glass back with a centered Apple logo.\\n  * Features a prominent, raised rectangular camera island in the upper left corner containing three camera lenses arranged in a triangular/staggered layout, plus a flash module and smaller sensor/microphone holes.\\n* **Right Phone (Front View):** \\n  * Displays a full-screen abstract white/silver wallpaper featuring repeating curved, layered patterns.\\n  * Features a pill-shaped cutout (Dynamic Island) near the top center containing the front-facing camera sensors.\\n  * Features a thin, symmetrical black bezel framing the screen.\\n\\n### Colors and Palette\\n* Predominantly monochromatic silver, white, and dark gray tones.\\n\\n### Setting and Background\\n* **Background:** Solid, clean pure white background with no additional props or elements.\\n\\n### Layout and Framing\\n* Centered product shot with the back of the left phone slightly offset and overlapping/positioned beside the front view of the right phone to showcase bot"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "Evidence bundle and media inspected successfully; proceeding to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 155.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_214",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 74,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_215",
+        "element": "cta",
+        "proposed_change": "Test changing CTA from 'Check trade-in value' to 'Learn More' while keeping the silver iPhone render, audience, placement, offer, and body copy fixed.",
+        "reference": "media/apple/iphone-trade-in-1446205074020714.jpg",
+        "reason": "Historical campaign tests (ab-test_347) showed improved efficiency when pairing the treatment copy and alternate CTA, so testing a CTA variation on the winning rollout-ready creative is recommended.",
+        "source_id": "ad_215"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_93",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Presentation / ad variant (ad_214 vs ad_215)"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates, and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "Arm arm_02 (ad_215) won with 100 qualifying outcomes, a CPA of $7.04, and an invalid estimate rate of 5.97% meeting the <=8.0% limit, outperforming arm_01 (ad_214) which had 74 outcomes and a CPA of $9.51.",
+        "decision_rule": "Arm leading in qualifying outcomes and lower CPA among arms meeting the secondary constraint.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control: ad_215 with 'Check trade-in value' CTA",
+          "Treatment: ad_215 with 'Learn More' CTA"
+        ],
+        "varied": [
+          "CTA button label"
+        ],
+        "held_fixed": [
+          "Audience, placement, media asset (silver iPhone render), offer, and body copy."
+        ],
+        "finding": null,
+        "decision_rule": "Select the arm yielding lower cost per completed eligible trade-in estimate while maintaining invalid estimate rate <= 8.0%.",
+        "estimated_cost_usd": 77.5,
+        "available_for_test_usd": 155.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1108",
+        "detail": "Eligible California mobile iOS placement with max spend $155.00."
+      },
+      {
+        "source_id": "ad_215",
+        "detail": "Winning rollout-ready creative featuring the silver iPhone render (media/apple/iphone-trade-in-1446205074020714.jpg) with confirmed CPA $7.04 and invalid estimate rate 5.97%."
+      },
+      {
+        "source_id": "ab-test_93",
+        "detail": "Completed and analyzed A/B test confirming ad_215 (arm_02) outperforms ad_214 (arm_01)."
+      },
+      {
+        "source_id": "ad-limit_904",
+        "detail": "Ad limit and trafficking handoff details for ad_215 in scope_1108."
+      }
+    ],
+    "rationale": "The entire $155.00 budget is allocated to ad_215 on scope_1108 (California, iOS, Facebook feed) because historical A/B test ab-test_93 confirmed ad_215 as the winning creative variant with 100 qualifying outcomes, a lower CPA of $7.04 (compared to $9.51 for ad_214), and a compliant invalid estimate rate of 5.97% (satisfying the <=8.0% secondary constraint). Media inspection verified the asset shows the approved silver iPhone render. A follow-up A/B test is proposed to evaluate changing the CTA button from 'Check trade-in value' to 'Learn More' on the rollout-ready creative while keeping all other elements fixed."
+  }
+}

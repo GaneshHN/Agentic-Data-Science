@@ -1,0 +1,237 @@
+{
+  "case_id": "case_213",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_213",
+    "campaign_id": "campaign_13",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "budget_usd": 135.0,
+    "as_of": "2026-04-10",
+    "decision_deadline": "2026-04-13",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "two_channel_publication_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "Small teams with a launch post saved in their workspace"
+    ],
+    "platform_preferences": [
+      "Fanout/onboarding_after_channel_connection (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_774",
+        "country": "US",
+        "region": "US Eastern",
+        "platform": "Fanout",
+        "channel": "onboarding_after_channel_connection",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "25-44",
+        "max_spend_usd": 135.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_775",
+        "country": "US",
+        "region": "US Eastern",
+        "audience": "Small teams with a launch post saved in their workspace",
+        "platform": "Fanout",
+        "channel": "dashboard_before_channel_connection",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "25-44"
+      },
+      {
+        "scope_id": "scope_776",
+        "country": "US",
+        "region": "US Pacific",
+        "audience": "Small teams with a launch post saved in their workspace",
+        "platform": "Fanout",
+        "channel": "workspace_prompt",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "25-44"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_13",
+      "brief_file": "fanout.md",
+      "title": "Fanout · Publish the first cross-post",
+      "summary": "Help small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.",
+      "primary_metric_desc": "Cost per first confirmed cross-post.",
+      "qualifying_outcome_desc": "One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.",
+      "total_budget_text": "USD 560.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after the scheduled posts have had time to settle."
+    },
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for first verified two-channel cross-posts? Explain which breakdown matters. A workspace counts once its first announcement is confirmed live on both assigned channels."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_limit_pct": 12,
+        "success_event": "first_confirmed_two_channel_cross_post",
+        "as_of": "2026-04-10",
+        "case_id": "case_213",
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "budget_usd": 135,
+        "campaign_id": "campaign_13",
+        "secondary_metric": "two_channel_publication_failure_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_213\", \"campaign_id\": \"campaign_13\", \"as_of\": \"2026-04-10\", \"brief\": {\"campaign_id\": \"campaign_13\", \"brief_file\": \"fanout.md\", \"title\": \"Fanout · Publish the first cross-post\", \"summary\": \"Help small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.\", \"primary_metric_desc\": \"Cost per first confirmed cross-post.\", \"qualifying_outcome_desc\": \"One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.\", \"total_budget_text\": \"USD 560.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after the scheduled posts have had time to settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_774\", \"case_id\": \"case_213\", \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"Small teams with a launch post saved in their workspace\", \"platform\": \"Fanout\", \"channel\": \"onboarding_after_channel_connection\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": 1, \"max_spend_usd\": 135.0}, {\"scope_id\": \"scope_775\", \"case_id\": \"case_213\", \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"Small teams with a launch post saved in their workspace\", \"platform\": \"Fanout\", \"channel\": \"dashboard_before_channel_connection\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": 0, \"max_spend"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and confirmed that `scope_774` is the only eligible placement for this campaign, with `ad_58` demonstrating the most efficient performance (CPA of $3.67) while remaining within the secondary constraint (9.71% failure rate vs. 12% limit). I am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_774"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_774"
+        },
+        "spend_usd": 209.01,
+        "qualifying_outcomes": 57,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_774"
+        },
+        "spend_usd": 209.01,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "CTA",
+        "proposed_change": "Test 'Learn More' as a CTA to improve conversion rate, as seen in historical A/B tests where it outperformed 'Schedule a test post'.",
+        "reference": null,
+        "reason": "Historical tests (ab-test_438, ab-test_47) consistently show that variants with 'Learn More' or updated copy lead to higher conversion efficiency.",
+        "source_id": "ad_163"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_438",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA label",
+          "opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement"
+        ],
+        "finding": "Arm 02 (Learn More CTA) outperformed Arm 01 with a lower CPA of 3.83 vs 8.30, while maintaining a failure rate of 10.81%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_774",
+        "detail": "Only eligible scope for the requested audience and platform."
+      },
+      {
+        "source_id": "ad_58",
+        "detail": "Most efficient ad variant in scope_774 with a CPA of 3.67."
+      },
+      {
+        "source_id": "ab-test_438",
+        "detail": "Historical evidence confirming that CTA and copy changes significantly impact performance."
+      }
+    ],
+    "rationale": "The entire budget of 135.0 USD is allocated to scope_774 using ad_58, which is the most efficient confirmed performer (CPA 3.67) within the secondary failure rate constraint (9.71% < 12%). Other scopes (775, 776) are ineligible. Creative recommendations suggest testing 'Learn More' based on historical A/B test winners."
+  }
+}

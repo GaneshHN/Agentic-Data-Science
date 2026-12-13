@@ -1,0 +1,271 @@
+{
+  "case_id": "case_241",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_241",
+    "campaign_id": "campaign_05",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "budget_usd": 140.0,
+    "as_of": "2026-02-20",
+    "decision_deadline": "2026-02-23",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Engineering managers planning an API governance review"
+    ],
+    "platform_preferences": [
+      "LinkedIn/linkedin_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1186",
+        "country": "US",
+        "region": "United States",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-44",
+        "max_spend_usd": 140.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1187",
+        "country": "CA",
+        "region": "Canada",
+        "audience": "Engineering managers planning an API governance review",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "os": "Android",
+        "language": "en-CA",
+        "age_band": "25-44"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_05",
+      "brief_file": "postman.md",
+      "title": "Postman · Get more platform engineering guide downloads",
+      "summary": "Get platform engineers, API architects and engineering leads in the US and Canada to download Postman’s guide to managing API sprawl. The campaign also offers an edition for financial-services teams.",
+      "primary_metric_desc": "Cost per unique confirmed guide download. Divide ad spend by confirmed downloads from the same reporting cohort. If the cohort has zero confirmed downloads, report its spend and zero downloads and leave the ratio blank.",
+      "qualifying_outcome_desc": "An eligible person clicks an assigned ad and completes a download of its intended guide within 48 hours. Confirm successful PDF delivery in the exercise’s download log. Count the first qualifying download per person across the campaign.",
+      "total_budget_text": "USD 560.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within 72 hours of the reporting cutoff."
+    },
+    "question": "Postman needs one guide placement for its US engineering audience. The two thumbnails look almost the same at a glance. Inspect their covers and the active handoff, explain the completed comparison, and propose a clean audience-message test. Credit the first successful delivery of the exact guide advertised to each eligible person. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 140.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "failed_guide_delivery_rate",
+        "success_event": "unique_confirmed_intended_guide_download",
+        "budget_usd": 140,
+        "secondary_operator": "<=",
+        "as_of": "2026-02-20",
+        "objective": "cost_per_outcome",
+        "campaign_id": "campaign_05",
+        "secondary_limit_pct": 8,
+        "case_id": "case_241"
+      },
+      "result_preview": "{\"case_id\": \"case_241\", \"campaign_id\": \"campaign_05\", \"as_of\": \"2026-02-20\", \"brief\": {\"campaign_id\": \"campaign_05\", \"brief_file\": \"postman.md\", \"title\": \"Postman · Get more platform engineering guide downloads\", \"summary\": \"Get platform engineers, API architects and engineering leads in the US and Canada to download Postman’s guide to managing API sprawl. The campaign also offers an edition for financial-services teams.\", \"primary_metric_desc\": \"Cost per unique confirmed guide download. Divide ad spend by confirmed downloads from the same reporting cohort. If the cohort has zero confirmed downloads, report its spend and zero downloads and leave the ratio blank.\", \"qualifying_outcome_desc\": \"An eligible person clicks an assigned ad and completes a download of its intended guide within 48 hours. Confirm successful PDF delivery in the exercise’s download log. Count the first qualifying download per person across the campaign.\", \"total_budget_text\": \"USD 560.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within 72 hours of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1186\", \"case_id\": \"case_241\", \"country\": \"US\", \"region\": \"United States\", \"audience\": \"Engineering managers planning an API governance review\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": 1, \"max_spend_usd\": 140.0}, {\"scope_id\": \"scope_1187\", \"case_id\": \"case_241\","
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_210",
+        "focus_question": "What is the title on the cover of the guide in this ad?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_210\", \"media_path\": \"media/postman/api-platform-finserv-guide-4126846444292440.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the title on the cover of the guide in this ad?\", \"analysis\": \"This is a static digital advertisement for Postman. Below is the inventory of the visual elements:\\n\\n**1. Layout and Background**\\n*   **Background:** A soft, gradient background transitioning from a light, warm white/peach at the top left to a slightly deeper, muted orange/peach at the bottom right.\\n*   **Framing:** The layout is vertical, with the Postman logo at the top left, headline and body text on the left, and a graphic representation of a guide/e-book on the right.\\n\\n**2. Text Elements**\\n*   **Logo:** The Postman logo (a stylized astronaut/person icon inside an orange circle) followed by the word \\\"POSTMAN\\\" in black, sans-serif, all-caps text.\\n*   **Headline:** \\\"A faster way to tame API sprawl.\\\" (Black, bold, sans-serif font).\\n*   **Body Copy:** \\\"Platform engineering tips for a growing API footprint.\\\" (Black, sans-serif font).\\n*   **CTA Button:** A rectangular orange button with rounded corners containing the white text \\\"Read the guide\\\".\\n\\n**3. Graphic Elements (E-book Cover)**\\n*   **Subject:** A stylized illustration of a book cover titled \\\"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\\\".\\n*   **Illustrations on the cover:**\\n    *   A building icon (representing a bank/"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is the title on the cover of the guide in this ad?",
+        "ad_id": "ad_211"
+      },
+      "result_preview": "{\"ad_id\": \"ad_211\", \"media_path\": \"media/postman/api-platform-guide-908447204974668.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the title on the cover of the guide in this ad?\", \"analysis\": \"This is a static digital advertisement for Postman. Below is the inventory of the visual elements:\\n\\n**1. Layout and Background**\\n*   **Background:** A soft, gradient background transitioning from a light orange/peach at the top left to a white/off-white at the bottom right.\\n*   **Framing:** Vertical orientation, centered composition.\\n\\n**2. Text Elements**\\n*   **Logo:** The Postman logo (a stylized astronaut/person icon) appears at the top left, followed by the word \\\"POSTMAN\\\" in black, sans-serif, all-caps text.\\n*   **Headline:** \\\"A faster way to tame API sprawl.\\\" (Black, bold, sans-serif font).\\n*   **Sub-headline:** \\\"Platform engineering tips for a growing API footprint.\\\" (Black, sans-serif font).\\n*   **CTA Button:** A rectangular orange button with rounded corners containing the white text \\\"Read the guide\\\".\\n\\n**3. Graphic/Illustration (The Guide Cover)**\\n*   **Subject:** A stylized representation of a book or guide cover titled \\\"API Platform Engineering: From API Sprawl to Governed by Default\\\".\\n*   **Illustrations on the cover:**\\n    *   A building icon (resembling a bank or government building).\\n    *   A hexagonal icon with a checkmark inside.\\n    *   A yellow rectangular icon with five vertical bars (resembling a "
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have completed the evidence retrieval and creative inspection. I am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 140.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_211",
+        "scope": {
+          "scope_id": "scope_1186"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_210",
+        "scope": {
+          "scope_id": "scope_1186"
+        },
+        "spend_usd": 558.46,
+        "qualifying_outcomes": 92,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_211",
+        "scope": {
+          "scope_id": "scope_1186"
+        },
+        "spend_usd": 558.46,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_211",
+        "element": "Headline",
+        "proposed_change": "Test a headline focusing on 'API sprawl' vs 'Platform engineering' to improve CTR.",
+        "reference": "A faster way to tame API sprawl.",
+        "reason": "The current headline is generic; testing a more specific pain-point focus may improve engagement.",
+        "source_id": "ad_211"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_241",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "PDF edition",
+          "destination"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "dates"
+        ],
+        "finding": "Arm 02 (FinServ edition) outperformed Arm 01 (General edition) with a CPA of $6.07 vs $8.21. Both met the secondary limit.",
+        "decision_rule": "Winner: Arm 02.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (ad_211)",
+          "Treatment (New Headline)"
+        ],
+        "varied": [
+          "Headline copy"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "finding": null,
+        "decision_rule": "Select the variant with the lowest cost_per_outcome while maintaining a failed_guide_delivery_rate < 8.0%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_241",
+        "detail": "Completed test comparing FinServ and General guide editions."
+      },
+      {
+        "source_id": "ad-limit_879",
+        "detail": "Trafficking handoff mandates the use of the general engineering PDF for scope_1186."
+      },
+      {
+        "source_id": "ad_211",
+        "detail": "General edition ad asset used for the current allocation."
+      }
+    ],
+    "rationale": "While the FinServ edition (ad_210) demonstrated a lower CPA ($6.07) than the General edition (ad_211, $8.21), the trafficking handoff for scope_1186 explicitly mandates the use of the general engineering PDF. Therefore, the full $140.00 budget is allocated to ad_211. A follow-up A/B test is proposed to optimize the headline of the general edition to improve performance."
+  }
+}

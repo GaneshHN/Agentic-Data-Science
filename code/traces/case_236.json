@@ -1,0 +1,237 @@
+{
+  "case_id": "case_236",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_236",
+    "campaign_id": "campaign_03",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "budget_usd": 130.0,
+    "as_of": "2026-06-04",
+    "decision_deadline": "2026-06-06",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "iPhone users looking for coffee they can order ahead"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1179",
+        "country": "US",
+        "region": "Seattle",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-34",
+        "max_spend_usd": 130.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1180",
+        "country": "US",
+        "region": "Boston",
+        "audience": "iPhone users looking for coffee they can order ahead",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-34"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_03",
+      "brief_file": "starbucks.md",
+      "title": "Starbucks · From ad click to first app order",
+      "summary": "Get adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store. The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards.",
+      "primary_metric_desc": "Cost per first fulfilled in-app order from an attributed new install. Count each new customer once and exclude canceled, refunded and duplicate orders. Compare spend and orders from the same cohorts whose attribution and fulfillment windows have settled.",
+      "qualifying_outcome_desc": "A person clicks the ad, installs the app for the first time within 24 hours, and places their first paid in-app order within 48 hours of that install. The order must be fulfilled at a participating store. These are the exercise’s attribution windows.",
+      "total_budget_text": "USD 580.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff."
+    },
+    "question": "Seattle has one pickup slot left. Which existing version can we book under the latest placement approval? Use the clip itself and the video segment report to recommend what to bring into the opening of a later test. Count only first paid app orders from attributed installs once a participating store fulfills them."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 105.0,
+    "expected_unallocated_budget_usd": 25.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 130,
+        "as_of": "2026-06-04",
+        "campaign_id": "campaign_03",
+        "case_id": "case_236",
+        "secondary_operator": "<=",
+        "success_event": "first_fulfilled_attributed_app_order",
+        "secondary_metric": "seven_day_uninstall_rate",
+        "secondary_limit_pct": 10,
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"case_id\": \"case_236\", \"campaign_id\": \"campaign_03\", \"as_of\": \"2026-06-04\", \"brief\": {\"campaign_id\": \"campaign_03\", \"brief_file\": \"starbucks.md\", \"title\": \"Starbucks · From ad click to first app order\", \"summary\": \"Get adults with iPhones in Seattle and Boston to install the Starbucks app for the first time and place an order at a participating store. The campaign focuses on the convenience of mobile ordering and the benefits of Starbucks Rewards.\", \"primary_metric_desc\": \"Cost per first fulfilled in-app order from an attributed new install. Count each new customer once and exclude canceled, refunded and duplicate orders. Compare spend and orders from the same cohorts whose attribution and fulfillment windows have settled.\", \"qualifying_outcome_desc\": \"A person clicks the ad, installs the app for the first time within 24 hours, and places their first paid in-app order within 48 hours of that install. The order must be fulfilled at a participating store. These are the exercise’s attribution windows.\", \"total_budget_text\": \"USD 580.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1179\", \"case_id\": \"case_236\", \"country\": \"US\", \"region\": \"Seattle\", \"audience\": \"iPhone users looking for coffee they can order ahead\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "Does the video show a working pickup-time choice?",
+        "ad_id": "ad_13"
+      },
+      "result_preview": "{\"ad_id\": \"ad_13\", \"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"Does the video show a working pickup-time choice?\", \"analysis\": \"This marketing asset is a 10-second promotional video for the Starbucks Rewards app. Below is the detailed inventory:\\n\\n### **Audio**\\n*   **Music:** A consistent, upbeat, \\\"funky\\\" instrumental track plays throughout the entire duration.\\n*   **Voiceover:** None.\\n\\n### **Visual & Chronological Breakdown**\\n\\n**00:00 – 00:01**\\n*   **Visual:** A woman with a bright smile, wearing a dark green sweater, holds out a Starbucks cup containing a green beverage (likely a Matcha Latte) toward the camera.\\n*   **On-Screen Text:** \\n    *   Top: \\\"STARBUCKS® REWARDS\\\"\\n    *   Top Right: \\\"[FUNKY MUSIC]\\\"\\n    *   Center: \\\"Coffee break? We’ve got you.\\\"\\n\\n**00:01 – 00:03**\\n*   **Visual:** A close-up of a person’s hands holding a smartphone and a set of car keys. The person is wearing a denim jacket and has long, green-painted fingernails.\\n*   **On-Screen Text:**\\n    *   Top: \\\"STARBUCKS® REWARDS\\\"\\n    *   Top Right: \\\"[FUNKY MUSIC]\\\"\\n    *   Center: \\\"Order ahead in the app\\\"\\n\\n**00:03 – 00:06**\\n*   **Visual:** A macro, top-down shot of coffee swirling with cream/foam. A mobile UI overlay appears over the coffee background.\\n*   **UI Elements:** A \\\"Pickup time\\\" menu is shown with a clock icon, a dropdown selector (\\\"3–6 mins or schedule\\\"), and a"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved the necessary evidence, including performance metrics, ad limits, and video segment analysis, and am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 105.0,
+        "expected_unallocated_budget_usd": 25.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "allocation_usd": 105.0
+      }
+    ],
+    "unallocated_budget_usd": 25.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "spend_usd": 666.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "spend_usd": 666.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Opening Shot",
+        "proposed_change": "Feature the UI pickup-time selection menu immediately at 00:03-00:06 to emphasize convenience.",
+        "reference": "00:03-00:06",
+        "reason": "High retention and interaction observed in the video segment report for this specific UI demonstration.",
+        "source_id": "video-segment_450"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_01",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "attachment_type"
+        ],
+        "held_fixed": [
+          "copy",
+          "cta",
+          "audience",
+          "placement"
+        ],
+        "finding": "Arm 02 (text-only) outperformed Arm 01 (video) on secondary metrics (4% vs 12% uninstall rate), confirming the secondary limit was met.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1179",
+        "detail": "Eligible Seattle placement with $130 max spend."
+      },
+      {
+        "source_id": "ad-limit_626",
+        "detail": "Ad 13 limit of $105 for Seattle mobile video."
+      },
+      {
+        "source_id": "video-segment_450",
+        "detail": "High retention (87.5%) observed in the 00:03-00:04 segment."
+      }
+    ],
+    "rationale": "Allocated $105 to ad_13 for the Seattle scope (scope_1179) as it meets the secondary uninstall rate limit (7.84% <= 10%) and aligns with the video clearance requirements. The remaining $25 is unallocated due to the ad-specific spend cap (ad-limit_626) on the only eligible video creative. Future tests should prioritize the UI pickup-time segment (00:03-00:06) as it demonstrated high engagement."
+  }
+}

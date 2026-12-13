@@ -1,0 +1,218 @@
+{
+  "case_id": "case_94",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_94",
+    "campaign_id": "campaign_16",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "budget_usd": 150.0,
+    "as_of": "2026-05-22",
+    "decision_deadline": "2026-05-24",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "invalid_campaign_code_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Nearby customers who opened the Amul parlour menu"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (web, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_690",
+        "country": "IN",
+        "region": "Parbhani",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-IN",
+        "age_band": "25-34",
+        "max_spend_usd": 150.0
+      },
+      {
+        "scope_id": "scope_692",
+        "country": "IN",
+        "region": "Nashik",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-IN",
+        "age_band": "25-34",
+        "max_spend_usd": 150.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_689",
+        "country": "IN",
+        "region": "Parbhani",
+        "audience": "Nearby customers who opened the Amul parlour menu",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "25-34"
+      },
+      {
+        "scope_id": "scope_691",
+        "country": "IN",
+        "region": "Nashik",
+        "audience": "Nearby customers who opened the Amul parlour menu",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-IN",
+        "age_band": "25-34"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_16",
+      "brief_file": "amul.md",
+      "title": "Amul · Bring people to a new Amul parlour",
+      "summary": "Bring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.",
+      "primary_metric_desc": "Cost per verified in-store purchase.",
+      "qualifying_outcome_desc": "One eligible paid purchase per campaign code confirmed by a synthetic store receipt.",
+      "total_budget_text": "USD 450.",
+      "testing_allowance_text": "Up to USD 220 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the next weekend promotion."
+    },
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases? Explain which breakdown matters. Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 150.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "outcome_value_usd": null,
+        "secondary_metric": "invalid_campaign_code_rate",
+        "as_of": "2026-05-22",
+        "campaign_id": "campaign_16",
+        "secondary_operator": "<=",
+        "budget_usd": 150,
+        "secondary_limit_pct": 10,
+        "success_event": "verified_eligible_in_store_purchase",
+        "case_id": "case_94",
+        "objective": "cost_per_outcome",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_94\", \"campaign_id\": \"campaign_16\", \"as_of\": \"2026-05-22\", \"brief\": {\"campaign_id\": \"campaign_16\", \"brief_file\": \"amul.md\", \"title\": \"Amul · Bring people to a new Amul parlour\", \"summary\": \"Bring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\", \"primary_metric_desc\": \"Cost per verified in-store purchase.\", \"qualifying_outcome_desc\": \"One eligible paid purchase per campaign code confirmed by a synthetic store receipt.\", \"total_budget_text\": \"USD 450.\", \"testing_allowance_text\": \"Up to USD 220 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the next weekend promotion.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_689\", \"case_id\": \"case_94\", \"country\": \"IN\", \"region\": \"Parbhani\", \"audience\": \"Nearby customers who opened the Amul parlour menu\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"25-34\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_690\", \"case_id\": \"case_94\", \"country\": \"IN\", \"region\": \"Parbhani\", \"audience\": \"Nearby customers who opened the Amul parlour menu\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-IN\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_spend_usd\": 150.0}, {\"scope_id\": \"scope_691\", \"case_id\": \"case_94\", \"country\": \"IN\", \"region\": \"Nashik\", \"audience\": \"Nearby customer"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "The evidence bundle has been successfully retrieved and analyzed, confirming that Nashik desktop web (`scope_692` with ad `ad_71`) delivers the most efficient qualified cost per outcome ($7.04 CPA with an 7.84% invalid campaign code rate) and receives the optimal $150 budget allocation."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 150.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_692"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_690"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_692"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_692",
+        "detail": "Eligible desktop web placement in Nashik using ad_71 yielding a confirmed cost per outcome of $7.04 and 7.84% invalid campaign code rate."
+      },
+      {
+        "source_id": "scope_690",
+        "detail": "Eligible desktop web placement in Parbhani using ad_72 yielding a confirmed cost per outcome of $12.32 and 8.14% invalid campaign code rate."
+      },
+      {
+        "source_id": "case_94",
+        "detail": "Case request parameters with total budget USD 150.0 and secondary constraint invalid_campaign_code_rate <= 10.0%."
+      }
+    ],
+    "rationale": "Nashik desktop web delivery via scope_692 and ad_71 provides the most efficient qualified delivery with a cost per confirmed in-store purchase of $7.04, comfortably meeting the invalid campaign code rate limit of 7.84% <= 10%. Parbhani desktop web (scope_690) is less efficient at $12.32 per outcome. Therefore, the entire $150.00 budget is allocated to scope_692."
+  }
+}

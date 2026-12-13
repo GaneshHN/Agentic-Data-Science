@@ -1,0 +1,208 @@
+{
+  "case_id": "case_215",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_215",
+    "campaign_id": "campaign_18",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "budget_usd": 160.0,
+    "as_of": "2026-07-04",
+    "decision_deadline": "2026-07-08",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Shoppers checking available slots for a first grocery order"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_781",
+        "country": "US",
+        "region": "Atlanta",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "35-54",
+        "max_spend_usd": 160.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_780",
+        "country": "US",
+        "region": "Atlanta",
+        "audience": "Shoppers checking available slots for a first grocery order",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "35-54"
+      },
+      {
+        "scope_id": "scope_782",
+        "country": "US",
+        "region": "Chicago",
+        "audience": "Shoppers checking available slots for a first grocery order",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "35-54"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_18",
+      "brief_file": "amazon.md",
+      "title": "Amazon · Win the first Amazon Grocery basket",
+      "summary": "Get shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.",
+      "primary_metric_desc": "Cost per fulfilled first grocery order.",
+      "qualifying_outcome_desc": "One paid, fulfilled first grocery order per eligible customer.",
+      "total_budget_text": "USD 640.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and after orders from the comparison window settle."
+    },
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled first grocery orders? Explain which breakdown matters. Count one paid and fulfilled first grocery order per eligible customer."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 160.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "case_id": "case_215",
+        "secondary_metric": "substitution_rate",
+        "budget_usd": 160,
+        "secondary_limit_pct": 10,
+        "campaign_id": "campaign_18",
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "as_of": "2026-07-04",
+        "success_event": "fulfilled_eligible_first_grocery_order"
+      },
+      "result_preview": "{\"case_id\": \"case_215\", \"campaign_id\": \"campaign_18\", \"as_of\": \"2026-07-04\", \"brief\": {\"campaign_id\": \"campaign_18\", \"brief_file\": \"amazon.md\", \"title\": \"Amazon · Win the first Amazon Grocery basket\", \"summary\": \"Get shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.\", \"primary_metric_desc\": \"Cost per fulfilled first grocery order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled first grocery order per eligible customer.\", \"total_budget_text\": \"USD 640.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and after orders from the comparison window settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_780\", \"case_id\": \"case_215\", \"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"Shoppers checking available slots for a first grocery order\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_781\", \"case_id\": \"case_215\", \"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"Shoppers checking available slots for a first grocery order\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": 1, \"max_spend_usd\": 160.0}, {\"scope_id\": \"scope_782\", \"case_id\": \"case_215\", \"country\": \"US\", \"region\": \"Chicago\", \"aud"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and am ready to proceed with the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 160.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 115,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_781",
+        "detail": "Only eligible scope for the campaign in Atlanta on desktop web."
+      },
+      {
+        "source_id": "ad_82",
+        "detail": "Most efficient ad variant with a CPA of 4.17 USD."
+      },
+      {
+        "source_id": "outcome-report_3184",
+        "detail": "Confirmed 115 qualifying outcomes for ad_82 in scope_781."
+      },
+      {
+        "source_id": "secondary-report_1583",
+        "detail": "Confirmed substitution rate of 7.55% for ad_82, meeting the 10% limit."
+      }
+    ],
+    "rationale": "The campaign budget of 160.00 USD is allocated entirely to ad_82 within the only eligible scope (scope_781). Ad_82 demonstrates superior efficiency with a cost per fulfilled first grocery order of 4.17 USD compared to 9.60 USD for ad_81, while both variants successfully meet the substitution rate constraint of 10%."
+  }
+}

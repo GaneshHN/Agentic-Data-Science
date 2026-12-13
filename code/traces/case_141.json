@@ -1,0 +1,195 @@
+{
+  "case_id": "case_141",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_141",
+    "campaign_id": "campaign_22",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "budget_usd": 135.0,
+    "as_of": "2026-07-26",
+    "decision_deadline": "2026-07-28",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "paid_pickup_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Customers who viewed tiramisu tea at a participating shop"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iPadOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_387",
+        "country": "US",
+        "region": "Los Angeles",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "tablet",
+        "os": "iPadOS",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": 135.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_388",
+        "country": "US",
+        "region": "Orange County",
+        "audience": "Customers who viewed tiramisu tea at a participating shop",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18-24"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_22",
+      "brief_file": "chagee.md",
+      "title": "CHAGEE · Sell the new tiramisu teas",
+      "summary": "Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.",
+      "primary_metric_desc": "Cost per fulfilled featured-drink order.",
+      "qualifying_outcome_desc": "One fulfilled paid order for either featured drink, deduplicated by order ID.",
+      "total_budget_text": "USD 480.",
+      "testing_allowance_text": "Up to USD 240 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the next pickup promotion begins."
+    },
+    "question": "Which creative earns the next $135 when the client is optimizing for fulfilled paid featured-drink orders and caps the paid pickup cancellation rate at 8%? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_limit_pct": 8,
+        "incentive_cost_usd": null,
+        "as_of": "2026-07-26",
+        "outcome_value_usd": null,
+        "campaign_id": "campaign_22",
+        "secondary_operator": "<=",
+        "budget_usd": 135,
+        "secondary_metric": "paid_pickup_cancellation_rate",
+        "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+        "case_id": "case_141",
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"case_id\": \"case_141\", \"campaign_id\": \"campaign_22\", \"as_of\": \"2026-07-26\", \"brief\": {\"campaign_id\": \"campaign_22\", \"brief_file\": \"chagee.md\", \"title\": \"CHAGEE · Sell the new tiramisu teas\", \"summary\": \"Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\", \"primary_metric_desc\": \"Cost per fulfilled featured-drink order.\", \"qualifying_outcome_desc\": \"One fulfilled paid order for either featured drink, deduplicated by order ID.\", \"total_budget_text\": \"USD 480.\", \"testing_allowance_text\": \"Up to USD 240 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the next pickup promotion begins.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_387\", \"case_id\": \"case_141\", \"country\": \"US\", \"region\": \"Los Angeles\", \"audience\": \"Customers who viewed tiramisu tea at a participating shop\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"tablet\", \"os\": \"iPadOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 135.0}, {\"scope_id\": \"scope_388\", \"case_id\": \"case_141\", \"country\": \"US\", \"region\": \"Orange County\", \"audience\": \"Customers who viewed tiramisu tea at a participating shop\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\""
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence bundle successfully retrieved and analyzed confirming ad_101 as the winning eligible variant for scope_387."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "spend_usd": 898.7,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "spend_usd": 898.7,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_141",
+        "detail": "Request context and scope definition for scope_387."
+      },
+      {
+        "source_id": "ad_101",
+        "detail": "Eligible ad variant meeting the 8% cancellation rate limit with 6% cancellation rate."
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "Ad variant failing the secondary constraint with a 9% paid pickup cancellation rate."
+      }
+    ],
+    "rationale": "For case_141 with a budget of $135.00 on scope_387, ad_101 and ad_102 were evaluated. Ad_101 achieved a confirmed cost per outcome of $5.62 with a paid pickup cancellation rate of 6.0%, successfully meeting the <= 8.0% secondary limit. Ad_102 achieved a lower CPA of $4.28 but failed the secondary constraint with a cancellation rate of 9.0%. Therefore, the entire $135.00 budget is allocated to ad_101."
+  }
+}

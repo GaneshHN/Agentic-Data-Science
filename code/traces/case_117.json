@@ -1,0 +1,248 @@
+{
+  "case_id": "case_117",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_117",
+    "campaign_id": "campaign_04",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "budget_usd": 135.0,
+    "as_of": "2026-12-12",
+    "decision_deadline": "2026-12-14",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "rejected_eligible_area_claim_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Gift shoppers who opened the Secret Santa poster map"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-GB)",
+      "Facebook/facebook_feed (web, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_706",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": 135.0
+      },
+      {
+        "scope_id": "scope_707",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": 0.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_708",
+        "country": "GB",
+        "region": "West Midlands",
+        "audience": "Gift shoppers who opened the Secret Santa poster map",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_04",
+      "brief_file": "cadbury.md",
+      "title": "Cadbury · Secret Santa Postal Service",
+      "summary": "Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.",
+      "primary_metric_desc": "Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates. When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank.",
+      "qualifying_outcome_desc": "One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent. Count each confirmed claim once.",
+      "total_budget_text": "USD 640.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026."
+    },
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for confirmed free-gift claims? Explain which breakdown matters. A gift claim counts once an eligible participant receives confirmation that their bar will be sent."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "incentive_cost_usd": null,
+        "case_id": "case_117",
+        "success_event": "confirmed_eligible_gift_claim",
+        "secondary_limit_pct": 8,
+        "secondary_operator": "<=",
+        "campaign_id": "campaign_04",
+        "as_of": "2026-12-12",
+        "objective": "cost_per_outcome",
+        "outcome_value_usd": null,
+        "budget_usd": 135,
+        "secondary_metric": "rejected_eligible_area_claim_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_117\", \"campaign_id\": \"campaign_04\", \"as_of\": \"2026-12-12\", \"brief\": {\"campaign_id\": \"campaign_04\", \"brief_file\": \"cadbury.md\", \"title\": \"Cadbury · Secret Santa Postal Service\", \"summary\": \"Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.\", \"primary_metric_desc\": \"Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates. When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank.\", \"qualifying_outcome_desc\": \"One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent. Count each confirmed claim once.\", \"total_budget_text\": \"USD 640.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_706\", \"case_id\": \"case_117\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Gift shoppers who opened the Secret Santa poster map\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 135.0}, {"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence bundle retrieved successfully; proceeding to synthesize the campaign plan and output structured decision metrics, recommendations, comparisons, and rationale."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_706"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_706"
+        },
+        "spend_usd": 627.75,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_706"
+        },
+        "spend_usd": 627.75,
+        "qualifying_outcomes": 81,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad copy opening line",
+          "CTA button label"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform",
+          "Placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Total arm spend"
+        ],
+        "finding": "Arm arm_02 (ad_148) achieved a lower cost per outcome ($3.37 vs $7.67) while meeting the secondary limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_117",
+        "detail": "Campaign request case ID and constraints."
+      },
+      {
+        "source_id": "scope_706",
+        "detail": "Eligible placement in Greater London iOS mobile Facebook feed with max spend $135."
+      },
+      {
+        "source_id": "scope_707",
+        "detail": "Eligible placement in Greater London desktop with max spend $0."
+      },
+      {
+        "source_id": "scope_708",
+        "detail": "Ineligible placement in West Midlands Android."
+      },
+      {
+        "source_id": "outcome-report_2934",
+        "detail": "Confirmed outcomes and spend for ad_21 in scope_706."
+      },
+      {
+        "source_id": "secondary-report_1462",
+        "detail": "Rejected claim rate for ad_21 in scope_706 meeting limit <= 8%."
+      }
+    ],
+    "rationale": "The next spend should be allocated entirely to ad_21 within eligible scope_706 (Greater London, iOS mobile, Facebook feed) because it achieves the most efficient confirmed cost per confirmed free-gift claim ($4.10 per qualifying outcome vs $7.75 for ad_23) while comfortably satisfying the secondary constraint (rejected eligible area claim rate of 4.92% <= 8.0%). Scope_707 has a $0 max spend cap, and scope_708 is ineligible. All $135.00 of available budget is fully allocated to ad_21 in scope_706 with $0 unallocated."
+  }
+}

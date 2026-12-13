@@ -1,0 +1,317 @@
+{
+  "case_id": "case_138",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_138",
+    "campaign_id": "campaign_04",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "budget_usd": 181.0,
+    "as_of": "2026-12-09",
+    "decision_deadline": "2026-12-11",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "rejected_eligible_area_claim_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "eligible Secret Santa participants"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-GB)",
+      "Facebook/facebook_feed (iOS, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_295",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": 76.0
+      },
+      {
+        "scope_id": "scope_296",
+        "country": "GB",
+        "region": "West Midlands",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": 77.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_04",
+      "brief_file": "cadbury.md",
+      "title": "Cadbury · Secret Santa Postal Service",
+      "summary": "Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.",
+      "primary_metric_desc": "Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates. When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank.",
+      "qualifying_outcome_desc": "One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent. Count each confirmed claim once.",
+      "total_budget_text": "USD 640.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026."
+    },
+    "question": "Cadbury’s Secret Santa team wants to try an earlier prompt to find a participating poster. Fund the supported London and West Midlands rollout first. Price the London video experiment from the signed production note and say whether both arms can settle by December 13. Count a gift claim once an eligible participant receives confirmation that their bar will be sent."
+  },
+  "tools_called": [
+    "check_proposed_test_feasibility",
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 46.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 181,
+        "secondary_operator": "<=",
+        "outcome_value_usd": null,
+        "success_event": "confirmed_eligible_gift_claim",
+        "as_of": "2026-12-09",
+        "secondary_metric": "rejected_eligible_area_claim_rate",
+        "campaign_id": "campaign_04",
+        "incentive_cost_usd": null,
+        "secondary_limit_pct": 8,
+        "case_id": "case_138",
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"case_id\": \"case_138\", \"campaign_id\": \"campaign_04\", \"as_of\": \"2026-12-09\", \"brief\": {\"campaign_id\": \"campaign_04\", \"brief_file\": \"cadbury.md\", \"title\": \"Cadbury · Secret Santa Postal Service\", \"summary\": \"Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.\", \"primary_metric_desc\": \"Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates. When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank.\", \"qualifying_outcome_desc\": \"One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent. Count each confirmed claim once.\", \"total_budget_text\": \"USD 640.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_295\", \"case_id\": \"case_138\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"eligible Secret Santa participants\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 76.0}, {\"scope_id\": \"scope_"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "check_proposed_test_feasibility",
+      "args": {
+        "one_time_fee_usd": 0,
+        "available_for_test_usd": 320,
+        "delivery_days": 1,
+        "reporting_wait_days": 2,
+        "test_needed_by": "2026-12-13",
+        "as_of": "2026-12-09",
+        "arm_cost_usd": 23,
+        "num_arms": 2
+      },
+      "result_preview": "{\"estimated_cost_usd\": 46.0, \"available_for_test_usd\": 320.0, \"fits_budget\": true, \"earliest_settle_date\": \"2026-12-12\", \"fits_deadline\": true}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved all case evidence, verified candidate performance and secondary constraints, and priced the London video experiment at $46 for two arms, confirming it fits both the budget and the December 13 settlement deadline."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 46.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "allocation_usd": 58.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 46.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 10.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_148",
+        "element": "Opening Prompt / Hook",
+        "proposed_change": "Introduce an earlier prompt to find a participating poster ('Find a participating Secret Santa poster to start your gift claim.')",
+        "reference": "ad_148 caption",
+        "reason": "Historical A/B tests (ab-test_41, ab-test_134) proved that an earlier prompt increases confirmed gift claims and reduces CPA while maintaining secondary rate compliance.",
+        "source_id": "ad_148"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening copy",
+          "CTA button"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "total arm spend"
+        ],
+        "finding": "Arm 2 (ad_148) achieved 150 confirmed claims at $3.37 CPA with 6.54% rejected claim rate, outperforming control Arm 1 (66 claims, $7.67 CPA, 7.27% rejected claim rate) while meeting the <=8% secondary limit.",
+        "decision_rule": "Select arm with lower cost per outcome meeting secondary limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "control_arm",
+          "treatment_arm"
+        ],
+        "varied": [
+          "earlier prompt overlay"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "media duration"
+        ],
+        "finding": null,
+        "decision_rule": "Deploy 2-arm London video experiment starting December 10, utilizing $46 unallocated budget, settling by December 12 (before the December 13 deadline).",
+        "estimated_cost_usd": 46.0,
+        "available_for_test_usd": 320.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_138",
+        "detail": "Campaign request parameters, budget, and objective."
+      },
+      {
+        "source_id": "scope_295",
+        "detail": "Greater London iOS Facebook feed placement."
+      },
+      {
+        "source_id": "scope_296",
+        "detail": "West Midlands Android Facebook feed placement."
+      },
+      {
+        "source_id": "ad_21",
+        "detail": "Confirmed qualifying ad variant on scope_295."
+      },
+      {
+        "source_id": "ad_23",
+        "detail": "Confirmed qualifying ad variant on scope_296."
+      },
+      {
+        "source_id": "ad-limit_22",
+        "detail": "Active spend cap ($58) on scope_295."
+      },
+      {
+        "source_id": "ab-test_134",
+        "detail": "Historical A/B test results for prompt variation."
+      }
+    ],
+    "rationale": "Funded supported rollout across Greater London (scope_295 with ad_21, spend $58) and West Midlands (scope_296 with ad_23, spend $77), totaling $135 in allocations. Both variants meet the secondary rejection rate limit (<=8%). Retained $46.00 unallocated budget to price and fund the 2-arm London video experiment ($23 per arm, total $46), which fits within budget and settles by December 12, comfortably meeting the December 13 deadline. Total sum of allocations ($135) plus unallocated budget ($46) exactly equals the $181.00 budget."
+  }
+}

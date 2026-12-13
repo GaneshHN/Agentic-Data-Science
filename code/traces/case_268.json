@@ -1,0 +1,262 @@
+{
+  "case_id": "case_268",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_268",
+    "campaign_id": "campaign_30",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "budget_usd": 130.0,
+    "as_of": "2026-11-13",
+    "decision_deadline": "2026-11-16",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "workflow_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "New Copilot app users checking their first workflow result"
+    ],
+    "platform_preferences": [
+      "YouTube/youtube_in_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1196",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 130.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1197",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "New Copilot app users checking their first workflow result",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_30",
+      "brief_file": "github.md",
+      "title": "GitHub · Get more teams to complete a first GitHub Copilot app workflow",
+      "summary": "Get developers and maintainers in the US Northeast and on the West Coast to download the GitHub Copilot app and complete their first verified workflow in a practice organization.",
+      "primary_metric_desc": "Cost per first verified completed workflow.",
+      "qualifying_outcome_desc": "One first completed starter workflow after an attributed new installation, verified against the exercise’s expected output.",
+      "total_budget_text": "USD 530.",
+      "testing_allowance_text": "Up to USD 260 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after workflow verification closes."
+    },
+    "question": "The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen. Credit the first verified assigned workflow result after installation, once per eligible developer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 130.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "case_id": "case_268",
+        "as_of": "2026-11-13",
+        "objective": "cost_per_outcome",
+        "secondary_metric": "workflow_verification_failure_rate",
+        "success_event": "first_verified_assigned_workflow_after_install",
+        "budget_usd": 130,
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 12,
+        "campaign_id": "campaign_30"
+      },
+      "result_preview": "{\"case_id\": \"case_268\", \"campaign_id\": \"campaign_30\", \"as_of\": \"2026-11-13\", \"brief\": {\"campaign_id\": \"campaign_30\", \"brief_file\": \"github.md\", \"title\": \"GitHub · Get more teams to complete a first GitHub Copilot app workflow\", \"summary\": \"Get developers and maintainers in the US Northeast and on the West Coast to download the GitHub Copilot app and complete their first verified workflow in a practice organization.\", \"primary_metric_desc\": \"Cost per first verified completed workflow.\", \"qualifying_outcome_desc\": \"One first completed starter workflow after an attributed new installation, verified against the exercise’s expected output.\", \"total_budget_text\": \"USD 530.\", \"testing_allowance_text\": \"Up to USD 260 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after workflow verification closes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1196\", \"case_id\": \"case_268\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"New Copilot app users checking their first workflow result\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 130.0}, {\"scope_id\": \"scope_1197\", \"case_id\": \"case_268\", \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"New Copilot app users checking their first workflow result\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_203",
+        "focus_question": "What is shown in the video at 00:09.6-00:10.8? Does it show the automation setup dialog and trigger fields?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_203\", \"media_path\": \"media/github/automate-release-notes-1123269653856922.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is shown in the video at 00:09.6-00:10.8? Does it show the automation setup dialog and trigger fields?\", \"analysis\": \"This marketing asset is a screen-recording demonstration of the GitHub Copilot App’s automation features.\\n\\n### **Visual Inventory**\\n\\n**Layout & UI Elements:**\\n*   **Background:** A clean, light-gray interface representing the GitHub Copilot App desktop application.\\n*   **Sidebar:** Located on the left, featuring navigation icons: Home, My work, Automations (highlighted), Customize, and a list of sessions (Chats, github-app, octocap, ascii-motion).\\n*   **Main Content Area:**\\n    *   **Header:** \\\"Automations\\\" with a green \\\"New automation\\\" button in the top right.\\n    *   **Cards:** A grid of pre-existing automation options: \\\"Issue triage,\\\" \\\"Changelog draft,\\\" \\\"Repo audit,\\\" and \\\"Telemetry review.\\\"\\n    *   **Modal Window:** A pop-up titled \\\"New automation\\\" appears, containing fields for:\\n        *   **Name:** \\\"Changelog Draft\\\"\\n        *   **Trigger:** \\\"Weekly\\\" (dropdown), \\\"10:00 AM\\\" (time), \\\"Friday\\\" (day).\\n        *   **Run in the cloud:** A toggle switch (enabled).\\n        *   **Prompt:** A text box containing: \\\"Summarize key merged PRs this week into a release-note draft.\\\"\\n        *   **Model Selector:** \\\"gpt-4o-56\\\" (Medium).\\n        *   **Buttons:**"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and confirmed the performance metrics for the GitHub Copilot campaign. I am ready to proceed to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 130.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_203",
+        "scope": {
+          "scope_id": "scope_1196"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_203",
+        "scope": {
+          "scope_id": "scope_1196"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_202",
+        "scope": {
+          "scope_id": "scope_1196"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 47,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_203",
+        "element": "Automation Setup Dialog",
+        "proposed_change": "Add a visual callout or highlight to the 'Run in the cloud' toggle switch to emphasize the ease of cloud-based automation.",
+        "reference": "00:03",
+        "reason": "The current video successfully demonstrates the setup flow, but highlighting the cloud toggle may further improve conversion by emphasizing the 'set and forget' nature of the workflow.",
+        "source_id": "ad_203"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_268",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm arm_01 (ad_203) outperformed arm_02 (ad_202) with a CPA of $6.55 vs $8.92, both meeting the secondary failure rate limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "control_ad_203",
+          "test_ad_203_with_callout"
+        ],
+        "varied": [
+          "visual callout on cloud toggle"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "copy"
+        ],
+        "finding": null,
+        "decision_rule": "Select the variant with the lower cost per first verified completed workflow, provided the failure rate remains below 12%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_268",
+        "detail": "Confirmed winner of the randomized pilot for scope_1196."
+      },
+      {
+        "source_id": "ad_203",
+        "detail": "Winner ad variant with $6.55 CPA."
+      },
+      {
+        "source_id": "outcome-report_5239",
+        "detail": "Confirmed 64 qualifying outcomes for ad_203."
+      }
+    ],
+    "rationale": "Based on the analysis of ab-test_268, ad_203 is the clear winner for scope_1196, achieving a lower CPA ($6.55) than ad_202 ($8.92) while maintaining a workflow verification failure rate of 8.16%, well within the 12% limit. The full $130.00 budget is allocated to ad_203. Creative inspection confirms the video effectively demonstrates the automation setup dialog. A follow-up A/B test is proposed to test a visual callout on the 'Run in the cloud' toggle to further optimize conversion."
+  }
+}

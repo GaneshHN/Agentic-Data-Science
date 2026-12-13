@@ -1,0 +1,255 @@
+{
+  "case_id": "case_330",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-10",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_330",
+    "campaign_id": "campaign_04",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "budget_usd": 135.0,
+    "as_of": "2026-12-10",
+    "decision_deadline": "2026-12-12",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "rejected_eligible_area_claim_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Gift shoppers who opened the Secret Santa poster map"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_reels (Android, en-GB)",
+      "Instagram/instagram_reels (iOS, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_848",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "35-54",
+        "max_spend_usd": 67.0
+      },
+      {
+        "scope_id": "scope_849",
+        "country": "GB",
+        "region": "West Midlands",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "35-54",
+        "max_spend_usd": 35.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_04",
+      "brief_file": "cadbury.md",
+      "title": "Cadbury · Secret Santa Postal Service",
+      "summary": "Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.",
+      "primary_metric_desc": "Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates. When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank.",
+      "qualifying_outcome_desc": "One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent. Count each confirmed claim once.",
+      "total_budget_text": "USD 640.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026."
+    },
+    "question": "The latest performance deck credits one creative for confirmed free-gift claims. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 102.0,
+    "expected_unallocated_budget_usd": 33.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "cost_per_outcome",
+        "secondary_limit_pct": 8,
+        "success_event": "confirmed_eligible_gift_claim",
+        "secondary_operator": "<=",
+        "as_of": "2026-12-10",
+        "case_id": "case_330",
+        "secondary_metric": "rejected_eligible_area_claim_rate",
+        "campaign_id": "campaign_04",
+        "budget_usd": 135
+      },
+      "result_preview": "{\"case_id\": \"case_330\", \"campaign_id\": \"campaign_04\", \"as_of\": \"2026-12-10\", \"brief\": {\"campaign_id\": \"campaign_04\", \"brief_file\": \"cadbury.md\", \"title\": \"Cadbury · Secret Santa Postal Service\", \"summary\": \"Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.\", \"primary_metric_desc\": \"Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates. When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank.\", \"qualifying_outcome_desc\": \"One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent. Count each confirmed claim once.\", \"total_budget_text\": \"USD 640.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_848\", \"case_id\": \"case_330\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Gift shoppers who opened the Secret Santa poster map\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"35-54\", \"eligible\": 1, \"max_spend_usd\": 67.0"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is the visual content of this ad?",
+        "ad_id": "ad_21"
+      },
+      "result_preview": "{\"ad_id\": \"ad_21\", \"media_path\": \"media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the visual content of this ad?\", \"analysis\": \"This marketing creative is a 6-second video advertisement for the \\\"Cadbury Secret Santa Postal Service.\\\"\\n\\n### **Visual & Audio Inventory**\\n\\n**00:00–00:01**\\n*   **Visual:** A purple postal service window frame with a \\\"Cadbury Secret Santa Postal Service\\\" sign at the top. The window is initially covered by a purple roller shutter featuring the \\\"Secret Santa\\\" logo. The shutter rolls up to reveal a man standing behind the counter.\\n*   **Audio:** A cheerful, festive jingle plays.\\n*   **On-Screen Text:** \\\"Cadbury Secret Santa Postal Service\\\" (on the sign), \\\"Secret Santa\\\" (on the shutter).\\n\\n**00:01–00:05**\\n*   **Visual:** The man, wearing a dark vest over a purple shirt, holds up a purple sign. The background shows a cozy, dimly lit office setting with shelves, filing cabinets, and a small Christmas tree with lights.\\n*   **Audio (Voiceover):** \\\"Send a free gift secretly to someone special.\\\"\\n*   **On-Screen Text:** \\\"Send a free gift secretly\\\" (on the sign held by the man).\\n\\n**00:05–00:06**\\n*   **Visual:** The man lowers the sign, and the purple roller shutter closes back down over the window.\\n*   **Audio:** The jingle concludes.\\n*   **On-Screen Text:** \\\"Cadbury Secret Santa\\\" (on the shutter).\\n\\n**Footer Text (Visible throughout the "
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_23",
+        "focus_question": "What is the visual content of this ad?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_23\", \"media_path\": \"media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the visual content of this ad?\", \"analysis\": \"This is a digital advertisement for the Cadbury \\\"Secret Santa\\\" campaign.\\n\\n**Visual Inventory:**\\n*   **Background:** A solid, textured purple background with a subtle, stitched-border effect around the edges, resembling a gift tag or fabric. White, circular \\\"snowflakes\\\" are scattered across the background.\\n*   **Central Subject:** A cartoon-style illustration of Santa Claus’s head and beard.\\n*   **Branding:** The \\\"Cadbury Secret Santa\\\" logo is centered in the lower half of the frame, featuring white, stylized script text.\\n*   **On-Screen Text:**\\n    *   Top: \\\"Send a free gift secretly to someone special.\\\"\\n    *   Bottom: \\\"Search Cadbury Secret Santa\\\"\\n    *   Footer (Fine print): \\\"UK 18+. Ends 20/12/2020. Daily redemption cap applies. Scan QR code. Max 1 bar p mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice.\\\"\\n\\n**Chronological Breakdown:**\\n*   **00:00 - 00:01:** The screen is purple with the text \\\"Send a free gift secretly to someone special.\\\" and the \\\"Cadbury Secret Santa\\\" logo. The right side of the screen is empty.\\n*   **00:01 - 00:03:** The cartoon Santa Claus head slides in from the right side of the screen.\\n*   **00:03 - 00:04:** Santa Claus reaches his finger to his lips "
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have analyzed the campaign performance and creative assets. I am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 102.0,
+        "expected_unallocated_budget_usd": 33.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_848"
+        },
+        "allocation_usd": 67.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_849"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 33.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_848"
+        },
+        "spend_usd": 905.5,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_849"
+        },
+        "spend_usd": 962.1,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 19.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "Call to Action",
+        "proposed_change": "Update CTA from 'Learn More' to 'See Details' to align with high-performing variants observed in historical A/B tests.",
+        "reference": "00:04-00:09",
+        "reason": "Historical A/B tests (ab-test_134, ab-test_41) consistently show that the 'See Details' CTA significantly improves conversion efficiency compared to 'Learn More'.",
+        "source_id": "ad_148"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA label",
+          "Opening copy"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Media asset"
+        ],
+        "finding": "Arm 02 (See Details CTA) outperformed Arm 01 (Learn More CTA) with a CPA of 3.37 vs 7.67.",
+        "decision_rule": "Prioritize variants using 'See Details' CTA.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_134",
+        "detail": "Confirmed superior performance of 'See Details' CTA in historical testing."
+      },
+      {
+        "source_id": "ad_21",
+        "detail": "Best performing variant in scope_848."
+      },
+      {
+        "source_id": "ad_23",
+        "detail": "Eligible variant for scope_849; requires CTA optimization."
+      }
+    ],
+    "rationale": "Allocated the full available budget for scope_848 (67 USD) to ad_21, which is the most efficient confirmed variant. Allocated the full available budget for scope_849 (35 USD) to ad_23. The remaining 33 USD is unallocated as no other eligible placements or confirmed variants meet the secondary constraint requirements within the current budget. Creative recommendations focus on updating the CTA for ad_23 to 'See Details' based on historical A/B test results showing improved conversion rates."
+  }
+}

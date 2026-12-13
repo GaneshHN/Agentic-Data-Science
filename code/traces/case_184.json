@@ -1,0 +1,269 @@
+{
+  "case_id": "case_184",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_184",
+    "campaign_id": "campaign_17",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "budget_usd": 155.0,
+    "as_of": "2026-04-25",
+    "decision_deadline": "2026-04-29",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "dealer_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 18.0
+    },
+    "target_audiences": [
+      "Small fleet buyers planning a van replacement"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_196",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": 155.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_197",
+        "country": "GB",
+        "region": "West Midlands",
+        "audience": "Small fleet buyers planning a van replacement",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_17",
+      "brief_file": "renault.md",
+      "title": "Renault · Get small fleets to a Kangoo test drive",
+      "summary": "Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.",
+      "primary_metric_desc": "Cost per attended eligible test drive.",
+      "qualifying_outcome_desc": "One attended test drive in the featured trim per eligible business.",
+      "total_budget_text": "USD 810.",
+      "testing_allowance_text": "Up to USD 420 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the next dealer appointment release."
+    },
+    "question": "The account team credits a single creative edit for the improvement in attended eligible Kangoo E-Tech test drives. What can we claim and where could we repeat it? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 155.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+        "secondary_operator": "<=",
+        "as_of": "2026-04-25",
+        "case_id": "case_184",
+        "secondary_limit_pct": 18,
+        "incentive_cost_usd": null,
+        "budget_usd": 155,
+        "secondary_metric": "dealer_no_show_rate",
+        "campaign_id": "campaign_17",
+        "outcome_value_usd": null,
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"case_id\": \"case_184\", \"campaign_id\": \"campaign_17\", \"as_of\": \"2026-04-25\", \"brief\": {\"campaign_id\": \"campaign_17\", \"brief_file\": \"renault.md\", \"title\": \"Renault · Get small fleets to a Kangoo test drive\", \"summary\": \"Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.\", \"primary_metric_desc\": \"Cost per attended eligible test drive.\", \"qualifying_outcome_desc\": \"One attended test drive in the featured trim per eligible business.\", \"total_budget_text\": \"USD 810.\", \"testing_allowance_text\": \"Up to USD 420 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the next dealer appointment release.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_196\", \"case_id\": \"case_184\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Small fleet buyers planning a van replacement\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 155.0}, {\"scope_id\": \"scope_197\", \"case_id\": \"case_184\", \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"Small fleet buyers planning a van replacement\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scop"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence retrieved successfully, proceeding to synthesize structured campaign plan and JSON outputs."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 155.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 17.36,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_197"
+        },
+        "spend_usd": 624.24,
+        "qualifying_outcomes": 186,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 17.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "element": "Ad Copy and Call-to-Action",
+        "proposed_change": "Retain the winning opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and CTA 'See Details'.",
+        "reference": "ad_169 vs ad_75",
+        "reason": "Successfully doubled attended test drives (from 72 to 156) and dropped cost per attended test drive from $10.20 to $4.71 while maintaining dealer no-show rate within the 18% limit.",
+        "source_id": "ab-test_184"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_184",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added opening line to ad copy and updated CTA from 'Learn More' to 'See Details'"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Total arm spend"
+        ],
+        "finding": "Arm 02 (ad_169) achieved 156 attended test drives at $4.71 CPA with a 17.36% dealer no-show rate, outperforming control Arm 01 (ad_75) which achieved 72 attended test drives at $10.20 CPA with a 16.67% dealer no-show rate. Both passed the <=18% secondary limit.",
+        "decision_rule": "Select arm with lowest cost per outcome meeting secondary limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_184",
+        "detail": "Campaign request brief and context for case 184."
+      },
+      {
+        "source_id": "scope_196",
+        "detail": "Eligible Greater London placement for iOS mobile Instagram feed."
+      },
+      {
+        "source_id": "scope_197",
+        "detail": "Ineligible West Midlands placement."
+      },
+      {
+        "source_id": "ab-test_184",
+        "detail": "Completed A/B test demonstrating superiority of ad_169 (Arm B) over ad_75 (Arm A)."
+      },
+      {
+        "source_id": "ad_169",
+        "detail": "Winning ad variant featuring updated copy and 'See Details' CTA."
+      },
+      {
+        "source_id": "ad_75",
+        "detail": "Control ad variant."
+      },
+      {
+        "source_id": "delivery_629",
+        "detail": "Delivery data for ad_169 showing 156 qualifying outcomes and $4.71 CPA."
+      }
+    ],
+    "rationale": "We allocate the full budget of $155.00 to winning variant ad_169 on eligible scope_196 (Greater London Instagram Feed iOS). In historical testing (ab-test_184), ad_169 demonstrated a superior cost per attended eligible Kangoo E-Tech test drive ($4.71 vs $10.20 for control ad_75), producing 156 qualifying outcomes while keeping the dealer no-show rate at 17.36% (meeting the <=18% limit). We can claim that the creative edit—adding the action-oriented opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and changing the CTA to 'See Details'—effectively doubled test drive attendance and lowered acquisition costs. This creative edit can be repeated across eligible small-fleet buyer placements on Instagram feed where targeting aligns."
+  }
+}

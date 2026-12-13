@@ -1,0 +1,250 @@
+{
+  "case_id": "case_67",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_67",
+    "campaign_id": "campaign_26",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "budget_usd": 155.0,
+    "as_of": "2026-06-19",
+    "decision_deadline": "2026-06-22",
+    "decision_window_days": 3,
+    "outcome_value_usd": 42.0,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "coastal_collection_return_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Audio shoppers comparing available Coastal Collection colors"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_349",
+        "country": "US",
+        "region": "New York",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "55+",
+        "max_spend_usd": 155.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_350",
+        "country": "JP",
+        "region": "Osaka",
+        "audience": "Audio shoppers comparing available Coastal Collection colors",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "55+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_26",
+      "brief_file": "bose.md",
+      "title": "Bose · Sell the Bose Coastal Collection before it sells out",
+      "summary": "Sell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.",
+      "primary_metric_desc": "Net contribution from eligible orders after returns and ad spend.",
+      "qualifying_outcome_desc": "A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.",
+      "total_budget_text": "USD 690.",
+      "testing_allowance_text": "Up to USD 340 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the next stock allocation."
+    },
+    "question": "The client asks why featured Coastal Collection orders placed and the final result disagree. Where should the next $155 go? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 155.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_operator": "<=",
+        "campaign_id": "campaign_26",
+        "secondary_metric": "coastal_collection_return_rate",
+        "case_id": "case_67",
+        "success_event": "retained_eligible_coastal_collection_order",
+        "incentive_cost_usd": null,
+        "objective": "net_value",
+        "outcome_value_usd": 42,
+        "budget_usd": 155,
+        "as_of": "2026-06-19",
+        "secondary_limit_pct": 8
+      },
+      "result_preview": "{\"case_id\": \"case_67\", \"campaign_id\": \"campaign_26\", \"as_of\": \"2026-06-19\", \"brief\": {\"campaign_id\": \"campaign_26\", \"brief_file\": \"bose.md\", \"title\": \"Bose · Sell the Bose Coastal Collection before it sells out\", \"summary\": \"Sell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.\", \"primary_metric_desc\": \"Net contribution from eligible orders after returns and ad spend.\", \"qualifying_outcome_desc\": \"A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.\", \"total_budget_text\": \"USD 690.\", \"testing_allowance_text\": \"Up to USD 340 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the next stock allocation.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_349\", \"case_id\": \"case_67\", \"country\": \"US\", \"region\": \"New York\", \"audience\": \"Audio shoppers comparing available Coastal Collection colors\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"55+\", \"eligible\": 1, \"max_spend_usd\": 155.0}, {\"scope_id\": \"scope_350\", \"case_id\": \"case_67\", \"country\": \"JP\", \"region\": \"Osaka\", \"audience\": \"Audio shoppers comparing available Coastal Collection colors\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"55+\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_r"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved all necessary case evidence, performance metrics, and allocation guidelines up to the 2026-06-19 cutoff and am ready to output the complete campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 155.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "spend_usd": 958.08,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "net_value",
+          "value": 2401.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "spend_usd": 958.08,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 3745.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_350"
+        },
+        "spend_usd": 958.08,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "net_value",
+          "value": 7441.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_474",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm arm_02 won with 176 retained orders vs 104 for arm_01, meeting the return rate limit (7.53% vs 6.61% <= 8%).",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_67",
+        "detail": "Case ID for the request context."
+      },
+      {
+        "source_id": "scope_349",
+        "detail": "Eligible placement scope in New York for the campaign."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "Winning ad variant selected for full $155 budget allocation."
+      },
+      {
+        "source_id": "ab-test_474",
+        "detail": "Historical A/B test analysis confirming performance patterns."
+      }
+    ],
+    "rationale": "The discrepancy between orders placed and final results (retained eligible orders) stems from initial checkout volume versus post-return and fulfillment accounting. For the $155 budget, funds are allocated entirely to ad_124 in scope_349 as it generates superior net value ($3,745.92) and net value per dollar spend ($3.91) while successfully meeting the secondary return rate limit of 6.32% (<= 8.0%)."
+  }
+}

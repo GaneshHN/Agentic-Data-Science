@@ -1,0 +1,224 @@
+{
+  "case_id": "case_331",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_331",
+    "campaign_id": "campaign_19",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "budget_usd": 120.0,
+    "as_of": "2026-11-21",
+    "decision_deadline": "2026-11-24",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_order_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "First-time app shoppers browsing clothes with the welcome offer"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1243",
+        "country": "IN",
+        "region": "Hyderabad",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18+",
+        "max_spend_usd": 120.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1244",
+        "country": "IN",
+        "region": "Pune",
+        "audience": "First-time app shoppers browsing clothes with the welcome offer",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-IN",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_19",
+      "brief_file": "flipkart.md",
+      "title": "Flipkart · Turn a Flipkart app visit into a first order",
+      "summary": "Get eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.",
+      "primary_metric_desc": "Cost per completed first app order.",
+      "qualifying_outcome_desc": "The first paid, delivered eligible app order after an attributed ad click.",
+      "total_budget_text": "USD 670.",
+      "testing_allowance_text": "Up to USD 330 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the app offer changes."
+    },
+    "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first paid delivered eligible app orders? Use delivery_2187 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 120.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_operator": "<=",
+        "budget_usd": 120,
+        "campaign_id": "campaign_19",
+        "secondary_metric": "first_order_delivery_failure_rate",
+        "as_of": "2026-11-21",
+        "success_event": "first_paid_delivered_eligible_app_order",
+        "secondary_limit_pct": 10,
+        "case_id": "case_331",
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"case_id\": \"case_331\", \"campaign_id\": \"campaign_19\", \"as_of\": \"2026-11-21\", \"brief\": {\"campaign_id\": \"campaign_19\", \"brief_file\": \"flipkart.md\", \"title\": \"Flipkart · Turn a Flipkart app visit into a first order\", \"summary\": \"Get eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\", \"primary_metric_desc\": \"Cost per completed first app order.\", \"qualifying_outcome_desc\": \"The first paid, delivered eligible app order after an attributed ad click.\", \"total_budget_text\": \"USD 670.\", \"testing_allowance_text\": \"Up to USD 330 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the app offer changes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1243\", \"case_id\": \"case_331\", \"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"First-time app shoppers browsing clothes with the welcome offer\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 120.0}, {\"scope_id\": \"scope_1244\", \"case_id\": \"case_331\", \"country\": \"IN\", \"region\": \"Pune\", \"audience\": \"First-time app shoppers browsing clothes with the welcome offer\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"sco"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What are the key visual elements and copy in this ad?",
+        "ad_id": "ad_85"
+      },
+      "result_preview": "{\"ad_id\": \"ad_85\", \"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What are the key visual elements and copy in this ad?\", \"analysis\": \"This is a static image advertisement.\\n\\n**Subject:**\\n*   A young man with short, dark, textured hair, facing slightly to his left.\\n*   He is wearing a black Nike polo shirt with a white Nike swoosh logo on the left chest.\\n*   He is wearing dark-colored pants with a subtle grid or check pattern.\\n\\n**Setting/Background:**\\n*   The background is a solid, plain, light grey/off-white studio backdrop.\\n\\n**Layout/Framing:**\\n*   The subject is framed from the mid-thigh up.\\n*   The composition is centered, focusing on the product (the polo shirt).\\n\\n**Visible Text/Logos:**\\n*   **Nike Logo:** A white Nike swoosh and the word \\\"NIKE\\\" are embroidered on the left chest of the shirt.\\n\\n**Product Details:**\\n*   **Item:** Men's short-sleeve polo shirt.\\n*   **Color:** Black.\\n*   **Features:** Standard polo collar, two-button placket, short sleeves with ribbed cuffs.\\n\\n**Audio:**\\n*   N/A (Static image).\", \"cached\": false}"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What are the key visual elements and copy in this ad?",
+        "ad_id": "ad_91"
+      },
+      "result_preview": "{\"ad_id\": \"ad_91\", \"media_path\": \"media/meesho/first-order-offer-953573607005202.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What are the key visual elements and copy in this ad?\", \"analysis\": \"This image is a product shot of a traditional Indian girl's outfit, specifically a \\\"Pattu Pavadai\\\" or \\\"Langa Voni\\\" set, displayed against a plain white background.\\n\\n**Visual Inventory:**\\n\\n*   **Items:**\\n    *   **Skirt (Langa):** A full, flared skirt made of off-white/cream-colored fabric. It features a wide, metallic gold border at the hem, accented by a thin red stripe above the gold. It has a drawstring waist with two decorative tassels (latkans) featuring red fabric cones and gold strings.\\n    *   **Top (Choli/Blouse):** A short-sleeved, bright red blouse. It features a prominent, ornate gold embroidered floral/leaf-shaped appliqué centered on the chest.\\n    *   **Dupatta/Shawl:** A folded piece of off-white fabric with a gold border, matching the skirt's trim.\\n*   **Colors:** Off-white (cream), bright red, and metallic gold.\\n*   **Layout/Framing:** The items are arranged in a flat-lay style on a white background. The skirt is positioned at the bottom, the blouse is placed on top of the skirt, and the folded dupatta is positioned to the upper left.\\n*   **Text/UI:** There is a small, semi-transparent watermark in the bottom-left corner that reads \\\"s-10022669\\\". There are no other badges, offers, or UI elements present in the image"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved and analyzed the campaign evidence, including performance metrics, historical A/B test results, and creative assets. I am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 120.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1243"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1243"
+        },
+        "spend_usd": 778.61,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Visual/Product Display",
+        "proposed_change": "Incorporate a flat-lay product arrangement similar to the Meesho peer creative to highlight the specific apparel offer details.",
+        "reference": "Flat-lay style with skirt, blouse, and dupatta",
+        "reason": "The Meesho peer creative (ad_91) uses a clear, high-contrast flat-lay that effectively showcases product components, which could improve engagement for Flipkart's apparel-focused first-order offer.",
+        "source_id": "ad_91"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (Current Ad)",
+          "Treatment (Flat-lay Creative)"
+        ],
+        "varied": [
+          "Visual asset"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Copy"
+        ],
+        "finding": null,
+        "decision_rule": "Winner determined by lowest cost_per_outcome while maintaining first_order_delivery_failure_rate < 10%.",
+        "estimated_cost_usd": 120.0,
+        "available_for_test_usd": 120.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1243",
+        "detail": "Eligible scope for Hyderabad iOS Facebook feed."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "Confirmed performance for ad_85 in scope_1243."
+      },
+      {
+        "source_id": "ad_91",
+        "detail": "Peer creative inspiration for flat-lay visual."
+      }
+    ],
+    "rationale": "The entire $120 budget is allocated to ad_85 within scope_1243, as it is the only eligible and confirmed performer meeting the secondary failure rate constraint. Meesho cannot be used to set an engagement target directly as it is a peer brand with different conversion dynamics; however, its creative style (flat-lay) is recommended for testing. The current spend makes sense for first paid delivered eligible app orders because ad_85 maintains a CPA of $5.30, well within the campaign's historical efficiency benchmarks."
+  }
+}

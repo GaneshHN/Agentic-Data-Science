@@ -1,0 +1,326 @@
+{
+  "case_id": "case_340",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "model": "gemini-4-hydrogen",
+  "parsed_context": {
+    "case_id": "case_340",
+    "campaign_id": "campaign_24",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "budget_usd": 145.0,
+    "as_of": "2026-02-07",
+    "decision_deadline": "2026-02-10",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "post_publish_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "First-time Lovable users checking whether their starter project works"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)",
+      "Facebook/facebook_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_854",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": 145.0
+      },
+      {
+        "scope_id": "scope_855",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": 0.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_856",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "First-time Lovable users checking whether their starter project works",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18-24"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_24",
+      "brief_file": "lovable.md",
+      "title": "Lovable · Get first-time builders to publish a working project",
+      "summary": "Help first-time builders in the US Northeast and on the West Coast publish a working Lovable project from the same starter brief.",
+      "primary_metric_desc": "Cost per verified first published project.",
+      "qualifying_outcome_desc": "One first project published per builder, with the published URL and prescribed workflow verified.",
+      "total_budget_text": "USD 600.",
+      "testing_allowance_text": "Up to USD 300 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after project checks settle."
+    },
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for verified first published working projects? Explain which breakdown matters. Count one first published project per builder after its URL and prescribed workflow are verified."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 145.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_operator": "<=",
+        "case_id": "case_340",
+        "success_event": "verified_first_published_working_project",
+        "secondary_metric": "post_publish_verification_failure_rate",
+        "secondary_limit_pct": 10,
+        "objective": "cost_per_outcome",
+        "budget_usd": 145,
+        "campaign_id": "campaign_24",
+        "as_of": "2026-02-07"
+      },
+      "result_preview": "{\"case_id\": \"case_340\", \"campaign_id\": \"campaign_24\", \"as_of\": \"2026-02-07\", \"brief\": {\"campaign_id\": \"campaign_24\", \"brief_file\": \"lovable.md\", \"title\": \"Lovable · Get first-time builders to publish a working project\", \"summary\": \"Help first-time builders in the US Northeast and on the West Coast publish a working Lovable project from the same starter brief.\", \"primary_metric_desc\": \"Cost per verified first published project.\", \"qualifying_outcome_desc\": \"One first project published per builder, with the published URL and prescribed workflow verified.\", \"total_budget_text\": \"USD 600.\", \"testing_allowance_text\": \"Up to USD 300 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after project checks settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_854\", \"case_id\": \"case_340\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"First-time Lovable users checking whether their starter project works\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 145.0}, {\"scope_id\": \"scope_855\", \"case_id\": \"case_340\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"First-time Lovable users checking whether their starter project works\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 0.0}, {\"scope_id\": \"scope_856\", \"case_id\": \"case_3"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence retrieval is complete for `case_340` as of `2026-02-07`; proceeding to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 145.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_854"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_854"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_854"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_855"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_855"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_856"
+        },
+        "spend_usd": 2407.84,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_856"
+        },
+        "spend_usd": 1705.52,
+        "qualifying_outcomes": 248,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_340",
+        "detail": "Request context: budget_usd=145.0, objective=cost_per_outcome, secondary_constraint=post_publish_verification_failure_rate <= 10.0%, as_of=2026-02-07."
+      },
+      {
+        "source_id": "scope_854",
+        "detail": "Eligible placement: US Northeast Facebook facebook_feed mobile iOS en-US 18-24, max_spend_usd=145.0."
+      },
+      {
+        "source_id": "scope_855",
+        "detail": "Eligible placement with max_spend_usd=0.0: US Northeast Facebook facebook_feed desktop web en-US 18-24."
+      },
+      {
+        "source_id": "scope_856",
+        "detail": "Ineligible placement (eligible=0): US West Coast Facebook facebook_feed mobile Android en-US 18-24."
+      },
+      {
+        "source_id": "delivery_1621",
+        "detail": "ad_113 on scope_854: spend=$902.96, 152 qualifying outcomes, $5.94 CPA, 6.45% failure rate (32/496)."
+      },
+      {
+        "source_id": "outcome-report_3410",
+        "detail": "Confirmed 152 verified_first_published_working_project outcomes for delivery_1621."
+      },
+      {
+        "source_id": "secondary-report_1690",
+        "detail": "Confirmed post_publish_verification_failure_rate of 6.45% (32/496 <= 10.0%) for delivery_1621."
+      },
+      {
+        "source_id": "delivery_1622",
+        "detail": "ad_114 on scope_854: spend=$902.96, 88 qualifying outcomes, $10.26 CPA, 7.62% failure rate (64/840)."
+      },
+      {
+        "source_id": "outcome-report_3412",
+        "detail": "Confirmed 88 verified_first_published_working_project outcomes for delivery_1622."
+      },
+      {
+        "source_id": "secondary-report_1691",
+        "detail": "Confirmed post_publish_verification_failure_rate of 7.62% (64/840 <= 10.0%) for delivery_1622."
+      }
+    ],
+    "rationale": "Allocate the full $145.00 budget to ad_113 on scope_854 (US Northeast, Facebook facebook_feed, mobile iOS, en-US, 18-24), leaving $0.00 unallocated. The placement/creative breakdown is what matters: scope_854 is the only eligible placement with positive spend capacity (max_spend_usd=145.0), whereas scope_855 (desktop web) has max_spend_usd=0.0 and scope_856 (West Coast Android) is ineligible (eligible=0). Within scope_854, ad_113 delivers a confirmed cost per verified first published working project of $5.94 (152 outcomes on $902.96 spend) with a 6.45% post-publish verification failure rate (32/496 <= 10.0%), outperforming ad_114 at $10.26 CPA (88 outcomes, 7.62% failure rate)."
+  }
+}

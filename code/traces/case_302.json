@@ -1,0 +1,227 @@
+{
+  "case_id": "case_302",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_302",
+    "campaign_id": "campaign_25",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "budget_usd": 150.0,
+    "as_of": "2026-07-17",
+    "decision_deadline": "2026-07-20",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_soundgear_clips_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Shoppers comparing open-ear clips for daily use"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_229",
+        "country": "US",
+        "region": "California",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "45-54",
+        "max_spend_usd": 150.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_230",
+        "country": "US",
+        "region": "Florida",
+        "audience": "Shoppers comparing open-ear clips for daily use",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "45-54"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_25",
+      "brief_file": "jbl.md",
+      "title": "JBL · Sell Soundgear Clips for everyday plans",
+      "summary": "Sell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.",
+      "primary_metric_desc": "Cost per retained Soundgear Clips order.",
+      "qualifying_outcome_desc": "One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.",
+      "total_budget_text": "USD 570.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the featured stock refresh."
+    },
+    "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 150.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_limit_pct": 10,
+        "case_id": "case_302",
+        "objective": "cost_per_outcome",
+        "success_event": "retained_eligible_soundgear_clips_order",
+        "as_of": "2026-07-17",
+        "secondary_metric": "eligible_soundgear_clips_return_rate",
+        "campaign_id": "campaign_25",
+        "secondary_operator": "<=",
+        "budget_usd": 150
+      },
+      "result_preview": "{\"case_id\": \"case_302\", \"campaign_id\": \"campaign_25\", \"as_of\": \"2026-07-17\", \"brief\": {\"campaign_id\": \"campaign_25\", \"brief_file\": \"jbl.md\", \"title\": \"JBL · Sell Soundgear Clips for everyday plans\", \"summary\": \"Sell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.\", \"primary_metric_desc\": \"Cost per retained Soundgear Clips order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.\", \"total_budget_text\": \"USD 570.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the featured stock refresh.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_229\", \"case_id\": \"case_302\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"Shoppers comparing open-ear clips for daily use\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 1, \"max_spend_usd\": 150.0}, {\"scope_id\": \"scope_230\", \"case_id\": \"case_302\", \"country\": \"US\", \"region\": \"Florida\", \"audience\": \"Shoppers comparing open-ear clips for daily use\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_229\", \"ad_id\": \"ad_117\", \"eligible\": true, "
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and am ready to proceed with the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 150.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_229"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_229"
+        },
+        "spend_usd": 896.07,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 9.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_229"
+        },
+        "spend_usd": 896.07,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_181",
+        "element": "caption",
+        "proposed_change": "Retain the opening line 'See how the clip sits around your ear before choosing a pair.'",
+        "reference": "Arm B treatment",
+        "reason": "The treatment (ad_181) shows a significantly lower cost per outcome (6.10 USD) compared to the control (10.67 USD).",
+        "source_id": "ab-test_302"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_302",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line in caption"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Arm B (ad_181) achieved 147 outcomes at 6.10 USD/outcome vs Arm A (ad_117) at 84 outcomes at 10.67 USD/outcome. Secondary metric for Arm B is pending settlement on 2026-07-21.",
+        "decision_rule": "Wait for secondary metric settlement on 2026-07-21 before full-scale adoption.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_302",
+        "detail": "A/B test comparing ad_117 and ad_181 in California."
+      },
+      {
+        "source_id": "outcome-report_1412",
+        "detail": "Outcome count for control ad_117."
+      },
+      {
+        "source_id": "outcome-report_1414",
+        "detail": "Outcome count for treatment ad_181."
+      }
+    ],
+    "rationale": "The treatment ad_181 significantly outperforms the control ad_117 in cost per outcome (6.10 USD vs 10.67 USD). However, the secondary return rate metric for ad_181 is currently pending and does not settle until 2026-07-21, which is after the decision deadline. Therefore, I have allocated the current budget to the confirmed-safe control (ad_117) to ensure compliance with the return rate limit while the treatment's secondary performance is verified. The team should not apply the creative edit until the return rate for ad_181 is confirmed to be <= 10%."
+  }
+}

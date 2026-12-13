@@ -1,0 +1,187 @@
+{
+  "case_id": "case_43",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_43",
+    "campaign_id": "campaign_09",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "budget_usd": 160.0,
+    "as_of": "2026-03-24",
+    "decision_deadline": "2026-03-27",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_fold8_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Fold8 shoppers who opened the Smart Switch guide"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_333",
+        "country": "US",
+        "region": "California",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "35-54",
+        "max_spend_usd": 160.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_09",
+      "brief_file": "samsung.md",
+      "title": "Samsung · Make the Galaxy switch feel easier",
+      "summary": "Increase Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.",
+      "primary_metric_desc": "Cost per retained Fold8 switcher order.",
+      "qualifying_outcome_desc": "Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle.",
+      "total_budget_text": "USD 620.",
+      "testing_allowance_text": "Up to USD 310 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the promotion changes."
+    },
+    "question": "Can we commit the last $160 today? The client needs retained Fold8 switcher orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 160.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "incentive_cost_usd": null,
+        "as_of": "2026-03-24",
+        "outcome_value_usd": null,
+        "objective": "cost_per_outcome",
+        "secondary_metric": "eligible_fold8_return_rate",
+        "secondary_limit_pct": 10,
+        "success_event": "retained_eligible_fold8_switcher_order",
+        "secondary_operator": "<=",
+        "case_id": "case_43",
+        "campaign_id": "campaign_09",
+        "budget_usd": 160
+      },
+      "result_preview": "{\"case_id\": \"case_43\", \"campaign_id\": \"campaign_09\", \"as_of\": \"2026-03-24\", \"brief\": {\"campaign_id\": \"campaign_09\", \"brief_file\": \"samsung.md\", \"title\": \"Samsung · Make the Galaxy switch feel easier\", \"summary\": \"Increase Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.\", \"primary_metric_desc\": \"Cost per retained Fold8 switcher order.\", \"qualifying_outcome_desc\": \"Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle.\", \"total_budget_text\": \"USD 620.\", \"testing_allowance_text\": \"Up to USD 310 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the promotion changes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_333\", \"case_id\": \"case_43\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"Fold8 shoppers who opened the Smart Switch guide\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": 1, \"max_spend_usd\": 160.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_333\", \"ad_id\": \"ad_41\", \"eligible\": true, \"scope_details\": {\"country\": \"US\", \"region\": \"California\", \"audience\": \"Fold8 shoppers who opened the Smart Switch guide\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobil"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence retrieved successfully; proceeding to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 160.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "spend_usd": 82.98,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "spend_usd": 82.98,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_43",
+        "detail": "Case ID for campaign optimization request."
+      },
+      {
+        "source_id": "scope_333",
+        "detail": "Eligible placement scope in California for Instagram feed mobile iOS."
+      },
+      {
+        "source_id": "outcome-report_1643",
+        "detail": "Outcome report for ad_41 showing 20 confirmed qualifying orders."
+      },
+      {
+        "source_id": "secondary-report_889",
+        "detail": "Return rate secondary metric report for ad_41 showing 7.14% return rate (meets limit <= 10%)."
+      }
+    ],
+    "rationale": "Commit the full $160.00 budget to ad_41 under scope_333. Ad_41 achieves a superior confirmed cost per outcome ($4.15) with 20 confirmed qualifying retained Fold8 switcher orders, easily surpassing the requirement of at least 9 confirmed outcomes before funding. Its return rate of 7.14% fully meets the secondary constraint (<= 10.0%). Ad_42 is outperformed by ad_41 on both cost per outcome and outcome volume."
+  }
+}

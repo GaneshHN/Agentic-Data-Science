@@ -1,0 +1,260 @@
+{
+  "case_id": "case_228",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_228",
+    "campaign_id": "campaign_24",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "budget_usd": 145.0,
+    "as_of": "2026-02-06",
+    "decision_deadline": "2026-02-09",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "post_publish_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "First-time Lovable users checking whether their starter project works"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1174",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "35-44",
+        "max_spend_usd": 145.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1175",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "First-time Lovable users checking whether their starter project works",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "35-44"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_24",
+      "brief_file": "lovable.md",
+      "title": "Lovable · Get first-time builders to publish a working project",
+      "summary": "Help first-time builders in the US Northeast and on the West Coast publish a working Lovable project from the same starter brief.",
+      "primary_metric_desc": "Cost per verified first published project.",
+      "qualifying_outcome_desc": "One first project published per builder, with the published URL and prescribed workflow verified.",
+      "total_budget_text": "USD 600.",
+      "testing_allowance_text": "Up to USD 300 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after project checks settle."
+    },
+    "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 145.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_limit_pct": 10,
+        "success_event": "verified_first_published_working_project",
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "secondary_metric": "post_publish_verification_failure_rate",
+        "campaign_id": "campaign_24",
+        "case_id": "case_228",
+        "as_of": "2026-02-06",
+        "budget_usd": 145
+      },
+      "result_preview": "{\"case_id\": \"case_228\", \"campaign_id\": \"campaign_24\", \"as_of\": \"2026-02-06\", \"brief\": {\"campaign_id\": \"campaign_24\", \"brief_file\": \"lovable.md\", \"title\": \"Lovable · Get first-time builders to publish a working project\", \"summary\": \"Help first-time builders in the US Northeast and on the West Coast publish a working Lovable project from the same starter brief.\", \"primary_metric_desc\": \"Cost per verified first published project.\", \"qualifying_outcome_desc\": \"One first project published per builder, with the published URL and prescribed workflow verified.\", \"total_budget_text\": \"USD 600.\", \"testing_allowance_text\": \"Up to USD 300 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after project checks settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1174\", \"case_id\": \"case_228\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"First-time Lovable users checking whether their starter project works\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 1, \"max_spend_usd\": 145.0}, {\"scope_id\": \"scope_1175\", \"case_id\": \"case_228\", \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"First-time Lovable users checking whether their starter project works\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_o"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is the visual content and copy in this ad? Does it show the weekly shift schedule?",
+        "ad_id": "ad_199"
+      },
+      "result_preview": "{\"ad_id\": \"ad_199\", \"media_path\": \"media/lovable/tools-that-fit-15s-2671352843267916.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the visual content and copy in this ad? Does it show the weekly shift schedule?\", \"analysis\": \"This marketing creative is a screen-recorded demonstration of a software tool called \\\"Lovable\\\" used to generate a shift-scheduling application.\\n\\n### **Visual & Chronological Breakdown**\\n\\n*   **00:00 – 00:01:** The screen shows a dark, blurred background with a white text overlay: \\\"Still sorting shifts in the group chat?\\\" Below this is a mock-up of a group chat interface titled \\\"Damson & Rye crew - 10\\\". The chat contains three messages:\\n    *   **Maya:** \\\"Anyone take my Thu close?\\\"\\n    *   **Sam:** \\\"Running 10 late\\\"\\n    *   **Priya:** \\\"Off Fri-Mon?\\\"\\n*   **00:01 – 00:05:** A text input field appears in the center of the screen. The user types: \\\"Create a shared shift schedule with attendance and leave\\\". The cursor blinks at the end of the text.\\n*   **00:05 – 00:06:** The user clicks the blue \\\"send\\\" arrow button on the right side of the input field.\\n*   **00:06 – 00:10:** The screen transitions to a fully rendered, interactive-style dashboard titled \\\"Damson & Rye - Shifts\\\". \\n    *   **Layout:** A grid displays \\\"This week\\\" (Thu 12 to Sun 15).\\n    *   **Rows:** Lists four employees (Maya Chen, Leo Ramos, Sam Whitfield, Priya Nair) with their roles (e.g., \\\"Shift lead\\\", \\\"Barista\\\") an"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and confirmed that `ad_199` is the top-performing creative for the Northeast placement, meeting all secondary constraints and performance objectives. I am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 145.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 53,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_198",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 39,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "element": "CTA",
+        "proposed_change": "Test 'Start Building' vs current 'Learn More' to improve conversion intent.",
+        "reference": "00:12-00:15",
+        "reason": "The current creative successfully demonstrates the shift-scheduling app; testing a more direct action-oriented CTA may further reduce CPA.",
+        "source_id": "ad_199"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_228",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm 02 (ad_199) outperformed Arm 01 (ad_198) with a CPA of $15.13 vs $20.56, while maintaining a lower failure rate of 6.45%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "control_cta",
+          "test_cta"
+        ],
+        "varied": [
+          "CTA label"
+        ],
+        "held_fixed": [
+          "ad_copy",
+          "media_asset",
+          "audience",
+          "placement"
+        ],
+        "finding": null,
+        "decision_rule": "Select the CTA that yields the lowest cost per verified first published project while keeping failure rate below 10%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_228",
+        "detail": "Confirmed winner of the randomized pilot for scope_1174."
+      },
+      {
+        "source_id": "outcome-report_5232",
+        "detail": "Confirmed 53 qualifying outcomes for ad_199."
+      },
+      {
+        "source_id": "secondary-report_2140",
+        "detail": "Confirmed 6.45% failure rate for ad_199, meeting the 10% limit."
+      }
+    ],
+    "rationale": "Ad_199 is the clear winner based on historical performance in the Northeast placement (CPA $15.13 vs $20.56 for ad_198). Both variants met the secondary failure rate constraint. The full $145.00 budget is allocated to ad_199 to maximize qualifying outcomes. A follow-up A/B test is proposed to optimize the CTA, keeping all other variables fixed."
+  }
+}

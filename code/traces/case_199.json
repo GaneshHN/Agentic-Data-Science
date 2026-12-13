@@ -1,0 +1,226 @@
+{
+  "case_id": "case_199",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_199",
+    "campaign_id": "campaign_11",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "budget_usd": 125.0,
+    "as_of": "2026-12-18",
+    "decision_deadline": "2026-12-21",
+    "decision_window_days": 3,
+    "outcome_value_usd": 26.0,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Parents and relatives checking store stock for the holiday"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_419",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "45-54",
+        "max_spend_usd": 125.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_420",
+        "country": "CA",
+        "region": "Toronto",
+        "audience": "Parents and relatives checking store stock for the holiday",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "45-54"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_11",
+      "brief_file": "barnes-and-noble.md",
+      "title": "Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble",
+      "summary": "Sell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.",
+      "primary_metric_desc": "Net contribution from fulfilled playset orders after returns and ad spend.",
+      "qualifying_outcome_desc": "One paid, fulfilled Barnes & Noble order containing an eligible playset after the exercise return window.",
+      "total_budget_text": "USD 440.",
+      "testing_allowance_text": "Up to USD 220 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the last eligible gift-delivery date."
+    },
+    "question": "The client asks why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count paid, fulfilled orders for eligible playsets that customers keep through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 125,
+        "case_id": "case_199",
+        "as_of": "2026-12-18",
+        "secondary_metric": "late_gift_delivery_rate",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 8,
+        "success_event": "retained_eligible_playset_order",
+        "objective": "net_value",
+        "campaign_id": "campaign_11"
+      },
+      "result_preview": "{\"case_id\": \"case_199\", \"campaign_id\": \"campaign_11\", \"as_of\": \"2026-12-18\", \"brief\": {\"campaign_id\": \"campaign_11\", \"brief_file\": \"barnes-and-noble.md\", \"title\": \"Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble\", \"summary\": \"Sell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.\", \"primary_metric_desc\": \"Net contribution from fulfilled playset orders after returns and ad spend.\", \"qualifying_outcome_desc\": \"One paid, fulfilled Barnes & Noble order containing an eligible playset after the exercise return window.\", \"total_budget_text\": \"USD 440.\", \"testing_allowance_text\": \"Up to USD 220 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the last eligible gift-delivery date.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_419\", \"case_id\": \"case_199\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Parents and relatives checking store stock for the holiday\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 1, \"max_spend_usd\": 125.0}, {\"scope_id\": \"scope_420\", \"case_id\": \"case_199\", \"country\": \"CA\", \"region\": \"Toronto\", \"audience\": \"Parents and relatives checking store stock for the holiday\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\","
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and am ready to proceed with the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_419"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_419"
+        },
+        "spend_usd": 909.5,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_419"
+        },
+        "spend_usd": 909.5,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Ad Copy",
+        "proposed_change": "Maintain the current copy for ad_51 as it demonstrates higher conversion efficiency (9.84%) compared to ad_50 (6.89%) while remaining well within the late delivery threshold.",
+        "reference": null,
+        "reason": null,
+        "source_id": null
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_458",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad Copy"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Platform",
+          "Placement",
+          "Media Asset"
+        ],
+        "finding": "Arm 02 (treatment) outperformed Arm 01 (control) in historical tests with a lower cost per outcome (4.52 vs 7.43) and confirmed secondary limit compliance.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_1946",
+        "detail": "Confirmed 200 qualifying outcomes for ad_51 in scope_419."
+      },
+      {
+        "source_id": "secondary-report_1022",
+        "detail": "Confirmed late_gift_delivery_rate of 5.33% for ad_51, meeting the <8% limit."
+      },
+      {
+        "source_id": "ab-test_458",
+        "detail": "Historical test confirming treatment ad_159/ad_51 copy effectiveness."
+      }
+    ],
+    "rationale": "The discrepancy between 'orders placed' and 'retained orders' is due to the return window and fulfillment verification process. Ad_51 is the optimal choice for the $125 allocation as it yields 200 qualifying outcomes compared to 160 for ad_50, with a superior conversion rate of 9.84% and a confirmed late delivery rate of 5.33%, well within the 8% limit. All $125 is allocated to ad_51 in scope_419."
+  }
+}

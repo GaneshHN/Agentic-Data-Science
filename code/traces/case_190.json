@@ -1,0 +1,300 @@
+{
+  "case_id": "case_190",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_190",
+    "campaign_id": "campaign_22",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "budget_usd": 135.0,
+    "as_of": "2026-07-26",
+    "decision_deadline": "2026-07-28",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "paid_pickup_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Customers choosing between the oolong and matcha pickup drinks"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1159",
+        "country": "US",
+        "region": "Los Angeles",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 135.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1158",
+        "country": "US",
+        "region": "Los Angeles",
+        "audience": "Customers choosing between the oolong and matcha pickup drinks",
+        "platform": "Facebook",
+        "channel": "mixed_retail_placements",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_1160",
+        "country": "US",
+        "region": "Orange County",
+        "audience": "Customers choosing between the oolong and matcha pickup drinks",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_22",
+      "brief_file": "chagee.md",
+      "title": "CHAGEE · Sell the new tiramisu teas",
+      "summary": "Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.",
+      "primary_metric_desc": "Cost per fulfilled featured-drink order.",
+      "qualifying_outcome_desc": "One fulfilled paid order for either featured drink, deduplicated by order ID.",
+      "total_budget_text": "USD 480.",
+      "testing_allowance_text": "Up to USD 240 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the next pickup promotion begins."
+    },
+    "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2071 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "case_id": "case_190",
+        "outcome_value_usd": null,
+        "secondary_operator": "<=",
+        "budget_usd": 135,
+        "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+        "as_of": "2026-07-26",
+        "campaign_id": "campaign_22",
+        "secondary_metric": "paid_pickup_cancellation_rate",
+        "secondary_limit_pct": 8,
+        "incentive_cost_usd": null,
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"case_id\": \"case_190\", \"campaign_id\": \"campaign_22\", \"as_of\": \"2026-07-26\", \"brief\": {\"campaign_id\": \"campaign_22\", \"brief_file\": \"chagee.md\", \"title\": \"CHAGEE · Sell the new tiramisu teas\", \"summary\": \"Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\", \"primary_metric_desc\": \"Cost per fulfilled featured-drink order.\", \"qualifying_outcome_desc\": \"One fulfilled paid order for either featured drink, deduplicated by order ID.\", \"total_budget_text\": \"USD 480.\", \"testing_allowance_text\": \"Up to USD 240 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the next pickup promotion begins.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1158\", \"case_id\": \"case_190\", \"country\": \"US\", \"region\": \"Los Angeles\", \"audience\": \"Customers choosing between the oolong and matcha pickup drinks\", \"platform\": \"Facebook\", \"channel\": \"mixed_retail_placements\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_1159\", \"case_id\": \"case_190\", \"country\": \"US\", \"region\": \"Los Angeles\", \"audience\": \"Customers choosing between the oolong and matcha pickup drinks\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 135.0}, {\"scope_id\": \"scope_1160\", \"ca"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_105",
+        "focus_question": "What are the visual elements, text overlays, and style of this Gong cha Vietnam ad?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_105\", \"media_path\": \"media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What are the visual elements, text overlays, and style of this Gong cha Vietnam ad?\", \"analysis\": \"**1. Image Inventory**\\n\\n* **Subject / Products:** A promotional advertisement featuring three distinct mint-flavored beverages (Mint Series) arranged on a light blue surface, accompanied by decorative items.\\n* **Item / Product Counts:**\\n  * **Beverages (3 types):**\\n    1. A tall, slender glass of mint-colored milk/latte topped with white foam and crushed Oreo cookie crumbs (located centrally in the background).\\n    2. A wider glass filled with a layered mint milkshake or blended drink, topped with whipped cream/mint foam and heavily sprinkled with crushed Oreo cookie crumbs (located on the right).\\n    3. A short, rounded glass filled with mint-colored milk tea with black tapioca pearls (boba) and ice cubes (located in the foreground on the left).\\n  * **Food Accents:** A stack of chocolate sandwich cookies with white cream filling (similar to Oreos), including one cookie placed flat with the white filling exposed, and one half-cookie.\\n  * **Decorative Elements:** \\n    * A light blue glittery spherical Christmas ornament (top left).\\n    * A red accordion-fold paper Christmas tree (top right).\\n    * A red ribbon/bow piece (middle left).\\n    * A small blue star-shaped ornament (bottom righ"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What are the visual elements, cup composition, and featured flavor in this CHAGEE ad?",
+        "ad_id": "ad_101"
+      },
+      "result_preview": "{\"ad_id\": \"ad_101\", \"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What are the visual elements, cup composition, and featured flavor in this CHAGEE ad?\", \"analysis\": \"Based on the advertisement asset provided, here is a precise, factual inventory of all visible elements:\\n\\n### **1. Image Inventory**\\n\\n*   **Subject/Product:** Two versions of the CHAGEE **tea’ramisu Matcha Latte**.\\n    *   **Cup 1 (Left):** Labeled with number `1`, featuring a Matcha tea base at the top and a tiramisu base at the bottom.\\n    *   **Cup 2 (Right):** Labeled with number `2`, featuring a tiramisu base at the top, a \\\"Silky cap\\\" finish, and a matcha tea base at the bottom.\\n*   **Colors:** Brown, beige, dark green, light green, and white.\\n*   **Setting/Background:** A textured grey-beige paper background with a brown-toned photographic print framed like a Polaroid picture.\\n*   **Layout/Framing:** \\n    *   Top center features the CHAGEE red circular logo with a white female silhouette and the text \\\"CHAGEE\\\".\\n    *   Below the logo: Item `① tea'ramisu Matcha Latte` with descriptive text `(earthy, creamy, smooth)`.\\n    *   Center: A framed photo showing Cup 1 on the left and Cup 2 on the right against a dark brown backdrop, annotated with handwritten-style labels pointing to specific features (\\\"tiramisu base\\\", \\\"Matcha tea base\\\", \\\"Silky cap\\\").\\n    *   Bottom: Item `② tea'ramisu Matcha L"
+    },
+    {
+      "turn": 4,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_102",
+        "focus_question": "What are the visual elements, cup composition, and featured flavor in this CHAGEE ad?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_102\", \"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What are the visual elements, cup composition, and featured flavor in this CHAGEE ad?\", \"analysis\": \"Based on the provided image and ad metadata, here is a precise, factual inventory of the advertisement asset:\\n\\n### **Visual Inventory**\\n\\n*   **Brand Logo:** \\n    *   Positioned at the top center.\\n    *   Features a red circular icon with a traditional stylized face (depicting a Beijing opera/Chinese opera mask figure) inside, accompanied by the word **\\\"CHAGEE\\\"** in bold, black, uppercase sans-serif lettering.\\n*   **Main Product Image (Left Polaroid Frame):**\\n    *   A photograph styled like a Polaroid print showing a tall, light-brown/tan-colored disposable beverage cup.\\n    *   The cup has the brand name **\\\"CHAGEE\\\"** printed in white lettering on the side.\\n    *   The drink is topped with a distinct, flat layer of dark brown cocoa powder forming a \\\"cap\\\".\\n    *   The cup sits against a rich dark-brown/chocolate-brown textured background.\\n*   **Secondary Product Image (Right Polaroid Frame):**\\n    *   A smaller, overlapping Polaroid-style photograph showing a close-up swirl or texture of golden-orange liquid, representing the tea base.\\n*   **Handwritten-Style Annotations & Arrows:**\\n    *   *Top left:* **\\\"layered, creamy, indulgent\\\"** with an arrow pointing toward the top left of the main fra"
+    },
+    {
+      "turn": 5,
+      "type": "agent_summary",
+      "text": "I have retrieved and verified all evidence up to the 2026-07-26 cutoff date, including delivery extracts, scope eligibility, ad creative inspections, and peer benchmarks, and I am ready to proceed to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "spend_usd": 657.76,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "spend_usd": 657.76,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1158"
+        },
+        "spend_usd": 621.28,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_105",
+        "element": "Seasonal thematic grouping and product range display",
+        "proposed_change": "Introduce multi-product promotional packaging and seasonal prop accents (e.g. mint leaves, themed ornaments) to highlight distinct beverage series and textures.",
+        "reference": "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg",
+        "reason": "Peer creative from Gong cha Vietnam successfully showcased a three-drink mint series with holiday/seasonal props, driving strong regional engagement.",
+        "source_id": "ad_105"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line copy and CTA label"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm arm_02 (treatment) outperformed arm_01 with 162 outcomes vs 78 and lower CPA ($3.74 vs $7.77), while meeting the secondary cancellation limit (7.5% <= 8.0%).",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_190",
+        "detail": "Parsed request context specifying budget of $135.0, objective cost_per_outcome, and secondary constraint paid_pickup_cancellation_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_1159",
+        "detail": "Eligible Facebook feed placement in Los Angeles supporting ad variants ad_101 and ad_102 with confirmed performance."
+      },
+      {
+        "source_id": "delivery_2071",
+        "detail": "Reference extract for ad_102 on scope_1158 (ineligible mixed retail placements, status unavailable)."
+      },
+      {
+        "source_id": "ad_105",
+        "detail": "Peer creative from Gong cha Vietnam featuring a multi-item Mint Series layout."
+      }
+    ],
+    "rationale": "We cannot use Gong cha Vietnam to set a direct quantitative engagement or CPA target for the local CHAGEE Los Angeles market because Gong cha Vietnam operates in an entirely different geographic region (Vietnam, Ho Chi Minh City/Hanoi), language (Vietnamese), and platform context (Instagram Reels) with distinct consumer behavior. For client spend, spend makes sense only in eligible placement scope_1159 up to the $135.00 budget, specifically allocating $135.00 to ad_102 which delivered a superior confirmed CPA of $4.33 and met the secondary cancellation rate limit (4.35% <= 8.0%), whereas reference delivery_2071 on scope_1158 is ineligible and unavailable. Inspired by peer creative ad_105 from Gong cha Vietnam, which displayed a themed multi-beverage series (\"Mint Series\") on a clean surface with distinct drink variations, future creative tests should incorporate multi-item seasonal spreads and topping callouts."
+  }
+}

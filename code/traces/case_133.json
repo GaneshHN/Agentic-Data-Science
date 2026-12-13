@@ -1,0 +1,261 @@
+{
+  "case_id": "case_133",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_133",
+    "campaign_id": "campaign_12",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "budget_usd": 130.0,
+    "as_of": "2026-01-17",
+    "decision_deadline": "2026-01-21",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "qualified_demo_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 20.0
+    },
+    "target_audiences": [
+      "Operations teams reviewing bills from supported AI providers"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1130",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 130.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1129",
+        "country": "US",
+        "region": "Northeast",
+        "audience": "Operations teams reviewing bills from supported AI providers",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_1131",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "Operations teams reviewing bills from supported AI providers",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_12",
+      "brief_file": "ramp.md",
+      "title": "Ramp · Get finance teams to attend a Ramp AI-spend demo",
+      "summary": "Get finance and operations leads in the US Northeast and on the West Coast to attend a Ramp Token Spend Management demo. The campaign targets companies using supported AI providers that want to see what they spend and who owns the costs.",
+      "primary_metric_desc": "Cost per attended qualified demo.",
+      "qualifying_outcome_desc": "Count one attended demo per qualifying company for the featured workflow.",
+      "total_budget_text": "USD 770.",
+      "testing_allowance_text": "Up to USD 380 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff, once attendance records have settled."
+    },
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for attended qualified demos? Use delivery_2031 as the reference extract for this review. Count one attended Token Spend Management demo per qualifying company."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 130.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "case_id": "case_133",
+        "incentive_cost_usd": null,
+        "secondary_metric": "qualified_demo_no_show_rate",
+        "campaign_id": "campaign_12",
+        "success_event": "attended_qualified_token_spend_demo",
+        "secondary_limit_pct": 20,
+        "outcome_value_usd": null,
+        "as_of": "2026-01-17",
+        "objective": "cost_per_outcome",
+        "budget_usd": 130,
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"case_id\": \"case_133\", \"campaign_id\": \"campaign_12\", \"as_of\": \"2026-01-17\", \"brief\": {\"campaign_id\": \"campaign_12\", \"brief_file\": \"ramp.md\", \"title\": \"Ramp · Get finance teams to attend a Ramp AI-spend demo\", \"summary\": \"Get finance and operations leads in the US Northeast and on the West Coast to attend a Ramp Token Spend Management demo. The campaign targets companies using supported AI providers that want to see what they spend and who owns the costs.\", \"primary_metric_desc\": \"Cost per attended qualified demo.\", \"qualifying_outcome_desc\": \"Count one attended demo per qualifying company for the featured workflow.\", \"total_budget_text\": \"USD 770.\", \"testing_allowance_text\": \"Up to USD 380 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff, once attendance records have settled.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1129\", \"case_id\": \"case_133\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Operations teams reviewing bills from supported AI providers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_1130\", \"case_id\": \"case_133\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Operations teams reviewing bills from supported AI providers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": "
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence successfully retrieved from the case bundle, and I am proceeding to output the final structured campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 130.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1130"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1130"
+        },
+        "spend_usd": 276.24,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1130"
+        },
+        "spend_usd": 276.24,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 15.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1129"
+        },
+        "spend_usd": 260.88,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_250",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line in ad copy",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm arm_02 won with 75 attended demos and $3.88 CPA while meeting the secondary no-show rate limit (19.09%). However, past historical campaigns targeted different audiences and do not provide a direct usable benchmark for delivery_2031.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_133",
+        "detail": "Case request context and parameters."
+      },
+      {
+        "source_id": "scope_1130",
+        "detail": "Eligible placement in US Northeast, Facebook feed."
+      },
+      {
+        "source_id": "delivery_2028",
+        "detail": "Ad variant ad_54 delivery in scope_1130 with confirmed CPA $4.60 and no-show rate 18.42%."
+      },
+      {
+        "source_id": "delivery_2031",
+        "detail": "Reference extract delivery on scope_1129 with unavailable performance metrics."
+      }
+    ],
+    "rationale": "Reference delivery delivery_2031 on scope_1129 has unavailable performance metrics and runs on an ineligible placement, so it does not provide a usable benchmark for this client. Past campaign reports target different audiences ('Finance leads trying to trace AI charges to teams') and also do not serve as a direct benchmark. For this request, budget should be allocated entirely ($130.00) to eligible scope_1130 using ad variant ad_54, which achieved a confirmed cost per attended qualified demo of $4.60 and a qualified demo no-show rate of 18.42% (meeting the <= 20% limit)."
+  }
+}

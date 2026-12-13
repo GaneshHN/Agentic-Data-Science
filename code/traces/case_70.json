@@ -1,0 +1,183 @@
+{
+  "case_id": "case_70",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_70",
+    "campaign_id": "campaign_20",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "budget_usd": 125.0,
+    "as_of": "2026-09-23",
+    "decision_deadline": "2026-09-26",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_air_monarch_iv_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Air Monarch IV visitors who opened the size guide"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_351",
+        "country": "US",
+        "region": "California",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "55+",
+        "max_spend_usd": null
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_20",
+      "brief_file": "nike.md",
+      "title": "Nike · Sell the Air Monarch IV on and off the field",
+      "summary": "Sell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas.",
+      "primary_metric_desc": "Cost per retained Air Monarch IV order.",
+      "qualifying_outcome_desc": "One Air Monarch IV order paid, fulfilled and retained after the exercise return window.",
+      "total_budget_text": "USD 540.",
+      "testing_allowance_text": "Up to USD 270 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff, using settled returns from the comparison cohort."
+    },
+    "question": "Can we commit the last $125 today? The client needs retained eligible Air Monarch IV orders and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_operator": "<=",
+        "campaign_id": "campaign_20",
+        "case_id": "case_70",
+        "budget_usd": 125,
+        "incentive_cost_usd": null,
+        "secondary_limit_pct": 10,
+        "objective": "cost_per_outcome",
+        "outcome_value_usd": null,
+        "success_event": "retained_eligible_air_monarch_iv_order",
+        "as_of": "2026-09-23",
+        "secondary_metric": "eligible_air_monarch_iv_return_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_70\", \"campaign_id\": \"campaign_20\", \"as_of\": \"2026-09-23\", \"brief\": {\"campaign_id\": \"campaign_20\", \"brief_file\": \"nike.md\", \"title\": \"Nike · Sell the Air Monarch IV on and off the field\", \"summary\": \"Sell more Nike Air Monarch IV shoes to adults shopping for everyday trainers in eligible California and New York delivery areas.\", \"primary_metric_desc\": \"Cost per retained Air Monarch IV order.\", \"qualifying_outcome_desc\": \"One Air Monarch IV order paid, fulfilled and retained after the exercise return window.\", \"total_budget_text\": \"USD 540.\", \"testing_allowance_text\": \"Up to USD 270 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff, using settled returns from the comparison cohort.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_351\", \"case_id\": \"case_70\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"Air Monarch IV visitors who opened the size guide\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"55+\", \"eligible\": 1, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_351\", \"ad_id\": \"ad_92\", \"eligible\": true, \"scope_details\": {\"country\": \"US\", \"region\": \"California\", \"audience\": \"Air Monarch IV visitors who opened the size guide\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"55+\", \"scope_max_spend_usd\": null}, \"ad_details\": {\"a"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "All evidence retrieved successfully; proceeding to structured campaign plan synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "spend_usd": 79.45,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "spend_usd": 79.45,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_351",
+        "detail": "Eligible target audience scope for Air Monarch IV visitors in California (55+ iOS)."
+      },
+      {
+        "source_id": "ad_92",
+        "detail": "Confirmed ad variant with 19 qualifying outcomes and superior cost per outcome of $4.18."
+      },
+      {
+        "source_id": "ad_93",
+        "detail": "Confirmed ad variant with 10 qualifying outcomes and cost per outcome of $7.95."
+      }
+    ],
+    "rationale": "Yes, we can commit the full $125 today. Both candidate variants (ad_92 and ad_93) satisfy the client requirement of at least 8 confirmed outcomes (19 and 10 respectively) and meet the secondary return rate constraint of <= 10%. Optimizing for cost per outcome, ad_92 achieves a superior CPA of $4.18 compared to ad_93's $7.95. Therefore, the entire $125.00 budget is allocated to ad_92 in scope_351, leaving $0 unallocated."
+  }
+}

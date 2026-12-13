@@ -1,0 +1,250 @@
+{
+  "case_id": "case_160",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-13",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_160",
+    "campaign_id": "campaign_04",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "budget_usd": 135.0,
+    "as_of": "2026-12-13",
+    "decision_deadline": "2026-12-15",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "rejected_eligible_area_claim_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Christmas gift shoppers checking how to claim a bar"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1144",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": 135.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1145",
+        "country": "GB",
+        "region": "West Midlands",
+        "audience": "Christmas gift shoppers checking how to claim a bar",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_04",
+      "brief_file": "cadbury.md",
+      "title": "Cadbury · Secret Santa Postal Service",
+      "summary": "Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.",
+      "primary_metric_desc": "Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates. When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank.",
+      "qualifying_outcome_desc": "One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent. Count each confirmed claim once.",
+      "total_budget_text": "USD 640.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026."
+    },
+    "question": "Can we use Lindt to set an engagement target for the next creative test? Which client spend still makes sense for confirmed free-gift claims? Use delivery_2050 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "case_id": "case_160",
+        "as_of": "2026-12-13",
+        "campaign_id": "campaign_04",
+        "incentive_cost_usd": null,
+        "secondary_operator": "<=",
+        "budget_usd": 135,
+        "secondary_limit_pct": 8,
+        "secondary_metric": "rejected_eligible_area_claim_rate",
+        "success_event": "confirmed_eligible_gift_claim",
+        "objective": "cost_per_outcome",
+        "outcome_value_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_160\", \"campaign_id\": \"campaign_04\", \"as_of\": \"2026-12-13\", \"brief\": {\"campaign_id\": \"campaign_04\", \"brief_file\": \"cadbury.md\", \"title\": \"Cadbury · Secret Santa Postal Service\", \"summary\": \"Help eligible UK adults in Greater London and the West Midlands send a free Cadbury chocolate bar as an anonymous Christmas gift. Participants scan a QR code at a participating poster and complete a claim while bars are available. The promotion closes at 23:59 UK time on 20 December 2026.\", \"primary_metric_desc\": \"Cost per confirmed free-gift claim. Divide paid ad spend by confirmed free-gift claims in the same assigned poster areas and reporting dates. When a group has zero confirmed claims, report its spend and zero claims and leave the ratio blank.\", \"qualifying_outcome_desc\": \"One eligible participant completes the free-gift flow and receives confirmation that their gift will be sent. Count each confirmed claim once.\", \"total_budget_text\": \"USD 640.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff and before the promotion closes on 20 December 2026.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1144\", \"case_id\": \"case_160\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Christmas gift shoppers checking how to claim a bar\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 135.0}, {"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_20",
+        "focus_question": "What are the key visual elements, presentation style, and text overlays in this Lindt ad image?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_20\", \"media_path\": \"media/lindt/christmas-gifts-delivered-1155160400293009.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What are the key visual elements, presentation style, and text overlays in this Lindt ad image?\", \"analysis\": \"Based on the provided image, here is a precise, factual inventory of all visual elements:\\n\\n### **Subject and Setting**\\n* **Setting:** A festive indoor holiday scene featuring a decorated Christmas tree in front of a deep red paneled wall and draped red curtains on the left.\\n* **Lighting/Atmosphere:** Warm, glowing holiday lights interspersed throughout the Christmas tree and ambient golden lighting illuminating the floor.\\n\\n### **Christmas Tree & Decorations**\\n* **Tree:** A lush green fir Christmas tree decorated with gold and red baubles/ornaments and warm string lights.\\n* **Topper:** A prominent gold star at the very top of the tree.\\n* **Ribbon:** A dark red/maroon decorative ribbon wrapped spirally around the tree, featuring the brand logo (\\\"Lindt\\\") repeated along its length.\\n* **Additional Decor:** A golden ornamental crest/medallion affixed to the red wall to the upper right of the tree, and a hanging holiday wreath on the right wall adorned with red and gold baubles.\\n\\n### **Presents and Packaging**\\n* **Under the Tree:** Several wrapped holiday gift boxes and round hat boxes in various sizes, colors (deep red and dark green), and adorned with red ribbons and bows. \\n  * *Count/Pla"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "Evidence bundle successfully retrieved and analyzed; proceeding to structured campaign plan generation."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1144"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1144"
+        },
+        "spend_usd": 1135.4,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1144"
+        },
+        "spend_usd": 1135.4,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "Visual presentation and holiday branding",
+        "proposed_change": "Incorporate premium holiday visual framing such as warm ambient golden lighting and decorative branded ribbon wrapped around the tree, inspired by Lindt's peer creative ad_20.",
+        "reference": "Warm golden holiday tree lighting and gold-scripted brand ribbon.",
+        "reason": "Peer ad_20 achieved strong engagement (CTR 2.65% in delivery_2050), demonstrating that rich holiday aesthetic cues drive user interaction.",
+        "source_id": "ad_20"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Caption opening copy",
+          "CTA label ('Learn More' to 'See Details')"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Total arm spend"
+        ],
+        "finding": "Arm arm_02 (ad_148) achieved a superior CPA ($3.37 vs $7.67) and successfully met the secondary limit (6.54% <= 8.0%), establishing it as the winning variant.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2050",
+        "detail": "Lindt peer delivery reference extract demonstrating 2.65% CTR, 58,023 impressions, and 2,025 interactions."
+      },
+      {
+        "source_id": "ad_20",
+        "detail": "Lindt peer creative image featuring festive tree, warm golden lighting, and branded ribbon."
+      },
+      {
+        "source_id": "scope_1144",
+        "detail": "Eligible placement scope in Greater London for Facebook feed mobile iOS."
+      },
+      {
+        "source_id": "scope_1145",
+        "detail": "Ineligible placement scope in West Midlands (Android)."
+      },
+      {
+        "source_id": "ab-test_134",
+        "detail": "Completed historical A/B test validating arm_02 effectiveness."
+      }
+    ],
+    "rationale": "Allocated the full USD 135.00 budget to ad_21 in eligible scope_1144 (Greater London iOS), which is confirmed with a CPA of USD 8.11 and secondary rejection rate of 4.0% (meeting the <=8.0% limit). Scope_1145 is ineligible. Regarding Lindt delivery_2050, its engagement metrics (CTR 2.65%, 2,025 interactions on 58,023 impressions) serve as an effective benchmark to set engagement targets for future creative tests. Inspired by Lindt creative ad_20, future tests can incorporate premium holiday lighting and branded ribbon styling to boost user interaction."
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "case_id": "case_329",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_329",
+    "campaign_id": "campaign_16",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "budget_usd": 150.0,
+    "as_of": "2026-05-21",
+    "decision_deadline": "2026-05-23",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "invalid_campaign_code_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "People searching for directions to a participating parlour"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (Android, en-IN)",
+      "Instagram/instagram_feed (iPadOS, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_493",
+        "country": "IN",
+        "region": "Parbhani",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "tablet",
+        "os": "iPadOS",
+        "language": "en-IN",
+        "age_band": "35-44",
+        "max_spend_usd": 150.0
+      },
+      {
+        "scope_id": "scope_494",
+        "country": "IN",
+        "region": "Nashik",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-IN",
+        "age_band": "35-44",
+        "max_spend_usd": null
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_495",
+        "country": "IN",
+        "region": "nonparticipating parlour catchment",
+        "audience": "People searching for directions to a participating parlour",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-IN",
+        "age_band": "35-44"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_16",
+      "brief_file": "amul.md",
+      "title": "Amul · Bring people to a new Amul parlour",
+      "summary": "Bring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.",
+      "primary_metric_desc": "Cost per verified in-store purchase.",
+      "qualifying_outcome_desc": "One eligible paid purchase per campaign code confirmed by a synthetic store receipt.",
+      "total_budget_text": "USD 450.",
+      "testing_allowance_text": "Up to USD 220 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the next weekend promotion."
+    },
+    "question": "The client asks why parlour directions taps and the final result disagree. Where should the next $150 go? Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 150.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "verified_eligible_in_store_purchase",
+        "case_id": "case_329",
+        "secondary_operator": "<=",
+        "as_of": "2026-05-21",
+        "objective": "cost_per_outcome",
+        "budget_usd": 150,
+        "secondary_limit_pct": 10,
+        "secondary_metric": "invalid_campaign_code_rate",
+        "campaign_id": "campaign_16"
+      },
+      "result_preview": "{\"case_id\": \"case_329\", \"campaign_id\": \"campaign_16\", \"as_of\": \"2026-05-21\", \"brief\": {\"campaign_id\": \"campaign_16\", \"brief_file\": \"amul.md\", \"title\": \"Amul · Bring people to a new Amul parlour\", \"summary\": \"Bring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\", \"primary_metric_desc\": \"Cost per verified in-store purchase.\", \"qualifying_outcome_desc\": \"One eligible paid purchase per campaign code confirmed by a synthetic store receipt.\", \"total_budget_text\": \"USD 450.\", \"testing_allowance_text\": \"Up to USD 220 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the next weekend promotion.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_493\", \"case_id\": \"case_329\", \"country\": \"IN\", \"region\": \"Parbhani\", \"audience\": \"People searching for directions to a participating parlour\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"tablet\", \"os\": \"iPadOS\", \"language\": \"en-IN\", \"age_band\": \"35-44\", \"eligible\": 1, \"max_spend_usd\": 150.0}, {\"scope_id\": \"scope_494\", \"case_id\": \"case_329\", \"country\": \"IN\", \"region\": \"Nashik\", \"audience\": \"People searching for directions to a participating parlour\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-IN\", \"age_band\": \"35-44\", \"eligible\": 1, \"max_spend_usd\": null}, {\"scope_id\": \"scope_495\", \"case_id\": \"case_329\", \"country\": \"IN\", \"region\": \"nonpart"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and am ready to proceed with the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 150.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_493"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_493"
+        },
+        "spend_usd": 335.76,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_494"
+        },
+        "spend_usd": 335.76,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Call to Action",
+        "proposed_change": "Ensure the CTA button clearly states 'Get Directions' to reduce the funnel drop-off between taps and verified purchases.",
+        "reference": null,
+        "reason": "The discrepancy between parlour direction taps and verified purchases suggests users may be tapping without clear intent or failing to find the parlour, necessitating a more explicit CTA.",
+        "source_id": null
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_2208",
+        "detail": "Funnel data for scope_493 showing 325 taps."
+      },
+      {
+        "source_id": "outcome-report_2209",
+        "detail": "Outcome data for scope_493 showing 120 verified purchases."
+      },
+      {
+        "source_id": "secondary-report_1135",
+        "detail": "Secondary metric report for scope_493 confirming 8% invalid code rate."
+      }
+    ],
+    "rationale": "The $150 budget is allocated to scope_493 (Parbhani, iPadOS) because it demonstrates a superior cost_per_outcome ($2.80) compared to scope_494 ($4.00). Both eligible scopes meet the secondary constraint of <10% invalid campaign code rate. The discrepancy between direction taps and verified purchases is a common funnel attrition issue; I recommend clarifying the CTA to 'Get Directions' to better align user intent with store visits. All budget is fully allocated to the most efficient eligible placement."
+  }
+}

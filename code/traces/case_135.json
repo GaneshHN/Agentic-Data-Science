@@ -1,0 +1,263 @@
+{
+  "case_id": "case_135",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_135",
+    "campaign_id": "campaign_13",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "budget_usd": 135.0,
+    "as_of": "2026-04-09",
+    "decision_deadline": "2026-04-12",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "two_channel_publication_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "New workspaces preparing a first announcement for two channels"
+    ],
+    "platform_preferences": [
+      "Fanout/composer_setup_prompt (macOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_384",
+        "country": "US",
+        "region": "US Eastern",
+        "platform": "Fanout",
+        "channel": "composer_setup_prompt",
+        "device": "desktop",
+        "os": "macOS",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": 135.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_385",
+        "country": "AU",
+        "region": "Sydney",
+        "audience": "New workspaces preparing a first announcement for two channels",
+        "platform": "Fanout",
+        "channel": "composer_setup_prompt",
+        "os": "macOS",
+        "language": "en-US",
+        "age_band": "18-24"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_13",
+      "brief_file": "fanout.md",
+      "title": "Fanout · Publish the first cross-post",
+      "summary": "Help small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.",
+      "primary_metric_desc": "Cost per first confirmed cross-post.",
+      "qualifying_outcome_desc": "One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.",
+      "total_budget_text": "USD 560.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after the scheduled posts have had time to settle."
+    },
+    "question": "The client asks why announcements scheduled and the final result disagree. Where should the next $135 go? A workspace counts once its first announcement is confirmed live on both assigned channels."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "cost_per_outcome",
+        "success_event": "first_confirmed_two_channel_cross_post",
+        "incentive_cost_usd": null,
+        "case_id": "case_135",
+        "secondary_limit_pct": 12,
+        "campaign_id": "campaign_13",
+        "as_of": "2026-04-09",
+        "secondary_metric": "two_channel_publication_failure_rate",
+        "budget_usd": 135,
+        "secondary_operator": "<=",
+        "outcome_value_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_135\", \"campaign_id\": \"campaign_13\", \"as_of\": \"2026-04-09\", \"brief\": {\"campaign_id\": \"campaign_13\", \"brief_file\": \"fanout.md\", \"title\": \"Fanout · Publish the first cross-post\", \"summary\": \"Help small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.\", \"primary_metric_desc\": \"Cost per first confirmed cross-post.\", \"qualifying_outcome_desc\": \"One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.\", \"total_budget_text\": \"USD 560.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after the scheduled posts have had time to settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_384\", \"case_id\": \"case_135\", \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"New workspaces preparing a first announcement for two channels\", \"platform\": \"Fanout\", \"channel\": \"composer_setup_prompt\", \"device\": \"desktop\", \"os\": \"macOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 135.0}, {\"scope_id\": \"scope_385\", \"case_id\": \"case_135\", \"country\": \"AU\", \"region\": \"Sydney\", \"audience\": \"New workspaces preparing a first announcement for two channels\", \"platform\": \"Fanout\", \"channel\": \"composer_setup_prompt\", \"device\": \"desktop\", \"os\": \"macOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 0, \"max_spend_usd\": null}],"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence successfully retrieved, proceeding to generate the structured campaign plan JSON."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "spend_usd": 388.88,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.3,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "spend_usd": 388.88,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_385"
+        },
+        "spend_usd": 388.88,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_438",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad copy opening line and CTA"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform and placement, delivery dates, media asset, offer, total arm spend"
+        ],
+        "finding": "Arm arm_02 (ad_163) achieved a lower CPA ($3.83 vs $8.30) while meeting the secondary publication failure rate limit (10.81% <= 12%).",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_47",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad copy opening line"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, total arm spend"
+        ],
+        "finding": "Arm arm_02 (ad_162) achieved a lower CPA ($4.36 vs $9.44) while meeting the secondary publication failure rate limit (10.75% <= 12%).",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_384",
+        "detail": "Eligible placement in US Eastern for campaign 13."
+      },
+      {
+        "source_id": "scope_385",
+        "detail": "Ineligible placement in Sydney."
+      },
+      {
+        "source_id": "ad_61",
+        "detail": "Best performing eligible ad variant meeting secondary constraint with CPA of $5.72."
+      },
+      {
+        "source_id": "ab-test_438",
+        "detail": "Historical A/B test demonstrating treatment outperforming control."
+      }
+    ],
+    "rationale": "The discrepancy between announcements scheduled and final confirmed cross-posts occurs because a scheduled announcement is a funnel milestone whereas the qualifying outcome requires confirmed publication on both assigned test channels, accounting for the publication failure rate. For this request, the entire $135 budget is allocated to ad_61 on the eligible scope_384, achieving a confirmed cost per outcome of $5.72 and a two-channel publication failure rate of 9.30%, which meets the <=12% limit. Scope_385 is ineligible."
+  }
+}

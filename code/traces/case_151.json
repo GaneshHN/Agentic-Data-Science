@@ -1,0 +1,258 @@
+{
+  "case_id": "case_151",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_151",
+    "campaign_id": "campaign_26",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "budget_usd": 155.0,
+    "as_of": "2026-06-21",
+    "decision_deadline": "2026-06-24",
+    "decision_window_days": 3,
+    "outcome_value_usd": 42.0,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "coastal_collection_return_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Shoppers looking for Bose Coastal Collection stock"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_394",
+        "country": "US",
+        "region": "New York",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-44",
+        "max_spend_usd": 155.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_395",
+        "country": "US",
+        "region": "Massachusetts",
+        "audience": "Shoppers looking for Bose Coastal Collection stock",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "25-44"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_26",
+      "brief_file": "bose.md",
+      "title": "Bose · Sell the Bose Coastal Collection before it sells out",
+      "summary": "Sell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.",
+      "primary_metric_desc": "Net contribution from eligible orders after returns and ad spend.",
+      "qualifying_outcome_desc": "A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.",
+      "total_budget_text": "USD 690.",
+      "testing_allowance_text": "Up to USD 340 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the next stock allocation."
+    },
+    "question": "Which creative earns the next $155 when the client is optimizing for net contribution from retained Coastal Collection orders and caps the Coastal Collection return rate at 8%? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 155.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "net_value",
+        "secondary_limit_pct": 8,
+        "outcome_value_usd": 42,
+        "incentive_cost_usd": null,
+        "as_of": "2026-06-21",
+        "success_event": "retained_eligible_coastal_collection_order",
+        "case_id": "case_151",
+        "budget_usd": 155,
+        "secondary_operator": "<=",
+        "campaign_id": "campaign_26",
+        "secondary_metric": "coastal_collection_return_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_151\", \"campaign_id\": \"campaign_26\", \"as_of\": \"2026-06-21\", \"brief\": {\"campaign_id\": \"campaign_26\", \"brief_file\": \"bose.md\", \"title\": \"Bose · Sell the Bose Coastal Collection before it sells out\", \"summary\": \"Sell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.\", \"primary_metric_desc\": \"Net contribution from eligible orders after returns and ad spend.\", \"qualifying_outcome_desc\": \"A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.\", \"total_budget_text\": \"USD 690.\", \"testing_allowance_text\": \"Up to USD 340 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the next stock allocation.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_394\", \"case_id\": \"case_151\", \"country\": \"US\", \"region\": \"New York\", \"audience\": \"Shoppers looking for Bose Coastal Collection stock\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": 1, \"max_spend_usd\": 155.0}, {\"scope_id\": \"scope_395\", \"case_id\": \"case_151\", \"country\": \"US\", \"region\": \"Massachusetts\", \"audience\": \"Shoppers looking for Bose Coastal Collection stock\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"tablet\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_report"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_124",
+        "focus_question": "What is shown in this video creative and what are its key features?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_124\", \"media_path\": \"media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in this video creative and what are its key features?\", \"analysis\": \"Below is a precise, factual inventory of everything visible and audible in the video advertisement:\\n\\n### 1. Overall Creative Overview\\n- **Product:** Bose QuietComfort Headphones (2nd Gen) – Coastal Limited-Edition Collection\\n- **Setting/Background:** Solid blue studio backdrop\\n- **On-Screen Text / UI:** BOSE logo (top right), \\\"COASTAL LIMITED-EDITION COLLECTION\\\", \\\"Soak up epic sound\\\", \\\"QuietComfort Headphones (2nd Gen)\\\"\\n\\n---\\n\\n### 2. Chronological Timestamped Breakdown (Video)\\n\\n- **00:00 – 00:01**\\n  - **Visual:** Product shot of the Bose Coastal Limited-Edition Collection displayed against a blue gradient background. A pair of white and light-blue over-ear headphones stands upright on the right, surrounded by multiple charging cases and earbuds from the same collection stacked on the left.\\n  - **Audio:** Upbeat rhythmic electronic music starts playing.\\n  - **On-Screen Text:** BOSE logo (top right), \\\"COASTAL LIMITED-EDITION COLLECTION\\\" (bottom).\\n\\n- **00:01 – 00:03**\\n  - **Visual:** Close-up shot of a young blonde female model wearing a denim-on-denim outfit and light-blue Bose QuietComfort headphones. She adjusts the collar of her denim jacket while looking directly at the camera.\\n  - **Audio:** M"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "All necessary evidence and creative inspection results have been successfully retrieved and analyzed, confirming that `ad_124` meets the return rate constraint and optimal net value allocation for `scope_394`."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 155.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_394"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_394"
+        },
+        "spend_usd": 541.24,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 4162.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_394"
+        },
+        "spend_usd": 541.24,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "net_value",
+          "value": 2692.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_395"
+        },
+        "spend_usd": 676.55,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "net_value",
+          "value": 5791.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_474",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to existing ad copy"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend"
+        ],
+        "finding": "Arm arm_02 (treatment) outperformed control while meeting the secondary return rate limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_151",
+        "detail": "Campaign case context for campaign_26 in New York (scope_394)."
+      },
+      {
+        "source_id": "scope_394",
+        "detail": "Eligible placement for iOS mobile users in New York looking for Bose Coastal Collection stock with max spend USD 155."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "QuietComfort Headphones video creative meeting the <=8% return rate constraint (6% return rate)."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Sport Open Earbuds creative failing the secondary return rate constraint (9% return rate > 8% limit) on scope_394."
+      },
+      {
+        "source_id": "secondary-report_984",
+        "detail": "Confirmed return rate of 6% for ad_124 on scope_394."
+      }
+    ],
+    "rationale": "For the $155 budget in scope_394 (New York, iOS, mobile), ad_123 exceeds the client's return rate limit (9% vs 8% max), making ad_124 the only eligible creative that satisfies the <=8% coastal collection return rate constraint. Therefore, the full $155 is allocated to ad_124."
+  }
+}

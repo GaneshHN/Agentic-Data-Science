@@ -1,0 +1,197 @@
+{
+  "case_id": "case_197",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_197",
+    "campaign_id": "campaign_17",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "budget_usd": 155.0,
+    "as_of": "2026-04-24",
+    "decision_deadline": "2026-04-28",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "dealer_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 18.0
+    },
+    "target_audiences": [
+      "Small fleet buyers who opened a participating dealer page"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_stories (iOS, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_417",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "Instagram",
+        "channel": "instagram_stories",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": null
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_418",
+        "country": "FR",
+        "region": "Lyon",
+        "audience": "Small fleet buyers who opened a participating dealer page",
+        "platform": "Instagram",
+        "channel": "instagram_stories",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_17",
+      "brief_file": "renault.md",
+      "title": "Renault · Get small fleets to a Kangoo test drive",
+      "summary": "Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.",
+      "primary_metric_desc": "Cost per attended eligible test drive.",
+      "qualifying_outcome_desc": "One attended test drive in the featured trim per eligible business.",
+      "total_budget_text": "USD 810.",
+      "testing_allowance_text": "Up to USD 420 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the next dealer appointment release."
+    },
+    "question": "Greater London Renault dealers have room for one paid media reservation. Use the signed booking windows to estimate which one is likely to bring more eligible businesses in for an attended E-Tech drive. Count one attended drive in the featured Kangoo E-Tech electric trim per eligible business. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 142.0,
+    "expected_unallocated_budget_usd": 13.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "case_id": "case_197",
+        "secondary_limit_pct": 18,
+        "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+        "secondary_operator": "<=",
+        "objective": "max_confirmed_outcomes",
+        "as_of": "2026-04-24",
+        "secondary_metric": "dealer_no_show_rate",
+        "budget_usd": 155,
+        "campaign_id": "campaign_17"
+      },
+      "result_preview": "{\"case_id\": \"case_197\", \"campaign_id\": \"campaign_17\", \"as_of\": \"2026-04-24\", \"brief\": {\"campaign_id\": \"campaign_17\", \"brief_file\": \"renault.md\", \"title\": \"Renault · Get small fleets to a Kangoo test drive\", \"summary\": \"Get owner-operators and small fleet buyers in Greater London and the West Midlands to attend a Renault Kangoo E-Tech electric test drive at a participating dealer.\", \"primary_metric_desc\": \"Cost per attended eligible test drive.\", \"qualifying_outcome_desc\": \"One attended test drive in the featured trim per eligible business.\", \"total_budget_text\": \"USD 810.\", \"testing_allowance_text\": \"Up to USD 420 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the next dealer appointment release.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_417\", \"case_id\": \"case_197\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Small fleet buyers who opened a participating dealer page\", \"platform\": \"Instagram\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": null}, {\"scope_id\": \"scope_418\", \"case_id\": \"case_197\", \"country\": \"FR\", \"region\": \"Lyon\", \"audience\": \"Small fleet buyers who opened a participating dealer page\", \"platform\": \"Instagram\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\":"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and am ready to proceed with the structured campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 142.0,
+        "expected_unallocated_budget_usd": 13.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "allocation_usd": 142.0
+      }
+    ],
+    "unallocated_budget_usd": 13.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "spend_usd": 142.0,
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 100.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 130.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.66,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_727",
+        "detail": "Signed booking block for ad_76 at $142."
+      },
+      {
+        "source_id": "ad-limit_725",
+        "detail": "Signed booking block for ad_75 at $69."
+      },
+      {
+        "source_id": "outcome-report_1939",
+        "detail": "Historical performance for ad_76."
+      },
+      {
+        "source_id": "outcome-report_1937",
+        "detail": "Historical performance for ad_75."
+      }
+    ],
+    "rationale": "To maximize confirmed outcomes within the $155 budget, I evaluated the two available signed booking blocks for Greater London (scope_417). Ad_76 ($142) projects 32 outcomes (142/432.6 * 100 = 32.82, rounded down), while ad_75 ($69) projects 20 outcomes (69/432.6 * 130 = 20.73, rounded down). Ad_76 is the optimal choice as it yields more projected outcomes. Since the constraint allows only one complete block, I allocated $142 to ad_76, leaving $13 unallocated."
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "case_id": "case_326",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_326",
+    "campaign_id": "campaign_13",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "budget_usd": 135.0,
+    "as_of": "2026-04-09",
+    "decision_deadline": "2026-04-12",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "two_channel_publication_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "Teams checking the preview before publishing to both channels"
+    ],
+    "platform_preferences": [
+      "Fanout/workspace_prompt (macOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1240",
+        "country": "US",
+        "region": "US Eastern",
+        "platform": "Fanout",
+        "channel": "workspace_prompt",
+        "device": "desktop",
+        "os": "macOS",
+        "language": "en-US",
+        "age_band": "25-34",
+        "max_spend_usd": 135.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1241",
+        "country": "US",
+        "region": "US Pacific",
+        "audience": "Teams checking the preview before publishing to both channels",
+        "platform": "Fanout",
+        "channel": "workspace_prompt",
+        "os": "macOS",
+        "language": "en-US",
+        "age_band": "25-34"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_13",
+      "brief_file": "fanout.md",
+      "title": "Fanout · Publish the first cross-post",
+      "summary": "Help small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.",
+      "primary_metric_desc": "Cost per first confirmed cross-post.",
+      "qualifying_outcome_desc": "One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.",
+      "total_budget_text": "USD 560.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after the scheduled posts have had time to settle."
+    },
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use scheduled-post preview wording with checklist. A workspace counts once its first announcement is confirmed live on both assigned channels."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_limit_pct": 12,
+        "objective": "cost_per_outcome",
+        "case_id": "case_326",
+        "success_event": "first_confirmed_two_channel_cross_post",
+        "secondary_operator": "<=",
+        "budget_usd": 135,
+        "as_of": "2026-04-09",
+        "secondary_metric": "two_channel_publication_failure_rate",
+        "campaign_id": "campaign_13"
+      },
+      "result_preview": "{\"case_id\": \"case_326\", \"campaign_id\": \"campaign_13\", \"as_of\": \"2026-04-09\", \"brief\": {\"campaign_id\": \"campaign_13\", \"brief_file\": \"fanout.md\", \"title\": \"Fanout · Publish the first cross-post\", \"summary\": \"Help small marketing teams in the US Eastern and Pacific time zones schedule and publish their first launch announcement on two test channels using Fanout.\", \"primary_metric_desc\": \"Cost per first confirmed cross-post.\", \"qualifying_outcome_desc\": \"One scheduled launch post reaches confirmed publication on both assigned test channels. Count each eligible workspace once.\", \"total_budget_text\": \"USD 560.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after the scheduled posts have had time to settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1240\", \"case_id\": \"case_326\", \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"Teams checking the preview before publishing to both channels\", \"platform\": \"Fanout\", \"channel\": \"workspace_prompt\", \"device\": \"desktop\", \"os\": \"macOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_spend_usd\": 135.0}, {\"scope_id\": \"scope_1241\", \"case_id\": \"case_326\", \"country\": \"US\", \"region\": \"US Pacific\", \"audience\": \"Teams checking the preview before publishing to both channels\", \"platform\": \"Fanout\", \"channel\": \"workspace_prompt\", \"device\": \"desktop\", \"os\": \"macOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 0, \"max_spend_usd\": null}], \"upco"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_61",
+        "focus_question": "Does this ad contain the required scheduled-post preview wording and checklist?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_61\", \"media_path\": \"\", \"media_type\": \"text_only\", \"analysis\": \"Text-only ad with no attached image or video file.\", \"cached\": true}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and confirmed that `ad_61` is the optimal choice for the `scope_1240` placement, as it meets the secondary constraint and includes the required \"scheduled-post preview\" and \"scheduling checklist\" elements. I am now ready to synthesize the final campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1240"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1240"
+        },
+        "spend_usd": 216.54,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "ad_copy",
+        "proposed_change": "Maintain current copy including 'Open on the scheduled post preview' and 'Scheduling checklist' to meet placement requirements.",
+        "reference": "ad_61",
+        "reason": "Ad 61 is the only candidate that includes both the required preview wording and the scheduling checklist while meeting the secondary failure rate limit.",
+        "source_id": "ad_61"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_47",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Arm 02 (ad_162) outperformed the control in cost per outcome while maintaining a secondary failure rate of 10.75%, below the 12% limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1240",
+        "detail": "Eligible placement for US Eastern region."
+      },
+      {
+        "source_id": "ad_61",
+        "detail": "Confirmed performance metrics and contains required creative elements."
+      },
+      {
+        "source_id": "secondary-report_2219",
+        "detail": "Secondary metric report confirming 8.2% failure rate."
+      }
+    ],
+    "rationale": "I have allocated the full USD 135.00 budget to ad_61 for scope_1240. Ad_61 is the optimal choice as it satisfies the placement requirement for 'scheduled-post preview' wording and 'scheduling checklist' while maintaining a confirmed secondary failure rate of 8.2%, well within the 12% limit. Other candidates were either ineligible (scope_1241) or lacked the required creative elements. The instruction should point to the preview and both publishing statuses as per the successful creative pattern identified in ad_61."
+  }
+}

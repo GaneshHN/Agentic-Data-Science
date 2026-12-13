@@ -1,0 +1,231 @@
+{
+  "case_id": "case_72",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_72",
+    "campaign_id": "campaign_19",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "budget_usd": 120.0,
+    "as_of": "2026-11-21",
+    "decision_deadline": "2026-11-24",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_order_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "First-time app shoppers browsing clothes with the welcome offer"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1097",
+        "country": "IN",
+        "region": "Hyderabad",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18+",
+        "max_spend_usd": 120.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1098",
+        "country": "IN",
+        "region": "Pune",
+        "audience": "First-time app shoppers browsing clothes with the welcome offer",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-IN",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_19",
+      "brief_file": "flipkart.md",
+      "title": "Flipkart · Turn a Flipkart app visit into a first order",
+      "summary": "Get eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.",
+      "primary_metric_desc": "Cost per completed first app order.",
+      "qualifying_outcome_desc": "The first paid, delivered eligible app order after an attributed ad click.",
+      "total_budget_text": "USD 670.",
+      "testing_allowance_text": "Up to USD 330 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the app offer changes."
+    },
+    "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first paid delivered eligible app orders? Use delivery_1984 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 120.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_operator": "<=",
+        "case_id": "case_72",
+        "incentive_cost_usd": null,
+        "as_of": "2026-11-21",
+        "secondary_limit_pct": 10,
+        "outcome_value_usd": null,
+        "secondary_metric": "first_order_delivery_failure_rate",
+        "success_event": "first_paid_delivered_eligible_app_order",
+        "objective": "cost_per_outcome",
+        "campaign_id": "campaign_19",
+        "budget_usd": 120
+      },
+      "result_preview": "{\"case_id\": \"case_72\", \"campaign_id\": \"campaign_19\", \"as_of\": \"2026-11-21\", \"brief\": {\"campaign_id\": \"campaign_19\", \"brief_file\": \"flipkart.md\", \"title\": \"Flipkart · Turn a Flipkart app visit into a first order\", \"summary\": \"Get eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\", \"primary_metric_desc\": \"Cost per completed first app order.\", \"qualifying_outcome_desc\": \"The first paid, delivered eligible app order after an attributed ad click.\", \"total_budget_text\": \"USD 670.\", \"testing_allowance_text\": \"Up to USD 330 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the app offer changes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1097\", \"case_id\": \"case_72\", \"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"First-time app shoppers browsing clothes with the welcome offer\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 120.0}, {\"scope_id\": \"scope_1098\", \"case_id\": \"case_72\", \"country\": \"IN\", \"region\": \"Pune\", \"audience\": \"First-time app shoppers browsing clothes with the welcome offer\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence has been successfully retrieved from the bundle, and I am ready to proceed to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 120.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "ad_copy",
+        "proposed_change": "Add explicit fulfillment highlights like free delivery and cash-on-delivery options to the welcome offer copy.",
+        "reference": "Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns",
+        "reason": "Inspired by peer ad ad_91 (delivery_1984), highlighting transactional conveniences improves user engagement and conversion confidence.",
+        "source_id": "ad_91"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_control",
+          "arm_treatment"
+        ],
+        "varied": [
+          "ad_copy fulfillment callouts"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "spend"
+        ],
+        "finding": null,
+        "decision_rule": "Select the arm that achieves a lower cost per first paid delivered eligible app order while maintaining a first-order delivery failure rate <= 10.0%.",
+        "estimated_cost_usd": 40.0,
+        "available_for_test_usd": 120.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1097",
+        "detail": "Eligible placement in Hyderabad for iOS mobile users."
+      },
+      {
+        "source_id": "delivery_1984",
+        "detail": "Peer reference extract for Meesho demonstrating engagement and conversion performance."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "Winning Flipkart campaign ad variant achieving $5.23 CPA and 6.25% delivery failure rate."
+      },
+      {
+        "source_id": "ad_91",
+        "detail": "Peer creative featuring explicit callouts for free delivery and cash-on-delivery."
+      }
+    ],
+    "rationale": "We allocate the entire $120.00 budget to ad variant ad_85 on scope_1097, which delivers a confirmed cost per outcome of $5.23 and a delivery failure rate of 6.25% (well within the 10% limit). Regarding Meesho (delivery_1984), we can evaluate peer engagement metrics as directional benchmarks, but cannot use them directly as primary KPI targets due to differing brand offers. Inspired by peer ad ad_91, we recommend testing copy additions highlighting delivery conveniences."
+  }
+}

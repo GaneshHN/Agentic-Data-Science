@@ -1,0 +1,239 @@
+{
+  "case_id": "case_318",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-07",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_318",
+    "campaign_id": "campaign_08",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "budget_usd": 155.0,
+    "as_of": "2026-11-07",
+    "decision_deadline": "2026-11-11",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "invalid_estimate_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Phone owners checking an upgrade trade-in estimate"
+    ],
+    "platform_preferences": [
+      "Google Ads/google_display (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_156",
+        "country": "US",
+        "region": "California",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": 155.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_157",
+        "country": "US",
+        "region": "New York",
+        "audience": "Phone owners checking an upgrade trade-in estimate",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18-24"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_08",
+      "brief_file": "apple.md",
+      "title": "Apple · Get more shoppers to price a phone trade-in",
+      "summary": "Encourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.",
+      "primary_metric_desc": "Cost per completed eligible trade-in estimate.",
+      "qualifying_outcome_desc": "Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.",
+      "total_budget_text": "USD 780.",
+      "testing_allowance_text": "Up to USD 390 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the modeled trade-in values change."
+    },
+    "question": "The account team credits a single creative edit for the improvement in first completed eligible trade-in estimates. What can we claim and where could we repeat it? Count the first completed trade-in estimate for a supported device and condition."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 155.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 8,
+        "as_of": "2026-11-07",
+        "case_id": "case_318",
+        "objective": "cost_per_outcome",
+        "secondary_metric": "invalid_estimate_rate",
+        "success_event": "first_completed_eligible_trade_in_estimate",
+        "campaign_id": "campaign_08",
+        "budget_usd": 155
+      },
+      "result_preview": "{\"case_id\": \"case_318\", \"campaign_id\": \"campaign_08\", \"as_of\": \"2026-11-07\", \"brief\": {\"campaign_id\": \"campaign_08\", \"brief_file\": \"apple.md\", \"title\": \"Apple · Get more shoppers to price a phone trade-in\", \"summary\": \"Encourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.\", \"primary_metric_desc\": \"Cost per completed eligible trade-in estimate.\", \"qualifying_outcome_desc\": \"Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.\", \"total_budget_text\": \"USD 780.\", \"testing_allowance_text\": \"Up to USD 390 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the modeled trade-in values change.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_156\", \"case_id\": \"case_318\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"Phone owners checking an upgrade trade-in estimate\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 155.0}, {\"scope_id\": \"scope_157\", \"case_id\": \"case_318\", \"country\": \"US\", \"region\": \"New York\", \"audience\": \"Phone owners checking an upgrade trade-in estimate\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is the specific creative edit mentioned in the copy?",
+        "ad_id": "ad_154"
+      },
+      "result_preview": "{\"ad_id\": \"ad_154\", \"media_path\": \"media/apple/android-trade-in-1059952120380116.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the specific creative edit mentioned in the copy?\", \"analysis\": \"This is a static image advertisement featuring a conceptual product.\\n\\n**1. Subject and Product Description**\\n*   **Product:** A conceptual smartphone, labeled in the ad copy as an \\\"iPhone 18 Pro.\\\"\\n*   **Design:** The device is shown from two angles simultaneously: the rear view (left) and the front view (right).\\n*   **Color:** The device is matte black.\\n*   **Rear View Details:**\\n    *   Features a raised, rectangular camera module housing three circular camera lenses arranged in a triangular pattern.\\n    *   Includes a circular flash unit and a small sensor/microphone hole within the camera module.\\n    *   Features a centered Apple logo in a dark grey/black finish.\\n*   **Front View Details:**\\n    *   Features a bezel-less display with a \\\"Dynamic Island\\\" pill-shaped cutout at the top center.\\n    *   The screen displays a dark, abstract wallpaper consisting of repeating, rounded, overlapping geometric shapes in shades of grey and black.\\n*   **Layout/Framing:** The two views are positioned side-by-side against a plain, solid white background. The rear view slightly overlaps the front view.\\n\\n**2. Text and UI Elements**\\n*   There is no text, badges, offers, or UI elements present within the image itself. All marketing copy provi"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and confirmed that the creative edit—adding the opening line \"Check whether your Android model qualifies before starting an estimate\"—is the primary driver of the improved performance observed in the A/B test (arm_02 vs arm_01).\n\nI am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 155.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_154",
+        "scope": {
+          "scope_id": "scope_156"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_154",
+        "scope": {
+          "scope_id": "scope_156"
+        },
+        "spend_usd": 574.98,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_156"
+        },
+        "spend_usd": 574.98,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_154",
+        "element": "Opening copy line",
+        "proposed_change": "Retain the opening line: 'Check whether your Android model qualifies before starting an estimate.'",
+        "reference": "Ad copy",
+        "reason": "A/B test ab-test_318 confirmed this addition significantly improved performance (CPA 3.83 vs 8.71) while maintaining a safe invalid estimate rate.",
+        "source_id": "ad_154"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_318",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening copy line"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Platform",
+          "Placement",
+          "Media asset",
+          "Offer",
+          "CTA"
+        ],
+        "finding": "The treatment (arm_02) significantly outperformed the control (arm_01) with a CPA of 3.83 vs 8.71, both meeting the secondary limit of <8%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_318",
+        "detail": "Confirmed winner of the California Google Display test."
+      },
+      {
+        "source_id": "ad_154",
+        "detail": "Winning ad variant containing the successful copy edit."
+      },
+      {
+        "source_id": "scope_156",
+        "detail": "Eligible scope for California mobile iOS traffic."
+      }
+    ],
+    "rationale": "The campaign plan allocates the full USD 155.00 to ad_154 within scope_156. A/B test ab-test_318 demonstrates that adding the opening line 'Check whether your Android model qualifies before starting an estimate' reduces CPA from 8.71 to 3.83 while keeping the invalid estimate rate at 6.9% (well within the 8% limit). This creative edit is the primary driver of performance and should be maintained for all future Android-to-iPhone trade-in messaging."
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "case_id": "case_152",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-17",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_152",
+    "campaign_id": "campaign_07",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "budget_usd": 150.0,
+    "as_of": "2026-05-17",
+    "decision_deadline": "2026-05-19",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_case_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Compatible iPhone owners checking delivery by PIN code"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1139",
+        "country": "IN",
+        "region": "Mumbai",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18+",
+        "max_spend_usd": 150.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1138",
+        "country": "IN",
+        "region": "Mumbai",
+        "audience": "Compatible iPhone owners checking delivery by PIN code",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_1140",
+        "country": "IN",
+        "region": "Delhi NCR",
+        "audience": "Compatible iPhone owners checking delivery by PIN code",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_07",
+      "brief_file": "dailyobjects.md",
+      "title": "DailyObjects · Sell the Stack Leatherette case",
+      "summary": "Sell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes. The campaign covers cases compatible with the shopper’s device.",
+      "primary_metric_desc": "Cost per retained eligible case order.",
+      "qualifying_outcome_desc": "Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.",
+      "total_budget_text": "USD 460.",
+      "testing_allowance_text": "Up to USD 230 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff and before the next stock refresh."
+    },
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained eligible case orders? Use delivery_2043 as the reference extract for this review. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 150.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 10,
+        "budget_usd": 150,
+        "incentive_cost_usd": null,
+        "secondary_metric": "eligible_case_return_rate",
+        "case_id": "case_152",
+        "secondary_operator": "<=",
+        "campaign_id": "campaign_07",
+        "success_event": "retained_eligible_stack_case_order",
+        "as_of": "2026-05-17",
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"case_id\": \"case_152\", \"campaign_id\": \"campaign_07\", \"as_of\": \"2026-05-17\", \"brief\": {\"campaign_id\": \"campaign_07\", \"brief_file\": \"dailyobjects.md\", \"title\": \"DailyObjects · Sell the Stack Leatherette case\", \"summary\": \"Sell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes. The campaign covers cases compatible with the shopper’s device.\", \"primary_metric_desc\": \"Cost per retained eligible case order.\", \"qualifying_outcome_desc\": \"Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.\", \"total_budget_text\": \"USD 460.\", \"testing_allowance_text\": \"Up to USD 230 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff and before the next stock refresh.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1138\", \"case_id\": \"case_152\", \"country\": \"IN\", \"region\": \"Mumbai\", \"audience\": \"Compatible iPhone owners checking delivery by PIN code\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_1139\", \"case_id\": \"case_152\", \"country\": \"IN\", \"region\": \"Mumbai\", \"audience\": \"Compatible iPhone owners checking delivery by PIN code\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 150.0}, {\"scope_id\": \"scope_1140\", \"case_id\": \"case_152\", \"count"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence bundle, verified that delivery_2043 lacks confirmed outcome and return data and comes from an ineligible scope, and confirmed that budget should be allocated to the eligible scope scope_1139 using ad_33."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 150.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1139"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1138"
+        },
+        "spend_usd": 310.3,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1139"
+        },
+        "spend_usd": 328.55,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1140"
+        },
+        "spend_usd": 386.95,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.48,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1138",
+        "detail": "Ineligible scope associated with delivery_2043; primary and secondary metrics unavailable."
+      },
+      {
+        "source_id": "scope_1139",
+        "detail": "Eligible scope in Mumbai with confirmed CPA $3.29 and return rate 6.06% <= 10% limit."
+      },
+      {
+        "source_id": "scope_1140",
+        "detail": "Ineligible scope in Delhi NCR."
+      }
+    ],
+    "rationale": "Reference extract delivery_2043 corresponds to scope_1138, which is marked ineligible and has unavailable primary and secondary outcome metrics; therefore, it does not provide a usable confirmed benchmark for this campaign. Budget is allocated entirely ($150.00) to the sole eligible scope scope_1139 using ad_33, which meets the return rate limit of <=10% (achieving 6.06%) with a confirmed cost per retained eligible case order of $3.29."
+  }
+}

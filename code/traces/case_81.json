@@ -1,0 +1,219 @@
+{
+  "case_id": "case_81",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_81",
+    "campaign_id": "campaign_26",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "budget_usd": 155.0,
+    "as_of": "2026-06-17",
+    "decision_deadline": "2026-06-20",
+    "decision_window_days": 3,
+    "outcome_value_usd": 42.0,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "coastal_collection_return_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Bose shoppers who saved a Coastal Collection color"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_355",
+        "country": "US",
+        "region": "New York",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "35-54",
+        "max_spend_usd": 155.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_26",
+      "brief_file": "bose.md",
+      "title": "Bose · Sell the Bose Coastal Collection before it sells out",
+      "summary": "Sell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.",
+      "primary_metric_desc": "Net contribution from eligible orders after returns and ad spend.",
+      "qualifying_outcome_desc": "A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.",
+      "total_budget_text": "USD 690.",
+      "testing_allowance_text": "Up to USD 340 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the next stock allocation."
+    },
+    "question": "Can we commit the last $155 today? The client needs net contribution from retained Coastal Collection orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 155.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "net_value",
+        "secondary_limit_pct": 8,
+        "budget_usd": 155,
+        "campaign_id": "campaign_26",
+        "secondary_metric": "coastal_collection_return_rate",
+        "case_id": "case_81",
+        "incentive_cost_usd": null,
+        "outcome_value_usd": 42,
+        "secondary_operator": "<=",
+        "as_of": "2026-06-17",
+        "success_event": "retained_eligible_coastal_collection_order"
+      },
+      "result_preview": "{\"case_id\": \"case_81\", \"campaign_id\": \"campaign_26\", \"as_of\": \"2026-06-17\", \"brief\": {\"campaign_id\": \"campaign_26\", \"brief_file\": \"bose.md\", \"title\": \"Bose · Sell the Bose Coastal Collection before it sells out\", \"summary\": \"Sell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.\", \"primary_metric_desc\": \"Net contribution from eligible orders after returns and ad spend.\", \"qualifying_outcome_desc\": \"A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.\", \"total_budget_text\": \"USD 690.\", \"testing_allowance_text\": \"Up to USD 340 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the next stock allocation.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_355\", \"case_id\": \"case_81\", \"country\": \"US\", \"region\": \"New York\", \"audience\": \"Bose shoppers who saved a Coastal Collection color\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": 1, \"max_spend_usd\": 155.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_355\", \"ad_id\": \"ad_123\", \"eligible\": true, \"scope_details\": {\"country\": \"US\", \"region\": \"New York\", \"audience\": \"Bose shoppers who saved a Coastal Collection color\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_b"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved all necessary evidence and verified campaign constraints for case_81, confirming that we can fully commit the remaining $155 to ad_123."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 155.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_355"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_355"
+        },
+        "spend_usd": 96.14,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "net_value",
+          "value": 785.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_355"
+        },
+        "spend_usd": 96.14,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "net_value",
+          "value": 407.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.83,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_474",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening line of ad copy"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm arm_02 outperformed arm_01 with 176 retained qualifying orders vs 104, while both met the secondary return rate limit <= 8%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_81",
+        "detail": "Campaign request parameters and decision deadline context."
+      },
+      {
+        "source_id": "scope_355",
+        "detail": "Eligible scope for New York Instagram feed mobile iOS 35-54 with $155 max spend."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Confirmed high-performing ad variant with 21 confirmed outcomes and 5.56% return rate."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "Alternative candidate ad variant with 12 confirmed outcomes and 5.83% return rate."
+      },
+      {
+        "source_id": "ab-test_474",
+        "detail": "Historical A/B test results comparing copy variations in New York."
+      }
+    ],
+    "rationale": "Yes, we can fully commit the last $155 today. Ad variant ad_123 meets all criteria by achieving 21 confirmed qualifying outcomes (exceeding the 10-outcome threshold for proven options), delivering a confirmed net value of $785.86, and maintaining a confirmed coastal collection return rate of 5.56%, which satisfies the <=8.0% limit. Scope_355 allows a maximum spend of $155.00, resulting in zero unallocated budget."
+  }
+}

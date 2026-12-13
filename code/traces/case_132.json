@@ -1,0 +1,278 @@
+{
+  "case_id": "case_132",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_132",
+    "campaign_id": "campaign_02",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "budget_usd": 125.0,
+    "as_of": "2026-12-18",
+    "decision_deadline": "2026-12-21",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "late_gift_fulfillment_rate",
+      "operator": "<=",
+      "limit_pct": 6.0
+    },
+    "target_audiences": [
+      "Shoppers comparing featured Apple gifts for December delivery"
+    ],
+    "platform_preferences": [
+      "Google Ads/google_display (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1127",
+        "country": "US",
+        "region": "Twin Cities",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": 125.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1128",
+        "country": "US",
+        "region": "Chicago",
+        "audience": "Shoppers comparing featured Apple gifts for December delivery",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18-24"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_02",
+      "brief_file": "target.md",
+      "title": "Target · Sell more Apple gifts",
+      "summary": "Sell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watch and eligible accessories for shoppers in the Twin Cities and Chicago who can receive their order by the promised date.",
+      "primary_metric_desc": "Net fulfilled units of featured Apple products sold through Target, within the campaign budget.",
+      "qualifying_outcome_desc": "One paid, fulfilled unit of a featured SKU attributed to the campaign. Count units using Target’s order lines and deduct cancellations and returns when the reporting window settles.",
+      "total_budget_text": "USD 650.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within 72 hours of the reporting cutoff or earlier if the next holiday fulfillment window closes first."
+    },
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should holiday pickup availability lead the ad? Placement approval requires the shipped creative to use Apple Watch close-up. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "case_id": "case_132",
+        "campaign_id": "campaign_02",
+        "budget_usd": 125,
+        "secondary_limit_pct": 6,
+        "incentive_cost_usd": null,
+        "secondary_metric": "late_gift_fulfillment_rate",
+        "outcome_value_usd": null,
+        "objective": "max_confirmed_outcomes",
+        "secondary_operator": "<=",
+        "success_event": "net_fulfilled_featured_apple_unit",
+        "as_of": "2026-12-18"
+      },
+      "result_preview": "{\"case_id\": \"case_132\", \"campaign_id\": \"campaign_02\", \"as_of\": \"2026-12-18\", \"brief\": {\"campaign_id\": \"campaign_02\", \"brief_file\": \"target.md\", \"title\": \"Target · Sell more Apple gifts\", \"summary\": \"Sell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watch and eligible accessories for shoppers in the Twin Cities and Chicago who can receive their order by the promised date.\", \"primary_metric_desc\": \"Net fulfilled units of featured Apple products sold through Target, within the campaign budget.\", \"qualifying_outcome_desc\": \"One paid, fulfilled unit of a featured SKU attributed to the campaign. Count units using Target’s order lines and deduct cancellations and returns when the reporting window settles.\", \"total_budget_text\": \"USD 650.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within 72 hours of the reporting cutoff or earlier if the next holiday fulfillment window closes first.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1127\", \"case_id\": \"case_132\", \"country\": \"US\", \"region\": \"Twin Cities\", \"audience\": \"Shoppers comparing featured Apple gifts for December delivery\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 125.0}, {\"scope_id\": \"scope_1128\", \"case_id\": \"case_132\", \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"Shoppers comparing featured Apple gifts fo"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "Does this image show an Apple Watch close-up? What product and details are visible?",
+        "ad_id": "ad_09"
+      },
+      "result_preview": "{\"ad_id\": \"ad_09\", \"media_path\": \"media/target/apple-watch-series-12-1413050974101019.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"Does this image show an Apple Watch close-up? What product and details are visible?\", \"analysis\": \"Based on the provided image, here is a precise, factual inventory of the visible elements:\\n\\n### **Image Inventory**\\n\\n*   **Subject:** An advertisement for the \\\"Apple Watch Series 12\\\".\\n*   **Item Count:** Two Apple Watch devices are shown (one displaying the front screen and heart rate UI, one showing the back sensor).\\n*   **Colors:** Brown/bronze casing and mesh bands, red accent on the screen interface, green glowing sensors on the back, and white background.\\n*   **Setting/Background:** Clean, minimalist light gray/off-white studio background.\\n*   **Layout/Framing:** \\n    *   Top: A red badge with white text reading \\\"New\\\".\\n    *   Upper Center: Bold black headline text.\\n    *   Middle: Two angled Apple Watches floating in mid-air. The left watch shows the rear green optical heart sensor; the right watch shows the front display.\\n    *   Lower Center: The Apple logo followed by \\\"WATCH SERIES 12\\\".\\n    *   Bottom: Fine print legal disclaimer text.\\n*   **On-Screen Text & UI:**\\n    *   **Badge (Top):** \\\"New\\\"\\n    *   **Headline:** \\\"The most accurate heart rate sensing in a wearable.\\\"\\n    *   **Watch UI (Right Watch Screen):** Shows time \\\"10:09\\\", a large red heart icon, \\\"62 bpm\\\", and a real"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have successfully retrieved all case evidence, candidate performance data, A/B test results, and visual inspection details up to the 2026-12-18 cutoff, and am ready to output the final campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1127"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1127"
+        },
+        "spend_usd": 790.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 170.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1127"
+        },
+        "spend_usd": 790.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 170.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_1128"
+        },
+        "spend_usd": 916.2,
+        "qualifying_outcomes": 230,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 230.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "element": "ad_copy",
+        "proposed_change": "Prepend holiday pickup availability line: \"Check holiday pickup availability for this Apple Watch before you order.\"",
+        "reference": "ad_145 copy structure",
+        "reason": "A/B test ab-test_550 confirmed that leading with holiday pickup availability significantly increases confirmed qualifying outcomes while meeting the secondary constraint.",
+        "source_id": "ab-test_550"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad copy opening line: holiday pickup availability"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "CTA label",
+          "Total arm spend"
+        ],
+        "finding": "Arm arm_02 (with holiday pickup availability leading) produced 154 net fulfilled units at $5.61 per outcome with a late fulfillment rate of 5.36% (meeting the 6% limit), outperforming control arm arm_01 (91 units, $9.50 CPA, 5.49% late fulfillment).",
+        "decision_rule": "Select arm_02 copy modification as the winning variation.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_132",
+        "detail": "Client request context, budget $125.0, objective max_confirmed_outcomes, secondary constraint late_gift_fulfillment_rate <= 6.0%."
+      },
+      {
+        "source_id": "scope_1127",
+        "detail": "Eligible placement in Twin Cities, Google Display, mobile iOS, en-US, 18-24, max spend $125.0."
+      },
+      {
+        "source_id": "scope_1128",
+        "detail": "Ineligible placement in Chicago, Android."
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "Confirmed eligible ad using Apple Watch Series 12 close-up media asset and meeting secondary constraint (4.17% <= 6.0%)."
+      },
+      {
+        "source_id": "ad_145",
+        "detail": "Ad variant featuring holiday pickup availability copy opening line paired with Apple Watch close-up media, running on ineligible scope_1128."
+      },
+      {
+        "source_id": "ab-test_550",
+        "detail": "Completed historical A/B test demonstrating winner arm_02 with holiday pickup availability leading."
+      }
+    ],
+    "rationale": "We fund existing eligible ad ad_09 on scope_1127 (Twin Cities iOS) with the full $125.00 budget as it meets all primary and secondary constraints (late gift fulfillment rate 4.17% <= 6.0% limit, confirming 170 outcomes). Ad ad_145 cannot be funded directly because its placement scope_1128 is ineligible (Chicago, Android). However, historical A/B test ab-test_550 proves that holiday pickup availability should lead the ad copy ('Check holiday pickup availability for this Apple Watch before you order.'), yielding superior outcome volume while keeping late fulfillment within limits (5.36% <= 6.0%). The shipped creative correctly displays an Apple Watch close-up. Individual qualifying outcomes count paid, fulfilled featured Apple units with cancellations and returns deducted."
+  }
+}

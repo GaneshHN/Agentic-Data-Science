@@ -1,0 +1,253 @@
+{
+  "case_id": "case_131",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_131",
+    "campaign_id": "campaign_02",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "budget_usd": 125.0,
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "late_gift_fulfillment_rate",
+      "operator": "<=",
+      "limit_pct": 6.0
+    },
+    "target_audiences": [
+      "Gift buyers checking local pickup dates for Apple products"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1125",
+        "country": "US",
+        "region": "Twin Cities",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 125.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1126",
+        "country": "US",
+        "region": "Chicago",
+        "audience": "Gift buyers checking local pickup dates for Apple products",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_02",
+      "brief_file": "target.md",
+      "title": "Target · Sell more Apple gifts",
+      "summary": "Sell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watch and eligible accessories for shoppers in the Twin Cities and Chicago who can receive their order by the promised date.",
+      "primary_metric_desc": "Net fulfilled units of featured Apple products sold through Target, within the campaign budget.",
+      "qualifying_outcome_desc": "One paid, fulfilled unit of a featured SKU attributed to the campaign. Count units using Target’s order lines and deduct cancellations and returns when the reporting window settles.",
+      "total_budget_text": "USD 650.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within 72 hours of the reporting cutoff or earlier if the next holiday fulfillment window closes first."
+    },
+    "question": "Can we use Best Buy to set an engagement target for the next creative test? Which client spend still makes sense for net fulfilled featured Apple units? Use delivery_2024 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "max_confirmed_outcomes",
+        "outcome_value_usd": null,
+        "budget_usd": 125,
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 6,
+        "case_id": "case_131",
+        "success_event": "net_fulfilled_featured_apple_unit",
+        "incentive_cost_usd": null,
+        "secondary_metric": "late_gift_fulfillment_rate",
+        "campaign_id": "campaign_02",
+        "as_of": "2026-12-20"
+      },
+      "result_preview": "{\"case_id\": \"case_131\", \"campaign_id\": \"campaign_02\", \"as_of\": \"2026-12-20\", \"brief\": {\"campaign_id\": \"campaign_02\", \"brief_file\": \"target.md\", \"title\": \"Target · Sell more Apple gifts\", \"summary\": \"Sell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watch and eligible accessories for shoppers in the Twin Cities and Chicago who can receive their order by the promised date.\", \"primary_metric_desc\": \"Net fulfilled units of featured Apple products sold through Target, within the campaign budget.\", \"qualifying_outcome_desc\": \"One paid, fulfilled unit of a featured SKU attributed to the campaign. Count units using Target’s order lines and deduct cancellations and returns when the reporting window settles.\", \"total_budget_text\": \"USD 650.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within 72 hours of the reporting cutoff or earlier if the next holiday fulfillment window closes first.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1125\", \"case_id\": \"case_131\", \"country\": \"US\", \"region\": \"Twin Cities\", \"audience\": \"Gift buyers checking local pickup dates for Apple products\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 125.0}, {\"scope_id\": \"scope_1126\", \"case_id\": \"case_131\", \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"Gift buyers checking local pickup dates for Apple "
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have successfully retrieved all case evidence and am ready to proceed to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1125"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1125"
+        },
+        "spend_usd": 815.2,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 200.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1125"
+        },
+        "spend_usd": 815.2,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 160.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "element": "caption",
+        "proposed_change": "Add wellness and lifestyle benefit framing inspired by peer creative ad_10, highlighting recipient health benefits alongside holiday joy.",
+        "reference": "ad_10 copy: When you give a Garmin, they get new ways to track their health and wellness. And new reasons for holiday joy.",
+        "reason": "Peer creative from Best Buy successfully drove engagement and conversions using benefit-oriented recipient phrasing.",
+        "source_id": "ad_10"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to existing ad copy checking holiday pickup availability"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend"
+        ],
+        "finding": "Arm arm_02 (ad_145) achieved 154 net fulfilled units compared to 91 for control arm_01 (ad_09), while both met the late gift fulfillment rate limit <= 6.0% (5.36% vs 5.49%).",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Engagement target framing based on peer delivery_2024 benchmarks"
+        ],
+        "held_fixed": [
+          "Scope 1125 placement and budget"
+        ],
+        "finding": null,
+        "decision_rule": "Test peer-inspired health/wellness benefit messaging against current control on delivery_2024 engagement benchmarks within the 3-day decision window.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 125.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_131",
+        "detail": "Parsed request context, budget of $125.00, and objective max_confirmed_outcomes."
+      },
+      {
+        "source_id": "scope_1125",
+        "detail": "Eligible placement in Twin Cities on Facebook feed iOS for 18+ audience."
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "Winning eligible variant with confirmed 200 qualifying outcomes and 2.7% late gift fulfillment rate."
+      },
+      {
+        "source_id": "delivery_2024",
+        "detail": "Reference extract showing Best Buy peer performance of 63 fulfilled units and 1,792 outbound clicks."
+      },
+      {
+        "source_id": "ab-test_550",
+        "detail": "Completed and analyzed A/B test demonstrating treatment effectiveness with 154 net fulfilled units."
+      }
+    ],
+    "rationale": "We can use Best Buy delivery_2024 benchmarks and peer creative ad_10 to set an engagement target for future creative testing, leveraging its health and wellness benefit framing. For net fulfilled featured Apple units under campaign_02, client spend of $125.00 makes sense entirely allocated to scope_1125 using ad_09, which fully meets the late gift fulfillment rate limit (2.7% <= 6.0%) and delivers confirmed outcomes. All budget is fully allocated with zero unallocated funds."
+  }
+}

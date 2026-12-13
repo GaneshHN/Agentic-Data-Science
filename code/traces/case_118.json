@@ -1,0 +1,191 @@
+{
+  "case_id": "case_118",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-04",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_118",
+    "campaign_id": "campaign_08",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "budget_usd": 155.0,
+    "as_of": "2026-11-04",
+    "decision_deadline": "2026-11-08",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "invalid_estimate_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "iPhone shoppers who opened a trade-in quote"
+    ],
+    "platform_preferences": [
+      "Google Ads/google_display (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_376",
+        "country": "US",
+        "region": "California",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "45-54",
+        "max_spend_usd": null
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_08",
+      "brief_file": "apple.md",
+      "title": "Apple · Get more shoppers to price a phone trade-in",
+      "summary": "Encourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.",
+      "primary_metric_desc": "Cost per completed eligible trade-in estimate.",
+      "qualifying_outcome_desc": "Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.",
+      "total_budget_text": "USD 780.",
+      "testing_allowance_text": "Up to USD 390 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the modeled trade-in values change."
+    },
+    "question": "Can we commit the last $155 today? The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count the first completed trade-in estimate for a supported device and condition."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 77.0,
+    "expected_unallocated_budget_usd": 78.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "invalid_estimate_rate",
+        "outcome_value_usd": null,
+        "case_id": "case_118",
+        "campaign_id": "campaign_08",
+        "success_event": "first_completed_eligible_trade_in_estimate",
+        "objective": "cost_per_outcome",
+        "secondary_limit_pct": 8,
+        "incentive_cost_usd": null,
+        "secondary_operator": "<=",
+        "as_of": "2026-11-04",
+        "budget_usd": 155
+      },
+      "result_preview": "{\"case_id\": \"case_118\", \"campaign_id\": \"campaign_08\", \"as_of\": \"2026-11-04\", \"brief\": {\"campaign_id\": \"campaign_08\", \"brief_file\": \"apple.md\", \"title\": \"Apple · Get more shoppers to price a phone trade-in\", \"summary\": \"Encourage owners of eligible iPhones and Android phones in California and New York to complete a trade-in estimate when considering an iPhone 18 Pro upgrade.\", \"primary_metric_desc\": \"Cost per completed eligible trade-in estimate.\", \"qualifying_outcome_desc\": \"Count the first completed estimate in the campaign’s trade-in flow for a supported device and condition.\", \"total_budget_text\": \"USD 780.\", \"testing_allowance_text\": \"Up to USD 390 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the modeled trade-in values change.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_376\", \"case_id\": \"case_118\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"iPhone shoppers who opened a trade-in quote\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 1, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_376\", \"ad_id\": \"ad_37\", \"eligible\": true, \"scope_details\": {\"country\": \"US\", \"region\": \"California\", \"audience\": \"iPhone shoppers who opened a trade-in quote\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\""
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "All necessary evidence has been retrieved and analyzed, confirming an allocation of $77.00 to ad_38 and $78.00 unallocated due to ad limits and pending outcome status on ad_37."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 77.0,
+        "expected_unallocated_budget_usd": 78.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "spend_usd": 103.95,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.49,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "spend_usd": 103.95,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_118",
+        "detail": "Case context and request parameters for campaign_08."
+      },
+      {
+        "source_id": "scope_376",
+        "detail": "Eligible placement scope in California, iOS mobile, Google Ads display."
+      },
+      {
+        "source_id": "ad_38",
+        "detail": "Proven candidate variant with 10 confirmed outcomes and confirmed primary/secondary metrics."
+      },
+      {
+        "source_id": "ad_37",
+        "detail": "Unproven candidate variant with pending primary metric status."
+      },
+      {
+        "source_id": "ad-limit_81",
+        "detail": "Active ad limit capping spend on ad_38 at $77.00."
+      }
+    ],
+    "rationale": "We cannot commit the full $155 today because ad_38 is capped at $77 by active ad limit ad-limit_81, and ad_37 has pending primary status (settles after as_of 2026-11-04) with unconfirmed outcomes. Thus, we allocate $77.00 to ad_38 (which has 10 confirmed outcomes and meets the secondary limit) and leave $78.00 unallocated."
+  }
+}

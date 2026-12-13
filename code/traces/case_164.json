@@ -1,0 +1,288 @@
+{
+  "case_id": "case_164",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_164",
+    "campaign_id": "campaign_01",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "budget_usd": 120.0,
+    "as_of": "2026-01-29",
+    "decision_deadline": "2026-02-01",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "kit_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "eligible dresser owners"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_400",
+        "country": "US",
+        "region": "New York City",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 120.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_401",
+        "country": "CA",
+        "region": "Toronto",
+        "audience": "eligible dresser owners",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_01",
+      "brief_file": "ikea.md",
+      "title": "IKEA · Get the free wall-anchoring kit",
+      "summary": "Encourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.",
+      "primary_metric_desc": "Cost per unique, eligible, confirmed kit request.",
+      "qualifying_outcome_desc": "The exercise’s fulfillment log confirms an eligible kit request. Count each request once.",
+      "total_budget_text": "USD 600.",
+      "testing_allowance_text": "Up to USD 300 of the total.",
+      "decision_deadline_text": "Within 72 hours of the reporting cutoff."
+    },
+    "question": "IKEA has $120 left for eligible New York City anchoring kit requests. The delivery dashboard has a newer result than the eligibility team’s signed seven-day reconciliation. The account counts one eligible request per household within seven days. For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots. A dashboard export marked operational can help explain demand. Which creative should get the money, and which reported counts support the plan? Count each eligible wall-anchoring kit request once, after fulfillment confirms it."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 120.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "outcome_value_usd": null,
+        "objective": "cost_per_outcome",
+        "budget_usd": 120,
+        "case_id": "case_164",
+        "incentive_cost_usd": null,
+        "as_of": "2026-01-29",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 12,
+        "campaign_id": "campaign_01",
+        "success_event": "confirmed_eligible_kit_request",
+        "secondary_metric": "kit_eligibility_rejection_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_164\", \"campaign_id\": \"campaign_01\", \"as_of\": \"2026-01-29\", \"brief\": {\"campaign_id\": \"campaign_01\", \"brief_file\": \"ikea.md\", \"title\": \"IKEA · Get the free wall-anchoring kit\", \"summary\": \"Encourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.\", \"primary_metric_desc\": \"Cost per unique, eligible, confirmed kit request.\", \"qualifying_outcome_desc\": \"The exercise’s fulfillment log confirms an eligible kit request. Count each request once.\", \"total_budget_text\": \"USD 600.\", \"testing_allowance_text\": \"Up to USD 300 of the total.\", \"decision_deadline_text\": \"Within 72 hours of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_400\", \"case_id\": \"case_164\", \"country\": \"US\", \"region\": \"New York City\", \"audience\": \"eligible dresser owners\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 120.0}, {\"scope_id\": \"scope_401\", \"case_id\": \"case_164\", \"country\": \"CA\", \"region\": \"Toronto\", \"audience\": \"eligible dresser owners\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_400\", \"ad_id\": \"ad_01\", \"eligible\": true, \"scope_details\": {\"country\": \"U"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_01",
+        "focus_question": "What is depicted in the image and how does it relate to the ad copy?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_01\", \"media_path\": \"media/ikea/free-kit-family-context-1336231831609815.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is depicted in the image and how does it relate to the ad copy?\", \"analysis\": \"Based on the provided image and associated ad metadata, here is a precise, factual inventory of all visible elements in the creative:\\n\\n### **1. Image Subject & Composition**\\n* **Primary Subject:** An adult woman standing in the foreground, holding a black power drill with her arms crossed. She has short dark hair, is wearing a gold-colored necklace, a red cardigan over a blue-and-pink floral top, and maroon trousers.\\n* **Secondary Subject:** A young child sitting on the floor in the lower left corner, playing with colorful wooden building blocks (blue, green, yellow, pink). The child is wearing a brown-and-black striped long-sleeve shirt and blue jeans.\\n* **Background & Setting:** An indoor room with a plain grey wall and grey floor. In the background behind the woman, there is a white dresser with four visible drawers and a round white lamp on top of it.\\n* **Framing & Layout:** Vertical orientation. The woman is positioned centrally to the right, and the child is in the bottom left. \\n\\n### **2. On-Screen Text & Typography**\\n* **Top Headline Text:** \\n  > Anchoring furniture\\n  > keeps homes safer\\n* **Text Color:** White, bold sans-serif font.\\n* **Placement:** Positioned in the upper-left area against the grey wall bac"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_05",
+        "focus_question": "What is depicted in the image and what text appears on it?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_05\", \"media_path\": \"media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is depicted in the image and what text appears on it?\", \"analysis\": \"Here is a precise, factual inventory of the image asset and its associated metadata:\\n\\n### **1. Image Inventory**\\n* **Subject:** An older African-American woman standing next to a white chest of drawers.\\n* **People Count:** 1 person.\\n* **Item/Product Counts:** \\n  * 1 white chest of drawers (tallboy dresser with 4 drawers open).\\n  * 1 white floor lamp/desk lamp on top of the dresser.\\n  * 1 framed photograph on top of the dresser.\\n  * 1 green decorative glass sphere/vase on top of the dresser.\\n  * 1 stuffed animal (brown dog plush toy) hanging out of the top open drawer.\\n  * Assorted clothing items and textiles inside the open drawers.\\n* **Colors:** \\n  * Woman: Red cardigan, blue floral-patterned blouse, burgundy/dark purple pants, black shoes.\\n  * Furniture/Decor: White dresser, white lamp, green glass, various clothing colors (pinks, oranges, yellows, dark fabrics).\\n  * Background: Neutral grey wall and grey floor.\\n* **Setting/Background:** Indoor studio setting with plain light-grey walls and a grey floor.\\n* **Layout/Framing:** Full-body vertical portrait shot. The woman is standing on the right side pointing toward the tipping dresser on the left.\\n* **On-screen Text, Badges, Offers, or UI:** None "
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "I have successfully retrieved all evidence and inspected the creative assets for case_164, and I am ready to proceed to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 120.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_400"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_400"
+        },
+        "spend_usd": 111.83,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.3,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_400"
+        },
+        "spend_usd": 111.83,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_401"
+        },
+        "spend_usd": 111.83,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "element": "Ad copy and visual context",
+        "proposed_change": "Maintain the current creative approach featuring family context imagery and clear model-checking instructions.",
+        "reference": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+        "reason": "Proven high performance with lowest confirmed cost per outcome ($4.14) and compliance with rejection rate limits.",
+        "source_id": "ad_01"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_393",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to existing ad copy",
+          "CTA changed from Learn More to See Details"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm arm_02 led among arms passing the secondary limit, achieving a lower cost per outcome ($3.57 vs $7.74) while maintaining an eligible rejection rate of 10.89%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_164",
+        "detail": "Case context, target audience, and scope eligibility rules."
+      },
+      {
+        "source_id": "scope_400",
+        "detail": "Eligible Facebook feed placement in New York City with max spend limit of $120.00."
+      },
+      {
+        "source_id": "scope_401",
+        "detail": "Ineligible placement in Toronto (Android, CA)."
+      },
+      {
+        "source_id": "ad_01",
+        "detail": "Winning ad variant on scope_400 with confirmed CPA of $4.14 and 9.3% rejection rate."
+      },
+      {
+        "source_id": "outcome-report_5212",
+        "detail": "Confirmed qualifying outcome count (27 conversions) for ad_01 on scope_400."
+      },
+      {
+        "source_id": "secondary-report_992",
+        "detail": "Kit eligibility rejection rate report confirming 9.3% against the <= 12% limit."
+      }
+    ],
+    "rationale": "Allocated the entire $120.00 budget to ad_01 on eligible placement scope_400 (New York City Facebook feed). Ad_01 achieved a confirmed cost per outcome of $4.14 and a kit eligibility rejection rate of 9.3%, successfully meeting the <= 12.0% secondary constraint. Scope_401 is ineligible and excluded. Ad_05 on scope_400 had a higher cost per outcome of $6.58. All 27 qualifying outcomes are confirmed by fulfillment logs, leaving $0.00 unallocated."
+  }
+}

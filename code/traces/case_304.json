@@ -1,0 +1,216 @@
+{
+  "case_id": "case_304",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_304",
+    "campaign_id": "campaign_26",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "budget_usd": 155.0,
+    "as_of": "2026-06-19",
+    "decision_deadline": "2026-06-22",
+    "decision_window_days": 3,
+    "outcome_value_usd": 42.0,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "coastal_collection_return_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "People checking delivery for limited-edition Bose headphones and earbuds"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1227",
+        "country": "US",
+        "region": "New York",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "55+",
+        "max_spend_usd": 155.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1228",
+        "country": "US",
+        "region": "Massachusetts",
+        "audience": "People checking delivery for limited-edition Bose headphones and earbuds",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "55+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_26",
+      "brief_file": "bose.md",
+      "title": "Bose · Sell the Bose Coastal Collection before it sells out",
+      "summary": "Sell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.",
+      "primary_metric_desc": "Net contribution from eligible orders after returns and ad spend.",
+      "qualifying_outcome_desc": "A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.",
+      "total_budget_text": "USD 690.",
+      "testing_allowance_text": "Up to USD 340 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the next stock allocation."
+    },
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would putting actual sku availability before the collection message help? Placement approval requires the shipped creative to use QuietComfort Coastal Collection headphones creative. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 155.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "net_value",
+        "as_of": "2026-06-19",
+        "case_id": "case_304",
+        "campaign_id": "campaign_26",
+        "budget_usd": 155,
+        "secondary_limit_pct": 8,
+        "secondary_operator": "<=",
+        "secondary_metric": "coastal_collection_return_rate",
+        "success_event": "retained_eligible_coastal_collection_order"
+      },
+      "result_preview": "{\"case_id\": \"case_304\", \"campaign_id\": \"campaign_26\", \"as_of\": \"2026-06-19\", \"brief\": {\"campaign_id\": \"campaign_26\", \"brief_file\": \"bose.md\", \"title\": \"Bose · Sell the Bose Coastal Collection before it sells out\", \"summary\": \"Sell limited-edition Bose Coastal Collection headphones and earbuds in New York and Massachusetts, while accounting for available stock and returns.\", \"primary_metric_desc\": \"Net contribution from eligible orders after returns and ad spend.\", \"qualifying_outcome_desc\": \"A paid, fulfilled order for one of the featured Coastal Collection SKUs, with returns accounted for.\", \"total_budget_text\": \"USD 690.\", \"testing_allowance_text\": \"Up to USD 340 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the next stock allocation.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1227\", \"case_id\": \"case_304\", \"country\": \"US\", \"region\": \"New York\", \"audience\": \"People checking delivery for limited-edition Bose headphones and earbuds\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"55+\", \"eligible\": 1, \"max_spend_usd\": 155.0}, {\"scope_id\": \"scope_1228\", \"case_id\": \"case_304\", \"country\": \"US\", \"region\": \"Massachusetts\", \"audience\": \"People checking delivery for limited-edition Bose headphones and earbuds\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"55+\", \"eligible\": 0, \"max_spend_us"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "Does this ad feature the QuietComfort Coastal Collection headphones?",
+        "ad_id": "ad_124"
+      },
+      "result_preview": "{\"ad_id\": \"ad_124\", \"media_path\": \"media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"Does this ad feature the QuietComfort Coastal Collection headphones?\", \"analysis\": \"This marketing asset is a promotional video for the Bose \\\"Coastal\\\" Limited-Edition Collection. Below is the detailed inventory:\\n\\n### **Visual Inventory**\\n*   **Products:**\\n    *   **Bose QuietComfort Headphones (2nd Gen):** Light blue/periwinkle color with white headband padding.\\n    *   **Bose Earbuds:** Two sets of earbuds in charging cases (one white/light blue, one dark grey/blue).\\n*   **Person:** A young woman with long blonde hair, wearing a denim jacket and jeans.\\n*   **Setting:** A solid, bright blue studio background.\\n*   **On-Screen Text:**\\n    *   \\\"BOSE\\\" (Logo, top right)\\n    *   \\\"COASTAL LIMITED-EDITION COLLECTION\\\"\\n    *   \\\"Soak up epic sound\\\"\\n    *   \\\"QuietComfort Headphones (2nd Gen)\\\"\\n\\n### **Chronological Timestamped Breakdown**\\n*   **00:00–00:01:** Static product shot of the Coastal Collection (headphones and two earbud cases) stacked against a blue background. Text: \\\"BOSE\\\" and \\\"COASTAL LIMITED-EDITION COLLECTION.\\\"\\n*   **00:01–00:05:** A woman wearing the light blue headphones and a denim jacket dances against a blue background. Text: \\\"Soak up epic sound.\\\"\\n*   **00:05–00:07:** Close-up of the woman wearing the headphones, looking at the camera. Text: \\\"QuietComfort Headpho"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved the necessary evidence and confirmed that `ad_124` meets the creative requirement of featuring the QuietComfort Coastal Collection headphones. I will now proceed to synthesize the final campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 155.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1227"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1227"
+        },
+        "spend_usd": 395.22,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "ad_copy",
+        "proposed_change": "Prepend availability status: 'Check availability for the Coastal Collection first. QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection.'",
+        "reference": "ad_copy",
+        "reason": "Historical A/B test data (ab-test_474) shows that leading with availability messaging significantly improves performance (3.65 vs 6.18 CPA) while maintaining secondary metric compliance.",
+        "source_id": "ad_124"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_474",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening_line"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "media_asset",
+          "offer",
+          "CTA"
+        ],
+        "finding": "The treatment (arm_02) with availability-first messaging outperformed the control (arm_01) with a lower CPA (3.65 vs 6.18) and met the return rate limit (7.53% vs 8.0% limit).",
+        "decision_rule": "Prioritize ads that lead with availability messaging to maximize net value.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1227",
+        "detail": "Eligible scope for New York iOS Facebook feed."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "Confirmed to feature QuietComfort Coastal Collection headphones via VLM inspection."
+      },
+      {
+        "source_id": "ab-test_474",
+        "detail": "Historical test confirming availability-first messaging improves performance."
+      }
+    ],
+    "rationale": "I have allocated the full $155.00 budget to ad_124 within scope_1227. This ad is compliant with the creative requirement (features QuietComfort Coastal Collection headphones) and meets the secondary return rate constraint (4.84% < 8.0%). Based on historical A/B test results (ab-test_474), I recommend updating the ad copy to lead with availability messaging, as this has been proven to drive higher conversion efficiency."
+  }
+}

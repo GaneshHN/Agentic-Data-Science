@@ -1,0 +1,250 @@
+{
+  "case_id": "case_339",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "model": "gemini-4-hydrogen",
+  "parsed_context": {
+    "case_id": "case_339",
+    "campaign_id": "campaign_11",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "budget_usd": 125.0,
+    "as_of": "2026-12-18",
+    "decision_deadline": "2026-12-21",
+    "decision_window_days": 3,
+    "outcome_value_usd": 26.0,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Parents and relatives checking store stock for the holiday"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_498",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "45-54",
+        "max_spend_usd": 125.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_499",
+        "country": "CA",
+        "region": "Toronto",
+        "audience": "Parents and relatives checking store stock for the holiday",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "45-54"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_11",
+      "brief_file": "barnes-and-noble.md",
+      "title": "Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble",
+      "summary": "Sell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.",
+      "primary_metric_desc": "Net contribution from fulfilled playset orders after returns and ad spend.",
+      "qualifying_outcome_desc": "One paid, fulfilled Barnes & Noble order containing an eligible playset after the exercise return window.",
+      "total_budget_text": "USD 440.",
+      "testing_allowance_text": "Up to USD 220 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the last eligible gift-delivery date."
+    },
+    "question": "The client asks why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count paid, fulfilled orders for eligible playsets that customers keep through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_limit_pct": 8,
+        "secondary_operator": "<=",
+        "secondary_metric": "late_gift_delivery_rate",
+        "incentive_cost_usd": null,
+        "objective": "net_value",
+        "as_of": "2026-12-18",
+        "outcome_value_usd": 26,
+        "campaign_id": "campaign_11",
+        "case_id": "case_339",
+        "budget_usd": 125,
+        "success_event": "retained_eligible_playset_order"
+      },
+      "result_preview": "{\"case_id\": \"case_339\", \"campaign_id\": \"campaign_11\", \"as_of\": \"2026-12-18\", \"brief\": {\"campaign_id\": \"campaign_11\", \"brief_file\": \"barnes-and-noble.md\", \"title\": \"Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble\", \"summary\": \"Sell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.\", \"primary_metric_desc\": \"Net contribution from fulfilled playset orders after returns and ad spend.\", \"qualifying_outcome_desc\": \"One paid, fulfilled Barnes & Noble order containing an eligible playset after the exercise return window.\", \"total_budget_text\": \"USD 440.\", \"testing_allowance_text\": \"Up to USD 220 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the last eligible gift-delivery date.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_498\", \"case_id\": \"case_339\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Parents and relatives checking store stock for the holiday\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 1, \"max_spend_usd\": 125.0}, {\"scope_id\": \"scope_499\", \"case_id\": \"case_339\", \"country\": \"CA\", \"region\": \"Toronto\", \"audience\": \"Parents and relatives checking store stock for the holiday\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\","
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence for case_339 has been retrieved; ready to proceed to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "spend_usd": 1368.15,
+        "qualifying_outcomes": 390,
+        "primary": {
+          "name": "net_value",
+          "value": 8771.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "spend_usd": 1368.15,
+        "qualifying_outcomes": 300,
+        "primary": {
+          "name": "net_value",
+          "value": 6431.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_499"
+        },
+        "spend_usd": 1368.15,
+        "qualifying_outcomes": 465,
+        "primary": {
+          "name": "net_value",
+          "value": 10721.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.49,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_339",
+        "detail": "Request context: $125.00 budget, net_value objective, <= 8.0% late_gift_delivery_rate limit, as_of 2026-12-18."
+      },
+      {
+        "source_id": "scope_498",
+        "detail": "Eligible US Northeast Instagram feed iOS 45-54 placement with $125.00 max spend."
+      },
+      {
+        "source_id": "scope_499",
+        "detail": "Ineligible CA Toronto Instagram feed Android 45-54 placement (excluded despite 465 outcomes)."
+      },
+      {
+        "source_id": "delivery_1072",
+        "detail": "ad_50 in scope_498: $1,368.15 spend, 390 retained_eligible_playset_order, $8,771.85 net value."
+      },
+      {
+        "source_id": "outcome-report_2222",
+        "detail": "ad_50 in scope_498 funnel report: 1,703 playset_order_placed."
+      },
+      {
+        "source_id": "outcome-report_2223",
+        "detail": "ad_50 in scope_498 outcome report: 390 retained_eligible_playset_order."
+      },
+      {
+        "source_id": "secondary-report_1141",
+        "detail": "ad_50 in scope_498: 91/1,703 = 5.34% late_gift_delivery_rate (meets <= 8.0%)."
+      },
+      {
+        "source_id": "delivery_1073",
+        "detail": "ad_51 in scope_498: $1,368.15 spend, 300 retained_eligible_playset_order, $6,431.85 net value."
+      },
+      {
+        "source_id": "outcome-report_2224",
+        "detail": "ad_51 in scope_498 funnel report: 1,125 playset_order_placed."
+      },
+      {
+        "source_id": "outcome-report_2225",
+        "detail": "ad_51 in scope_498 outcome report: 300 retained_eligible_playset_order."
+      },
+      {
+        "source_id": "secondary-report_1142",
+        "detail": "ad_51 in scope_498: 60/1,125 = 5.33% late_gift_delivery_rate (meets <= 8.0%)."
+      }
+    ],
+    "rationale": "Funnel counts (playset_order_placed) and final results (retained_eligible_playset_order) disagree because orders placed include unfulfilled, canceled, or returned orders, whereas the final result counts only paid, fulfilled orders for eligible playsets kept through the return window (e.g., ad_50 in scope_498 had 1,703 orders placed vs. 390 retained eligible orders; ad_51 had 1,125 vs. 300). The next $125.00 should go to ad_50 in eligible scope_498 (US Northeast, Instagram feed, iOS, 45-54), which leads on confirmed net value ($8,771.85, or $6.41 per $1 spent) and meets the 8.0% late gift delivery rate limit at 5.34%, outperforming ad_51 ($6,431.85 net value). Scope_499 (CA Toronto, Android) is ineligible and excluded."
+  }
+}

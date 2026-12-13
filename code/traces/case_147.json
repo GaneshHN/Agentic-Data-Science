@@ -1,0 +1,287 @@
+{
+  "case_id": "case_147",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_147",
+    "campaign_id": "campaign_12",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "budget_usd": 130.0,
+    "as_of": "2026-01-17",
+    "decision_deadline": "2026-01-21",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "qualified_demo_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 20.0
+    },
+    "target_audiences": [
+      "Finance leads trying to trace AI charges to teams"
+    ],
+    "platform_preferences": [
+      "LinkedIn/linkedin_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_391",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "45-54",
+        "max_spend_usd": 130.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_392",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "Finance leads trying to trace AI charges to teams",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "45-54"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_12",
+      "brief_file": "ramp.md",
+      "title": "Ramp · Get finance teams to attend a Ramp AI-spend demo",
+      "summary": "Get finance and operations leads in the US Northeast and on the West Coast to attend a Ramp Token Spend Management demo. The campaign targets companies using supported AI providers that want to see what they spend and who owns the costs.",
+      "primary_metric_desc": "Cost per attended qualified demo.",
+      "qualifying_outcome_desc": "Count one attended demo per qualifying company for the featured workflow.",
+      "total_budget_text": "USD 770.",
+      "testing_allowance_text": "Up to USD 380 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff, once attendance records have settled."
+    },
+    "question": "Which creative earns the next $130 when the client is optimizing for attended qualified demos and caps the qualified demo no-show rate at 20%? Count one attended Token Spend Management demo per qualifying company."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 130.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "campaign_id": "campaign_12",
+        "incentive_cost_usd": null,
+        "as_of": "2026-01-17",
+        "objective": "cost_per_outcome",
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 20,
+        "secondary_metric": "qualified_demo_no_show_rate",
+        "secondary_operator": "<=",
+        "case_id": "case_147",
+        "budget_usd": 130,
+        "success_event": "attended_qualified_token_spend_demo"
+      },
+      "result_preview": "{\"case_id\": \"case_147\", \"campaign_id\": \"campaign_12\", \"as_of\": \"2026-01-17\", \"brief\": {\"campaign_id\": \"campaign_12\", \"brief_file\": \"ramp.md\", \"title\": \"Ramp · Get finance teams to attend a Ramp AI-spend demo\", \"summary\": \"Get finance and operations leads in the US Northeast and on the West Coast to attend a Ramp Token Spend Management demo. The campaign targets companies using supported AI providers that want to see what they spend and who owns the costs.\", \"primary_metric_desc\": \"Cost per attended qualified demo.\", \"qualifying_outcome_desc\": \"Count one attended demo per qualifying company for the featured workflow.\", \"total_budget_text\": \"USD 770.\", \"testing_allowance_text\": \"Up to USD 380 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff, once attendance records have settled.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_391\", \"case_id\": \"case_147\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Finance leads trying to trace AI charges to teams\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 1, \"max_spend_usd\": 130.0}, {\"scope_id\": \"scope_392\", \"case_id\": \"case_147\", \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Finance leads trying to trace AI charges to teams\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is shown in the image and what are the key visual elements or text overlays?",
+        "ad_id": "ad_55"
+      },
+      "result_preview": "{\"ad_id\": \"ad_55\", \"media_path\": \"media/ramp/ai-spend-visibility-29895819873336825.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the image and what are the key visual elements or text overlays?\", \"analysis\": \"Based on the provided image and metadata, here is a precise, factual inventory of everything visible in the creative:\\n\\n### 1. Image Inventory\\n\\n*   **Subject:** A product advertisement for Ramp featuring a software user interface (UI) mockup related to AI spend management.\\n*   **Colors:** \\n    *   Background: A blurred, soft-focus gradient of moss green, olive, and charcoal.\\n    *   UI Elements: Crisp white floating cards, black typography, light grey borders, a blue progress bar, and small green indicator tags.\\n*   **Setting/Background:** An abstract, softly lit, out-of-focus background with natural earthy tones (green and dark neutral shades).\\n*   **Layout/Framing:** Centered vertical composition. \\n    *   Brand logo and headline text are positioned at the top.\\n    *   Subheadline text directly below the headline.\\n    *   A central composition of layered UI cards overlapping the lower half of the image.\\n*   **Visible On-Screen Text & UI Elements:**\\n    *   **Brand Logo:** `ramp` with a stylized crescent/swoosh icon in the top-left corner.\\n    *   **Headline:** \\\"AI spend changed. Know why.\\\"\\n    *   **Subheadline:** \\\"Trace changes by provider and model.\\\"\\n    *   **Main Dashboard Card (\\\"Insights\\\"):"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "The evidence and deterministic budget allocation have been successfully retrieved and verified, identifying `ad_55` as the winning creative that earns the next $130 under the client's secondary constraint."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 130.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_391"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_391"
+        },
+        "spend_usd": 307.44,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 21.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_391"
+        },
+        "spend_usd": 307.44,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.49,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_392"
+        },
+        "spend_usd": 384.28,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 19.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "element": "Ad copy and visual layout",
+        "proposed_change": "Maintain the winning ad format highlighting AI spend visibility and requesting a demo.",
+        "reference": "media/ramp/ai-spend-visibility-29895819873336825.jpg",
+        "reason": "ad_55 successfully meets the secondary no-show constraint (18% <= 20%) within the eligible scope.",
+        "source_id": "ad_55"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_250",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad copy opening line and CTA"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform/placement, delivery dates, media asset, offer, total arm spend"
+        ],
+        "finding": "Arm arm_02 won with 75 qualifying outcomes at $3.88 CPA and 19.09% secondary no-show rate.",
+        "decision_rule": "Select arm with lower cost per outcome among arms passing the secondary limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_48",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad copy opening line"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform/placement, delivery dates, media asset, offer, original body copy, CTA label, total arm spend"
+        ],
+        "finding": "Arm arm_02 won with 100 qualifying outcomes at $3.42 CPA and 19.2% secondary no-show rate.",
+        "decision_rule": "Select arm with lower cost per outcome among arms passing the secondary limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_147",
+        "detail": "Parsed request context specifying $130 budget, objective, and secondary constraint."
+      },
+      {
+        "source_id": "scope_391",
+        "detail": "Eligible scope in US Northeast for finance leads."
+      },
+      {
+        "source_id": "scope_392",
+        "detail": "Ineligible scope on West Coast."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Candidate ad in scope_391 failing secondary limit (no-show rate 21% > 20%)."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "Candidate ad in scope_391 meeting secondary limit (no-show rate 18% <= 20%)."
+      }
+    ],
+    "rationale": "For case_147 with a budget of $130.00, we evaluate the eligible scope scope_391 in the Northeast. Ad ad_54 has a qualifying qualified demo no-show rate of 21%, which violates the client's <= 20% limit. Ad ad_55 achieves an 18% no-show rate (meeting the limit) with a confirmed cost per outcome of $5.49. Therefore, the entire $130.00 budget is allocated to ad_55 in scope_391."
+  }
+}

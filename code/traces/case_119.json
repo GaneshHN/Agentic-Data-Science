@@ -1,0 +1,358 @@
+{
+  "case_id": "case_119",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_119",
+    "campaign_id": "campaign_12",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "budget_usd": 130.0,
+    "as_of": "2026-01-13",
+    "decision_deadline": "2026-01-17",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "qualified_demo_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 20.0
+    },
+    "target_audiences": [
+      "Finance teams reviewing AI vendor bills this month"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_377",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "35-44",
+        "max_spend_usd": null
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_378",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "Finance teams reviewing AI vendor bills this month",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "35-44"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_12",
+      "brief_file": "ramp.md",
+      "title": "Ramp · Get finance teams to attend a Ramp AI-spend demo",
+      "summary": "Get finance and operations leads in the US Northeast and on the West Coast to attend a Ramp Token Spend Management demo. The campaign targets companies using supported AI providers that want to see what they spend and who owns the costs.",
+      "primary_metric_desc": "Cost per attended qualified demo.",
+      "qualifying_outcome_desc": "Count one attended demo per qualifying company for the featured workflow.",
+      "total_budget_text": "USD 770.",
+      "testing_allowance_text": "Up to USD 380 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff, once attendance records have settled."
+    },
+    "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company."
+  },
+  "tools_called": [
+    "check_proposed_test_feasibility",
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 65.0,
+    "expected_unallocated_budget_usd": 65.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "outcome_value_usd": null,
+        "case_id": "case_119",
+        "budget_usd": 130,
+        "secondary_operator": "<=",
+        "as_of": "2026-01-13",
+        "objective": "cost_per_outcome",
+        "campaign_id": "campaign_12",
+        "success_event": "attended_qualified_token_spend_demo",
+        "secondary_metric": "qualified_demo_no_show_rate",
+        "secondary_limit_pct": 20,
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_119\", \"campaign_id\": \"campaign_12\", \"as_of\": \"2026-01-13\", \"brief\": {\"campaign_id\": \"campaign_12\", \"brief_file\": \"ramp.md\", \"title\": \"Ramp · Get finance teams to attend a Ramp AI-spend demo\", \"summary\": \"Get finance and operations leads in the US Northeast and on the West Coast to attend a Ramp Token Spend Management demo. The campaign targets companies using supported AI providers that want to see what they spend and who owns the costs.\", \"primary_metric_desc\": \"Cost per attended qualified demo.\", \"qualifying_outcome_desc\": \"Count one attended demo per qualifying company for the featured workflow.\", \"total_budget_text\": \"USD 770.\", \"testing_allowance_text\": \"Up to USD 380 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff, once attendance records have settled.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_377\", \"case_id\": \"case_119\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Finance teams reviewing AI vendor bills this month\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 1, \"max_spend_usd\": null}, {\"scope_id\": \"scope_378\", \"case_id\": \"case_119\", \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Finance teams reviewing AI vendor bills this month\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_54",
+        "focus_question": "What is shown in the image and how does it relate to AI spend management?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_54\", \"media_path\": \"media/ramp/ai-cost-ownership-2699190287187759.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the image and how does it relate to AI spend management?\", \"analysis\": \"Based on the provided image and metadata, here is a precise, factual inventory of the advertisement asset:\\n\\n### **Asset Type**\\n* **Format:** Static Image Ad\\n\\n---\\n\\n### **Visual Inventory**\\n\\n* **Setting / Background:**\\n  * A blurred, organic gradient background transitioning through olive green, brownish-grey, and soft neutral tones.\\n\\n* **Layout / Framing:**\\n  * Centered layout with a dark green/black logo and headline at the top, descriptive body text below, and a layered UI card mockup positioned centrally in the lower half of the frame.\\n\\n* **On-Screen Text & UI Elements:**\\n  * **Brand Logo (Top Left):** The word `\\\"ramp\\\"` followed by a minimalist swoosh/check icon in white.\\n  * **Main Headline:**\\n    > AI costs.\\n    > Clearer ownership.\\n  * **Subheadline / Body Text:**\\n    > See spend by team, project or key where available.\\n  * **Primary UI Card (Large White Box):**\\n    * Text: `\\\"$884K spent this week\\\"`\\n    * Line item: `\\\"Claude Opus 4.6\\\"` with an amount of `\\\"$598,400\\\"`\\n    * A horizontal progress/data bar shaded in a blue gradient.\\n  * **Floating UI Badge (Top Right):**\\n    * Contains a generic AI icon above the text `\\\"Opus 4.6\\\"` and a small caption reading `\\\"Highest spend\\\"`.\\n  * **Floati"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_55",
+        "focus_question": "What is shown in the image and how does it relate to AI spend management?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_55\", \"media_path\": \"media/ramp/ai-spend-visibility-29895819873336825.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the image and how does it relate to AI spend management?\", \"analysis\": \"Based on the provided image and metadata, here is a precise, factual inventory of everything visible in the creative:\\n\\n### 1. Image Inventory\\n\\n*   **Subject:** A product advertisement for Ramp featuring a software user interface (UI) mockup related to AI spend management.\\n*   **Colors:** \\n    *   Background: A blurred, soft-focus gradient of moss green, olive, and charcoal.\\n    *   UI Elements: Crisp white floating cards, black typography, light grey borders, a blue progress bar, and small green indicator tags.\\n*   **Setting/Background:** An abstract, softly lit, out-of-focus background with natural earthy tones (green and dark neutral shades).\\n*   **Layout/Framing:** Centered vertical composition. \\n    *   Brand logo and headline text are positioned at the top.\\n    *   Subheadline text directly below the headline.\\n    *   A central composition of layered UI cards overlapping the lower half of the image.\\n*   **Visible On-Screen Text & UI Elements:**\\n    *   **Brand Logo:** `ramp` with a stylized crescent/swoosh icon in the top-left corner.\\n    *   **Headline:** \\\"AI spend changed. Know why.\\\"\\n    *   **Subheadline:** \\\"Trace changes by provider and model.\\\"\\n    *   **Main Dashboard Card (\\\"Insights\\\"):**\\n    "
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "check_proposed_test_feasibility",
+      "args": {
+        "arm_cost_usd": 30,
+        "test_needed_by": "2026-01-17",
+        "available_for_test_usd": 65,
+        "delivery_days": 4,
+        "reporting_wait_days": 3,
+        "as_of": "2026-01-13",
+        "one_time_fee_usd": 0,
+        "num_arms": 2
+      },
+      "result_preview": "{\"estimated_cost_usd\": 60.0, \"available_for_test_usd\": 65.0, \"fits_budget\": true, \"earliest_settle_date\": \"2026-01-20\", \"fits_deadline\": false}"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "Evidence retrieved and verified successfully; proceeding to structured campaign plan synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 65.0,
+        "expected_unallocated_budget_usd": 65.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "spend_usd": 268.44,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "spend_usd": 318.78,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_378"
+        },
+        "spend_usd": 134.22,
+        "qualifying_outcomes": 6,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 22.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 16.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "Opening headline/hook",
+        "proposed_change": "Revise opening hook to 'See which team owns a charge before your next AI-spend review.'",
+        "reference": "ad_160 copy",
+        "reason": "Historical A/B tests proved this hook significantly reduces cost per attended demo while meeting no-show limits.",
+        "source_id": "ad_160"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_250",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening caption hook",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Original body copy"
+        ],
+        "finding": "Arm arm_02 won with CPO $3.88 vs control $8.82, meeting secondary no-show limit (19.09% <= 20%).",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_48",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening caption hook"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Original body copy",
+          "CTA label"
+        ],
+        "finding": "Arm arm_02 won with CPO $3.42 vs control $7.78, meeting secondary no-show limit (19.2% <= 20%).",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening hook"
+        ],
+        "held_fixed": [
+          "Media asset",
+          "Placement",
+          "Audience"
+        ],
+        "finding": null,
+        "decision_rule": "Allocate budget to the arm achieving lower CPO while meeting the 20% no-show rate limit.",
+        "estimated_cost_usd": 60.0,
+        "available_for_test_usd": 65.0,
+        "fits_budget": true,
+        "fits_deadline": false
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_119",
+        "detail": "Client request brief and target parameters."
+      },
+      {
+        "source_id": "scope_377",
+        "detail": "Eligible Northeast scope for Facebook feed."
+      },
+      {
+        "source_id": "scope_378",
+        "detail": "Ineligible West Coast scope."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Control ad with 0 outcomes in scope_377."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "Winning ad with confirmed CPO $10.63 and 30 qualifying outcomes in scope_377."
+      },
+      {
+        "source_id": "ad_160",
+        "detail": "Historical winning variant ad asset."
+      },
+      {
+        "source_id": "ab-test_250",
+        "detail": "Historical A/B test confirming variant outperformance."
+      },
+      {
+        "source_id": "ab-test_48",
+        "detail": "Historical A/B test confirming variant outperformance."
+      }
+    ],
+    "rationale": "For case_119, we commit $65.00 (the maximum active ad limit) to the winning ad ad_55 in eligible scope_377. Ad ad_54 achieved a settled qualifying outcome count of zero in scope_377, fulfilling the account note condition to recommend a follow-up creative test incorporating the proven winning hook from ad_160/ad_161. However, feasibility checks show a new test cannot settle by the 2026-01-17 deadline due to required delivery and reporting wait windows (earliest settle date 2026-01-20, fits_deadline: false). Consequently, the test should not be run right now. The remaining $65.00 is left unallocated due to ad spending caps."
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "case_id": "case_57",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-15",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_57",
+    "campaign_id": "campaign_06",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "budget_usd": 145.0,
+    "as_of": "2026-03-15",
+    "decision_deadline": "2026-03-19",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "number_transfer_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Family plan shoppers comparing four-line costs"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1085",
+        "country": "US",
+        "region": "Dallas–Fort Worth",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 145.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1084",
+        "country": "US",
+        "region": "Dallas–Fort Worth",
+        "audience": "Family plan shoppers comparing four-line costs",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_1086",
+        "country": "US",
+        "region": "Houston",
+        "audience": "Family plan shoppers comparing four-line costs",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_06",
+      "brief_file": "att.md",
+      "title": "AT&T · Switch the whole household",
+      "summary": "Get households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.",
+      "primary_metric_desc": "Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activation window has closed. For zero qualifying households, report spend and zero outcomes and leave the ratio blank.",
+      "qualifying_outcome_desc": "One eligible household activates four distinct lines on the promoted plan within seven days of an attributed ad click. Confirm that all four lines are active and that any required number transfers are complete. Count each household once.",
+      "total_budget_text": "USD 700.",
+      "testing_allowance_text": "Up to USD 350 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff."
+    },
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports? Use delivery_1967 as the reference extract for this review. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 145.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "four_distinct_lines_active_and_ports_complete",
+        "secondary_operator": "<=",
+        "outcome_value_usd": null,
+        "as_of": "2026-03-15",
+        "campaign_id": "campaign_06",
+        "case_id": "case_57",
+        "budget_usd": 145,
+        "secondary_metric": "number_transfer_failure_rate",
+        "secondary_limit_pct": 10,
+        "objective": "cost_per_outcome",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_57\", \"campaign_id\": \"campaign_06\", \"as_of\": \"2026-03-15\", \"brief\": {\"campaign_id\": \"campaign_06\", \"brief_file\": \"att.md\", \"title\": \"AT&T · Switch the whole household\", \"summary\": \"Get households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.\", \"primary_metric_desc\": \"Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activation window has closed. For zero qualifying households, report spend and zero outcomes and leave the ratio blank.\", \"qualifying_outcome_desc\": \"One eligible household activates four distinct lines on the promoted plan within seven days of an attributed ad click. Confirm that all four lines are active and that any required number transfers are complete. Count each household once.\", \"total_budget_text\": \"USD 700.\", \"testing_allowance_text\": \"Up to USD 350 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1084\", \"case_id\": \"case_57\", \"country\": \"US\", \"region\": \"Dallas–Fort Worth\", \"audience\": \"Family plan shoppers comparing four-line costs\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence bundle retrieved successfully; proceeding to structured JSON campaign plan synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 145.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "spend_usd": 428.28,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "spend_usd": 428.28,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1084"
+        },
+        "spend_usd": 404.44,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_57",
+        "detail": "Campaign case context and parameters."
+      },
+      {
+        "source_id": "scope_1085",
+        "detail": "Eligible placement in Dallas-Fort Worth on Facebook feed (iOS)."
+      },
+      {
+        "source_id": "scope_1084",
+        "detail": "Ineligible reference placement associated with delivery_1967."
+      },
+      {
+        "source_id": "ad_28",
+        "detail": "Winning creative variant yielding confirmed cost per outcome of $5.10."
+      }
+    ],
+    "rationale": "The past campaign reference report (delivery_1967 under scope_1084) does not provide a usable benchmark because that scope is marked ineligible and its primary outcome metrics are unavailable. Therefore, we allocate the full $145.00 budget to the eligible scope_1085 using ad_28, which achieved a confirmed cost per outcome of $5.10 and a transfer failure rate of 6.67% (satisfying the <= 10.0% constraint)."
+  }
+}

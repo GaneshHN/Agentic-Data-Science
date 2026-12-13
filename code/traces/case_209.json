@@ -1,0 +1,193 @@
+{
+  "case_id": "case_209",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_209",
+    "campaign_id": "campaign_12",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "budget_usd": 130.0,
+    "as_of": "2026-01-15",
+    "decision_deadline": "2026-01-19",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "target_company_share_of_booked_demos",
+      "operator": ">=",
+      "limit_pct": 80.0
+    },
+    "target_audiences": [
+      "Controllers looking for a way to assign AI spend by team"
+    ],
+    "platform_preferences": [
+      "LinkedIn/linkedin_feed (Windows, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_425",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "device": "desktop",
+        "os": "Windows",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 130.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_426",
+        "country": "SG",
+        "region": "Singapore",
+        "audience": "Controllers looking for a way to assign AI spend by team",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "os": "Windows",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_12",
+      "brief_file": "ramp.md",
+      "title": "Ramp · Get finance teams to attend a Ramp AI-spend demo",
+      "summary": "Get finance and operations leads in the US Northeast and on the West Coast to attend a Ramp Token Spend Management demo. The campaign targets companies using supported AI providers that want to see what they spend and who owns the costs.",
+      "primary_metric_desc": "Cost per attended qualified demo.",
+      "qualifying_outcome_desc": "Count one attended demo per qualifying company for the featured workflow.",
+      "total_budget_text": "USD 770.",
+      "testing_allowance_text": "Up to USD 380 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff, once attendance records have settled."
+    },
+    "question": "Ramp’s Northeast team is nearly out of demo slots. Reserve the ad that buys attended Token Spend Management demos most efficiently after checking whether the audited bookings reached the intended buyers. Count one attended demo per eligible company. The audited rate must be at least 80%. Divide audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking by all audited demo bookings. This booking audit includes people who later did not attend."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 130.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "target_company_share_of_booked_demos",
+        "campaign_id": "campaign_12",
+        "case_id": "case_209",
+        "budget_usd": 130,
+        "secondary_limit_pct": 80,
+        "as_of": "2026-01-15",
+        "secondary_operator": ">=",
+        "objective": "cost_per_outcome",
+        "success_event": "attended_qualified_token_spend_demo"
+      },
+      "result_preview": "{\"case_id\": \"case_209\", \"campaign_id\": \"campaign_12\", \"as_of\": \"2026-01-15\", \"brief\": {\"campaign_id\": \"campaign_12\", \"brief_file\": \"ramp.md\", \"title\": \"Ramp · Get finance teams to attend a Ramp AI-spend demo\", \"summary\": \"Get finance and operations leads in the US Northeast and on the West Coast to attend a Ramp Token Spend Management demo. The campaign targets companies using supported AI providers that want to see what they spend and who owns the costs.\", \"primary_metric_desc\": \"Cost per attended qualified demo.\", \"qualifying_outcome_desc\": \"Count one attended demo per qualifying company for the featured workflow.\", \"total_budget_text\": \"USD 770.\", \"testing_allowance_text\": \"Up to USD 380 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff, once attendance records have settled.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_425\", \"case_id\": \"case_209\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Controllers looking for a way to assign AI spend by team\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"Windows\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 130.0}, {\"scope_id\": \"scope_426\", \"case_id\": \"case_209\", \"country\": \"SG\", \"region\": \"Singapore\", \"audience\": \"Controllers looking for a way to assign AI spend by team\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"Windows\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": n"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and confirmed that ad_55 is the only eligible creative that meets the secondary constraint of at least 80% target company share of booked demos. I will now proceed to synthesize the final campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 130.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "spend_usd": 425.46,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 77.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 80.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "spend_usd": 425.46,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 82.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 80.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_425",
+        "detail": "Eligible scope for Northeast US LinkedIn feed."
+      },
+      {
+        "source_id": "secondary-report_2506",
+        "detail": "Ad 54 failed the 80% secondary constraint (77.5%)."
+      },
+      {
+        "source_id": "secondary-report_2508",
+        "detail": "Ad 55 passed the 80% secondary constraint (82.5%)."
+      }
+    ],
+    "rationale": "Ad 55 is the only eligible creative that meets the required 80% target company share of booked demos (82.5% vs 77.5% for Ad 54). Consequently, the full USD 130.00 budget is allocated to Ad 55 within scope 425 to ensure compliance with the secondary constraint while maximizing qualified demo attendance."
+  }
+}

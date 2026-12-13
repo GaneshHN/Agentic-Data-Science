@@ -1,0 +1,294 @@
+{
+  "case_id": "case_337",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "model": "gemini-3.8-flash",
+  "parsed_context": {
+    "case_id": "case_337",
+    "campaign_id": "campaign_05",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "budget_usd": 140.0,
+    "as_of": "2026-02-21",
+    "decision_deadline": "2026-02-24",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Platform engineering leads reviewing API ownership"
+    ],
+    "platform_preferences": [
+      "LinkedIn/linkedin_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_144",
+        "country": "US",
+        "region": "United States",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-34",
+        "max_spend_usd": 140.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_145",
+        "country": "CA",
+        "region": "Canada",
+        "audience": "Platform engineering leads reviewing API ownership",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "os": "Android",
+        "language": "en-CA",
+        "age_band": "25-34"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_05",
+      "brief_file": "postman.md",
+      "title": "Postman · Get more platform engineering guide downloads",
+      "summary": "Get platform engineers, API architects and engineering leads in the US and Canada to download Postman’s guide to managing API sprawl. The campaign also offers an edition for financial-services teams.",
+      "primary_metric_desc": "Cost per unique confirmed guide download. Divide ad spend by confirmed downloads from the same reporting cohort. If the cohort has zero confirmed downloads, report its spend and zero downloads and leave the ratio blank.",
+      "qualifying_outcome_desc": "An eligible person clicks an assigned ad and completes a download of its intended guide within 48 hours. Confirm successful PDF delivery in the exercise’s download log. Count the first qualifying download per person across the campaign.",
+      "total_budget_text": "USD 560.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within 72 hours of the reporting cutoff."
+    },
+    "question": "The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it? Credit one download per eligible person when delivery of the guide advertised to them is confirmed."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 140.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 140,
+        "outcome_value_usd": null,
+        "success_event": "unique_confirmed_intended_guide_download",
+        "incentive_cost_usd": null,
+        "as_of": "2026-02-21",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 8,
+        "objective": "cost_per_outcome",
+        "secondary_metric": "failed_guide_delivery_rate",
+        "campaign_id": "campaign_05",
+        "case_id": "case_337"
+      },
+      "result_preview": "{\"case_id\": \"case_337\", \"campaign_id\": \"campaign_05\", \"as_of\": \"2026-02-21\", \"brief\": {\"campaign_id\": \"campaign_05\", \"brief_file\": \"postman.md\", \"title\": \"Postman · Get more platform engineering guide downloads\", \"summary\": \"Get platform engineers, API architects and engineering leads in the US and Canada to download Postman’s guide to managing API sprawl. The campaign also offers an edition for financial-services teams.\", \"primary_metric_desc\": \"Cost per unique confirmed guide download. Divide ad spend by confirmed downloads from the same reporting cohort. If the cohort has zero confirmed downloads, report its spend and zero downloads and leave the ratio blank.\", \"qualifying_outcome_desc\": \"An eligible person clicks an assigned ad and completes a download of its intended guide within 48 hours. Confirm successful PDF delivery in the exercise’s download log. Count the first qualifying download per person across the campaign.\", \"total_budget_text\": \"USD 560.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within 72 hours of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_144\", \"case_id\": \"case_337\", \"country\": \"US\", \"region\": \"United States\", \"audience\": \"Platform engineering leads reviewing API ownership\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_spend_usd\": 140.0}, {\"scope_id\": \"scope_145\", \"case_id\": \"case_337\", \"coun"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_149",
+        "focus_question": "What visual elements are shown in the image? Describe text, layout, colors, and graphics."
+      },
+      "result_preview": "{\"ad_id\": \"ad_149\", \"media_path\": \"media/postman/api-platform-guide-908447204974668.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.8-flash\", \"focus_question\": \"What visual elements are shown in the image? Describe text, layout, colors, and graphics.\", \"analysis\": \"An exhaustive visual inventory of the advertisement asset:\\n\\n### 1. General Format & Background\\n- **Format:** Static digital image.\\n- **Background:** Soft gradient transitioning from off-white/very light peach in the upper-left and center to a warm peach/coral tone along the bottom and outer edges.\\n\\n### 2. Branding (Top Left)\\n- **Logo:** Orange circular icon containing the white silhouette of the Postman spaceman/astronaut figure.\\n- **Wordmark:** \\\"POSTMAN\\\" in black, bold, uppercase sans-serif text immediately to the right of the icon.\\n\\n### 3. Typography & Text Hierarchy (Left Side)\\n- **Headline (Large, Black, Bold Sans-Serif):**\\n  > \\\"A faster way to tame API sprawl.\\\"\\n- **Sub-headline (Medium, Black Sans-Serif):**\\n  > \\\"Platform engineering tips for a growing API footprint.\\\"\\n- **CTA Button:**\\n  - Shape: Rounded rectangle with a solid deep orange fill.\\n  - Text: \\\"Read the guide\\\" in white, bold sans-serif font.\\n\\n### 4. Featured Asset / E-Book Cover (Right Side)\\nA stylized digital booklet/e-book cover with rounded corners and a thin 3D spine/drop shadow on the right edge.\\n\\n#### Text & Header on Cover:\\n- **Logo:** Small circular orange Postman icon next to uppercase black text \\\"POSTMAN\\\".\\n"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_24",
+        "focus_question": "What visual elements are shown in the image? Describe text, layout, colors, and graphics."
+      },
+      "result_preview": "{\"ad_id\": \"ad_24\", \"media_path\": \"media/postman/api-platform-guide-908447204974668.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.8-flash\", \"focus_question\": \"What visual elements are shown in the image? Describe text, layout, colors, and graphics.\", \"analysis\": \"An exhaustive factual inventory of the visual elements in this static ad image:\\n\\n### 1. General Layout and Background\\n* **Format:** Static square image ad.\\n* **Background:** Soft, radial/linear gradient fading from white/pale-cream to light peachy-orange in the lower-left and lower-right quadrants.\\n* **Layout:** Two-column split layout:\\n  * Left side contains branding, main headline, explanatory subheadline, and a call-to-action (CTA) button.\\n  * Right side displays a 3D-angled mockup of a downloadable report/guide cover.\\n\\n---\\n\\n### 2. Branding (Top-Left)\\n* **Icon:** The Postman \\\"spaceman\\\" silhouette logo in white inside a solid orange circular badge.\\n* **Text:** \\\"POSTMAN\\\" in bold, black, uppercase sans-serif typography directly to the right of the circular badge.\\n\\n---\\n\\n### 3. Left-Side Copy & UI Elements\\n* **Main Headline:**\\n  * Text: `\\\"A faster way to tame API sprawl.\\\"`\\n  * Styling: Large, heavy bold, black sans-serif font across two lines.\\n* **Sub-headline:**\\n  * Text: `\\\"Platform engineering tips for a growing API footprint.\\\"`\\n  * Styling: Medium-sized, regular weight, black sans-serif font across three lines.\\n* **CTA Button:**\\n  * Shape: Rounded rectangle.\\n  * Color: Solid orange"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have completed the evidence retrieval and media inspection and am ready to proceed with generating the structured campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 140.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "spend_usd": 525.42,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "spend_usd": 525.42,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_145"
+        },
+        "spend_usd": 446.58,
+        "qualifying_outcomes": 186,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_149",
+        "element": "Ad copy opening hook",
+        "proposed_change": "Retain and scale the opening line: 'Find out who owns each API before your next platform review.' across platform engineering guide ads.",
+        "reference": "Find out who owns each API before your next platform review.",
+        "reason": "Controlled A/B testing (ab-test_337) demonstrated that adding this single hook in front of the base copy doubled unique confirmed downloads (156 vs. 72) and lowered cost per outcome from $7.30 to $3.37 under identical media assets.",
+        "source_id": "ad_149"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_337",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad copy opening hook: Arm B added 'Find out who owns each API before your next platform review.' above the base body copy."
+        ],
+        "held_fixed": [
+          "Audience eligibility (Platform engineering leads reviewing API ownership)",
+          "Platform and placement (LinkedIn feed mobile iOS en-US, scope_144)",
+          "Delivery dates (2026-01-12)",
+          "Media asset (api-platform-guide-908447204974668.jpg)",
+          "CTA button label ('Download')",
+          "Spend parity ($525.42 each)"
+        ],
+        "finding": "Arm B (ad_149) significantly outperformed control Arm A (ad_24), achieving 156 unique confirmed downloads at $3.37/outcome vs. 72 downloads at $7.30/outcome, while both complied with the secondary failure limit (7.26% vs. 7.45% <= 8.0%). Validity analysis confirmed sufficient evidence and no confounding.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_337",
+        "detail": "Campaign case specifying $140.00 budget, cost_per_outcome objective, unique_confirmed_intended_guide_download event, and failed_guide_delivery_rate <= 8.0%."
+      },
+      {
+        "source_id": "ab-test_337",
+        "detail": "Directly randomized A/B test between ad_24 and ad_149 showing opening hook drove primary metric from $7.30 to $3.37."
+      },
+      {
+        "source_id": "ad_149",
+        "detail": "Winning ad variant on scope_144 with 156 outcomes, $3.37 CPO, 7.26% delivery failure rate."
+      },
+      {
+        "source_id": "ad_24",
+        "detail": "Control ad variant on scope_144 with 72 outcomes, $7.30 CPO, 7.45% delivery failure rate."
+      },
+      {
+        "source_id": "outcome-report_1156",
+        "detail": "Outcome report confirming 156 unique confirmed intended guide downloads for ad_149 on delivery_550."
+      },
+      {
+        "source_id": "secondary-report_640",
+        "detail": "Secondary metric report confirming 45/620 (7.26%) failed guide delivery rate for delivery_550."
+      },
+      {
+        "source_id": "scope_144",
+        "detail": "Eligible US LinkedIn feed placement with max spend cap of $140.00."
+      },
+      {
+        "source_id": "scope_145",
+        "detail": "Ineligible Canadian Android placement; skipped despite ad_25 historical delivery."
+      }
+    ],
+    "rationale": "In randomized A/B test ab-test_337 on scope_144, the creative asset, CTA ('Download'), targeting, and spend ($525.42) were held strictly identical. The single change was adding the opening hook 'Find out who owns each API before your next platform review.' above the body copy in ad_149 (Arm 2). This edit drove a 116.7% increase in unique confirmed intended guide downloads (156 vs. 72) and reduced cost per outcome from $7.30 to $3.37, while maintaining compliance with the secondary constraint (7.26% vs. 7.45% <= 8.0%). This edit can be repeated across any platform engineering guide placements facing API ownership/governance audiences. The entire $140.00 budget is allocated to ad_149 on eligible placement scope_144."
+  }
+}

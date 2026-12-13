@@ -1,0 +1,316 @@
+{
+  "case_id": "case_342",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "model": "gemini-3.8-flash",
+  "parsed_context": {
+    "case_id": "case_342",
+    "campaign_id": "campaign_22",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "budget_usd": 135.0,
+    "as_of": "2026-07-25",
+    "decision_deadline": "2026-07-27",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "paid_pickup_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Nearby tea shoppers who checked the pickup menu"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)",
+      "Facebook/facebook_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_859",
+        "country": "US",
+        "region": "Los Angeles",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": 0.0
+      },
+      {
+        "scope_id": "scope_860",
+        "country": "US",
+        "region": "Los Angeles",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": 135.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_861",
+        "country": "US",
+        "region": "Orange County",
+        "audience": "Nearby tea shoppers who checked the pickup menu",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18-24"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_22",
+      "brief_file": "chagee.md",
+      "title": "CHAGEE · Sell the new tiramisu teas",
+      "summary": "Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.",
+      "primary_metric_desc": "Cost per fulfilled featured-drink order.",
+      "qualifying_outcome_desc": "One fulfilled paid order for either featured drink, deduplicated by order ID.",
+      "total_budget_text": "USD 480.",
+      "testing_allowance_text": "Up to USD 240 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the next pickup promotion begins."
+    },
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled paid featured-drink orders? Explain which breakdown matters. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_operator": "<=",
+        "budget_usd": 135,
+        "campaign_id": "campaign_22",
+        "secondary_limit_pct": 8,
+        "incentive_cost_usd": null,
+        "case_id": "case_342",
+        "as_of": "2026-07-25",
+        "outcome_value_usd": null,
+        "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+        "secondary_metric": "paid_pickup_cancellation_rate",
+        "objective": "cost_per_outcome"
+      },
+      "result_preview": "{\"case_id\": \"case_342\", \"campaign_id\": \"campaign_22\", \"as_of\": \"2026-07-25\", \"brief\": {\"campaign_id\": \"campaign_22\", \"brief_file\": \"chagee.md\", \"title\": \"CHAGEE · Sell the new tiramisu teas\", \"summary\": \"Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\", \"primary_metric_desc\": \"Cost per fulfilled featured-drink order.\", \"qualifying_outcome_desc\": \"One fulfilled paid order for either featured drink, deduplicated by order ID.\", \"total_budget_text\": \"USD 480.\", \"testing_allowance_text\": \"Up to USD 240 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the next pickup promotion begins.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_859\", \"case_id\": \"case_342\", \"country\": \"US\", \"region\": \"Los Angeles\", \"audience\": \"Nearby tea shoppers who checked the pickup menu\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 0.0}, {\"scope_id\": \"scope_860\", \"case_id\": \"case_342\", \"country\": \"US\", \"region\": \"Los Angeles\", \"audience\": \"Nearby tea shoppers who checked the pickup menu\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 135.0}, {\"scope_id\": \"scope_861\", \"case_id\": \"case_342\", \"country\": \"US\", \"r"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved all relevant evidence up to the cutoff date of July 25, 2026, and will now proceed to synthesize the structured campaign plan.\n\n```json\n{\n  \"decision_metrics_json\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope_id\": \"scope_860\",\n      \"spend_usd\": 1006.48,\n      \"qualifying_outcomes\": 152,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 6.62,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.58,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope_id\": \"scope_860\",\n      \"spend_usd\": 1006.48,\n      \"qualifying_outcomes\": 48,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 20.97,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.17,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope_id\": \"scope_859\",\n      \"spend_usd\": 1006.48,\n      \"qualifying_outcomes\": 56,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 17.97,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.5,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope_id\": \"scope_859\",\n      \"spend_usd\": 1006.48,\n      \"qualifying_outcomes\": 120,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.39,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 5.08,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope_id\": \"scope_861\",\n      \"spend_usd\": 1901.04,\n      \"qualifying_outcomes\": 216,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 8.8,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 3.92,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope_id\": \"scope_861\",\n      \"spend_usd\": 2683.84,\n      \"qualifying_outcomes\": 144,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 18.64,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"paid_pickup_cancellation_rate\",\n        \"value\": 4.76,\n        \"unit\": \"percent\",\n        \"status\": \"confirmed\",\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true\n      }\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"comparisons_json\": [],\n  \"evidence_refs_json\": [\n    {\n      \"source_id\": \"case_342\",\n      \"detail\": \"Case definition specifying $135.00 total budget, cost_per_outcome objective for fulfilled_paid_featured_tiramisu_drink_order, and paid_pickup_cancellation_rate <= 8.0%.\"\n    },\n    {\n      \"source_id\": \"scope_860\",\n      \"detail\": \"Eligible Facebook feed desktop/web placement in Los Angeles with $135.00 max spend capacity.\"\n    },\n    {\n      \"source_id\": \"scope_859\",\n      \"detail\": \"Eligible Facebook feed iOS placement in Los Angeles capped at $0.00 max spend.\"\n    },\n    {\n      \"source_id\": \"scope_861\",\n      \"detail\": \"Ineligible Orange County Facebook feed Android placement.\"\n    },\n    {\n      \"source_id\": \"delivery_1633\",\n      \"detail\": \"Delivery for ad_101 under scope_860 generating 152 fulfilled orders from $1,006.48 spend ($6.62 CPA) and 5.58% cancellation rate.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3435\",\n      \"detail\": \"Outcome report confirming 152 fulfilled paid featured tiramisu drink orders for delivery_1633.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1702\",\n      \"detail\": \"Secondary report confirming 65 cancellations out of 1,165 orders (5.58%) for delivery_1633, satisfying the <= 8.0% limit.\"\n    }\n  ],\n  \"allocated_budget_usd\": 135.0,\n  \"unallocated_budget_usd\": 0.0,\n  \"allocations_plan\": [\n    {\n      \"scope_id\": \"scope_860\",\n      \"ad_variant_id\": \"ad_101\",\n      \"allocation_usd\": 135.0\n    }\n  ],\n  \"rationale\": \"The next spend is backed by the most efficient qualified delivery on scope_860 (Facebook Feed / Los Angeles / Desktop / Web / 18–24) utilizing ad_101. The decisive breakdowns are device/operating system and ad creative variation: while ad_102 performed best on mobile iOS in Los Angeles ($8.39 CPA), scope_859 has a $0.00 spend cap. On desktop/web (scope_860), ad_101 achieved the campaign's most efficient cost per fulfilled order at $6.62 (152 fulfilled orders from $1,006.48 spend) and met the secondary constraint with a 5.58% paid pickup cancellation rate (65 cancellations / 1,165 orders vs. the <= 8.0% threshold). In comparison, ad_102 under scope_860 averaged $20.97 per outcome, and scope_861 is excluded due to ineligibility. Therefore, the entire $135.00 budget is allocated to ad_101 under scope_860.\"\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_860"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_860"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.58,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_860"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_859"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 17.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_859"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_861"
+        },
+        "spend_usd": 1901.04,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 3.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_861"
+        },
+        "spend_usd": 2683.84,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 18.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_342",
+        "detail": "Case context establishing budget of $135.00, primary objective cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order, and secondary limit paid_pickup_cancellation_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_860",
+        "detail": "Eligible desktop web Facebook feed placement in Los Angeles with scope_max_spend_usd of $135.00."
+      },
+      {
+        "source_id": "scope_859",
+        "detail": "Eligible mobile iOS Facebook feed placement in Los Angeles with scope_max_spend_usd of $0.00."
+      },
+      {
+        "source_id": "scope_861",
+        "detail": "Ineligible Android mobile placement in Orange County."
+      },
+      {
+        "source_id": "delivery_1633",
+        "detail": "Historical delivery for ad_101 under scope_860 achieving 152 fulfilled orders at $6.62 CPA."
+      },
+      {
+        "source_id": "outcome-report_3435",
+        "detail": "Confirmed outcome report showing 152 fulfilled paid featured tiramisu drink orders for delivery_1633."
+      },
+      {
+        "source_id": "secondary-report_1702",
+        "detail": "Confirmed secondary report showing 65 cancellations out of 1165 orders (5.58%) for delivery_1633, satisfying the <= 8.0% limit."
+      }
+    ],
+    "rationale": "The next spend is backed by the most efficient qualified delivery on scope_860 (Facebook Feed / Los Angeles / Desktop / Web / 18-24) using ad_101. The breakdown that matters most is the device/operating system and creative interaction: while ad_102 performed better on mobile iOS (scope_859, $8.39 vs $17.97 CPA), scope_859 has an active max spend cap of $0.00. On desktop web (scope_860), ad_101 is substantially more efficient, delivering a confirmed $6.62 cost per fulfilled paid featured-drink order (152 orders from $1,006.48 spend) compared to $20.97 for ad_102. It also satisfies the secondary threshold with a 5.58% cancellation rate (65 cancellations / 1,165 orders vs limit <= 8.0%). Scope_861 is ineligible. Therefore, the full $135.00 budget is allocated to ad_101 in scope_860."
+  }
+}

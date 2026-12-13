@@ -1,0 +1,283 @@
+{
+  "case_id": "case_123",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_123",
+    "campaign_id": "campaign_22",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "budget_usd": 135.0,
+    "as_of": "2026-07-25",
+    "decision_deadline": "2026-07-27",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "paid_pickup_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Customers near participating shops browsing tiramisu tea"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_217",
+        "country": "US",
+        "region": "Los Angeles",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-34",
+        "max_spend_usd": 135.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_218",
+        "country": "US",
+        "region": "Orange County",
+        "audience": "Customers near participating shops browsing tiramisu tea",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "25-34"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_22",
+      "brief_file": "chagee.md",
+      "title": "CHAGEE · Sell the new tiramisu teas",
+      "summary": "Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.",
+      "primary_metric_desc": "Cost per fulfilled featured-drink order.",
+      "qualifying_outcome_desc": "One fulfilled paid order for either featured drink, deduplicated by order ID.",
+      "total_budget_text": "USD 480.",
+      "testing_allowance_text": "Up to USD 240 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the next pickup promotion begins."
+    },
+    "question": "The account team credits a single creative edit for the improvement in fulfilled paid featured-drink orders. What can we claim and where could we repeat it? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 8,
+        "incentive_cost_usd": null,
+        "secondary_metric": "paid_pickup_cancellation_rate",
+        "objective": "cost_per_outcome",
+        "case_id": "case_123",
+        "budget_usd": 135,
+        "campaign_id": "campaign_22",
+        "as_of": "2026-07-25",
+        "secondary_operator": "<=",
+        "success_event": "fulfilled_paid_featured_tiramisu_drink_order"
+      },
+      "result_preview": "{\"case_id\": \"case_123\", \"campaign_id\": \"campaign_22\", \"as_of\": \"2026-07-25\", \"brief\": {\"campaign_id\": \"campaign_22\", \"brief_file\": \"chagee.md\", \"title\": \"CHAGEE · Sell the new tiramisu teas\", \"summary\": \"Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\", \"primary_metric_desc\": \"Cost per fulfilled featured-drink order.\", \"qualifying_outcome_desc\": \"One fulfilled paid order for either featured drink, deduplicated by order ID.\", \"total_budget_text\": \"USD 480.\", \"testing_allowance_text\": \"Up to USD 240 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the next pickup promotion begins.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_217\", \"case_id\": \"case_123\", \"country\": \"US\", \"region\": \"Los Angeles\", \"audience\": \"Customers near participating shops browsing tiramisu tea\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_spend_usd\": 135.0}, {\"scope_id\": \"scope_218\", \"case_id\": \"case_123\", \"country\": \"US\", \"region\": \"Orange County\", \"audience\": \"Customers near participating shops browsing tiramisu tea\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\":"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_176",
+        "focus_question": "What is the exact visual content and creative copy of ad_176?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_176\", \"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is the exact visual content and creative copy of ad_176?\", \"analysis\": \"Based on the provided advertisement asset, here is an exhaustive visual inventory:\\n\\n### **Image Asset Inventory**\\n\\n* **Subject / Item:** A CHAGEE milk tea drink presented in a tall, light-tan cup with the brand name \\\"CHAGEE\\\" printed on the front in white. The cup is topped with a smooth, dark brown cocoa powder dusting (tiramisu base style).\\n* **Item Count:** \\n  * Main cup image: 1 cup shown in a polaroid-style frame.\\n  * Secondary detail inset: 1 close-up swatch image showing a swirl of orange-brown Da Hong Pao tea.\\n* **Colors:** Warm earth tones including beige, tan, dark brown, and orange-amber. The background texture is a light greyish off-white with subtle speckling. The brand logo features a red circular emblem with a white illustration.\\n* **Flavors / Products:** \\\"Tearamisu Da Hong Pao Milk Tea with Cap\\\" (Featuring Tiramisu Base, Da Hong Pao tea, silky cap, and cocoa dusting).\\n* **Setting / Background:** A neutral off-white textured paper-like background with handwritten-style annotations pointing to various components of the drink.\\n* **Layout / Framing:** Two overlapping polaroid-style photo prints placed centrally against the textured background. \\n  * The larger polaroid on the left frames the full cup of milk tea"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is the exact visual content and creative copy of ad_102?",
+        "ad_id": "ad_102"
+      },
+      "result_preview": "{\"ad_id\": \"ad_102\", \"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is the exact visual content and creative copy of ad_102?\", \"analysis\": \"Based on the provided image and ad metadata, here is a precise, factual inventory of the advertisement asset:\\n\\n### **Visual Inventory**\\n\\n*   **Brand Logo:** \\n    *   Positioned at the top center.\\n    *   Features a red circular icon with a traditional stylized face (depicting a Beijing opera/Chinese opera mask figure) inside, accompanied by the word **\\\"CHAGEE\\\"** in bold, black, uppercase sans-serif lettering.\\n*   **Main Product Image (Left Polaroid Frame):**\\n    *   A photograph styled like a Polaroid print showing a tall, light-brown/tan-colored disposable beverage cup.\\n    *   The cup has the brand name **\\\"CHAGEE\\\"** printed in white lettering on the side.\\n    *   The drink is topped with a distinct, flat layer of dark brown cocoa powder forming a \\\"cap\\\".\\n    *   The cup sits against a rich dark-brown/chocolate-brown textured background.\\n*   **Secondary Product Image (Right Polaroid Frame):**\\n    *   A smaller, overlapping Polaroid-style photograph showing a close-up swirl or texture of golden-orange liquid, representing the tea base.\\n*   **Handwritten-Style Annotations & Arrows:**\\n    *   *Top left:* **\\\"layered, creamy, indulgent\\\"** with an arrow pointing toward the top left of the main frame.\\n    *   *Right side"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "I have retrieved all required evidence and am ready to proceed to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": 606.06,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": 606.06,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_218"
+        },
+        "spend_usd": 515.16,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.93,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_176",
+        "element": "Caption and Call-to-Action",
+        "proposed_change": "Add an opening line asking 'Picking up one tiramisu tea? Check which drinks your shop has available.' and update the button label to 'Learn More'.",
+        "reference": "ad_176 copy and CTA",
+        "reason": "Proven by A/B test ab-test_123 to significantly improve fulfilled paid featured-drink orders and lower cost per outcome while maintaining the cancellation rate below 8%.",
+        "source_id": "ad_176"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad copy opening line added and CTA button label changed to Learn More"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "Total arm spend"
+        ],
+        "finding": "Arm arm_02 (ad_176) achieved 162 fulfilled paid orders at $3.74 CPA with a 7.5% paid pickup cancellation rate, outperforming control arm arm_01 (ad_102) which yielded 78 fulfilled orders at $7.77 CPA with a 6.6% cancellation rate. Both arms met the <=8.0% secondary limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_123",
+        "detail": "Client case request for campaign_22 in Los Angeles Instagram feed."
+      },
+      {
+        "source_id": "scope_217",
+        "detail": "Eligible target scope in Los Angeles for iOS users aged 25-34."
+      },
+      {
+        "source_id": "ad_176",
+        "detail": "Winning ad variant with updated opening copy and Learn More CTA."
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "Control ad variant used in A/B test ab-test_123."
+      },
+      {
+        "source_id": "ab-test_123",
+        "detail": "Completed A/B test confirming the performance advantage of arm_02 over arm_01."
+      }
+    ],
+    "rationale": "Based on case_123 and A/B test ab-test_123, the account team can claim that adding the opening copy line ('Picking up one tiramisu tea? Check which drinks your shop has available.') combined with the 'Learn More' CTA button successfully drove a significant improvement in fulfilled paid featured-drink orders, reducing CPA from $7.77 to $3.74 while keeping the paid pickup cancellation rate at 7.5% (meeting the <=8.0% limit). We can repeat this creative edit across eligible Instagram feed placements for target audiences browsing tiramisu tea. The entire budget of $135.00 is allocated to ad_176 on scope_217, leaving $0.00 unallocated."
+  }
+}

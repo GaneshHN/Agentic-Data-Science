@@ -1,0 +1,216 @@
+{
+  "case_id": "case_114",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_114",
+    "campaign_id": "campaign_18",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "budget_usd": 160.0,
+    "as_of": "2026-07-01",
+    "decision_deadline": "2026-07-05",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "New grocery customers who opened the delivery postcode checker"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_reels (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_372",
+        "country": "US",
+        "region": "Atlanta",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-44",
+        "max_spend_usd": 160.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_18",
+      "brief_file": "amazon.md",
+      "title": "Amazon · Win the first Amazon Grocery basket",
+      "summary": "Get shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.",
+      "primary_metric_desc": "Cost per fulfilled first grocery order.",
+      "qualifying_outcome_desc": "One paid, fulfilled first grocery order per eligible customer.",
+      "total_budget_text": "USD 640.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and after orders from the comparison window settle."
+    },
+    "question": "Can we commit the last $160 today? The client needs fulfilled first grocery orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one paid and fulfilled first grocery order per eligible customer."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 160.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "substitution_rate",
+        "campaign_id": "campaign_18",
+        "outcome_value_usd": null,
+        "budget_usd": 160,
+        "success_event": "fulfilled_eligible_first_grocery_order",
+        "secondary_limit_pct": 10,
+        "objective": "cost_per_outcome",
+        "as_of": "2026-07-01",
+        "case_id": "case_114",
+        "secondary_operator": "<=",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_114\", \"campaign_id\": \"campaign_18\", \"as_of\": \"2026-07-01\", \"brief\": {\"campaign_id\": \"campaign_18\", \"brief_file\": \"amazon.md\", \"title\": \"Amazon · Win the first Amazon Grocery basket\", \"summary\": \"Get shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta and Chicago.\", \"primary_metric_desc\": \"Cost per fulfilled first grocery order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled first grocery order per eligible customer.\", \"total_budget_text\": \"USD 640.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and after orders from the comparison window settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_372\", \"case_id\": \"case_114\", \"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"New grocery customers who opened the delivery postcode checker\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": 1, \"max_spend_usd\": 160.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_372\", \"ad_id\": \"ad_81\", \"eligible\": true, \"scope_details\": {\"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"New grocery customers who opened the delivery postcode checker\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"scope_max_spend_usd\": 160.0"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence bundle successfully retrieved; proceeding to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 160.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "spend_usd": 114.08,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "spend_usd": 114.08,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_196",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening ad copy line"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend"
+        ],
+        "finding": "Arm B (ad_170) achieved a lower cost per outcome ($5.10 vs $8.63) while both arms met the substitution rate limit (<10%).",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_114",
+        "detail": "Campaign delivery scope and budget constraints for $160."
+      },
+      {
+        "source_id": "scope_372",
+        "detail": "Eligible placement in Atlanta for Instagram Reels iOS."
+      },
+      {
+        "source_id": "ad_81",
+        "detail": "Winning ad variant with 21 confirmed outcomes and $5.43 CPA."
+      },
+      {
+        "source_id": "ad_82",
+        "detail": "Alternative ad variant with 12 confirmed outcomes and $9.51 CPA, capped at $80."
+      },
+      {
+        "source_id": "outcome-report_1783",
+        "detail": "Outcome report confirming 21 fulfilled first grocery orders for ad_81."
+      },
+      {
+        "source_id": "secondary-report_949",
+        "detail": "Substitution rate report confirming 7.89% <= 10% limit for ad_81."
+      }
+    ],
+    "rationale": "Yes, we can commit the final $160 today. Ad variant ad_81 on scope_372 has 21 confirmed fulfilled first grocery orders (satisfying the requirement of at least 10 confirmed outcomes), a confirmed cost per outcome of $5.43, and a confirmed substitution rate of 7.89% (meeting the <= 10% limit). Ad variant ad_82 has a higher cost per outcome ($9.51) and an active ad spend limit of $80. Therefore, allocating the full $160.00 to ad_81 maximizes qualifying outcomes at the lowest cost per outcome with zero unallocated budget."
+  }
+}

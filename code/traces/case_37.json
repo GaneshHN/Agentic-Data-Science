@@ -1,0 +1,294 @@
+{
+  "case_id": "case_37",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_37",
+    "campaign_id": "campaign_21",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "budget_usd": 130.0,
+    "as_of": "2026-10-15",
+    "decision_deadline": "2026-10-19",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Early-access subscribers with no PUMA app purchase"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_655",
+        "country": "US",
+        "region": "Colorado",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 65.0
+      },
+      {
+        "scope_id": "scope_656",
+        "country": "US",
+        "region": "Texas",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 35.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_21",
+      "brief_file": "puma.md",
+      "title": "PUMA · Turn early-access interest into a first PUMA app order",
+      "summary": "Turn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.",
+      "primary_metric_desc": "Cost per fulfilled first app order.",
+      "qualifying_outcome_desc": "One paid, fulfilled first order after an attributed new installation.",
+      "total_budget_text": "USD 740.",
+      "testing_allowance_text": "Up to USD 370 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the featured drop expires."
+    },
+    "question": "The latest performance deck credits one creative for fulfilled first app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use the first paid app order after an ad-attributed new install, once the order is fulfilled."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 100.0,
+    "expected_unallocated_budget_usd": 30.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "as_of": "2026-10-15",
+        "campaign_id": "campaign_21",
+        "success_event": "fulfilled_first_app_order_from_new_install",
+        "objective": "cost_per_outcome",
+        "budget_usd": 130,
+        "incentive_cost_usd": null,
+        "secondary_limit_pct": 10,
+        "outcome_value_usd": null,
+        "secondary_operator": "<=",
+        "secondary_metric": "seven_day_uninstall_rate",
+        "case_id": "case_37"
+      },
+      "result_preview": "{\"case_id\": \"case_37\", \"campaign_id\": \"campaign_21\", \"as_of\": \"2026-10-15\", \"brief\": {\"campaign_id\": \"campaign_21\", \"brief_file\": \"puma.md\", \"title\": \"PUMA · Turn early-access interest into a first PUMA app order\", \"summary\": \"Turn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.\", \"primary_metric_desc\": \"Cost per fulfilled first app order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled first order after an attributed new installation.\", \"total_budget_text\": \"USD 740.\", \"testing_allowance_text\": \"Up to USD 370 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the featured drop expires.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_655\", \"case_id\": \"case_37\", \"country\": \"US\", \"region\": \"Colorado\", \"audience\": \"Early-access subscribers with no PUMA app purchase\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 65.0}, {\"scope_id\": \"scope_656\", \"case_id\": \"case_37\", \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"Early-access subscribers with no PUMA app purchase\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 35.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\":"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence bundle successfully retrieved, confirming performance metrics, ad eligibility, and spend caps across scopes 655 and 656."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 100.0,
+        "expected_unallocated_budget_usd": 30.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "allocation_usd": 65.0
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_656"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "spend_usd": 1045.0,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "spend_usd": 1045.0,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.91,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_656"
+        },
+        "spend_usd": 1110.34,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_erate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "element": "Ad Copy",
+        "proposed_change": "Maintain the winning copy focusing on exclusive drops and app ordering.",
+        "reference": "Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.",
+        "reason": "ad_98 outperforms ad_97 in scope_655 with a lower CPA ($6.79 vs $11.88) while maintaining uninstall rates below the 10% limit.",
+        "source_id": "ad_98"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_528",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening line in ad copy"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "CTA label"
+        ],
+        "finding": "Arm arm_02 (ad_174 copy variant) achieved a lower pooled cost per outcome ($3.31 vs $5.80) while meeting the 7-day uninstall rate limit (<10%).",
+        "decision_rule": "Select arm with lower cost per outcome meeting secondary constraint.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_85",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening line in ad copy"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "CTA label"
+        ],
+        "finding": "Secondary metric pending/unavailable for arms; insufficient evidence to declare winner as of cutoff.",
+        "decision_rule": "Requires confirmed secondary metrics before finalizing winner.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_37",
+        "detail": "Campaign request brief and constraints for case_37."
+      },
+      {
+        "source_id": "scope_655",
+        "detail": "Colorado iOS placement scope with $65 max spend."
+      },
+      {
+        "source_id": "scope_656",
+        "detail": "Texas Android placement scope with $35 max spend."
+      },
+      {
+        "source_id": "ad_98",
+        "detail": "Winning creative variant delivering lower CPA across approved scopes."
+      },
+      {
+        "source_id": "ab-test_528",
+        "detail": "Historical A/B test validating copy optimization."
+      }
+    ],
+    "rationale": "We allocate the available budget of $130.0 by funding ad_98 across both eligible scopes where delivery-level results confirm performance and compliance with the 10% 7-day uninstall rate limit. Specifically, scope_655 receives $65.0 (its max spend cap) and scope_656 receives $35.0 (its max spend cap), totaling $100.0 in allocations. The remaining $30.0 is left unallocated due to placement-level spend caps. ad_98 demonstrates superior efficiency compared to ad_97 in scope_655 ($6.79 CPA vs $11.88 CPA)."
+  }
+}

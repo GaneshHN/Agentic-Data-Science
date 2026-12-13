@@ -1,0 +1,255 @@
+{
+  "case_id": "case_332",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_332",
+    "campaign_id": "campaign_10",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "budget_usd": 120.0,
+    "as_of": "2026-08-19",
+    "decision_deadline": "2026-08-22",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Data center planners comparing power and rack requirements"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1411",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 120.0
+      },
+      {
+        "scope_id": "scope_1412",
+        "country": "US",
+        "region": "West Coast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 85.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_10",
+      "brief_file": "nvidia.md",
+      "title": "NVIDIA · Get infrastructure teams to download the AI factory guide",
+      "summary": "Get infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity.",
+      "primary_metric_desc": "Cost per unique confirmed AI factory guide download.",
+      "qualifying_outcome_desc": "Count the first confirmed delivery of the assigned guide after an eligible attributed click.",
+      "total_budget_text": "USD 800.",
+      "testing_allowance_text": "Up to USD 400 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff."
+    },
+    "question": "The client has $120 left. How many dollars can go into next week’s budget to support unique confirmed AI factory guide downloads, and how would you test the second variant later? The shared cap covers ad_46 and ad_47 together. The shared cap published and effective on 2026-08-12 was $128. The shared cap published and effective on 2026-08-18 is $105. The draft creative question is ‘should the sizing guide show its audience more explicitly?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 105.0,
+    "expected_unallocated_budget_usd": 15.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "failed_guide_delivery_rate",
+        "secondary_operator": "<",
+        "case_id": "case_332",
+        "success_event": "unique_confirmed_ai_factory_guide_download",
+        "budget_usd": 120,
+        "objective": "cost_per_outcome",
+        "secondary_limit_pct": 8,
+        "as_of": "2026-08-19",
+        "campaign_id": "campaign_10"
+      },
+      "result_preview": "{\"case_id\": \"case_332\", \"campaign_id\": \"campaign_10\", \"as_of\": \"2026-08-19\", \"brief\": {\"campaign_id\": \"campaign_10\", \"brief_file\": \"nvidia.md\", \"title\": \"NVIDIA · Get infrastructure teams to download the AI factory guide\", \"summary\": \"Get infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity.\", \"primary_metric_desc\": \"Cost per unique confirmed AI factory guide download.\", \"qualifying_outcome_desc\": \"Count the first confirmed delivery of the assigned guide after an eligible attributed click.\", \"total_budget_text\": \"USD 800.\", \"testing_allowance_text\": \"Up to USD 400 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1411\", \"case_id\": \"case_332\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Data center planners comparing power and rack requirements\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 120.0}, {\"scope_id\": \"scope_1412\", \"case_id\": \"case_332\", \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Data center planners comparing power and rack requirements\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 85.0}], \"upcoming_ad_limits_reported_by_as_"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_46",
+        "focus_question": "Does the ad show its audience explicitly?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_46\", \"media_path\": \"media/nvidia/ai-factory-build-1713723466935127.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"Does the ad show its audience explicitly?\", \"analysis\": \"This is a static image advertisement.\\n\\n**Subject and Person:**\\n*   **Person:** A woman with long, reddish-brown braided hair, wearing a black long-sleeved top, a black headband, and a gold hoop earring. She is positioned in profile, facing toward the right side of the frame.\\n*   **Action:** She is using both hands to handle or adjust a large, rectangular, textured beige-colored server component.\\n\\n**Product and Setting:**\\n*   **Product:** The object being handled is a piece of NVIDIA server hardware. It features a vertical, reflective metallic strip on the left side of the panel with the \\\"NVIDIA\\\" logo printed on it.\\n*   **Setting:** A data center or server room environment.\\n*   **Background:** Behind the woman and the hardware is a tall, dark gray server rack filled with numerous stacked, horizontal server units.\\n*   **Lighting/Color:** The lighting is professional and cool-toned. The primary colors are dark gray (server racks), beige/tan (hardware panel), and the reddish-brown of the subject's hair.\\n\\n**Layout and Framing:**\\n*   **Framing:** Medium close-up shot, focusing on the woman from the waist up and the server hardware she is interacting with.\\n*   **Layout:** The woman occupies the left two-thirds of the frame, while the server hardware o"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "Does the ad show its audience explicitly?",
+        "ad_id": "ad_47"
+      },
+      "result_preview": "{\"ad_id\": \"ad_47\", \"media_path\": \"media/nvidia/ai-factory-roi-1124811817134233.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"Does the ad show its audience explicitly?\", \"analysis\": \"This is a static image asset. Below is the inventory of the visual elements:\\n\\n**Subject and Setting**\\n*   **Setting:** A modern, industrial-style server room or data center aisle.\\n*   **Layout/Framing:** A perspective shot looking down a long, narrow aisle between two rows of server racks. The camera is positioned at eye level, creating a vanishing point toward the back of the room.\\n*   **Server Racks:** \\n    *   The racks are black, vertical, and modular.\\n    *   The left side of the image features a prominent row of server units. Each unit has a distinct, textured, light-tan or beige rectangular front panel.\\n    *   There are 4 visible beige panels on the immediate left rack (stacked vertically).\\n    *   Behind the beige panels, the racks contain vertical rows of black, circular ventilation or port openings.\\n    *   The racks on the right side of the aisle are darker and less detailed, appearing as a continuous wall of equipment.\\n*   **Flooring:** A raised, white, grid-patterned floor (typical of data centers for airflow).\\n*   **Lighting:** \\n    *   The ceiling features long, linear LED light fixtures running parallel to the aisle.\\n    *   The lighting is cool-toned and bright, creating a high-tech, sterile atmosphere.\\n    *   There is a small r"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have completed the evidence retrieval and creative inspection. I am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 105.0,
+        "expected_unallocated_budget_usd": 15.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1411"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1412"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 15.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1411"
+        },
+        "spend_usd": 70.0,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 3.03,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1412"
+        },
+        "spend_usd": 35.0,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Visual Asset",
+        "proposed_change": "Incorporate a clear visual of an infrastructure architect or engineering leader in the server room setting to explicitly signal the target audience.",
+        "reference": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+        "reason": "Current creative lacks explicit audience representation; visual cues can improve relevance for infrastructure architects.",
+        "source_id": "ad_46"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (Current Creative)",
+          "Treatment (Creative with Explicit Audience Visuals)"
+        ],
+        "varied": [
+          "Visual asset content"
+        ],
+        "held_fixed": [
+          "Ad copy",
+          "CTA",
+          "Audience",
+          "Placement"
+        ],
+        "finding": null,
+        "decision_rule": "Winner determined by lower cost_per_outcome while maintaining failed_guide_delivery_rate < 8.0%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_546",
+        "detail": "Shared cap for ad_46 and ad_47 effective 2026-08-18 is $105."
+      },
+      {
+        "source_id": "outcome-report_5068",
+        "detail": "Performance metrics for ad_46 (CPA $4.83)."
+      },
+      {
+        "source_id": "outcome-report_5070",
+        "detail": "Performance metrics for ad_47 (CPA $6.45)."
+      }
+    ],
+    "rationale": "The total budget is $120.00, but the shared cap for ad_46 and ad_47 is $105.00. I have allocated $70.00 to ad_46 (the more efficient variant) and $35.00 to ad_47, totaling $105.00. The remaining $15.00 is unallocated to respect the shared cap. To address the creative question, I recommend testing a new visual asset that explicitly features an infrastructure architect, as current assets lack this. This test is proposed to validate if explicit audience representation improves performance."
+  }
+}

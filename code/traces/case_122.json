@@ -1,0 +1,305 @@
+{
+  "case_id": "case_122",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_122",
+    "campaign_id": "campaign_22",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "budget_usd": 176.0,
+    "as_of": "2026-07-22",
+    "decision_deadline": "2026-07-24",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "paid_pickup_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "adults in participating shops’ pickup areas"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-US)",
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_325",
+        "country": "US",
+        "region": "Los Angeles",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 86.0
+      },
+      {
+        "scope_id": "scope_326",
+        "country": "US",
+        "region": "Orange County",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 71.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_22",
+      "brief_file": "chagee.md",
+      "title": "CHAGEE · Sell the new tiramisu teas",
+      "summary": "Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.",
+      "primary_metric_desc": "Cost per fulfilled featured-drink order.",
+      "qualifying_outcome_desc": "One fulfilled paid order for either featured drink, deduplicated by order ID.",
+      "total_budget_text": "USD 480.",
+      "testing_allowance_text": "Up to USD 240 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the next pickup promotion begins."
+    },
+    "question": "CHAGEE wants to know whether a larger product crop helps people place and collect an oolong tiramisu drink order. Design a test for the next pickup flight. Use the mature evidence to fund the approved rollout placements in Los Angeles and Orange County up to their applicable caps. Assess a separate test slot in Los Angeles using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once."
+  },
+  "tools_called": [
+    "check_proposed_test_feasibility",
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 139.0,
+    "expected_unallocated_budget_usd": 37.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 8,
+        "outcome_value_usd": null,
+        "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+        "secondary_metric": "paid_pickup_cancellation_rate",
+        "as_of": "2026-07-22",
+        "campaign_id": "campaign_22",
+        "incentive_cost_usd": null,
+        "budget_usd": 176,
+        "case_id": "case_122"
+      },
+      "result_preview": "{\"case_id\": \"case_122\", \"campaign_id\": \"campaign_22\", \"as_of\": \"2026-07-22\", \"brief\": {\"campaign_id\": \"campaign_22\", \"brief_file\": \"chagee.md\", \"title\": \"CHAGEE · Sell the new tiramisu teas\", \"summary\": \"Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\", \"primary_metric_desc\": \"Cost per fulfilled featured-drink order.\", \"qualifying_outcome_desc\": \"One fulfilled paid order for either featured drink, deduplicated by order ID.\", \"total_budget_text\": \"USD 480.\", \"testing_allowance_text\": \"Up to USD 240 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the next pickup promotion begins.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_325\", \"case_id\": \"case_122\", \"country\": \"US\", \"region\": \"Los Angeles\", \"audience\": \"adults in participating shops’ pickup areas\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 86.0}, {\"scope_id\": \"scope_326\", \"case_id\": \"case_122\", \"country\": \"US\", \"region\": \"Orange County\", \"audience\": \"adults in participating shops’ pickup areas\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 71.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"s"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "check_proposed_test_feasibility",
+      "args": {
+        "available_for_test_usd": 37,
+        "reporting_wait_days": 2,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "as_of": "2026-07-22",
+        "delivery_days": 2,
+        "arm_cost_usd": 27,
+        "test_needed_by": "2026-07-24"
+      },
+      "result_preview": "{\"estimated_cost_usd\": 54.0, \"available_for_test_usd\": 37.0, \"fits_budget\": false, \"earliest_settle_date\": \"2026-07-26\", \"fits_deadline\": false}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "Evidence bundle retrieved successfully and analyzed; proceeding to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 139.0,
+        "expected_unallocated_budget_usd": 37.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_325"
+        },
+        "allocation_usd": 68.0
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_326"
+        },
+        "allocation_usd": 71.0
+      }
+    ],
+    "unallocated_budget_usd": 37.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_325"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_325"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 10.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_326"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "ad_copy",
+        "proposed_change": "Update caption to open with availability checking and include 'Learn More' CTA based on historical winning tests.",
+        "reference": "ad_176",
+        "reason": "Historical A/B tests demonstrate improved cost-per-outcome performance when copy highlights shop availability and includes a clear call to action.",
+        "source_id": "ab-test_123"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Caption opening line and CTA label"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend"
+        ],
+        "finding": "Arm arm_02 achieved 162 fulfilled orders at CPA $3.74 with a paid pickup cancellation rate of 7.5% (meeting the <=8.0% limit), outperforming arm_01 (78 orders, CPA $7.77, cancellation rate 6.6%).",
+        "decision_rule": "Select the variant with lower cost per outcome among those meeting the secondary cancellation limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Product crop and featured flavor composition"
+        ],
+        "held_fixed": [
+          "Audience, placement, caption, and total arm spend"
+        ],
+        "finding": null,
+        "decision_rule": "Switch to a larger product crop or alternative featured flavor if it lowers cost per outcome while keeping paid pickup cancellation rate <= 8.0%.",
+        "estimated_cost_usd": 54.0,
+        "available_for_test_usd": 37.0,
+        "fits_budget": false,
+        "fits_deadline": false
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_122",
+        "detail": "Main campaign brief and placement constraints for campaign_22."
+      },
+      {
+        "source_id": "scope_325",
+        "detail": "Los Angeles Facebook feed mobile iOS scope with max spend USD 86.0."
+      },
+      {
+        "source_id": "scope_326",
+        "detail": "Orange County Facebook feed mobile Android scope with max spend USD 71.0."
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "Winning ad variant in scope_325 meeting secondary limit with CPA $5.05."
+      },
+      {
+        "source_id": "ad_101",
+        "detail": "Ad variant in scope_326 meeting secondary limit with CPA $7.07."
+      },
+      {
+        "source_id": "ab-test_123",
+        "detail": "Historical A/B test confirming treatment effectiveness for copy optimization."
+      }
+    ],
+    "rationale": "Allocated $68.0 to scope_325 (ad_102) up to its active ad limit cap and $71.0 to scope_326 (ad_101), fully funding eligible confirmed rollout placements. The remaining balance of $37.0 is left unallocated because a test slot requiring $54.0 ($27 per arm across 2 arms) exceeds the available test balance and cannot settle by the 2026-07-24 decision deadline."
+  }
+}

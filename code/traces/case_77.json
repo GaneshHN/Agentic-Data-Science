@@ -1,0 +1,262 @@
+{
+  "case_id": "case_77",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_77",
+    "campaign_id": "campaign_10",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "budget_usd": 120.0,
+    "as_of": "2026-08-22",
+    "decision_deadline": "2026-08-25",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "failed_guide_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Infrastructure leads planning their first AI factory build"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_167",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "35-54",
+        "max_spend_usd": 120.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_168",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "Infrastructure leads planning their first AI factory build",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "35-54"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_10",
+      "brief_file": "nvidia.md",
+      "title": "NVIDIA · Get infrastructure teams to download the AI factory guide",
+      "summary": "Get infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity.",
+      "primary_metric_desc": "Cost per unique confirmed AI factory guide download.",
+      "qualifying_outcome_desc": "Count the first confirmed delivery of the assigned guide after an eligible attributed click.",
+      "total_budget_text": "USD 800.",
+      "testing_allowance_text": "Up to USD 400 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff."
+    },
+    "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What can we claim and where could we repeat it? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 120.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "unique_confirmed_ai_factory_guide_download",
+        "outcome_value_usd": null,
+        "secondary_metric": "failed_guide_delivery_rate",
+        "objective": "cost_per_outcome",
+        "budget_usd": 120,
+        "secondary_limit_pct": 8,
+        "campaign_id": "campaign_10",
+        "secondary_operator": "<=",
+        "as_of": "2026-08-22",
+        "case_id": "case_77",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_77\", \"campaign_id\": \"campaign_10\", \"as_of\": \"2026-08-22\", \"brief\": {\"campaign_id\": \"campaign_10\", \"brief_file\": \"nvidia.md\", \"title\": \"NVIDIA · Get infrastructure teams to download the AI factory guide\", \"summary\": \"Get infrastructure architects and engineering leaders in the Northeast and West Coast of the US to download the NVIDIA DGX AI factory guide while evaluating enterprise AI capacity.\", \"primary_metric_desc\": \"Cost per unique confirmed AI factory guide download.\", \"qualifying_outcome_desc\": \"Count the first confirmed delivery of the assigned guide after an eligible attributed click.\", \"total_budget_text\": \"USD 800.\", \"testing_allowance_text\": \"Up to USD 400 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_167\", \"case_id\": \"case_77\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Infrastructure leads planning their first AI factory build\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": 1, \"max_spend_usd\": 120.0}, {\"scope_id\": \"scope_168\", \"case_id\": \"case_77\", \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Infrastructure leads planning their first AI factory build\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_o"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence retrieved successfully; proceeding to synthesize the campaign plan and structure all required JSON responses."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 120.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_158",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_158",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "spend_usd": 720.12,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "spend_usd": 720.12,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_168"
+        },
+        "spend_usd": 612.12,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_158",
+        "element": "Caption and CTA button",
+        "proposed_change": "Use winning creative edit featuring opening line 'Start here if you are planning AI factory infrastructure.' and CTA 'See Details'.",
+        "reference": "ad_158 caption and CTA",
+        "reason": "Proven in A/B test ab-test_77 to significantly lower CPA from $9.23 to $4.45 while meeting the secondary failure rate constraint.",
+        "source_id": "ad_158"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_77",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "total arm spend"
+        ],
+        "finding": "Arm arm_02 (ad_158) achieved a CPA of $4.45 with 162 qualifying outcomes and a 7.14% failed guide delivery rate, outperforming control arm arm_01 (ad_46) which had a CPA of $9.23 with 78 outcomes and a 7.14% failure rate. Both met the <=8% limit.",
+        "decision_rule": "Select the arm with the lowest cost per outcome among those meeting the secondary constraint.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_77",
+        "detail": "Case context, target audiences, platform preferences, and budget parameters."
+      },
+      {
+        "source_id": "ab-test_77",
+        "detail": "Completed A/B test demonstrating superiority of ad_158 over ad_46."
+      },
+      {
+        "source_id": "ad_158",
+        "detail": "Winning ad variant detail with creative copy and media path."
+      },
+      {
+        "source_id": "ad_46",
+        "detail": "Control ad variant detail."
+      },
+      {
+        "source_id": "scope_167",
+        "detail": "Eligible placement scope in Northeast US."
+      }
+    ],
+    "rationale": "We can claim that adding the opening line 'Start here if you are planning AI factory infrastructure.' and updating the CTA from 'Learn more' to 'See Details' successfully halved the cost per unique confirmed AI factory guide download from $9.23 (control ad_46) down to $4.45 (treatment ad_158), while successfully maintaining the failed guide delivery rate at 7.14% (well within the <=8.0% limit). We can repeat this winning creative edit on eligible placement scope_167 (Northeast, iOS, Facebook feed). The entire $120.00 budget is allocated to ad_158 on scope_167. Scope_168 is ineligible."
+  }
+}

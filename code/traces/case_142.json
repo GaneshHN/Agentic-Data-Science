@@ -1,0 +1,241 @@
+{
+  "case_id": "case_142",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-09",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_142",
+    "campaign_id": "campaign_27",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "budget_usd": 160.0,
+    "as_of": "2026-05-09",
+    "decision_deadline": "2026-05-13",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "featured_bar_substitution_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Chocolate shoppers comparing Salted Caramel and Affogato"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1136",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 160.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1135",
+        "country": "US",
+        "region": "Northeast",
+        "audience": "Chocolate shoppers comparing Salted Caramel and Affogato",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_1137",
+        "country": "US",
+        "region": "Midwest",
+        "audience": "Chocolate shoppers comparing Salted Caramel and Affogato",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_27",
+      "brief_file": "hersheys.md",
+      "title": "Hershey’s · Sell the new HERSHEY’S Creme Bars",
+      "summary": "Sell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.",
+      "primary_metric_desc": "Cost per retained order containing a Creme Bar.",
+      "qualifying_outcome_desc": "Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.",
+      "total_budget_text": "USD 620.",
+      "testing_allowance_text": "Up to USD 310 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the next retailer promotion."
+    },
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained orders containing a featured Creme Bar? Use delivery_2039 as the reference extract for this review. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 160.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "campaign_id": "campaign_27",
+        "budget_usd": 160,
+        "case_id": "case_142",
+        "as_of": "2026-05-09",
+        "outcome_value_usd": null,
+        "success_event": "retained_order_with_featured_creme_bar",
+        "secondary_limit_pct": 10,
+        "incentive_cost_usd": null,
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "secondary_metric": "featured_bar_substitution_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_142\", \"campaign_id\": \"campaign_27\", \"as_of\": \"2026-05-09\", \"brief\": {\"campaign_id\": \"campaign_27\", \"brief_file\": \"hersheys.md\", \"title\": \"Hershey’s · Sell the new HERSHEY’S Creme Bars\", \"summary\": \"Sell the featured Salted Caramel and Affogato HERSHEY’S Creme Bars through participating retailers in eligible delivery ZIP codes in the US Northeast and Midwest.\", \"primary_metric_desc\": \"Cost per retained order containing a Creme Bar.\", \"qualifying_outcome_desc\": \"Count paid, fulfilled orders with at least one featured Creme Bar after returns and substitutions.\", \"total_budget_text\": \"USD 620.\", \"testing_allowance_text\": \"Up to USD 310 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the next retailer promotion.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1135\", \"case_id\": \"case_142\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Chocolate shoppers comparing Salted Caramel and Affogato\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_1136\", \"case_id\": \"case_142\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Chocolate shoppers comparing Salted Caramel and Affogato\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 160.0}, {\"scope_id\": \"scope_1137\", \"case_id\": \"case"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence retrieved successfully; `delivery_2039` is from an ineligible scope with unavailable metrics and thus does not serve as a usable performance benchmark for our eligible placement, where the full budget should be allocated to `ad_127` in `scope_1136`."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 160.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1136"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1135"
+        },
+        "spend_usd": 1476.6,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1136"
+        },
+        "spend_usd": 1563.3,
+        "qualifying_outcomes": 330,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1136"
+        },
+        "spend_usd": 1563.3,
+        "qualifying_outcomes": 270,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_142",
+        "detail": "Parsed request context specifying budget, objective, and eligible placements."
+      },
+      {
+        "source_id": "scope_1135",
+        "detail": "Ineligible scope associated with reference extract delivery_2039, having unavailable metrics."
+      },
+      {
+        "source_id": "scope_1136",
+        "detail": "Eligible scope in Northeast (iOS, Facebook feed) with max spend USD 160.0."
+      },
+      {
+        "source_id": "delivery_2039",
+        "detail": "Reference extract delivery on scope_1135 for ad_127 showing unavailable metrics and ineligible status."
+      },
+      {
+        "source_id": "delivery_2036",
+        "detail": "Delivery for ad_127 on scope_1136 confirming a cost per outcome of USD 4.74 and substitution rate of 8.11% (meeting the <=10% limit)."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "Winning ad variant featuring Affogato HERSHEY'S Creme Bar."
+      }
+    ],
+    "rationale": "Reference extract delivery_2039 corresponds to ineligible scope_1135 where performance and secondary metrics are unavailable; thus, it does not serve as a usable performance benchmark for this client. For this request (budget_usd = $160.00), spending should be allocated entirely to eligible scope_1136 using ad_127, which achieves a confirmed cost per outcome of $4.74 and a confirmed featured bar substitution rate of 8.11% (well within the <=10.0% limit). Alternative ad_128 on scope_1136 has a higher cost per outcome ($5.79). Total allocated spend is $160.00 with $0.00 unallocated."
+  }
+}

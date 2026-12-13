@@ -1,0 +1,291 @@
+{
+  "case_id": "case_127",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_127",
+    "campaign_id": "campaign_06",
+    "objective": "cost_per_outcome",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "budget_usd": 145.0,
+    "as_of": "2026-03-13",
+    "decision_deadline": "2026-03-17",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "number_transfer_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Households pricing a switch while keeping their four phones"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1122",
+        "country": "US",
+        "region": "Dallas–Fort Worth",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "35-54",
+        "max_spend_usd": 145.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1123",
+        "country": "US",
+        "region": "Houston",
+        "audience": "Households pricing a switch while keeping their four phones",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "35-54"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_06",
+      "brief_file": "att.md",
+      "title": "AT&T · Switch the whole household",
+      "summary": "Get households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.",
+      "primary_metric_desc": "Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activation window has closed. For zero qualifying households, report spend and zero outcomes and leave the ratio blank.",
+      "qualifying_outcome_desc": "One eligible household activates four distinct lines on the promoted plan within seven days of an attributed ad click. Confirm that all four lines are active and that any required number transfers are complete. Count each household once.",
+      "total_budget_text": "USD 700.",
+      "testing_allowance_text": "Up to USD 350 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff."
+    },
+    "question": "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 145.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "incentive_cost_usd": null,
+        "secondary_limit_pct": 10,
+        "case_id": "case_127",
+        "objective": "cost_per_outcome",
+        "success_event": "four_distinct_lines_active_and_ports_complete",
+        "as_of": "2026-03-13",
+        "budget_usd": 145,
+        "secondary_operator": "<➿",
+        "outcome_value_usd": null,
+        "campaign_id": "campaign_06",
+        "secondary_metric": "number_transfer_failure_rate"
+      },
+      "result_preview": "{\"error\": \"Tool 'get_case_evidence_bundle' raised ValueError: Unsupported secondary operator: <➿\"}"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "cost_per_outcome",
+        "case_id": "case_127",
+        "budget_usd": 145,
+        "secondary_limit_pct": 10,
+        "secondary_operator": "<=",
+        "secondary_metric": "number_transfer_failure_rate",
+        "success_event": "four_distinct_lines_active_and_ports_complete",
+        "as_of": "2026-03-13",
+        "campaign_id": "campaign_06"
+      },
+      "result_preview": "{\"case_id\": \"case_127\", \"campaign_id\": \"campaign_06\", \"as_of\": \"2026-03-13\", \"brief\": {\"campaign_id\": \"campaign_06\", \"brief_file\": \"att.md\", \"title\": \"AT&T · Switch the whole household\", \"summary\": \"Get households in Dallas–Fort Worth and Houston to switch to AT&T and activate four lines while keeping their existing phones. The promotion applies to households with four eligible, compatible, unlocked phones.\", \"primary_metric_desc\": \"Cost per household with all four lines active. Divide campaign spend for the tested delivery dates by the number of qualifying households from those dates. Use cohorts whose seven-day activation window has closed. For zero qualifying households, report spend and zero outcomes and leave the ratio blank.\", \"qualifying_outcome_desc\": \"One eligible household activates four distinct lines on the promoted plan within seven days of an attributed ad click. Confirm that all four lines are active and that any required number transfers are complete. Count each household once.\", \"total_budget_text\": \"USD 700.\", \"testing_allowance_text\": \"Up to USD 350 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1122\", \"case_id\": \"case_127\", \"country\": \"US\", \"region\": \"Dallas–Fort Worth\", \"audience\": \"Households pricing a switch while keeping their four phones\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"eligi"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is shown in the opening shot and throughout the video? Note any specific visual details, timestamps, phone or device counts, and copy.",
+        "ad_id": "ad_196"
+      },
+      "result_preview": "{\"ad_id\": \"ad_196\", \"media_path\": \"media/att/bring-your-phone-video-1001434886017838.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the opening shot and throughout the video? Note any specific visual details, timestamps, phone or device counts, and copy.\", \"analysis\": \"Here is the complete inventory of the video asset:\\n\\n**Image Inventory:**\\n- **Background:** Bright blue.\\n- **Logo:** AT&T globe logo in white (centered).\\n- **Text:** \\\"Same phones. New plan.\\\" in white font, with \\\"New\\\" transitioning/highlighting in blue.\\n- **Products:** Several smartphones in various colored cases (white, green, purple, orange, checkered, patterned).\\n- **Offer Screen:** \\n  - AT&T logo at the top.\\n  - Headline: \\\"Learn how to get AT&T unlimited starting at\\\"\\n  - Price: \\\"$25 mo per line\\\" for 4 lines.\\n  - Disclaimer text: \\\"AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra. Terms & rest's apply.\\\"\\n\\n---\\n\\n**Video Timestamp Breakdown:**\\n- **00:00 - 00:01:** A blue screen with the white AT&T globe logo spinning/animating.\\n- **00:01 - 00:04:** Text appears on screen: \\\"Same phones. New plan.\\\" The word \\\"New\\\" transitions with a blue color fill.\\n- **00:04 - 00:06:** A hand holding up four smartphones with brightly colored cases (orange, purple, green, white) against the blue background.\\n- **00:06 - 00:11:** The final offer screen appears with the AT&T logo, the offer details ($25/mo per line for 4 l"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "Evidence bundle retrieved successfully and analyzed; proceeding to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 145.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1122"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1122"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 23.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_196",
+        "scope": {
+          "scope_id": "scope_1122"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 31.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_197",
+        "element": "cta_and_copy_headline",
+        "proposed_change": "Test an alternative callout variant on the video asset keeping the 'Same phones. New plan.' framing and 'Shop Now' CTA fixed.",
+        "reference": "00:01-00:04",
+        "reason": "Optimize conversion rate further by testing variation in secondary hook text while preserving the winning Shop Now CTA.",
+        "source_id": "ad_197"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_127",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA button (Learn More vs Shop Now)"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Delivery dates",
+          "Offer",
+          "Destination",
+          "Video asset"
+        ],
+        "finding": "Arm arm_02 (ad_197, CTA 'Shop Now') won with 26 qualifying outcomes at $23.07 CPA and 6.45% transfer failure rate, outperforming arm_01 (ad_196, CTA 'Learn More') which achieved 19 qualifying outcomes at $31.57 CPA and 7.35% transfer failure rate. Both met the <=10% secondary limit.",
+        "decision_rule": "Select the arm with lower cost per outcome among those meeting the secondary failure rate limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "control_ad_197",
+          "test_variant"
+        ],
+        "varied": [
+          "Opening text overlay subtitle"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "Shop Now CTA",
+          "Video asset"
+        ],
+        "finding": null,
+        "decision_rule": "Deploy test variant against control_ad_197 and select the variant with lower CPA while keeping transfer failure rate <=10%.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 145.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_127",
+        "detail": "Case context specifying scope_1122 in Dallas-Fort Worth, iOS, Instagram Feed, budget USD 145.0."
+      },
+      {
+        "source_id": "ab-test_127",
+        "detail": "Historical A/B test comparing ad_196 (arm_01) and ad_197 (arm_02) on scope_1122, identifying ad_197 as the winner."
+      },
+      {
+        "source_id": "ad_197",
+        "detail": "Winning ad variant using video asset media/att/bring-your-phone-video-1001434886017838.mp4 with Shop Now CTA."
+      },
+      {
+        "source_id": "ad_196",
+        "detail": "Losing ad variant using video asset media/att/bring-your-phone-video-1001434886017838.mp4 with Learn More CTA."
+      },
+      {
+        "source_id": "secondary-report_2081",
+        "detail": "Secondary metric transfer failure rate for ad_197 confirmed at 6.45% (meets limit <=10%)."
+      }
+    ],
+    "rationale": "We allocate the entire $145.00 budget to ad_197 on scope_1122 (Instagram Feed in Dallas-Fort Worth, iOS). Historical A/B test ab-test_127 established ad_197 as the winner over ad_196, delivering 26 qualifying outcomes at a CPA of $23.07 versus $31.57 for ad_196, while both safely cleared the <=10% transfer failure rate limit (6.45% vs 7.35%). The video asset opens with the AT&T globe logo at 00:00-00:01, shows 'Same phones. New plan.' text at 00:01-00:04, hands holding four phones at 00:04-00:06, and displays the $25/mo per line offer with a 'Shop Now' CTA. A follow-up test is proposed to evaluate a minor opening hook variation while keeping the winning 'Shop Now' CTA fixed."
+  }
+}

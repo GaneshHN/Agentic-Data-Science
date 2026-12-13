@@ -1,0 +1,299 @@
+{
+  "case_id": "case_156",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_156",
+    "campaign_id": "campaign_02",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "budget_usd": 125.0,
+    "as_of": "2026-12-17",
+    "decision_deadline": "2026-12-20",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "late_gift_fulfillment_rate",
+      "operator": "<=",
+      "limit_pct": 6.0
+    },
+    "target_audiences": [
+      "Holiday shoppers browsing Apple gifts at Target"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_stories (Android, en-US)",
+      "Instagram/instagram_stories (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_725",
+        "country": "US",
+        "region": "Twin Cities",
+        "platform": "Instagram",
+        "channel": "instagram_stories",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-44",
+        "max_spend_usd": 62.0
+      },
+      {
+        "scope_id": "scope_726",
+        "country": "US",
+        "region": "Chicago",
+        "platform": "Instagram",
+        "channel": "instagram_stories",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "25-44",
+        "max_spend_usd": 35.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_02",
+      "brief_file": "target.md",
+      "title": "Target · Sell more Apple gifts",
+      "summary": "Sell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watch and eligible accessories for shoppers in the Twin Cities and Chicago who can receive their order by the promised date.",
+      "primary_metric_desc": "Net fulfilled units of featured Apple products sold through Target, within the campaign budget.",
+      "qualifying_outcome_desc": "One paid, fulfilled unit of a featured SKU attributed to the campaign. Count units using Target’s order lines and deduct cancellations and returns when the reporting window settles.",
+      "total_budget_text": "USD 650.",
+      "testing_allowance_text": "Up to USD 320 of the total.",
+      "decision_deadline_text": "Within 72 hours of the reporting cutoff or earlier if the next holiday fulfillment window closes first."
+    },
+    "question": "The latest performance deck credits one creative for net fulfilled featured Apple units. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 97.0,
+    "expected_unallocated_budget_usd": 28.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 125,
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 6,
+        "case_id": "case_156",
+        "success_event": "net_fulfilled_featured_apple_unit",
+        "objective": "max_confirmed_outcomes",
+        "campaign_id": "campaign_02",
+        "secondary_metric": "late_gift_fulfillment_rate",
+        "as_of": "2026-12-17",
+        "secondary_operator": "<=",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_156\", \"campaign_id\": \"campaign_02\", \"as_of\": \"2026-12-17\", \"brief\": {\"campaign_id\": \"campaign_02\", \"brief_file\": \"target.md\", \"title\": \"Target · Sell more Apple gifts\", \"summary\": \"Sell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watch and eligible accessories for shoppers in the Twin Cities and Chicago who can receive their order by the promised date.\", \"primary_metric_desc\": \"Net fulfilled units of featured Apple products sold through Target, within the campaign budget.\", \"qualifying_outcome_desc\": \"One paid, fulfilled unit of a featured SKU attributed to the campaign. Count units using Target’s order lines and deduct cancellations and returns when the reporting window settles.\", \"total_budget_text\": \"USD 650.\", \"testing_allowance_text\": \"Up to USD 320 of the total.\", \"decision_deadline_text\": \"Within 72 hours of the reporting cutoff or earlier if the next holiday fulfillment window closes first.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_725\", \"case_id\": \"case_156\", \"country\": \"US\", \"region\": \"Twin Cities\", \"audience\": \"Holiday shoppers browsing Apple gifts at Target\", \"platform\": \"Instagram\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": 1, \"max_spend_usd\": 62.0}, {\"scope_id\": \"scope_726\", \"case_id\": \"case_156\", \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"Holiday shoppers browsing Apple gifts at Target\", \"platfo"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is shown in this ad and what text/callout appears?",
+        "ad_id": "ad_09"
+      },
+      "result_preview": "{\"ad_id\": \"ad_09\", \"media_path\": \"media/target/apple-watch-series-12-1413050974101019.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in this ad and what text/callout appears?\", \"analysis\": \"Based on the provided image, here is a precise, factual inventory of the visible elements:\\n\\n### **Image Inventory**\\n\\n*   **Subject:** An advertisement for the \\\"Apple Watch Series 12\\\".\\n*   **Item Count:** Two Apple Watch devices are shown (one displaying the front screen and heart rate UI, one showing the back sensor).\\n*   **Colors:** Brown/bronze casing and mesh bands, red accent on the screen interface, green glowing sensors on the back, and white background.\\n*   **Setting/Background:** Clean, minimalist light gray/off-white studio background.\\n*   **Layout/Framing:** \\n    *   Top: A red badge with white text reading \\\"New\\\".\\n    *   Upper Center: Bold black headline text.\\n    *   Middle: Two angled Apple Watches floating in mid-air. The left watch shows the rear green optical heart sensor; the right watch shows the front display.\\n    *   Lower Center: The Apple logo followed by \\\"WATCH SERIES 12\\\".\\n    *   Bottom: Fine print legal disclaimer text.\\n*   **On-Screen Text & UI:**\\n    *   **Badge (Top):** \\\"New\\\"\\n    *   **Headline:** \\\"The most accurate heart rate sensing in a wearable.\\\"\\n    *   **Watch UI (Right Watch Screen):** Shows time \\\"10:09\\\", a large red heart icon, \\\"62 bpm\\\", and a real-time heart rate waveform gr"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_11",
+        "focus_question": "What is shown in this ad and what text/callout appears?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_11\", \"media_path\": \"media/target/airpods-max-sound-waves-3648227128660176.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in this ad and what text/callout appears?\", \"analysis\": \"Based on the provided image, here is a precise, factual inventory:\\n\\n### **Image Description**\\n* **Subject:** An advertisement for \\\"AirPods Max 2\\\" featuring an artistic arrangement of multiple pairs of headphones nested inside one another.\\n* **Item Count:** Five pairs of AirPods Max headphones nested concentrically.\\n* **Colors (from outer to inner):** \\n  1. Starlight / Cream beige (outermost)\\n  2. Peach / Orange\\n  3. Light lavender / White-purple\\n  4. Blue / Teal\\n  5. Dark midnight / Charcoal grey (innermost)\\n* **Setting/Background:** Clean, solid off-white/light gray minimalist studio background.\\n* **Layout/Framing:** Centered vertical composition. The text sits at the top center, followed by the product graphic centered below it.\\n* **On-Screen Text:** \\n  * Apple logo icon followed by \\\"AirPods Max 2\\\" centered near the top.\", \"cached\": false}"
+    },
+    {
+      "turn": 4,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_145",
+        "focus_question": "What is shown in this ad and what text/callout appears?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_145\", \"media_path\": \"media/target/apple-watch-series-12-1413050974101019.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in this ad and what text/callout appears?\", \"analysis\": \"Based on the provided image and ad metadata, here is a precise, factual inventory of the asset:\\n\\n### **Image / Visual Inventory**\\n\\n*   **Subject:** Apple Watch Series 12 advertisement.\\n*   **Item Count:** Two Apple Watch devices with matching brown metallic Milanese loop bands are displayed, floating against a light grey/white background.\\n    *   One watch faces forward, displaying the screen interface.\\n    *   The other watch is angled to show the back casing with the green sensor lights illuminated.\\n*   **Colors:** Light grey/white (background), bronze/brown (watch case and band), red (UI screen display and \\\"New\\\" badge).\\n*   **Setting / Background:** Minimalist plain off-white/light grey studio background.\\n*   **Layout & Framing:**\\n    *   **Top center:** A red rectangular badge with rounded corners containing the white text \\\"New\\\".\\n    *   **Upper middle:** Bold, dark grey headline text: *\\\"The most accurate heart rate sensing in a wearable.\\\"*\\n    *   **Center:** The two Apple Watch devices angled dynamically. The front-facing screen shows a heart rate reading (62 bpm) with a large red heart icon and waveform graph. The back-facing watch shows glowing green sensor lights.\\n    *   **Lower middle:** Apple logo followed by"
+    },
+    {
+      "turn": 5,
+      "type": "agent_summary",
+      "text": "I have retrieved all required evidence, inspected the ad creatives and performance bundles, and am ready to output the complete structured campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 97.0,
+        "expected_unallocated_budget_usd": 28.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_725"
+        },
+        "allocation_usd": 62.0
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_726"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 28.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_725"
+        },
+        "spend_usd": 1090.65,
+        "qualifying_outcomes": 187,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 187.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_725"
+        },
+        "spend_usd": 1090.65,
+        "qualifying_outcomes": 121,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 121.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_726"
+        },
+        "spend_usd": 1158.85,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 88.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "element": "Headline and Product Focus",
+        "proposed_change": "Fund ad_09 (Apple Watch Series 12) in Twin Cities (scope_725) as it outperforms ad_11 in confirmed net fulfilled units (187 vs 121) and CPA ($5.83 vs $9.01).",
+        "reference": "media/target/apple-watch-series-12-1413050974101019.jpg",
+        "reason": "Maximizes confirmed qualifying outcomes under objective max_confirmed_outcomes while satisfying secondary constraints.",
+        "source_id": "ad_09"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to existing ad copy: 'Check holiday pickup availability for this Apple Watch before you order.'"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+        ],
+        "finding": "Arm arm_02 (treatment) generated 154 net fulfilled units at pooled CPA $5.61 and late fulfillment rate 5.36% (meeting limit <= 6.0%), outperforming control arm_01 (91 units, CPA $9.50, 5.49% late rate).",
+        "decision_rule": "Select passing variant with higher confirmed net fulfilled units.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_156",
+        "detail": "Campaign request context and scope limitations."
+      },
+      {
+        "source_id": "scope_725",
+        "detail": "Twin Cities Instagram Stories mobile iOS scope with max spend USD 62."
+      },
+      {
+        "source_id": "scope_726",
+        "detail": "Chicago Instagram Stories mobile Android scope with max spend USD 35."
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "Apple Watch Series 12 creative candidate yielding 187 confirmed outcomes in scope_725."
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "AirPods Max 2 creative candidate yielding 88 confirmed outcomes in scope_726."
+      },
+      {
+        "source_id": "ab-test_550",
+        "detail": "Historical A/B test confirming treatment efficacy for Apple Watch creative variant."
+      }
+    ],
+    "rationale": "We allocate the available USD 125.0 budget by funding ad_09 (Apple Watch Series 12) in Twin Cities (scope_725) up to its active limit of USD 62.0, and ad_11 (AirPods Max 2) in Chicago (scope_726) up to its active limit of USD 35.0. Both variants successfully meet the secondary constraint of late_gift_fulfillment_rate <= 6.0% (ad_09 at 2.41%, ad_11 at 3.45% and 3.70%). In Twin Cities, ad_09 outperforms ad_11 with 187 confirmed net fulfilled units vs 121. With scope caps fully utilized for eligible placements, USD 28.0 remains unallocated."
+  }
+}

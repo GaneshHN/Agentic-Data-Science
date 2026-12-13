@@ -1,0 +1,214 @@
+{
+  "case_id": "case_298",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_298",
+    "campaign_id": "campaign_07",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "budget_usd": 150.0,
+    "as_of": "2026-05-13",
+    "decision_deadline": "2026-05-15",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_case_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "iPhone owners comparing case sizes for their model"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_477",
+        "country": "IN",
+        "region": "Mumbai",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "25-44",
+        "max_spend_usd": null
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_07",
+      "brief_file": "dailyobjects.md",
+      "title": "DailyObjects · Sell the Stack Leatherette case",
+      "summary": "Sell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes. The campaign covers cases compatible with the shopper’s device.",
+      "primary_metric_desc": "Cost per retained eligible case order.",
+      "qualifying_outcome_desc": "Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.",
+      "total_budget_text": "USD 460.",
+      "testing_allowance_text": "Up to USD 230 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff and before the next stock refresh."
+    },
+    "question": "Can we commit the last $150 today? The client needs retained eligible case orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 75.0,
+    "expected_unallocated_budget_usd": 75.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "cost_per_outcome",
+        "budget_usd": 150,
+        "secondary_metric": "eligible_case_return_rate",
+        "as_of": "2026-05-13",
+        "secondary_limit_pct": 10,
+        "campaign_id": "campaign_07",
+        "success_event": "retained_eligible_stack_case_order",
+        "secondary_operator": "<=",
+        "case_id": "case_298"
+      },
+      "result_preview": "{\"case_id\": \"case_298\", \"campaign_id\": \"campaign_07\", \"as_of\": \"2026-05-13\", \"brief\": {\"campaign_id\": \"campaign_07\", \"brief_file\": \"dailyobjects.md\", \"title\": \"DailyObjects · Sell the Stack Leatherette case\", \"summary\": \"Sell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes. The campaign covers cases compatible with the shopper’s device.\", \"primary_metric_desc\": \"Cost per retained eligible case order.\", \"qualifying_outcome_desc\": \"Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.\", \"total_budget_text\": \"USD 460.\", \"testing_allowance_text\": \"Up to USD 230 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff and before the next stock refresh.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_477\", \"case_id\": \"case_298\", \"country\": \"IN\", \"region\": \"Mumbai\", \"audience\": \"iPhone owners comparing case sizes for their model\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"25-44\", \"eligible\": 1, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_477\", \"ad_id\": \"ad_33\", \"eligible\": true, \"scope_details\": {\"country\": \"IN\", \"region\": \"Mumbai\", \"audience\": \"iPhone owners comparing case sizes for their model\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"25-44\", \"scope_"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the necessary evidence and am ready to proceed with the campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 75.0,
+        "expected_unallocated_budget_usd": 75.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_477"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 75.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_477"
+        },
+        "spend_usd": 115.66,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_477"
+        },
+        "spend_usd": 115.66,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "ad_copy",
+        "proposed_change": "Maintain the current copy for ad_34 as it has confirmed performance and meets the return rate limit.",
+        "reference": null,
+        "reason": "ad_34 is the only variant with confirmed outcomes (13) exceeding the 11-outcome threshold.",
+        "source_id": "ad_34"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_471",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line of ad copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Arm 02 (ad_153) outperformed the control in historical tests with a lower cost per outcome of 5.33 USD.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad_34",
+        "detail": "Confirmed performance with 13 outcomes and 8% return rate."
+      },
+      {
+        "source_id": "ad_33",
+        "detail": "Pending outcome status; insufficient confirmed outcomes to justify additional spend."
+      },
+      {
+        "source_id": "ad-limit_101",
+        "detail": "Active spend cap of 75 USD on ad_34."
+      }
+    ],
+    "rationale": "We allocated 75 USD to ad_34, which is the only variant meeting the 11-outcome threshold (13 confirmed) and the secondary return rate limit (8% <= 10%). The remaining 75 USD is unallocated because ad_33 has pending outcomes and no other eligible variants meet the strict 11-outcome requirement. We respected the active ad limit of 75 USD for ad_34."
+  }
+}

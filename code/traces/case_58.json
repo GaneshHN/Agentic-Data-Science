@@ -1,0 +1,235 @@
+{
+  "case_id": "case_58",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_58",
+    "campaign_id": "campaign_28",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "budget_usd": 120.0,
+    "as_of": "2026-08-28",
+    "decision_deadline": "2026-08-31",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_sandbox_publish_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "B2B marketers building their first Campaign Manager draft"
+    ],
+    "platform_preferences": [
+      "LinkedIn/linkedin_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_241",
+        "country": "US",
+        "region": "Texas",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "35-44",
+        "max_spend_usd": 120.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_242",
+        "country": "US",
+        "region": "New York",
+        "audience": "B2B marketers building their first Campaign Manager draft",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "35-44"
+      },
+      {
+        "scope_id": "scope_243",
+        "country": "US",
+        "region": "Texas",
+        "audience": "Unbooked reserve audience, excluded from this placement",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "35-44"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_28",
+      "brief_file": "linkedin.md",
+      "title": "LinkedIn · Get B2B marketers to launch their first LinkedIn ad",
+      "summary": "Get B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.",
+      "primary_metric_desc": "Cost per verified first campaign published.",
+      "qualifying_outcome_desc": "One first campaign per eligible organization reaches published status in the sandbox.",
+      "total_budget_text": "USD 510.",
+      "testing_allowance_text": "Up to USD 250 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after publishing outcomes settle."
+    },
+    "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 120.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "verified_first_sandbox_campaign_published",
+        "objective": "cost_per_outcome",
+        "budget_usd": 120,
+        "campaign_id": "campaign_28",
+        "secondary_operator": "<=",
+        "as_of": "2026-08-28",
+        "secondary_metric": "first_sandbox_publish_failure_rate",
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 10,
+        "case_id": "case_58",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_58\", \"campaign_id\": \"campaign_28\", \"as_of\": \"2026-08-28\", \"brief\": {\"campaign_id\": \"campaign_28\", \"brief_file\": \"linkedin.md\", \"title\": \"LinkedIn · Get B2B marketers to launch their first LinkedIn ad\", \"summary\": \"Get B2B marketers at eligible organizations in Texas and New York to publish their first LinkedIn ad campaign in the exercise’s Campaign Manager sandbox.\", \"primary_metric_desc\": \"Cost per verified first campaign published.\", \"qualifying_outcome_desc\": \"One first campaign per eligible organization reaches published status in the sandbox.\", \"total_budget_text\": \"USD 510.\", \"testing_allowance_text\": \"Up to USD 250 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after publishing outcomes settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_241\", \"case_id\": \"case_58\", \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"B2B marketers building their first Campaign Manager draft\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 1, \"max_spend_usd\": 120.0}, {\"scope_id\": \"scope_242\", \"case_id\": \"case_58\", \"country\": \"US\", \"region\": \"New York\", \"audience\": \"B2B marketers building their first Campaign Manager draft\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_243\", \"case_id\": \"case_58\", \"countr"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence successfully retrieved; proceeding to synthesize the campaign plan and output the structured JSON."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 120.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_58",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The caption adds “Create a draft in the sandbox, then publish your first test campaign.” before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "As of the 2026-08-28 cutoff, test ab-test_58 has unconfirmed/pending qualifying outcome counts for arm_02 (settles on 2026-09-01). Sufficient evidence is false, so no winner can be claimed yet.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_58",
+        "detail": "Case context for campaign_28 budget request."
+      },
+      {
+        "source_id": "scope_241",
+        "detail": "Eligible Texas desktop feed scope with USD 120 max spend."
+      },
+      {
+        "source_id": "ad_131",
+        "detail": "Incumbent ad variant with confirmed primary CPA of $11.20 and confirmed secondary failure rate of 8.89%."
+      },
+      {
+        "source_id": "ad_184",
+        "detail": "Newer sandbox ad variant with pending primary outcome status settling on 2026-09-01."
+      },
+      {
+        "source_id": "ab-test_58",
+        "detail": "A/B test comparison showing insufficient evidence as of cutoff date."
+      }
+    ],
+    "rationale": "Texas should not finance the newer LinkedIn sandbox ad (ad_184) for the immediate enrollment as of the 2026-08-28 reporting cutoff because its qualifying outcome counts are pending and do not settle until 2026-09-01. Instead, allocate the full $120.00 budget to the confirmed incumbent ad_131 in scope_241, which has a confirmed cost per outcome of $11.20 and meets the secondary failure rate limit of <= 10.0%. Wait for the settlement date of 2026-09-01 before evaluating whether to adopt ad_184."
+  }
+}

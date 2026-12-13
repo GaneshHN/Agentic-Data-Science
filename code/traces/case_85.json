@@ -1,0 +1,240 @@
+{
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-17",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_85",
+    "campaign_id": "campaign_21",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "budget_usd": 130.0,
+    "as_of": "2026-10-17",
+    "decision_deadline": "2026-10-21",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Mobile shoppers checking early access in the PUMA app"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_213",
+        "country": "US",
+        "region": "Colorado",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-34",
+        "max_spend_usd": 130.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_214",
+        "country": "US",
+        "region": "Texas",
+        "audience": "Mobile shoppers checking early access in the PUMA app",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "25-34"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_21",
+      "brief_file": "puma.md",
+      "title": "PUMA · Turn early-access interest into a first PUMA app order",
+      "summary": "Turn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.",
+      "primary_metric_desc": "Cost per fulfilled first app order.",
+      "qualifying_outcome_desc": "One paid, fulfilled first order after an attributed new installation.",
+      "total_budget_text": "USD 740.",
+      "testing_allowance_text": "Up to USD 370 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the featured drop expires."
+    },
+    "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 130.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "case_id": "case_85",
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 10,
+        "secondary_operator": "<=",
+        "success_event": "fulfilled_first_app_order_from_new_install",
+        "campaign_id": "campaign_21",
+        "budget_usd": 130,
+        "secondary_metric": "seven_day_uninstall_rate",
+        "as_of": "2026-10-17",
+        "objective": "cost_per_outcome",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_85\", \"campaign_id\": \"campaign_21\", \"as_of\": \"2026-10-17\", \"brief\": {\"campaign_id\": \"campaign_21\", \"brief_file\": \"puma.md\", \"title\": \"PUMA · Turn early-access interest into a first PUMA app order\", \"summary\": \"Turn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.\", \"primary_metric_desc\": \"Cost per fulfilled first app order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled first order after an attributed new installation.\", \"total_budget_text\": \"USD 740.\", \"testing_allowance_text\": \"Up to USD 370 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the featured drop expires.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_213\", \"case_id\": \"case_85\", \"country\": \"US\", \"region\": \"Colorado\", \"audience\": \"Mobile shoppers checking early access in the PUMA app\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_spend_usd\": 130.0}, {\"scope_id\": \"scope_214\", \"case_id\": \"case_85\", \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"Mobile shoppers checking early access in the PUMA app\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\""
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence retrieved successfully; proceeding to synthesize the campaign plan and output the structured JSON."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 130.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "spend_usd": 476.84,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 9.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_174",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "spend_usd": 476.84,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_174",
+        "element": "ad copy opening line",
+        "proposed_change": "Add opening line to existing ad copy: Check the PUMA app for products you can order during the drop.",
+        "reference": "ad_174 copy",
+        "reason": "Test variant shows lower CPA ($3.24 vs $5.68) but secondary uninstall rate is pending until 2026-10-22.",
+        "source_id": "ab-test_85"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_85",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_174) achieved a lower CPA ($3.24) compared to Arm A control (ad_97, $5.68), but sufficient evidence is false because the 7-day uninstall rate for Arm B is pending until 2026-10-22, which is after the decision deadline of 2026-10-21.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_85",
+        "detail": "Case brief and parameters for campaign_21 in Colorado."
+      },
+      {
+        "source_id": "scope_213",
+        "detail": "Eligible placement in Colorado, US for mobile iOS."
+      },
+      {
+        "source_id": "ab-test_85",
+        "detail": "Current A/B test comparing ad_97 (control) and ad_174 (treatment) in Colorado."
+      },
+      {
+        "source_id": "secondary-report_748",
+        "detail": "Confirmed 7-day uninstall rate for ad_97 at 9.47% (meets limit <= 10%)."
+      },
+      {
+        "source_id": "secondary-report_749",
+        "detail": "Pending 7-day uninstall rate for ad_174 settling on 2026-10-22."
+      }
+    ],
+    "rationale": "The team cannot apply the proposed creative edit (ad_174) as the confirmed winner before the next flight because its secondary metric (seven_day_uninstall_rate) is pending and settles on 2026-10-22, which is after the decision deadline of 2026-10-21. Therefore, sufficient evidence is lacking for the current flight, and the full USD 130.00 budget is allocated to the confirmed control variant ad_97 in scope_213, whose secondary uninstall rate is confirmed at 9.47% (meeting the <= 10.0% limit)."
+  }
+}

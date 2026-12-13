@@ -1,53 +1,101 @@
 {
-  "requests_count": 37,
+  "requests_count": 500,
   "breakdown": [
     {
       "phase": "agent",
       "provider": "Google Gemini API",
-      "model": "gemini-3.5-flash",
-      "calls": 6,
-      "input_tokens": 128494,
-      "cached_tokens": 45621,
-      "output_tokens": 4652,
-      "thoughts_tokens": 7334,
-      "total_tokens": 140480,
-      "estimated_cost_usd": 0.056196
+      "model": "gemini-3.1-flash-lite",
+      "calls": 438,
+      "input_tokens": 4283130,
+      "cached_tokens": 799069,
+      "output_tokens": 158639,
+      "thoughts_tokens": 46117,
+      "total_tokens": 4487886,
+      "estimated_cost_usd": 0.438299
     },
     {
       "phase": "agent",
       "provider": "Google Gemini API",
       "model": "gemini-3.5-flash-lite",
-      "calls": 164,
-      "input_tokens": 2862321,
-      "cached_tokens": 1147782,
-      "output_tokens": 102691,
-      "thoughts_tokens": 68000,
-      "total_tokens": 3033012,
-      "estimated_cost_usd": 0.251208
+      "calls": 446,
+      "input_tokens": 4508109,
+      "cached_tokens": 1100412,
+      "output_tokens": 196734,
+      "thoughts_tokens": 197050,
+      "total_tokens": 4901893,
+      "estimated_cost_usd": 0.509287
+    },
+    {
+      "phase": "agent",
+      "provider": "Google Gemini API",
+      "model": "gemini-3.8-flash",
+      "calls": 14,
+      "input_tokens": 134620,
+      "cached_tokens": 4044,
+      "output_tokens": 8745,
+      "thoughts_tokens": 0,
+      "total_tokens": 143365,
+      "estimated_cost_usd": 0.061157
+    },
+    {
+      "phase": "agent",
+      "provider": "Google Gemini API",
+      "model": "gemini-4-hydrogen",
+      "calls": 18,
+      "input_tokens": 159484,
+      "cached_tokens": 8268,
+      "output_tokens": 7336,
+      "thoughts_tokens": 3708,
+      "total_tokens": 170528,
+      "estimated_cost_usd": 0.300493
     },
     {
       "phase": "vlm_creative",
       "provider": "Google Gemini API",
-      "model": "gemini-3.5-flash",
-      "calls": 1,
-      "input_tokens": 1145,
+      "model": "gemini-3.1-flash-lite",
+      "calls": 55,
+      "input_tokens": 88828,
       "cached_tokens": 0,
-      "output_tokens": 623,
-      "thoughts_tokens": 593,
-      "total_tokens": 2361,
-      "estimated_cost_usd": 0.003384
+      "output_tokens": 28661,
+      "thoughts_tokens": 0,
+      "total_tokens": 117489,
+      "estimated_cost_usd": 0.020347
     },
     {
       "phase": "vlm_creative",
       "provider": "Google Gemini API",
       "model": "gemini-3.5-flash-lite",
-      "calls": 15,
-      "input_tokens": 21828,
-      "cached_tokens": 0,
-      "output_tokens": 5978,
+      "calls": 45,
+      "input_tokens": 78474,
+      "cached_tokens": 1776,
+      "output_tokens": 24517,
       "thoughts_tokens": 0,
-      "total_tokens": 27806,
-      "estimated_cost_usd": 0.004574
+      "total_tokens": 102991,
+      "estimated_cost_usd": 0.017494
+    },
+    {
+      "phase": "vlm_creative",
+      "provider": "Google Gemini API",
+      "model": "gemini-3.8-flash",
+      "calls": 2,
+      "input_tokens": 2701,
+      "cached_tokens": 0,
+      "output_tokens": 1248,
+      "thoughts_tokens": 1245,
+      "total_tokens": 5194,
+      "estimated_cost_usd": 0.007043
+    },
+    {
+      "phase": "vlm_creative",
+      "provider": "Google Gemini API",
+      "model": "gemini-4-hydrogen",
+      "calls": 3,
+      "input_tokens": 4114,
+      "cached_tokens": 0,
+      "output_tokens": 3094,
+      "thoughts_tokens": 4265,
+      "total_tokens": 11473,
+      "estimated_cost_usd": 0.078732
     }
   ]
 }

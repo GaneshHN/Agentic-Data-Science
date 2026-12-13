@@ -1,0 +1,284 @@
+{
+  "case_id": "case_48",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-16",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_48",
+    "campaign_id": "campaign_12",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "budget_usd": 130.0,
+    "as_of": "2026-01-16",
+    "decision_deadline": "2026-01-20",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "qualified_demo_no_show_rate",
+      "operator": "<=",
+      "limit_pct": 20.0
+    },
+    "target_audiences": [
+      "Finance leads trying to trace AI charges to teams"
+    ],
+    "platform_preferences": [
+      "LinkedIn/linkedin_feed (web, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_173",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "device": "desktop",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "35-44",
+        "max_spend_usd": 130.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_174",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "Finance leads trying to trace AI charges to teams",
+        "platform": "LinkedIn",
+        "channel": "linkedin_feed",
+        "os": "web",
+        "language": "en-US",
+        "age_band": "35-44"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_12",
+      "brief_file": "ramp.md",
+      "title": "Ramp · Get finance teams to attend a Ramp AI-spend demo",
+      "summary": "Get finance and operations leads in the US Northeast and on the West Coast to attend a Ramp Token Spend Management demo. The campaign targets companies using supported AI providers that want to see what they spend and who owns the costs.",
+      "primary_metric_desc": "Cost per attended qualified demo.",
+      "qualifying_outcome_desc": "Count one attended demo per qualifying company for the featured workflow.",
+      "total_budget_text": "USD 770.",
+      "testing_allowance_text": "Up to USD 380 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff, once attendance records have settled."
+    },
+    "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 130.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_limit_pct": 20,
+        "campaign_id": "campaign_12",
+        "outcome_value_usd": null,
+        "secondary_metric": "qualified_demo_no_show_rate",
+        "budget_usd": 130,
+        "objective": "cost_per_outcome",
+        "incentive_cost_usd": null,
+        "as_of": "2026-01-16",
+        "case_id": "case_48",
+        "success_event": "attended_qualified_token_spend_demo",
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"case_id\": \"case_48\", \"campaign_id\": \"campaign_12\", \"as_of\": \"2026-01-16\", \"brief\": {\"campaign_id\": \"campaign_12\", \"brief_file\": \"ramp.md\", \"title\": \"Ramp · Get finance teams to attend a Ramp AI-spend demo\", \"summary\": \"Get finance and operations leads in the US Northeast and on the West Coast to attend a Ramp Token Spend Management demo. The campaign targets companies using supported AI providers that want to see what they spend and who owns the costs.\", \"primary_metric_desc\": \"Cost per attended qualified demo.\", \"qualifying_outcome_desc\": \"Count one attended demo per qualifying company for the featured workflow.\", \"total_budget_text\": \"USD 770.\", \"testing_allowance_text\": \"Up to USD 380 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff, once attendance records have settled.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_173\", \"case_id\": \"case_48\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Finance leads trying to trace AI charges to teams\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 1, \"max_spend_usd\": 130.0}, {\"scope_id\": \"scope_174\", \"case_id\": \"case_48\", \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Finance leads trying to trace AI charges to teams\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_160",
+        "focus_question": "What is the visual asset and text in ad_160?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_160\", \"media_path\": \"media/ramp/ai-cost-ownership-2699190287187759.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is the visual asset and text in ad_160?\", \"analysis\": \"Based on the provided image and associated metadata, here is a precise, factual inventory of everything visible in the creative asset:\\n\\n### **Asset Type**\\nStatic Image Advertisement\\n\\n### **Visual Inventory**\\n\\n*   **Background:** \\n    *   A smooth, blurred gradient background transitioning between olive green, muted brown, and soft grey tones.\\n\\n*   **Branding & Typography:**\\n    *   **Logo/Company Name:** Top-left corner displays the word \\\"**ramp**\\\" in white lowercase letters, accompanied by a small curved checkmark-like graphic symbol.\\n    *   **Headline:** Centered near the top:\\n        > AI costs.\\n        > Clearer ownership.\\n    *   **Sub-headline:** Located directly below the headline:\\n        > See spend by team, project or key where available.\\n\\n*   **User Interface (UI) Elements & Cards:**\\n    *   **Main White Card (Center):** A rectangular white card with rounded corners containing financial analytics data.\\n        *   Text: **$884K spent this week**\\n        *   Breakdown item: **Claude Opus 4.6**\\n        *   Value: **$598,400**\\n        *   Progress bar: A horizontal loading/progress bar filled with a blue-to-light-blue gradient on the left side, representing the portion of spend.\\n    *   **Top-Right Floating Card:** A small"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is the visual asset and text in ad_54?",
+        "ad_id": "ad_54"
+      },
+      "result_preview": "{\"ad_id\": \"ad_54\", \"media_path\": \"media/ramp/ai-cost-ownership-2699190287187759.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is the visual asset and text in ad_54?\", \"analysis\": \"Based on the provided image and metadata, here is a precise, factual inventory of the advertisement asset:\\n\\n### **Asset Type**\\n* **Format:** Static Image Ad\\n\\n---\\n\\n### **Visual Inventory**\\n\\n* **Setting / Background:**\\n  * A blurred, organic gradient background transitioning through olive green, brownish-grey, and soft neutral tones.\\n\\n* **Layout / Framing:**\\n  * Centered layout with a dark green/black logo and headline at the top, descriptive body text below, and a layered UI card mockup positioned centrally in the lower half of the frame.\\n\\n* **On-Screen Text & UI Elements:**\\n  * **Brand Logo (Top Left):** The word `\\\"ramp\\\"` followed by a minimalist swoosh/check icon in white.\\n  * **Main Headline:**\\n    > AI costs.\\n    > Clearer ownership.\\n  * **Subheadline / Body Text:**\\n    > See spend by team, project or key where available.\\n  * **Primary UI Card (Large White Box):**\\n    * Text: `\\\"$884K spent this week\\\"`\\n    * Line item: `\\\"Claude Opus 4.6\\\"` with an amount of `\\\"$598,400\\\"`\\n    * A horizontal progress/data bar shaded in a blue gradient.\\n  * **Floating UI Badge (Top Right):**\\n    * Contains a generic AI icon above the text `\\\"Opus 4.6\\\"` and a small caption reading `\\\"Highest spend\\\"`.\\n  * **Floating UI Badge (Bottom Center):**"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "Evidence gathered successfully; proceeding to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 130.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_160",
+        "scope": {
+          "scope_id": "scope_173"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_160",
+        "scope": {
+          "scope_id": "scope_173"
+        },
+        "spend_usd": 342.36,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 19.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_173"
+        },
+        "spend_usd": 342.36,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_174"
+        },
+        "spend_usd": 291.0,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 19.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_160",
+        "element": "Ad copy opening line",
+        "proposed_change": "Add opening line 'See which team owns a charge before your next AI-spend review.' to the top of ad copy.",
+        "reference": "ad_160 copy",
+        "reason": "Proven in A/B testing to double attended qualified demos and reduce cost per outcome from $7.78 to $3.42 while maintaining the secondary no-show rate below the 20% limit.",
+        "source_id": "ad_160"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_48",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added opening line to existing ad copy ('See which team owns a charge before your next AI-spend review.')"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm arm_02 (ad_160) achieved 100 attended qualified demos at $3.42 CPA with 19.2% no-show rate, outperforming control arm_01 (ad_54) which achieved 44 outcomes at $7.78 CPA with 18.75% no-show rate. Both arms met the secondary limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_48",
+        "detail": "A/B test confirming ad_160 outperforms ad_54 in scope_173."
+      },
+      {
+        "source_id": "scope_173",
+        "detail": "Eligible placement scope in US Northeast for LinkedIn feed."
+      },
+      {
+        "source_id": "scope_174",
+        "detail": "Ineligible placement scope on West Coast."
+      },
+      {
+        "source_id": "ad_160",
+        "detail": "Winning ad variant with added opening line copy."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Control ad variant."
+      }
+    ],
+    "rationale": "We allocate the full $130.00 budget of case_48 to eligible scope_173 using winning variant ad_160. A/B test ab-test_48 confirms that adding the opening line 'See which team owns a charge before your next AI-spend review.' (ad_160) successfully lowers CPA from $7.78 to $3.42 and increases attended qualified demos from 44 to 100, while keeping the qualified demo no-show rate at 19.2% (meeting the <=20% limit). We can claim that this single copy edit doubled performance and improved efficiency. This edit can be repeated in eligible active placements targeting finance leads in the Northeast (scope_173). Scope_174 (West Coast) is ineligible and receives no budget."
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "case_id": "case_176",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_176",
+    "campaign_id": "campaign_09",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_fold8_switcher_order",
+    "budget_usd": 160.0,
+    "as_of": "2026-03-28",
+    "decision_deadline": "2026-03-31",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_fold8_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Fold8 shoppers checking how to move photos and files"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1154",
+        "country": "US",
+        "region": "California",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 160.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1155",
+        "country": "US",
+        "region": "Texas",
+        "audience": "Fold8 shoppers checking how to move photos and files",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_09",
+      "brief_file": "samsung.md",
+      "title": "Samsung · Make the Galaxy switch feel easier",
+      "summary": "Increase Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.",
+      "primary_metric_desc": "Cost per retained Fold8 switcher order.",
+      "qualifying_outcome_desc": "Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle.",
+      "total_budget_text": "USD 620.",
+      "testing_allowance_text": "Up to USD 310 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the promotion changes."
+    },
+    "question": "Can we use Google Pixel to set an engagement target for the next creative test? Which client spend still makes sense for retained Fold8 switcher orders? Use delivery_2064 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 160.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "cost_per_outcome",
+        "incentive_cost_usd": null,
+        "campaign_id": "campaign_09",
+        "budget_usd": 160,
+        "secondary_metric": "eligible_fold8_return_rate",
+        "case_id": "case_176",
+        "secondary_limit_pct": 10,
+        "outcome_value_usd": null,
+        "as_of": "2026-03-28",
+        "secondary_operator": "<=",
+        "success_event": "retained_eligible_fold8_switcher_order"
+      },
+      "result_preview": "{\"case_id\": \"case_176\", \"campaign_id\": \"campaign_09\", \"as_of\": \"2026-03-28\", \"brief\": {\"campaign_id\": \"campaign_09\", \"brief_file\": \"samsung.md\", \"title\": \"Samsung · Make the Galaxy switch feel easier\", \"summary\": \"Increase Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.\", \"primary_metric_desc\": \"Cost per retained Fold8 switcher order.\", \"qualifying_outcome_desc\": \"Count one paid, fulfilled order for the featured Fold8 per eligible household after cancellations and returns settle.\", \"total_budget_text\": \"USD 620.\", \"testing_allowance_text\": \"Up to USD 310 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the promotion changes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1154\", \"case_id\": \"case_176\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"Fold8 shoppers checking how to move photos and files\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 160.0}, {\"scope_id\": \"scope_1155\", \"case_id\": \"case_176\", \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"Fold8 shoppers checking how to move photos and files\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What are the key visual elements, text overlays, and messaging features shown in this ad?",
+        "ad_id": "ad_44"
+      },
+      "result_preview": "{\"ad_id\": \"ad_44\", \"media_path\": \"media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What are the key visual elements, text overlays, and messaging features shown in this ad?\", \"analysis\": \"Based on the provided image, here is a precise, factual visual inventory:\\n\\n**Type:** Image (Static Ad Asset)\\n\\n**Subject & Product:** \\n* A close-up view of a dark-colored smartwatch or wearable device (specifically the \\\"HiLight\\\" product mentioned in the ad copy) featuring a curved, dark screen bezel.\\n* On the screen, there are four vertical, glowing elliptical shapes (three faint purple ones on the left/middle and one bright turquoise/cyan-green glowing oval on the right).\\n\\n**Setting & Background:** \\n* A minimalist background split vertically, with a reddish-brown gradient tone on the left and a soft pink-peach tone on the right.\\n\\n**Layout, Framing & UI:** \\n* The wearable device is framed in the center-right against the pink/brown background.\\n* Overlaid at the bottom of the device is a chat bubble graphic styled like WhatsApp (dark green background).\\n* **On-screen text inside the chat bubble:** \\\"You're glowing\\\" followed by the timestamp \\\"10:01 AM\\\" and double blue checkmarks (read receipts).\", \"cached\": false}"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_41",
+        "focus_question": "What are the key visual elements, text overlays, and messaging features shown in this video?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_41\", \"media_path\": \"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What are the key visual elements, text overlays, and messaging features shown in this video?\", \"analysis\": \"Here is a chronological, timestamped inventory of the video advertisement:\\n\\n- **00:00 - 00:01**: A therapist sitting in an office chair speaking to two men. On-screen text reads: \\\"Samsung presents\\\". Audio: \\\"What's holding you back?\\\"\\n- **00:01 - 00:03**: Cut to two men sitting on a blue sofa. The man on the right gestures with his hand. On-screen glitch/strike-through text appears reading \\\"Switchers\\\". Audio: \\\"He's worried about being the green bubble guy.\\\"\\n- **00:03 - 00:05**: Cut back to the therapist talking with her hands. Audio: \\\"No need to shame the green bubbles anymore.\\\"\\n- **00:05 - 00:07**: Cut back to the man on the sofa holding a phone, talking about photos and videos being clear. Audio: \\\"Photos and videos, they're clear.\\\"\\n- **00:07 - 00:09**: The other man on the sofa responds, asking about emoji reactions and the three dots at the bottom of the text. Audio: \\\"Emoji reactions? The three little dots at the bottom of my text.\\\"\\n- **00:09 - 00:11**: The first man affirms (\\\"Dot dot dot\\\") and pats the other man on the shoulder. Audio: \\\"Dot dot dot. Welcome to the team, buddy.\\\"\\n- **00:11 - 00:13**: Product shot of the all-new Galaxy Z Fold8 Ultra and Galaxy Z Fold8 resting on"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "I have retrieved all necessary evidence and am ready to output the complete campaign plan and structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 160.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "spend_usd": 1205.36,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "spend_usd": 1205.36,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1155"
+        },
+        "spend_usd": 1419.6,
+        "qualifying_outcomes": 325,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "element": "Caption and chat visualization",
+        "proposed_change": "Add glowing chat bubbles and read-receipt indicators (double blue checkmarks) inspired by Google Pixel ad_44 to reassure users about live messaging continuity across apps.",
+        "reference": "ad_44 visual UI showing WhatsApp chat bubble with timestamp and read receipts",
+        "reason": "Peer creative demonstrates strong engagement and interaction volume (6,210 interactions in delivery_2064); incorporating messaging timestamp UI elements builds switcher confidence.",
+        "source_id": "ad_44"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_107",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Caption framing group chats"
+        ],
+        "held_fixed": [
+          "Offer, CTA, media, market, channel"
+        ],
+        "finding": "Arm arm_02 won with 168 outcomes, CPA $3.47, and secondary return rate 8.55% (meeting the <= 10.0% limit).",
+        "decision_rule": "Select arm with lowest confirmed CPA meeting secondary limit.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_176",
+        "detail": "Parsed request context for case_176, campaign_09, objective cost_per_outcome."
+      },
+      {
+        "source_id": "scope_1154",
+        "detail": "Eligible California scope for ad_41 with max spend $160.0."
+      },
+      {
+        "source_id": "scope_1155",
+        "detail": "Ineligible Texas scope (eligible == 0)."
+      },
+      {
+        "source_id": "delivery_2064",
+        "detail": "Reference Google Pixel delivery showing 6,210 interactions and $1,531.20 spend."
+      },
+      {
+        "source_id": "ad_44",
+        "detail": "Peer creative displaying glowing chat bubbles and read receipts."
+      },
+      {
+        "source_id": "ab-test_107",
+        "detail": "A/B test validating caption treatment arm_02."
+      }
+    ],
+    "rationale": "We can use Google Pixel interaction benchmarks (such as delivery_2064 with 6,210 interactions) to inform top-of-funnel engagement targets, but primary performance must rely on campaign-specific conversion outcomes. For retained Fold8 switcher orders, client spend makes sense on scope_1154 using ad_41 ($160.00 allocated, confirming CPA $6.18 and return rate 7.69% which meets the <= 10% limit). Scope_1155 is ineligible (Texas/Android) and receives $0. Inspired by peer ad_44 (Google Pixel), we recommend adding glowing chat bubble timestamp/read-receipt visuals to enhance messaging continuity appeal. Sum of allocations equals the $160.00 budget with $0.00 unallocated."
+  }
+}

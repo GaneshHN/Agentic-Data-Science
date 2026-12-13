@@ -1,0 +1,202 @@
+{
+  "case_id": "case_245",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_245",
+    "campaign_id": "campaign_07",
+    "objective": "net_value",
+    "success_event": "retained_eligible_stack_case_order",
+    "budget_usd": 150.0,
+    "as_of": "2026-05-15",
+    "decision_deadline": "2026-05-17",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": 0.75,
+    "secondary_constraint": {
+      "metric": "eligible_case_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "DailyObjects visitors comparing Stack case finishes"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_449",
+        "country": "IN",
+        "region": "Mumbai",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18+",
+        "max_spend_usd": 150.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_450",
+        "country": "AE",
+        "region": "Dubai",
+        "audience": "DailyObjects visitors comparing Stack case finishes",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_07",
+      "brief_file": "dailyobjects.md",
+      "title": "DailyObjects · Sell the Stack Leatherette case",
+      "summary": "Sell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes. The campaign covers cases compatible with the shopper’s device.",
+      "primary_metric_desc": "Cost per retained eligible case order.",
+      "qualifying_outcome_desc": "Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.",
+      "total_budget_text": "USD 460.",
+      "testing_allowance_text": "Up to USD 230 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff and before the next stock refresh."
+    },
+    "question": "DailyObjects is using its Mumbai budget to improve contribution on kept Stack Leatherette orders. Use the signed contribution for each form of the ad and the request’s offer credit. Which full placement can pay for itself and contribute more? Count eligible Stack Leatherette orders paid, fulfilled, and kept after the return window. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "Allocation[0] (ad_33, scope_449) has non-confirmed primary status 'unavailable'."
+    ],
+    "total_allocated_usd": 150.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "incentive_cost_usd": 0.75,
+        "as_of": "2026-05-15",
+        "secondary_limit_pct": 10,
+        "success_event": "retained_eligible_stack_case_order",
+        "secondary_metric": "eligible_case_return_rate",
+        "secondary_operator": "<=",
+        "case_id": "case_245",
+        "budget_usd": 150,
+        "objective": "net_value",
+        "campaign_id": "campaign_07"
+      },
+      "result_preview": "{\"case_id\": \"case_245\", \"campaign_id\": \"campaign_07\", \"as_of\": \"2026-05-15\", \"brief\": {\"campaign_id\": \"campaign_07\", \"brief_file\": \"dailyobjects.md\", \"title\": \"DailyObjects · Sell the Stack Leatherette case\", \"summary\": \"Sell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes. The campaign covers cases compatible with the shopper’s device.\", \"primary_metric_desc\": \"Cost per retained eligible case order.\", \"qualifying_outcome_desc\": \"Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.\", \"total_budget_text\": \"USD 460.\", \"testing_allowance_text\": \"Up to USD 230 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff and before the next stock refresh.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_449\", \"case_id\": \"case_245\", \"country\": \"IN\", \"region\": \"Mumbai\", \"audience\": \"DailyObjects visitors comparing Stack case finishes\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 150.0}, {\"scope_id\": \"scope_450\", \"case_id\": \"case_245\", \"country\": \"AE\", \"region\": \"Dubai\", \"audience\": \"DailyObjects visitors comparing Stack case finishes\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"sco"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and am ready to proceed with the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [
+          "Allocation[0] (ad_33, scope_449) has non-confirmed primary status 'unavailable'."
+        ],
+        "total_allocated_usd": 150.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "spend_usd": 150.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "net_value",
+          "value": 45.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "net_value",
+          "value": 9.6,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_743",
+        "detail": "Finance terms for ad_33 providing $10.50 contribution per order."
+      },
+      {
+        "source_id": "ad-limit_745",
+        "detail": "Finance terms for ad_34 providing $7.40 contribution per order."
+      },
+      {
+        "source_id": "outcome-report_2052",
+        "detail": "Historical performance for ad_33."
+      },
+      {
+        "source_id": "outcome-report_2051",
+        "detail": "Historical performance for ad_34."
+      }
+    ],
+    "rationale": "Allocated the full $150.00 budget to ad_33 in scope_449. Based on historical performance, ad_33 yields a projected net value of $45.00 (20 outcomes at $9.75 contribution each, minus $150.00 spend), outperforming ad_34 which yields a projected net value of $9.60 (24 outcomes at $6.65 contribution each, minus $150.00 spend). Both ads meet the secondary return rate constraint."
+  }
+}

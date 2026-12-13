@@ -1,0 +1,257 @@
+{
+  "case_id": "case_166",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_166",
+    "campaign_id": "campaign_24",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "budget_usd": 145.0,
+    "as_of": "2026-02-07",
+    "decision_deadline": "2026-02-10",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "post_publish_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "New builders working from the supplied Lovable brief"
+    ],
+    "platform_preferences": [
+      "YouTube/youtube_in_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_223",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "35-44",
+        "max_spend_usd": 145.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_224",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "New builders working from the supplied Lovable brief",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "35-44"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_24",
+      "brief_file": "lovable.md",
+      "title": "Lovable · Get first-time builders to publish a working project",
+      "summary": "Help first-time builders in the US Northeast and on the West Coast publish a working Lovable project from the same starter brief.",
+      "primary_metric_desc": "Cost per verified first published project.",
+      "qualifying_outcome_desc": "One first project published per builder, with the published URL and prescribed workflow verified.",
+      "total_budget_text": "USD 600.",
+      "testing_allowance_text": "Up to USD 300 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after project checks settle."
+    },
+    "question": "The account team credits a single creative edit for the improvement in verified first published working projects. What can we claim and where could we repeat it? Count one first published project per builder after its URL and prescribed workflow are verified."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 145.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "outcome_value_usd": null,
+        "secondary_metric": "post_publish_verification_failure_rate",
+        "incentive_cost_usd": null,
+        "case_id": "case_166",
+        "secondary_limit_pct": 10,
+        "campaign_id": "campaign_24",
+        "objective": "cost_per_outcome",
+        "secondary_operator": "<=",
+        "success_event": "verified_first_published_working_project",
+        "budget_usd": 145,
+        "as_of": "2026-02-07"
+      },
+      "result_preview": "{\"case_id\": \"case_166\", \"campaign_id\": \"campaign_24\", \"as_of\": \"2026-02-07\", \"brief\": {\"campaign_id\": \"campaign_24\", \"brief_file\": \"lovable.md\", \"title\": \"Lovable · Get first-time builders to publish a working project\", \"summary\": \"Help first-time builders in the US Northeast and on the West Coast publish a working Lovable project from the same starter brief.\", \"primary_metric_desc\": \"Cost per verified first published project.\", \"qualifying_outcome_desc\": \"One first project published per builder, with the published URL and prescribed workflow verified.\", \"total_budget_text\": \"USD 600.\", \"testing_allowance_text\": \"Up to USD 300 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after project checks settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_223\", \"case_id\": \"case_166\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"New builders working from the supplied Lovable brief\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 1, \"max_spend_usd\": 145.0}, {\"scope_id\": \"scope_224\", \"case_id\": \"case_166\", \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"New builders working from the supplied Lovable brief\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\""
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_179",
+        "focus_question": "What is shown in the opening seconds of the video and what visual/textual elements differ or are present?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_179\", \"media_path\": \"media/lovable/tools-that-fit-15s-2671352843267916.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the opening seconds of the video and what visual/textual elements differ or are present?\", \"analysis\": \"Here is an exhaustive visual and audio inventory of the video creative:\\n\\n### **Video Scene & Timestamp Breakdown**\\n\\n* **00:00 – 00:01**: \\n  - **Visual**: Dark gradient background (blue to black) with the white on-screen text: *\\\"Still sorting shifts in the group chat?\\\"* \\n  - **Audio**: Light upbeat music.\\n\\n* **00:01 – 00:05**: \\n  - **Visual**: A dark text input box appears on screen. An animated cursor types out: *\\\"Create a shared shift schedule with attendance and leave\\\"*. The mouse cursor clicks the send button (arrow pointing up inside a blue circle) at **00:05**.\\n\\n* **00:05 – 00:09**: \\n  - **Visual**: The screen transitions to a dashboard interface titled *\\\"Damson & Rye Shifts\\\"*. The main view is a weekly schedule table for *\\\"This week (Thu, Nov 12 to Sun, Nov 15)\\\"* listing four crew members (Maya Chen, Leo Ramos, Sam Whitfield, Priya Nair) with their daily shifts (e.g., Close, Mid, Open). Below the schedule, \\\"Today\\\" attendance status cards and \\\"Time off\\\" approval cards are displayed.\\n\\n* **00:09 – 00:11**: \\n  - **Visual**: The interface remains on screen with white on-screen text overlaid above: *\\\"One schedule the whole team can see\\\"*.\\n\\n* **00:11 – 00:14**: \\n"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_113",
+        "focus_question": "What is shown in the opening seconds of the video?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_113\", \"media_path\": \"media/lovable/tools-that-fit-15s-2671352843267916.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the opening seconds of the video?\", \"analysis\": \"Here is a detailed chronological inventory of everything visible and audible in the video advertisement:\\n\\n**Audio:**\\n- Upbeat, jazzy lo-fi background music plays throughout the entire video.\\n\\n**Chronological Scene Breakdown:**\\n\\n* **00:00 - 00:01**\\n  - **Visual:** A dark background with a gradient of black, purple, and blue. \\n  - **On-screen text:** \\\"Still sorting shifts in the group chat?\\\"\\n  - **UI Element:** A chat-style text box with a rounded rectangle shape, typing the prompt: *\\\"Create a shared shift schedule with attendance and leave\\\"* with a plus icon, voice note button, and send arrow button on the right side.\\n\\n* **00:01 - 00:05**\\n  - **Visual:** The cursor clicks the send button in the prompt input box.\\n\\n* **00:05 - 00:10**\\n  - **Visual:** The interface transitions to a dashboard titled \\\"Damson & Rye Shifts\\\" for the week of \\\"Thu, Nov 12 to Sun, Nov 15.\\\" \\n  - **UI Elements:**\\n    - Team members listed with their roles: Maya Chen (Shift lead), Leo Ramos (Barista), Sam Whitfield (Mid), Priya Nair (Front of house).\\n    - A calendar grid showing shifts for Thursday through Sunday with times and labels (e.g., \\\"3-10p Close\\\", \\\"6a-1p Open\\\", \\\"Off Leave\\\").\\n    - A \\\"Today\\\" section showing check-in statuses for Sam W"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "I have successfully retrieved and inspected all required evidence and creative details, and I am ready to proceed to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 145.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 99,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_179",
+        "element": "Ad copy opening line",
+        "proposed_change": "Add the opening instruction line 'Run the required workflow before publishing your first project.' to the ad caption.",
+        "reference": "Ad caption opening",
+        "reason": "Proven in ab-test_166 to significantly improve conversion performance, reducing CPA from $10.61 to $4.67 while maintaining a post-publish verification failure rate of 8.54% (meeting the <=10% limit).",
+        "source_id": "ad_179"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_166",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added opening line 'Run the required workflow before publishing your first project.' to ad copy."
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm arm_02 (ad_179) outperformed control arm_01 (ad_113), achieving a CPA of $4.67 vs $10.61 and 225 verified first published working projects, with a post-publish verification failure rate of 8.54% meeting the 10% limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_166",
+        "detail": "Campaign case brief and parameters for campaign_24."
+      },
+      {
+        "source_id": "scope_223",
+        "detail": "Eligible placement in US Northeast on YouTube in-feed (iOS, 35-44)."
+      },
+      {
+        "source_id": "ab-test_166",
+        "detail": "A/B test comparing control ad_113 and treatment ad_179 in Northeast."
+      },
+      {
+        "source_id": "ad_179",
+        "detail": "Winning ad variant with revised opening copy line."
+      }
+    ],
+    "rationale": "We can claim that adding a single clarifying opening instruction line ('Run the required workflow before publishing your first project.') to the ad caption successfully reduced the cost per verified first published working project from $10.61 (control ad_113) down to $4.67 (treatment ad_179), more than doubling qualifying outcomes while keeping the post-publish verification failure rate at 8.54% (well within the 10.0% limit). We can repeat this winning creative variant (ad_179) on the eligible scope_223 placement in the US Northeast. Allocating the full $145.00 budget to ad_179 on scope_223 maximizes verified outcomes under objective cost_per_outcome with zero unallocated budget."
+  }
+}

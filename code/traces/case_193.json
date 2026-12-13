@@ -1,0 +1,321 @@
+{
+  "case_id": "case_193",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_193",
+    "campaign_id": "campaign_22",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "budget_usd": 135.0,
+    "as_of": "2026-07-26",
+    "decision_deadline": "2026-07-28",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "paid_pickup_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Customers choosing between the oolong and matcha pickup drinks"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1164",
+        "country": "US",
+        "region": "Los Angeles",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 135.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1163",
+        "country": "US",
+        "region": "Los Angeles",
+        "audience": "Customers choosing between the oolong and matcha pickup drinks",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_1165",
+        "country": "US",
+        "region": "Orange County",
+        "audience": "Customers choosing between the oolong and matcha pickup drinks",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_22",
+      "brief_file": "chagee.md",
+      "title": "CHAGEE · Sell the new tiramisu teas",
+      "summary": "Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.",
+      "primary_metric_desc": "Cost per fulfilled featured-drink order.",
+      "qualifying_outcome_desc": "One fulfilled paid order for either featured drink, deduplicated by order ID.",
+      "total_budget_text": "USD 480.",
+      "testing_allowance_text": "Up to USD 240 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the next pickup promotion begins."
+    },
+    "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2078 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "incentive_cost_usd": null,
+        "budget_usd": 135,
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 8,
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+        "secondary_metric": "paid_pickup_cancellation_rate",
+        "campaign_id": "campaign_22",
+        "as_of": "2026-07-26",
+        "case_id": "case_193"
+      },
+      "result_preview": "{\"case_id\": \"case_193\", \"campaign_id\": \"campaign_22\", \"as_of\": \"2026-07-26\", \"brief\": {\"campaign_id\": \"campaign_22\", \"brief_file\": \"chagee.md\", \"title\": \"CHAGEE · Sell the new tiramisu teas\", \"summary\": \"Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\", \"primary_metric_desc\": \"Cost per fulfilled featured-drink order.\", \"qualifying_outcome_desc\": \"One fulfilled paid order for either featured drink, deduplicated by order ID.\", \"total_budget_text\": \"USD 480.\", \"testing_allowance_text\": \"Up to USD 240 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the next pickup promotion begins.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1163\", \"case_id\": \"case_193\", \"country\": \"US\", \"region\": \"Los Angeles\", \"audience\": \"Customers choosing between the oolong and matcha pickup drinks\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_1164\", \"case_id\": \"case_193\", \"country\": \"US\", \"region\": \"Los Angeles\", \"audience\": \"Customers choosing between the oolong and matcha pickup drinks\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 135.0}, {\"scope_id\": \"scope_1165\", \"case_id\": \"c"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "All necessary campaign evidence, peer performance data, and delivery logs have been retrieved successfully, and I am ready to generate the final campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1164"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1163"
+        },
+        "spend_usd": 563.2,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1164"
+        },
+        "spend_usd": 596.32,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1164"
+        },
+        "spend_usd": 596.32,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1165"
+        },
+        "spend_usd": 702.32,
+        "qualifying_outcomes": 232,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.05,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_105",
+        "element": "headline_and_visual_theme",
+        "proposed_change": "Incorporate a vibrant seasonal series title and badge overlay (e.g., Mint Series / Tiramisu Series) directly into the opening visual asset to drive engagement.",
+        "reference": "ad_105 copy: '🪄TRIPLE MINT JOY ❄️ Phép màu chẳng ở đâu xa, nằm ngay trong bộ ba Mint Series vừa trở lại Gong Cha!'",
+        "reason": "Peer creative ad_105 from Gong Cha Vietnam achieved strong engagement and conversion efficiency in Ho Chi Minh City and Hanoi using explicit series naming and celebratory emojis.",
+        "source_id": "ad_105"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad copy opening line and CTA label"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Total arm spend"
+        ],
+        "finding": "Arm arm_02 (treatment) achieved 162 qualifying outcomes at a pooled cost per outcome of $3.74 and 7.5% cancellation rate, outperforming arm_01 (control) which had 78 outcomes at $7.77 per outcome and 6.6% cancellation rate. Both met the <=8% secondary limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_control",
+          "arm_treatment"
+        ],
+        "varied": [
+          "Creative thematic title inspired by peer Gong Cha Vietnam Mint Series"
+        ],
+        "held_fixed": [
+          "Scope scope_1164",
+          "Budget allocation",
+          "Placement"
+        ],
+        "finding": null,
+        "decision_rule": "Select variant with lower cost per fulfilled paid featured-drink order while maintaining paid_pickup_cancellation_rate <= 8.0%.",
+        "estimated_cost_usd": 60.0,
+        "available_for_test_usd": 135.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_193",
+        "detail": "Parsed request context, budget of $135.00, and objective cost_per_outcome."
+      },
+      {
+        "source_id": "scope_1164",
+        "detail": "Eligible scope in Los Angeles, iOS, Facebook feed, max spend $135.00."
+      },
+      {
+        "source_id": "delivery_2078",
+        "detail": "Reference extract for ad_102 under scope_1163 showing unavailable primary/secondary metrics."
+      },
+      {
+        "source_id": "delivery_2075",
+        "detail": "Ad ad_102 under scope_1164 showing confirmed cost per outcome of $3.92 and cancellation rate of 4.35%."
+      },
+      {
+        "source_id": "delivery_2076",
+        "detail": "Ad ad_101 under scope_1164 showing confirmed cost per outcome of $4.97 and cancellation rate of 5.56%."
+      },
+      {
+        "source_id": "ad_105",
+        "detail": "Peer creative from Gong Cha Vietnam inspiring seasonal series naming."
+      }
+    ],
+    "rationale": "We cannot directly use Gong Cha Vietnam's absolute engagement rates as a strict performance target due to differences in geographic markets (Vietnam vs. US), language, and local currency/pricing, but we can adopt their thematic creative framing (series naming and badge overlays) for future creative tests. For the client spend, scope_1164 with ad_102 is fully eligible, meets the secondary cancellation limit (4.35% <= 8.0%), and yields a confirmed cost per outcome of $3.92, making it the optimal allocation for the full $135.00 budget. Delivery_2078 (ad_102 on scope_1163) showed unavailable metrics and zero spend cap, so no budget was allocated there. One creative idea inspired by peer ad_105 is adding a prominent series title banner. All budget is allocated with zero unallocated funds."
+  }
+}

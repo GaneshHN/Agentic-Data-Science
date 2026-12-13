@@ -1,0 +1,263 @@
+{
+  "case_id": "case_258",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-22",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_258",
+    "campaign_id": "campaign_23",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "budget_usd": 140.0,
+    "as_of": "2026-10-22",
+    "decision_deadline": "2026-10-25",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "live_mode_misrouting_rate",
+      "operator": "<=",
+      "limit_pct": 2.0
+    },
+    "target_audiences": [
+      "Small merchants working through their assigned Payment Link exercise"
+    ],
+    "platform_preferences": [
+      "YouTube/youtube_in_feed (Linux, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_802",
+        "country": "US",
+        "region": "US Eastern",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "device": "desktop",
+        "os": "Linux",
+        "language": "en-US",
+        "age_band": "45-54",
+        "max_spend_usd": 70.0
+      },
+      {
+        "scope_id": "scope_803",
+        "country": "US",
+        "region": "US Pacific",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "device": "desktop",
+        "os": "Linux",
+        "language": "en-US",
+        "age_band": "45-54",
+        "max_spend_usd": 35.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_23",
+      "brief_file": "stripe.md",
+      "title": "Stripe · Get merchants to complete their first Payment Link checkout",
+      "summary": "Get small merchants in the US Eastern and Pacific time zones to complete their first Stripe Payment Link checkout in test mode. Each merchant uses the assigned test exercise.",
+      "primary_metric_desc": "Cost per completed test checkout.",
+      "qualifying_outcome_desc": "The first completed Stripe test checkout on the Payment Link for the assigned exercise.",
+      "total_budget_text": "USD 620.",
+      "testing_allowance_text": "Up to USD 310 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff, using settled test-mode events."
+    },
+    "question": "The latest performance deck credits one creative for first completed assigned test-mode checkouts. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 105.0,
+    "expected_unallocated_budget_usd": 35.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 140,
+        "secondary_limit_pct": 2,
+        "campaign_id": "campaign_23",
+        "as_of": "2026-10-22",
+        "case_id": "case_258",
+        "objective": "cost_per_outcome",
+        "secondary_metric": "live_mode_misrouting_rate",
+        "success_event": "first_completed_assigned_test_mode_checkout",
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"case_id\": \"case_258\", \"campaign_id\": \"campaign_23\", \"as_of\": \"2026-10-22\", \"brief\": {\"campaign_id\": \"campaign_23\", \"brief_file\": \"stripe.md\", \"title\": \"Stripe · Get merchants to complete their first Payment Link checkout\", \"summary\": \"Get small merchants in the US Eastern and Pacific time zones to complete their first Stripe Payment Link checkout in test mode. Each merchant uses the assigned test exercise.\", \"primary_metric_desc\": \"Cost per completed test checkout.\", \"qualifying_outcome_desc\": \"The first completed Stripe test checkout on the Payment Link for the assigned exercise.\", \"total_budget_text\": \"USD 620.\", \"testing_allowance_text\": \"Up to USD 310 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff, using settled test-mode events.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_802\", \"case_id\": \"case_258\", \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"Small merchants working through their assigned Payment Link exercise\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"desktop\", \"os\": \"Linux\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 1, \"max_spend_usd\": 70.0}, {\"scope_id\": \"scope_803\", \"case_id\": \"case_258\", \"country\": \"US\", \"region\": \"US Pacific\", \"audience\": \"Small merchants working through their assigned Payment Link exercise\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"desktop\", \"os\": \"Linux\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 1, \"max_spend_usd\": 35.0}], \"upco"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the necessary evidence and am ready to proceed with the structured campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 105.0,
+        "expected_unallocated_budget_usd": 35.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_802"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_803"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 35.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_802"
+        },
+        "spend_usd": 483.2,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_802"
+        },
+        "spend_usd": 483.2,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_803"
+        },
+        "spend_usd": 513.4,
+        "qualifying_outcomes": 35,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_108",
+        "element": "Ad Copy",
+        "proposed_change": "Maintain current copy as it is the top-performing variant across both US Eastern and Pacific scopes.",
+        "reference": null,
+        "reason": "Ad 108 achieved a significantly lower CPA ($6.04) compared to Ad 107 ($9.66) in the US Eastern scope.",
+        "source_id": "ad_108"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": null,
+        "arms": [
+          "ad_107",
+          "ad_108"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer"
+        ],
+        "finding": "Ad 108 outperformed Ad 107 in scope_802 with a CPA of $6.04 vs $9.66, both meeting the misrouting limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_802",
+        "detail": "Eligible scope for US Eastern YouTube in-feed."
+      },
+      {
+        "source_id": "scope_803",
+        "detail": "Eligible scope for US Pacific YouTube in-feed."
+      },
+      {
+        "source_id": "ad_108",
+        "detail": "Top performing ad variant across all eligible scopes."
+      },
+      {
+        "source_id": "outcome-report_3256",
+        "detail": "Performance data for ad_108 in scope_802."
+      },
+      {
+        "source_id": "outcome-report_3258",
+        "detail": "Performance data for ad_108 in scope_803."
+      }
+    ],
+    "rationale": "Ad 108 is the clear winner for cost_per_outcome, delivering a $6.04 CPA in US Eastern compared to $9.66 for Ad 107. It is also the only available variant for US Pacific. I have allocated the maximum allowed spend for both scopes ($70 for scope_802 and $35 for scope_803), totaling $105. The remaining $35 is left unallocated as no other eligible scopes or variants meet the performance criteria within the budget constraints."
+  }
+}

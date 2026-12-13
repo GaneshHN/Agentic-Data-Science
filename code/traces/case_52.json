@@ -1,0 +1,273 @@
+{
+  "case_id": "case_52",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_52",
+    "campaign_id": "campaign_16",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "budget_usd": 150.0,
+    "as_of": "2026-05-22",
+    "decision_deadline": "2026-05-24",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "invalid_campaign_code_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Shoppers living near a participating Amul parlour"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (Android, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_191",
+        "country": "IN",
+        "region": "Nashik",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-IN",
+        "age_band": "18-24",
+        "max_spend_usd": 150.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_192",
+        "country": "IN",
+        "region": "Parbhani",
+        "audience": "Shoppers living near a participating Amul parlour",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18-24"
+      },
+      {
+        "scope_id": "scope_193",
+        "country": "IN",
+        "region": "Nashik",
+        "audience": "Open prospecting outside the assigned eligibility cohort",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-IN",
+        "age_band": "18-24"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_16",
+      "brief_file": "amul.md",
+      "title": "Amul · Bring people to a new Amul parlour",
+      "summary": "Bring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.",
+      "primary_metric_desc": "Cost per verified in-store purchase.",
+      "qualifying_outcome_desc": "One eligible paid purchase per campaign code confirmed by a synthetic store receipt.",
+      "total_budget_text": "USD 450.",
+      "testing_allowance_text": "Up to USD 220 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the next weekend promotion."
+    },
+    "question": "Use the Nashik receipt pilot to reserve the next slot. The treatment looks better on the dashboard. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 150.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_operator": "<=",
+        "as_of": "2026-05-22",
+        "secondary_limit_pct": 10,
+        "objective": "cost_per_outcome",
+        "success_event": "verified_eligible_in_store_purchase",
+        "campaign_id": "campaign_16",
+        "outcome_value_usd": null,
+        "case_id": "case_52",
+        "incentive_cost_usd": null,
+        "budget_usd": 150,
+        "secondary_metric": "invalid_campaign_code_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_52\", \"campaign_id\": \"campaign_16\", \"as_of\": \"2026-05-22\", \"brief\": {\"campaign_id\": \"campaign_16\", \"brief_file\": \"amul.md\", \"title\": \"Amul · Bring people to a new Amul parlour\", \"summary\": \"Bring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\", \"primary_metric_desc\": \"Cost per verified in-store purchase.\", \"qualifying_outcome_desc\": \"One eligible paid purchase per campaign code confirmed by a synthetic store receipt.\", \"total_budget_text\": \"USD 450.\", \"testing_allowance_text\": \"Up to USD 220 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the next weekend promotion.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_191\", \"case_id\": \"case_52\", \"country\": \"IN\", \"region\": \"Nashik\", \"audience\": \"Shoppers living near a participating Amul parlour\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-IN\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 150.0}, {\"scope_id\": \"scope_192\", \"case_id\": \"case_52\", \"country\": \"IN\", \"region\": \"Parbhani\", \"audience\": \"Shoppers living near a participating Amul parlour\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18-24\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_193\", \"case_id\": \"case_52\", \"country\": \"IN\", \"region\": \"Nashik\", \"audience\": \"Open prospecti"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is shown in the media and what are the visual details of the storefront photo?",
+        "ad_id": "ad_71"
+      },
+      "result_preview": "{\"ad_id\": \"ad_71\", \"media_path\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the media and what are the visual details of the storefront photo?\", \"analysis\": \"Based on the provided advertisement image, here is a precise, factual inventory of all visible elements:\\n\\n### **1. Images (Visual Inventory)**\\n\\n* **Overall Layout & Framing:** \\n  * The ad features a light blue top section, a central graphic of an Amul Ice-cream Parlour storefront, and a deep blue bottom section containing promotional text and address details.\\n\\n* **Top-Left Corner:**\\n  * **Logo & Text:** The blue \\\"Amul\\\" logo in its signature stylized font, with the tagline underneath reading: *\\\"Real Milk. Real Ice Cream.\\\"*\\n  * **Green Dot Badge:** A green square containing a green circle, indicating a vegetarian product.\\n\\n* **Center (Storefront Graphic):**\\n  * **Storefront Signage:** A deep blue storefront sign featuring the white \\\"Amul\\\" logo on the left and the Hindi/Marathi text \\\"अमूल\\\" on the right.\\n  * **Red Badge:** A red rounded badge on the top right of the storefront reading: *\\\"Ice-cream Parlour\\\"* in white script.\\n  * **Interior/Seating:** A modern interior visible through large glass windows, featuring a display counter, white/metallic pendant lights, round tables, and several mustard-yellow/orange lounge chairs.\\n  * **Wall Graphics:** Interior wall displays feature colorful ice cre"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_167",
+        "focus_question": "What is shown in the media and what are the visual details?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_167\", \"media_path\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the media and what are the visual details?\", \"analysis\": \"Based on the provided advertisement asset, here is a precise and factual inventory of all visible elements:\\n\\n### **1. Image Inventory**\\n\\n*   **Overall Layout & Framing:** \\n    *   Vertical/portrait promotional poster format.\\n    *   Top section features a light blue sky background with clouds and the Amul brand logo.\\n    *   Center features a photo of an Amul Ice-Cream Parlour storefront interior.\\n    *   Bottom half features a solid blue background with white promotional text, address details, and various graphic icons.\\n\\n*   **Top-Left Branding:**\\n    *   \\\"Amul\\\" logo in stylized blue font with the tagline \\\"Real Milk. Real Ice Cream.\\\" underneath.\\n    *   Green vegetarian symbol (green dot inside a green square) in the top-right corner.\\n\\n*   **Storefront Imagery (Center):**\\n    *   **Store Signage:** Dark blue canopy with the word \\\"Amul\\\" written in white English font on the left and Hindi script (\\\"अमूल\\\") on the right.\\n    *   **Red Promotional Badge:** A red cloud-shaped graphic on the right side of the storefront reading \\\"Ice-cream Parlour\\\" in white script.\\n    *   **Interior Details:** Glass storefront revealing modern interior design with recessed ceiling lights, wall graphics featuring ice cream imagery, te"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "I have successfully retrieved all evidence and inspected the campaign media, and I am now ready to produce the final campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 150.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_191"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_191"
+        },
+        "spend_usd": 352.23,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_167",
+        "scope": {
+          "scope_id": "scope_191"
+        },
+        "spend_usd": 211.32,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "element": "Storefront image crop",
+        "proposed_change": "Crop the storefront photo to the top 76% of its height to exclude the incorrect Sambhajinagar store address, while keeping the supplied Nashik caption and CTA unchanged.",
+        "reference": "Storefront photo bottom address section",
+        "reason": "The full photo displays an address in Sambhajinagar rather than Nashik; the cleared render for Nashik requires cropping.",
+        "source_id": "ad-limit_703"
+      },
+      {
+        "ad_variant_id": "ad_167",
+        "element": "Storefront image crop",
+        "proposed_change": "Crop the storefront photo to the top 76% of its height to exclude the incorrect Sambhajinagar store address, while keeping the supplied Nashik caption and CTA unchanged.",
+        "reference": "Storefront photo bottom address section",
+        "reason": "The full photo displays an address in Sambhajinagar rather than Nashik; the cleared render for Nashik requires cropping.",
+        "source_id": "ad-limit_704"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_52",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The caption adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ],
+        "finding": "Arm 01 (ad_71) achieved a lower confirmed cost per verified in-store purchase ($7.34 vs $8.80) while both arms met the secondary invalid code rate limit (<10%).",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_52",
+        "detail": "Nashik pilot comparison between control ad_71 and treatment ad_167."
+      },
+      {
+        "source_id": "ad-limit_703",
+        "detail": "Storefront artwork clearance requiring top 76% crop for ad_71."
+      },
+      {
+        "source_id": "ad-limit_704",
+        "detail": "Storefront artwork clearance requiring top 76% crop for ad_167."
+      },
+      {
+        "source_id": "outcome-report_1298",
+        "detail": "Confirmed qualifying outcomes for ad_71."
+      },
+      {
+        "source_id": "secondary-report_714",
+        "detail": "Confirmed secondary invalid campaign code rate for ad_71."
+      }
+    ],
+    "rationale": "Allocated the full $150.00 budget to ad_71 on scope_191 in Nashik because it achieved a superior (lower) cost per verified in-store purchase ($7.34 vs $8.80 for ad_167) while successfully meeting the secondary invalid campaign code rate limit (<10%). Assignment audits and receipt reconciliations confirm valid delivery separation. Regarding storefront artwork clearance, the full photo displays an incorrect Sambhajinagar address; therefore, any funded placement using either caption must display only the top 76% cropped render of the storefront photo with the original Nashik caption and CTA unchanged."
+  }
+}

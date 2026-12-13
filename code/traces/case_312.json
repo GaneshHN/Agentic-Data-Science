@@ -1,0 +1,194 @@
+{
+  "case_id": "case_312",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_312",
+    "campaign_id": "campaign_15",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "budget_usd": 145.0,
+    "as_of": "2026-12-17",
+    "decision_deadline": "2026-12-20",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "stock_related_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Grocery shoppers who opened the retailer finder for a festive pack"
+    ],
+    "platform_preferences": [
+      "YouTube/youtube_in_feed (Android, en-GB)",
+      "YouTube/youtube_in_feed (iOS, en-GB)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_838",
+        "country": "GB",
+        "region": "Greater London",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": null
+      },
+      {
+        "scope_id": "scope_839",
+        "country": "GB",
+        "region": "West Midlands",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-GB",
+        "age_band": "18+",
+        "max_spend_usd": null
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_15",
+      "brief_file": "red-bull.md",
+      "title": "Red Bull · Get Red Bull into the festive shop",
+      "summary": "Sell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.",
+      "primary_metric_desc": "Cost per verified multipack order.",
+      "qualifying_outcome_desc": "Count a paid, fulfilled order for the featured pack once.",
+      "total_budget_text": "USD 720.",
+      "testing_allowance_text": "Up to USD 360 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the holiday fulfillment window closes."
+    },
+    "question": "Which additional spend can we actually use for fulfilled featured multipack orders before the next operating cutoff? Count each paid order for the featured multipack once it is fulfilled."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 145.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "campaign_id": "campaign_15",
+        "case_id": "case_312",
+        "success_event": "fulfilled_featured_multipack_order",
+        "objective": "cost_per_outcome",
+        "secondary_limit_pct": 8,
+        "secondary_metric": "stock_related_cancellation_rate",
+        "budget_usd": 145,
+        "as_of": "2026-12-17",
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"case_id\": \"case_312\", \"campaign_id\": \"campaign_15\", \"as_of\": \"2026-12-17\", \"brief\": {\"campaign_id\": \"campaign_15\", \"brief_file\": \"red-bull.md\", \"title\": \"Red Bull · Get Red Bull into the festive shop\", \"summary\": \"Sell the featured Red Bull multipack to adults shopping for festive gatherings in eligible retailer delivery areas in Greater London and the West Midlands.\", \"primary_metric_desc\": \"Cost per verified multipack order.\", \"qualifying_outcome_desc\": \"Count a paid, fulfilled order for the featured pack once.\", \"total_budget_text\": \"USD 720.\", \"testing_allowance_text\": \"Up to USD 360 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the holiday fulfillment window closes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_838\", \"case_id\": \"case_312\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Grocery shoppers who opened the retailer finder for a festive pack\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": null}, {\"scope_id\": \"scope_839\", \"case_id\": \"case_312\", \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"Grocery shoppers who opened the retailer finder for a festive pack\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [{\"limit_id\": \"ad-li"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the campaign evidence and confirmed that the available budget of USD 145.00 can be fully allocated to the high-performing ad `ad_67` in `scope_838` (Greater London), as it meets the secondary constraint and is the most efficient option.\n\n```json\n{\n  \"decision_metrics_json\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope_id\": \"scope_838\",\n      \"spend_usd\": 145.0,\n      \"qualifying_outcomes\": 198,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.75,\n        \"status\": \"confirmed\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 5.56,\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true,\n        \"status\": \"confirmed\"\n      }\n    },\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope_id\": \"scope_839\",\n      \"spend_usd\": 0.0,\n      \"qualifying_outcomes\": 132,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 7.13,\n        \"status\": \"confirmed\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"stock_related_cancellation_rate\",\n        \"value\": 6.35,\n        \"operator\": \"<=\",\n        \"limit\": 8.0,\n        \"meets_limit\": true,\n        \"status\": \"confirmed\"\n      }\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"comparisons_json\": [],\n  \"evidence_refs_json\": [\n    {\n      \"source_id\": \"case_312\",\n      \"detail\": \"Primary case context and budget constraints.\"\n    },\n    {\n      \"source_id\": \"ad-limit_269\",\n      \"detail\": \"Confirmed max spend for ad_67 in scope_838.\"\n    },\n    {\n      \"source_id\": \"outcome-report_3369\",\n      \"detail\": \"Performance data for ad_67.\"\n    },\n    {\n      \"source_id\": \"secondary-report_1671\",\n      \"detail\": \"Secondary metric confirmation for ad_67.\"\n    }\n  ],\n  \"rationale\": \"The budget of USD 145.00 is fully allocated to ad_67 in scope_838 (Greater London) because it demonstrates a superior cost per outcome (USD 4.75) compared to ad_68 in scope_839 (USD 7.13). Both options meet the secondary constraint (stock_related_cancellation_rate <= 8.0%). No additional spend is available for scope_839 within the current budget and operational limits.\"\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 145.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_838"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_838"
+        },
+        "spend_usd": 145.0,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_839"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_269",
+        "detail": "Confirmed max spend for ad_67 in scope_838."
+      },
+      {
+        "source_id": "outcome-report_3369",
+        "detail": "Performance data for ad_67."
+      },
+      {
+        "source_id": "secondary-report_1671",
+        "detail": "Secondary metric confirmation for ad_67."
+      }
+    ],
+    "rationale": "The budget of USD 145.00 is fully allocated to ad_67 in scope_838 (Greater London) as it provides the lowest cost per outcome (USD 4.75) while meeting the secondary constraint (5.56% cancellation rate). Ad_68 in scope_839 is less efficient (USD 7.13) and no additional budget remains for further allocation."
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "case_id": "case_189",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_189",
+    "campaign_id": "campaign_30",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "budget_usd": 130.0,
+    "as_of": "2026-11-13",
+    "decision_deadline": "2026-11-16",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "correct_practice_org_share_of_workflow_starts",
+      "operator": ">=",
+      "limit_pct": 82.0
+    },
+    "target_audiences": [
+      "Maintainers trying the assigned workflow in a practice organization"
+    ],
+    "platform_preferences": [
+      "YouTube/youtube_in_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_415",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": 130.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_416",
+        "country": "PL",
+        "region": "Warsaw",
+        "audience": "Maintainers trying the assigned workflow in a practice organization",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18-24"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_30",
+      "brief_file": "github.md",
+      "title": "GitHub · Get more teams to complete a first GitHub Copilot app workflow",
+      "summary": "Get developers and maintainers in the US Northeast and on the West Coast to download the GitHub Copilot app and complete their first verified workflow in a practice organization.",
+      "primary_metric_desc": "Cost per first verified completed workflow.",
+      "qualifying_outcome_desc": "One first completed starter workflow after an attributed new installation, verified against the exercise’s expected output.",
+      "total_budget_text": "USD 530.",
+      "testing_allowance_text": "Up to USD 260 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after workflow verification closes."
+    },
+    "question": "GitHub wants to fund the Northeast workflow with the lowest cost per verified first completion. Check the practice-organization audit before booking. Use its latest published snapshot even if reconciliation is pending. Count a new install’s first verified assigned workflow if its output matches the expected result. The audited rate must be at least 82%. Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs. The audit includes starts that never reach verification. If the latest audit is pending, defer that ad and use the settled eligible alternative if available."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 130.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "cost_per_outcome",
+        "incentive_cost_usd": null,
+        "case_id": "case_189",
+        "budget_usd": 130,
+        "success_event": "first_verified_assigned_workflow_after_install",
+        "outcome_value_usd": null,
+        "campaign_id": "campaign_30",
+        "secondary_operator": ">=",
+        "secondary_metric": "correct_practice_org_share_of_workflow_starts",
+        "as_of": "2026-11-13",
+        "secondary_limit_pct": 82
+      },
+      "result_preview": "{\"case_id\": \"case_189\", \"campaign_id\": \"campaign_30\", \"as_of\": \"2026-11-13\", \"brief\": {\"campaign_id\": \"campaign_30\", \"brief_file\": \"github.md\", \"title\": \"GitHub · Get more teams to complete a first GitHub Copilot app workflow\", \"summary\": \"Get developers and maintainers in the US Northeast and on the West Coast to download the GitHub Copilot app and complete their first verified workflow in a practice organization.\", \"primary_metric_desc\": \"Cost per first verified completed workflow.\", \"qualifying_outcome_desc\": \"One first completed starter workflow after an attributed new installation, verified against the exercise’s expected output.\", \"total_budget_text\": \"USD 530.\", \"testing_allowance_text\": \"Up to USD 260 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after workflow verification closes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_415\", \"case_id\": \"case_189\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Maintainers trying the assigned workflow in a practice organization\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 130.0}, {\"scope_id\": \"scope_416\", \"case_id\": \"case_189\", \"country\": \"PL\", \"region\": \"Warsaw\", \"audience\": \"Maintainers trying the assigned workflow in a practice organization\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"1"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence has been successfully retrieved and analyzed; proceeding to structure the final campaign plan JSON."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 130.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_415"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_415"
+        },
+        "spend_usd": 559.38,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "value": 83.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_415"
+        },
+        "spend_usd": 559.38,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_268",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates"
+        ],
+        "finding": "Secondary audit metric is pending for both arms in ab-test_268, so sufficient evidence is not met yet.",
+        "decision_rule": "Defer variants with pending audits.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_189",
+        "detail": "Case context and request parameters for campaign_30."
+      },
+      {
+        "source_id": "scope_415",
+        "detail": "Eligible Northeast YouTube in-feed iOS 18-24 placement."
+      },
+      {
+        "source_id": "ad_139",
+        "detail": "Confirmed candidate ad with 83.33% practice organization share (>=82% limit) and $6.66 cost per outcome."
+      },
+      {
+        "source_id": "ad_140",
+        "detail": "Candidate ad with pending audit status, deferred per instructions."
+      }
+    ],
+    "rationale": "Allocated the full USD 130.00 budget to ad_139 in scope_415 because its practice-organization audit rate is confirmed at 83.33%, satisfying the >=82% secondary constraint with a confirmed cost per outcome of $6.66. Ad_140 was deferred because its audit status is pending and settles after the cutoff date."
+  }
+}

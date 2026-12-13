@@ -1,0 +1,241 @@
+{
+  "case_id": "case_89",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_89",
+    "campaign_id": "campaign_07",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_stack_case_order",
+    "budget_usd": 150.0,
+    "as_of": "2026-05-16",
+    "decision_deadline": "2026-05-18",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_case_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "iPhone owners browsing Stack Leatherette colors"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_154",
+        "country": "IN",
+        "region": "Mumbai",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "25-34",
+        "max_spend_usd": 150.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_155",
+        "country": "IN",
+        "region": "Delhi NCR",
+        "audience": "iPhone owners browsing Stack Leatherette colors",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "25-34"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_07",
+      "brief_file": "dailyobjects.md",
+      "title": "DailyObjects · Sell the Stack Leatherette case",
+      "summary": "Sell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes. The campaign covers cases compatible with the shopper’s device.",
+      "primary_metric_desc": "Cost per retained eligible case order.",
+      "qualifying_outcome_desc": "Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.",
+      "total_budget_text": "USD 460.",
+      "testing_allowance_text": "Up to USD 230 of the total.",
+      "decision_deadline_text": "Within 48 hours of the reporting cutoff and before the next stock refresh."
+    },
+    "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 150.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 150,
+        "secondary_metric": "eligible_case_return_rate",
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "as_of": "2026-05-16",
+        "outcome_value_usd": null,
+        "secondary_limit_pct": 10,
+        "case_id": "case_89",
+        "success_event": "retained_eligible_stack_case_order",
+        "campaign_id": "campaign_07",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_89\", \"campaign_id\": \"campaign_07\", \"as_of\": \"2026-05-16\", \"brief\": {\"campaign_id\": \"campaign_07\", \"brief_file\": \"dailyobjects.md\", \"title\": \"DailyObjects · Sell the Stack Leatherette case\", \"summary\": \"Sell more Stack Leatherette iPhone cases to shoppers in serviceable Mumbai and Delhi NCR pin codes. The campaign covers cases compatible with the shopper’s device.\", \"primary_metric_desc\": \"Cost per retained eligible case order.\", \"qualifying_outcome_desc\": \"Count each paid, fulfilled eligible Stack Leatherette order once after cancellations and returns settle.\", \"total_budget_text\": \"USD 460.\", \"testing_allowance_text\": \"Up to USD 230 of the total.\", \"decision_deadline_text\": \"Within 48 hours of the reporting cutoff and before the next stock refresh.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_154\", \"case_id\": \"case_89\", \"country\": \"IN\", \"region\": \"Mumbai\", \"audience\": \"iPhone owners browsing Stack Leatherette colors\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_spend_usd\": 150.0}, {\"scope_id\": \"scope_155\", \"case_id\": \"case_89\", \"country\": \"IN\", \"region\": \"Delhi NCR\", \"audience\": \"iPhone owners browsing Stack Leatherette colors\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"25-34\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"sc"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence has been successfully retrieved and analyzed, and we can now proceed to structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 150.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "spend_usd": 686.16,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "spend_usd": 686.16,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_153",
+        "element": "Caption opening line",
+        "proposed_change": "Add 'Check your iPhone model before choosing a Stack Leatherette color.' to the opening copy.",
+        "reference": "Check your iPhone model before choosing a Stack Leatherette color.",
+        "reason": "Treatment copy tested in arm_02 of ab-test_89, but secondary return rate report is pending until 2026-05-19.",
+        "source_id": "ad_153"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_89",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_33) achieved a confirmed cost per outcome of $8.17 with a confirmed return rate of 8.74% (meeting the <= 10.0% limit). Arm B (ad_153) achieved $4.97 per outcome, but its secondary return rate report is pending and settles on 2026-05-19, which is past the decision deadline (2026-05-18). Therefore, sufficient evidence is lacking to validate the treatment before the deadline.",
+        "decision_rule": "Select the variant with confirmed primary performance that meets secondary constraints before the deadline.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_89",
+        "detail": "Parsed request context for case_89 specifying objective cost_per_outcome, budget $150.0, as_of 2026-05-16, and secondary limit eligible_case_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "ab-test_89",
+        "detail": "Current case A/B test between arm_01 (ad_33) and arm_02 (ad_153), noting arm_02 secondary metric is pending and settles on 2026-05-19."
+      },
+      {
+        "source_id": "secondary-report_654",
+        "detail": "Confirmed secondary return rate for ad_33 (control) of 8.74% (denominator 618, numerator 54)."
+      },
+      {
+        "source_id": "secondary-report_655",
+        "detail": "Pending secondary return rate report for ad_153 (treatment), settling on 2026-05-19."
+      },
+      {
+        "source_id": "scope_154",
+        "detail": "Mumbai scope with $150.0 max spend limit."
+      }
+    ],
+    "rationale": "The team cannot apply the proposed creative edit (ad_153) in Mumbai before the next flight because its secondary return rate report is pending and does not settle until 2026-05-19, which falls after the decision deadline of 2026-05-18 and reporting cutoff (as_of 2026-05-16). Under strict cutoff rules, unconfirmed or pending metrics cannot be relied upon to validate treatment performance. Therefore, the entire $150.00 budget for case_89 is allocated to the confirmed control variant ad_33 in Mumbai (scope_154), which successfully meets the secondary return rate limit of <= 10.0% (actual 8.74%)."
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "case_id": "case_59",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_59",
+    "campaign_id": "campaign_22",
+    "objective": "net_value",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "budget_usd": 135.0,
+    "as_of": "2026-07-24",
+    "decision_deadline": "2026-07-26",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": 0.55,
+    "secondary_constraint": {
+      "metric": "paid_pickup_cancellation_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Customers choosing between the oolong and matcha pickup drinks"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_340",
+        "country": "US",
+        "region": "Los Angeles",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-44",
+        "max_spend_usd": 135.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_341",
+        "country": "VN",
+        "region": "Ho Chi Minh City",
+        "audience": "Customers choosing between the oolong and matcha pickup drinks",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "25-44"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_22",
+      "brief_file": "chagee.md",
+      "title": "CHAGEE · Sell the new tiramisu teas",
+      "summary": "Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.",
+      "primary_metric_desc": "Cost per fulfilled featured-drink order.",
+      "qualifying_outcome_desc": "One fulfilled paid order for either featured drink, deduplicated by order ID.",
+      "total_budget_text": "USD 480.",
+      "testing_allowance_text": "Up to USD 240 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the next pickup promotion begins."
+    },
+    "question": "CHAGEE has one Los Angeles pickup placement and finance now cares about contribution from the whole pickup basket. Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling. Count each paid featured tiramisu drink order once, after fulfillment. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "Allocation[0] (ad_101, scope_340) has non-confirmed primary status 'unavailable'."
+    ],
+    "total_allocated_usd": 135.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "net_value",
+        "outcome_value_usd": null,
+        "secondary_operator": "<=",
+        "secondary_limit_pct": 8,
+        "case_id": "case_59",
+        "as_of": "2026-07-24",
+        "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+        "budget_usd": 135,
+        "campaign_id": "campaign_22",
+        "incentive_cost_usd": 0.55,
+        "secondary_metric": "paid_pickup_cancellation_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_59\", \"campaign_id\": \"campaign_22\", \"as_of\": \"2026-07-24\", \"brief\": {\"campaign_id\": \"campaign_22\", \"brief_file\": \"chagee.md\", \"title\": \"CHAGEE · Sell the new tiramisu teas\", \"summary\": \"Sell the featured matcha and Da Hong Pao oolong tiramisu drinks to adults within pickup range of participating CHAGEE shops. Los Angeles and Orange County are the proposed test markets.\", \"primary_metric_desc\": \"Cost per fulfilled featured-drink order.\", \"qualifying_outcome_desc\": \"One fulfilled paid order for either featured drink, deduplicated by order ID.\", \"total_budget_text\": \"USD 480.\", \"testing_allowance_text\": \"Up to USD 240 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the next pickup promotion begins.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_340\", \"case_id\": \"case_59\", \"country\": \"US\", \"region\": \"Los Angeles\", \"audience\": \"Customers choosing between the oolong and matcha pickup drinks\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": 1, \"max_spend_usd\": 135.0}, {\"scope_id\": \"scope_341\", \"case_id\": \"case_59\", \"country\": \"VN\", \"region\": \"Ho Chi Minh City\", \"audience\": \"Customers choosing between the oolong and matcha pickup drinks\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reporte"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence successfully retrieved, confirming that ad_101 yields a higher net value ($46.65) than ad_102 ($26.00) within the cancellation ceiling, and we are ready to output the final structured campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [
+          "Allocation[0] (ad_101, scope_340) has non-confirmed primary status 'unavailable'."
+        ],
+        "total_allocated_usd": 135.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_340"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_340"
+        },
+        "spend_usd": 1024.2,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_340"
+        },
+        "spend_usd": 1024.2,
+        "qualifying_outcomes": 220,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_59",
+        "detail": "Case context and budget request."
+      },
+      {
+        "source_id": "scope_340",
+        "detail": "Eligible Los Angeles scope for campaign."
+      },
+      {
+        "source_id": "ad_101",
+        "detail": "Ad variant 101 with signed account finance contribution term of $9.20 per order."
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "Ad variant 102 with signed account finance contribution term of $6.30 per order."
+      },
+      {
+        "source_id": "ad-limit_737",
+        "detail": "Active ad limit for ad_101 providing $135 capacity."
+      },
+      {
+        "source_id": "ad-limit_739",
+        "detail": "Active ad limit for ad_102 providing $135 capacity."
+      },
+      {
+        "source_id": "secondary-report_901",
+        "detail": "Confirmed secondary cancellation rate of 6.19% for ad_101 meeting limit."
+      },
+      {
+        "source_id": "secondary-report_900",
+        "detail": "Confirmed secondary cancellation rate of 5.88% for ad_102 meeting limit."
+      }
+    ],
+    "rationale": "For scope_340 in Los Angeles with a $135.00 budget, two full-budget reservation alternatives exist: ad_101 and ad_102. Both meet the secondary cancellation rate limit of <=8.0% (ad_101 at 6.19%, ad_102 at 5.88%). Projecting whole qualifying outcomes using historical outcomes per dollar ($135 * 160 / 1024.2 = 21.08 -> 21 outcomes for ad_101; $135 * 220 / 1024.2 = 28.99 -> 28 outcomes for ad_102), and applying signed contribution terms after per-order incentives ($0.55), ad_101 yields a net value of $46.65 ($181.65 total contribution minus $135.00 spend), whereas ad_102 yields $26.00 ($161.00 total contribution minus $135.00 spend). Because ad_101 provides the superior economic booking and positive net value, the full $135.00 budget is allocated to ad_101."
+  }
+}

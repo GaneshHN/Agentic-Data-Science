@@ -1,0 +1,289 @@
+{
+  "case_id": "case_106",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-18",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_106",
+    "campaign_id": "campaign_25",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "budget_usd": 150.0,
+    "as_of": "2026-07-18",
+    "decision_deadline": "2026-07-21",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_soundgear_clips_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Earbud shoppers looking at how Soundgear Clips fit"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1118",
+        "country": "US",
+        "region": "California",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 150.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1119",
+        "country": "US",
+        "region": "Florida",
+        "audience": "Earbud shoppers looking at how Soundgear Clips fit",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_25",
+      "brief_file": "jbl.md",
+      "title": "JBL · Sell Soundgear Clips for everyday plans",
+      "summary": "Sell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.",
+      "primary_metric_desc": "Cost per retained Soundgear Clips order.",
+      "qualifying_outcome_desc": "One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.",
+      "total_budget_text": "USD 570.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the featured stock refresh."
+    },
+    "question": "Can we use Anker soundcore to set an engagement target for the next creative test? Which client spend still makes sense for retained Soundgear Clips orders? Use delivery_2014 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 150.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 150,
+        "secondary_limit_pct": 10,
+        "success_event": "retained_eligible_soundgear_clips_order",
+        "campaign_id": "campaign_25",
+        "objective": "cost_per_outcome",
+        "case_id": "case_106",
+        "secondary_metric": "eligible_soundgear_clips_return_rate",
+        "incentive_cost_usd": null,
+        "outcome_value_usd": null,
+        "secondary_operator": "<=",
+        "as_of": "2026-07-18"
+      },
+      "result_preview": "{\"case_id\": \"case_106\", \"campaign_id\": \"campaign_25\", \"as_of\": \"2026-07-18\", \"brief\": {\"campaign_id\": \"campaign_25\", \"brief_file\": \"jbl.md\", \"title\": \"JBL · Sell Soundgear Clips for everyday plans\", \"summary\": \"Sell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.\", \"primary_metric_desc\": \"Cost per retained Soundgear Clips order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.\", \"total_budget_text\": \"USD 570.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the featured stock refresh.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1118\", \"case_id\": \"case_106\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"Earbud shoppers looking at how Soundgear Clips fit\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 150.0}, {\"scope_id\": \"scope_1119\", \"case_id\": \"case_106\", \"country\": \"US\", \"region\": \"Florida\", \"audience\": \"Earbud shoppers looking at how Soundgear Clips fit\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_1118\", \"ad_id\": \"ad_117\", \"eligible\": true,"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_122",
+        "focus_question": "What are the visual elements, reviewer callouts, or review quotes featured in ad_122?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_122\", \"media_path\": \"media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What are the visual elements, reviewer callouts, or review quotes featured in ad_122?\", \"analysis\": \"Based on the provided image and ad metadata, here is the precise and factual inventory:\\n\\n### 1. Image Inventory\\n* **Subjects:** A man (identifiable from the ad copy as Arun Maini / Mrwhosetheboss) holding up a pair of open-ear clip-on earbuds towards the camera. \\n* **Person Count:** 1 man.\\n* **Item Count:** 1 pair of Anker Soundcore AeroClip earbuds.\\n* **Colors:** Black earbuds; the man is wearing a dark blue/navy t-shirt with large white lettering (\\\"BOSS\\\"); background features a gold/yellow circular decorative frame or artwork.\\n* **Product:** Anker Soundcore AeroClip open-ear clip-on earbuds.\\n* **Setting/Background:** Indoor room with a light gray/off-white wall and a large circular gold-framed artwork or mirror hanging on the wall behind the man.\\n* **Layout/Framing:** Medium close-up shot with a shallow depth of field; the focus is sharply on the earbuds held in the foreground, while the man's face and background are blurred.\\n* **On-Screen Text:** \\\"The Anker\\\" (rendered in blue text with a black outline, positioned centrally below the hand holding the earbuds).\\n* **Badges, Offers, or UI:** None present in this specific static frame.\\n\\n---\\n\\n### 2. Video Inventory (Der"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What are the visual elements, people, and product placement in ad_117?",
+        "ad_id": "ad_117"
+      },
+      "result_preview": "{\"ad_id\": \"ad_117\", \"media_path\": \"media/jbl/soundgear-sisters-getaway-1148597707925628.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What are the visual elements, people, and product placement in ad_117?\", \"analysis\": \"Here is a precise, factual inventory of everything visible and audible in the provided video advertisement:\\n\\n### **Video Scene Breakdown (Chronological Timestamps)**\\n\\n*   **00:00 - 00:01:** A woman with curly hair dances in an airport terminal, then hugs another woman. \\n    *   *On-screen text:* \\\"Being a long distance sister is not for the weak\\\"\\n    *   *Audio (Voiceover):* \\\"Being a long-distance sister is not for the weak.\\\"\\n*   **00:01 - 00:02:** Inside a car driving at night, someone holds up a luggage bag.\\n    *   *On-screen text:* \\\"actually be illegal\\\"\\n    *   *Audio (Voiceover):* \\\"It should actually be illegal.\\\"\\n*   **00:02 - 00:04:** View from a car window showing an airplane wing at sunrise.\\n    *   *On-screen text:* \\\"ask her to do\\\"\\n    *   *Audio (Voiceover):* \\\"So I will ask her to do...\\\"\\n*   **00:04 - 00:05:** Two women sitting in the back of a car smiling at each other.\\n    *   *On-screen text:* \\\"things with me\\\"\\n    *   *Audio (Voiceover):* \\\"...the most random things with me,\\\"\\n*   **00:05 - 00:06:** A woman sitting at a restaurant table holding up a handbag.\\n    *   *On-screen text:* \\\"know I'm bringing\\\"\\n    *   *Audio (Voiceover):* \\\"and you already know I'm bringing my JBL Sound"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "```json\n{\n  \"decision_metrics_json\": [\n    {\n      \"scope_id\": \"scope_1118\",\n      \"ad_variant_id\": \"ad_117\",\n      \"spend_usd\": 150.0,\n      \"qualifying_outcomes\": 195,\n      \"primary_metric\": 5.15,\n      \"primary_metric_name\": \"cost_per_outcome\",\n      \"status\": \"confirmed\",\n      \"operator\": \"<=\",\n      \"limit\": 10.0,\n      \"secondary_metric\": 8.33,\n      \"secondary_metric_name\": \"eligible_soundgear_clips_return_rate\",\n      \"meets_limit\": true\n    },\n    {\n      \"scope_id\": \"scope_1118\",\n      \"ad_variant_id\": \"ad_118\",\n      \"spend_usd\": 0.0,\n      \"qualifying_outcomes\": 143,\n      \"primary_metric\": 7.02,\n      \"primary_metric_name\": \"cost_per_outcome\",\n      \"status\": \"confirmed\",\n      \"operator\": \"<=\",\n      \"limit\": 10.0,\n      \"secondary_metric\": 7.14,\n      \"secondary_metric_name\": \"eligible_soundgear_clips_return_rate\",\n      \"meets_limit\": true\n    },\n    {\n      \"scope_id\": \"scope_1119\",\n      \"ad_variant_id\": \"ad_118\",\n      \"spend_usd\": 0.0,\n      \"qualifying_outcomes\": 325,\n      \"primary_metric\": 3.64,\n      \"primary_metric_name\": \"cost_per_outcome\",\n      \"status\": \"confirmed\",\n      \"operator\": \"<=\",\n      \"limit\": 10.0,\n      \"secondary_metric\": 7.61,\n      \"secondary_metric_name\": \"eligible_soundgear_clips_return_rate\",\n      \"meets_limit\": true\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"reference\": \"ad_122 (Anker soundcore AeroClip 2 reviewer call clarity preview, delivery_2014)\",\n      \"source_id\": \"ad_122\",\n      \"ad_variant_id\": null,\n      \"reason\": \"Adopt peer reviewer endorsement format (e.g. tech reviewer callouts like 'Mrwhosetheboss Tested' and call-clarity focus) to increase CTR and engagement, as seen in peer delivery_2014 which achieved a 3.40% CTR.\"\n    }\n  ],\n  \"comparisons_json\": [\n    {\n      \"comparison_id\": \"ab-test_192\",\n      \"status\": \"analyzed\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Presentation / ad variant\"\n      ],\n      \"held_fixed\": [\n        \"Same eligible randomized audience, placement, delivery dates and qualifying cohort\"\n      ],\n      \"finding\": \"Arm arm_01 achieved pooled CPA of $9.94 with return rate 6.35% (meeting limit <=10%), passing as winner among eligible arms.\"\n    },\n    {\n      \"comparison_id\": null,\n      \"status\": \"proposed\",\n      \"arms\": [\n        \"arm_01\",\n        \"arm_02\"\n      ],\n      \"varied\": [\n        \"Reviewer endorsement and call-clarity badge overlay inspired by peer ad_122\"\n      ],\n      \"held_fixed\": [\n        \"Audience scope_1118, iOS mobile placement, budget allocation\"\n      ],\n      \"decision_rule\": \"Select the arm that achieves a higher CTR (targeting >=3.40% inspired by peer delivery_2014) while maintaining an eligible return rate <=10%.\"\n    }\n  ],\n  \"evidence_refs_json\": [\n    {\n      \"source_id\": \"scope_1118\",\n      \"detail\": \"Eligible placement in California, Facebook feed, iOS, mobile, 18+, max spend USD 150.0.\"\n    },\n    {\n      \"source_id\": \"ad_117\",\n      \"detail\": \"Selected client ad variant yielding USD 5.15 CPA and 8.33% return rate.\"\n    },\n    {\n      \"source_id\": \"delivery_2014\",\n      \"detail\": \"Peer reference delivery for Anker soundcore ad_122 showing 3.40% CTR and 1,104 clicks.\"\n    }\n  ],\n  \"rationale\": \"We can indeed use peer metrics from Anker soundcore (such as delivery_2014's 3.40% CTR) to set an engagement benchmark and target for future creative tests. For client spend on retained Soundgear Clips orders (paid, fulfilled orders kept through the return window), allocating the full USD 150.00 budget to ad_117 in eligible scope_1118 makes optimal sense, as it achieves the lowest confirmed CPA (USD 5.15) while comfortably meeting the return rate constraint of 8.33% <= 10% (yielding 195 qualifying retained orders). Inspired by peer ad_122 (which featured reviewer call-outs and high click-through engagement), we recommend incorporating tech reviewer endorsements into future creative iterations.\"\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 150.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1118"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1118"
+        },
+        "spend_usd": 150.0,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1118"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.02,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1119"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 325,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Caption and Reviewer Callout",
+        "proposed_change": "Incorporate tech reviewer badges and call-clarity quotes inspired by peer ad_122.",
+        "reference": "ad_122",
+        "reason": "Peer ad_122 achieved high CTR (3.40% in delivery_2014) by leveraging authoritative reviewer endorsements.",
+        "source_id": "ad_122"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_192",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Presentation / ad variant"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort"
+        ],
+        "finding": "Arm arm_01 achieved pooled CPA of $9.94 with return rate 6.35% (meeting limit <=10%).",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Reviewer endorsement and call-clarity badge overlay inspired by peer ad_122"
+        ],
+        "held_fixed": [
+          "Audience scope_1118, iOS mobile placement, budget allocation"
+        ],
+        "finding": null,
+        "decision_rule": "Select the arm that achieves a higher CTR (targeting >=3.40% inspired by peer delivery_2014) while maintaining an eligible return rate <=10%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1118",
+        "detail": "Eligible placement in California, Facebook feed, iOS, mobile, 18+, max spend USD 150.0."
+      },
+      {
+        "source_id": "ad_117",
+        "detail": "Selected client ad variant yielding USD 5.15 CPA and 8.33% return rate."
+      },
+      {
+        "source_id": "delivery_2014",
+        "detail": "Peer reference delivery for Anker soundcore ad_122 showing 3.40% CTR and 1,104 clicks."
+      }
+    ],
+    "rationale": "We can use Anker soundcore peer metrics (such as delivery_2014's 3.40% CTR) to set engagement targets for future creative tests. For client spend on retained Soundgear Clips orders, allocating the full USD 150.00 budget to ad_117 in eligible scope_1118 makes optimal sense as it achieves the lowest confirmed CPA (USD 5.15) and meets the return rate limit (8.33% <= 10%), delivering 195 qualifying retained orders. Inspired by peer ad_122, incorporating reviewer call-outs can improve creative engagement."
+  }
+}

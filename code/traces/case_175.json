@@ -1,0 +1,202 @@
+{
+  "case_id": "case_175",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_175",
+    "campaign_id": "campaign_30",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "budget_usd": 130.0,
+    "as_of": "2026-11-14",
+    "decision_deadline": "2026-11-17",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "workflow_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "Maintainers who opened the Copilot app setup guide"
+    ],
+    "platform_preferences": [
+      "Facebook/app_acquisition (Android, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_742",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "app_acquisition",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "25-34",
+        "max_spend_usd": 130.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_741",
+        "country": "US",
+        "region": "Northeast",
+        "audience": "Maintainers who opened the Copilot app setup guide",
+        "platform": "Facebook",
+        "channel": "app_acquisition",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-34"
+      },
+      {
+        "scope_id": "scope_743",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "Maintainers who opened the Copilot app setup guide",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "25-34"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_30",
+      "brief_file": "github.md",
+      "title": "GitHub · Get more teams to complete a first GitHub Copilot app workflow",
+      "summary": "Get developers and maintainers in the US Northeast and on the West Coast to download the GitHub Copilot app and complete their first verified workflow in a practice organization.",
+      "primary_metric_desc": "Cost per first verified completed workflow.",
+      "qualifying_outcome_desc": "One first completed starter workflow after an attributed new installation, verified against the exercise’s expected output.",
+      "total_budget_text": "USD 530.",
+      "testing_allowance_text": "Up to USD 260 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after workflow verification closes."
+    },
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for first verified assigned workflows after install? Explain which breakdown matters. Count the first assigned workflow after an attributed new install if its output matches the expected result."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 130.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "incentive_cost_usd": null,
+        "secondary_metric": "workflow_verification_failure_rate",
+        "campaign_id": "campaign_30",
+        "secondary_limit_pct": 12,
+        "outcome_value_usd": null,
+        "budget_usd": 130,
+        "as_of": "2026-11-14",
+        "objective": "cost_per_outcome",
+        "success_event": "first_verified_assigned_workflow_after_install",
+        "case_id": "case_175",
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"case_id\": \"case_175\", \"campaign_id\": \"campaign_30\", \"as_of\": \"2026-11-14\", \"brief\": {\"campaign_id\": \"campaign_30\", \"brief_file\": \"github.md\", \"title\": \"GitHub · Get more teams to complete a first GitHub Copilot app workflow\", \"summary\": \"Get developers and maintainers in the US Northeast and on the West Coast to download the GitHub Copilot app and complete their first verified workflow in a practice organization.\", \"primary_metric_desc\": \"Cost per first verified completed workflow.\", \"qualifying_outcome_desc\": \"One first completed starter workflow after an attributed new installation, verified against the exercise’s expected output.\", \"total_budget_text\": \"USD 530.\", \"testing_allowance_text\": \"Up to USD 260 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after workflow verification closes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_741\", \"case_id\": \"case_175\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Maintainers who opened the Copilot app setup guide\", \"platform\": \"Facebook\", \"channel\": \"app_acquisition\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_742\", \"case_id\": \"case_175\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Maintainers who opened the Copilot app setup guide\", \"platform\": \"Facebook\", \"channel\": \"app_acquisition\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_spe"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence retrieved successfully; proceeding to structured campaign plan and JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 130.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_742"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_742"
+        },
+        "spend_usd": 604.1,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_742"
+        },
+        "spend_usd": 604.1,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_175",
+        "detail": "Case brief, objective, and eligible placement scope constraints."
+      },
+      {
+        "source_id": "scope_742",
+        "detail": "Eligible placement scope in US Northeast on Android with max spend of USD 130.0."
+      }
+    ],
+    "rationale": "Spend is directed entirely to scope_742 (US Northeast, Android, app_acquisition) which is the sole eligible placement for this case. Between the competing eligible ad variants, ad_140 achieves the most efficient qualified delivery with a confirmed cost per outcome of USD 3.32 (versus USD 6.64 for ad_139) while comfortably meeting the workflow verification failure rate limit of <= 12% (actual 10.0%). Therefore, the full USD 130.0 budget is allocated to ad_140 on scope_742."
+  }
+}

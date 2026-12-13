@@ -1,0 +1,272 @@
+{
+  "case_id": "case_336",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-19",
+  "model": "gemini-4-hydrogen",
+  "parsed_context": {
+    "case_id": "case_336",
+    "campaign_id": "campaign_14",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "budget_usd": 140.0,
+    "as_of": "2026-09-19",
+    "decision_deadline": "2026-09-21",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "install_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 5.0
+    },
+    "target_audiences": [
+      "Adult football fans checking the fantasy contest format"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1246",
+        "country": "US",
+        "region": "designated area A",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 140.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1245",
+        "country": "US",
+        "region": "designated area A",
+        "audience": "Adult football fans checking the fantasy contest format",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_1247",
+        "country": "US",
+        "region": "designated area B",
+        "audience": "Adult football fans checking the fantasy contest format",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_14",
+      "brief_file": "draftkings.md",
+      "title": "DraftKings · Get football fans through their first app session",
+      "summary": "Get eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time. The exercise ends at the first app open.",
+      "primary_metric_desc": "Cost per eligible first app open.",
+      "qualifying_outcome_desc": "One attributed first app open after an eligible new install.",
+      "total_budget_text": "USD 600.",
+      "testing_allowance_text": "Up to USD 300 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the designated game window."
+    },
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for eligible attributed first app opens? Use delivery_2191 as the reference extract for this review. Count one eligible first app open following a new install attributed to the ad."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 140.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "case_id": "case_336",
+        "outcome_value_usd": null,
+        "as_of": "2026-09-19",
+        "secondary_operator": "<=",
+        "secondary_metric": "install_eligibility_rejection_rate",
+        "budget_usd": 140,
+        "campaign_id": "campaign_14",
+        "secondary_limit_pct": 5,
+        "success_event": "eligible_attributed_first_app_open",
+        "objective": "cost_per_outcome",
+        "incentive_cost_usd": null
+      },
+      "result_preview": "{\"case_id\": \"case_336\", \"campaign_id\": \"campaign_14\", \"as_of\": \"2026-09-19\", \"brief\": {\"campaign_id\": \"campaign_14\", \"brief_file\": \"draftkings.md\", \"title\": \"DraftKings · Get football fans through their first app session\", \"summary\": \"Get eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantasy app for the first time. The exercise ends at the first app open.\", \"primary_metric_desc\": \"Cost per eligible first app open.\", \"qualifying_outcome_desc\": \"One attributed first app open after an eligible new install.\", \"total_budget_text\": \"USD 600.\", \"testing_allowance_text\": \"Up to USD 300 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the designated game window.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1245\", \"case_id\": \"case_336\", \"country\": \"US\", \"region\": \"designated area A\", \"audience\": \"Adult football fans checking the fantasy contest format\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_1246\", \"case_id\": \"case_336\", \"country\": \"US\", \"region\": \"designated area A\", \"audience\": \"Adult football fans checking the fantasy contest format\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 140.0}, {\"scope_id\": \"scope_1247\", \"case_id\": \"case_336\""
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence bundle for `case_336` as of `2026-09-19` and am ready to synthesize the final campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 140.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1246"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1246"
+        },
+        "spend_usd": 741.6,
+        "qualifying_outcomes": 171,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1246"
+        },
+        "spend_usd": 741.6,
+        "qualifying_outcomes": 135,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.49,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1245"
+        },
+        "spend_usd": 700.38,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1247"
+        },
+        "spend_usd": 873.45,
+        "qualifying_outcomes": 261,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_336",
+        "detail": "Campaign 14 request with $140.00 budget, cost_per_outcome objective, and <=5.0% install_eligibility_rejection_rate limit as of 2026-09-19."
+      },
+      {
+        "source_id": "scope_1246",
+        "detail": "Only eligible placement (US, designated area A, Facebook facebook_feed, mobile iOS, en-US, 18+, max_spend_usd $140.00)."
+      },
+      {
+        "source_id": "delivery_2188",
+        "detail": "ad_63 in scope_1246: $741.60 spend, 171 eligible_attributed_first_app_open, $4.34 cost_per_outcome, 2.56% rejection rate."
+      },
+      {
+        "source_id": "outcome-report_4597",
+        "detail": "Confirmed 171 eligible_attributed_first_app_open outcomes for delivery_2188."
+      },
+      {
+        "source_id": "secondary-report_2224",
+        "detail": "Confirmed 9/351 (2.56%) install_eligibility_rejection_rate for delivery_2188, meeting <=5.0% limit."
+      },
+      {
+        "source_id": "delivery_2189",
+        "detail": "ad_64 in scope_1246: $741.60 spend, 135 outcomes, $5.49 cost_per_outcome, 2.08% rejection rate."
+      },
+      {
+        "source_id": "delivery_2191",
+        "detail": "ad_63 in ineligible scope_1245: $700.38 spend, only landing_page_session (8,703) and landing_engaged_session (450) reported; primary and secondary metrics unavailable."
+      },
+      {
+        "source_id": "delivery_2190",
+        "detail": "ad_64 in ineligible scope_1247 (Android, designated area B): $873.45 spend, 261 outcomes, $3.35 cost_per_outcome."
+      }
+    ],
+    "rationale": "No, delivery_2191 (ad_63 in scope_1245) does not provide a usable benchmark for this client: scope_1245 is ineligible, and delivery_2191 only reports landing-page funnel events (8,703 landing_page_session and 450 landing_engaged_session) with both cost_per_outcome and install_eligibility_rejection_rate unavailable. Likewise, delivery_2190 (ad_64 in scope_1247, Android in designated area B) is ineligible. Among eligible placements (scope_1246: Facebook facebook_feed iOS en-US in designated area A), ad_63 (delivery_2188) delivers a confirmed cost per eligible attributed first app open of $4.34 (171 outcomes on $741.60 spend) with a 2.56% install eligibility rejection rate (<=5.0% limit), outperforming ad_64 (delivery_2189) at $5.49 (135 outcomes, 2.08% rejection rate). Therefore, allocate the full $140.00 budget to ad_63 in scope_1246, leaving $0.00 unallocated."
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "case_id": "case_140",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_140",
+    "campaign_id": "campaign_24",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "budget_usd": 145.0,
+    "as_of": "2026-02-08",
+    "decision_deadline": "2026-02-11",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "post_publish_verification_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "First-time builders getting a project ready to publish"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1133",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 145.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1132",
+        "country": "US",
+        "region": "Northeast",
+        "audience": "First-time builders getting a project ready to publish",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+"
+      },
+      {
+        "scope_id": "scope_1134",
+        "country": "US",
+        "region": "West Coast",
+        "audience": "First-time builders getting a project ready to publish",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_24",
+      "brief_file": "lovable.md",
+      "title": "Lovable · Get first-time builders to publish a working project",
+      "summary": "Help first-time builders in the US Northeast and on the West Coast publish a working Lovable project from the same starter brief.",
+      "primary_metric_desc": "Cost per verified first published project.",
+      "qualifying_outcome_desc": "One first project published per builder, with the published URL and prescribed workflow verified.",
+      "total_budget_text": "USD 600.",
+      "testing_allowance_text": "Up to USD 300 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and after project checks settle."
+    },
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first published working projects? Use delivery_2035 as the reference extract for this review. Count one first published project per builder after its URL and prescribed workflow are verified."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 145.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "verified_first_published_working_project",
+        "campaign_id": "campaign_24",
+        "as_of": "2026-02-08",
+        "secondary_operator": "<=",
+        "outcome_value_usd": null,
+        "budget_usd": 145,
+        "objective": "cost_per_outcome",
+        "secondary_limit_pct": 10,
+        "case_id": "case_140",
+        "incentive_cost_usd": null,
+        "secondary_metric": "post_publish_verification_failure_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_140\", \"campaign_id\": \"campaign_24\", \"as_of\": \"2026-02-08\", \"brief\": {\"campaign_id\": \"campaign_24\", \"brief_file\": \"lovable.md\", \"title\": \"Lovable · Get first-time builders to publish a working project\", \"summary\": \"Help first-time builders in the US Northeast and on the West Coast publish a working Lovable project from the same starter brief.\", \"primary_metric_desc\": \"Cost per verified first published project.\", \"qualifying_outcome_desc\": \"One first project published per builder, with the published URL and prescribed workflow verified.\", \"total_budget_text\": \"USD 600.\", \"testing_allowance_text\": \"Up to USD 300 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and after project checks settle.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1132\", \"case_id\": \"case_140\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"First-time builders getting a project ready to publish\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}, {\"scope_id\": \"scope_1133\", \"case_id\": \"case_140\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"First-time builders getting a project ready to publish\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 145.0}, {\"scope_id\": \"scope_1134\", \"case_id\": \"case_140\", \"country\": \"US\", \"region\":"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence successfully retrieved via `get_case_evidence_bundle`, confirming that delivery_2035 (on ineligible scope `scope_1132`) cannot be used as a valid performance benchmark due to unavailable outcomes and ineligibility, while eligible scope `scope_1133` properly allocates the $145.00 budget to ad_113."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 145.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1133"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1133"
+        },
+        "spend_usd": 460.86,
+        "qualifying_outcomes": 102,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1133"
+        },
+        "spend_usd": 460.86,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1132"
+        },
+        "spend_usd": 435.24,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_166",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added opening line to existing ad copy"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform, placement, delivery dates, media asset, offer, original body copy, CTA label, total arm spend"
+        ],
+        "finding": "Arm arm_02 achieved superior cost per outcome ($4.67 vs $10.61) while meeting the secondary post-publish verification failure rate limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_140",
+        "detail": "Campaign request context and budget constraints for campaign_24."
+      },
+      {
+        "source_id": "scope_1133",
+        "detail": "Eligible placement scope in US Northeast iOS for campaign_24."
+      },
+      {
+        "source_id": "scope_1132",
+        "detail": "Ineligible placement scope referenced in delivery_2035."
+      },
+      {
+        "source_id": "delivery_2035",
+        "detail": "Reference delivery extract showing unavailable outcomes and ineligible status for scope_1132."
+      },
+      {
+        "source_id": "ad_113",
+        "detail": "Winning ad variant in scope_1133 meeting primary cost ($4.52 CPA) and secondary failure rate limit (7.32%)."
+      }
+    ],
+    "rationale": "Delivery 2035 (running ad_113 on ineligible scope_1132) does not provide a usable benchmark because its primary and secondary metrics are unavailable and the scope is ineligible for this client. For verified first published working projects, spend should be allocated exclusively to eligible scope_1133 using winning ad variant ad_113, which achieved a confirmed cost per outcome of $4.52 and a post-publish verification failure rate of 7.32% (well below the 10% limit). The full $145.00 budget is allocated to ad_113 on scope_1133 with $0.00 unallocated."
+  }
+}

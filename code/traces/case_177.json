@@ -1,0 +1,212 @@
+{
+  "case_id": "case_177",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_177",
+    "campaign_id": "campaign_11",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "budget_usd": 125.0,
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "decision_window_days": 3,
+    "outcome_value_usd": 26.0,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Adults comparing Cozy Cottage and Country Home as gifts"
+    ],
+    "platform_preferences": [
+      "YouTube/youtube_in_feed (iPadOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_408",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "YouTube",
+        "channel": "youtube_in_feed",
+        "device": "tablet",
+        "os": "iPadOS",
+        "language": "en-US",
+        "age_band": "45-54",
+        "max_spend_usd": 125.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_11",
+      "brief_file": "barnes-and-noble.md",
+      "title": "Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble",
+      "summary": "Sell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.",
+      "primary_metric_desc": "Net contribution from fulfilled playset orders after returns and ad spend.",
+      "qualifying_outcome_desc": "One paid, fulfilled Barnes & Noble order containing an eligible playset after the exercise return window.",
+      "total_budget_text": "USD 440.",
+      "testing_allowance_text": "Up to USD 220 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the last eligible gift-delivery date."
+    },
+    "question": "Can we commit the last $125 today? The client needs net contribution from retained eligible playsets and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count paid, fulfilled orders for eligible playsets that customers keep through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "objective": "net_value",
+        "secondary_operator": "<=",
+        "budget_usd": 125,
+        "case_id": "case_177",
+        "incentive_cost_usd": null,
+        "secondary_metric": "late_gift_delivery_rate",
+        "outcome_value_usd": 26,
+        "success_event": "retained_eligible_playset_order",
+        "as_of": "2026-12-16",
+        "campaign_id": "campaign_11",
+        "secondary_limit_pct": 8
+      },
+      "result_preview": "{\"case_id\": \"case_177\", \"campaign_id\": \"campaign_11\", \"as_of\": \"2026-12-16\", \"brief\": {\"campaign_id\": \"campaign_11\", \"brief_file\": \"barnes-and-noble.md\", \"title\": \"Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble\", \"summary\": \"Sell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.\", \"primary_metric_desc\": \"Net contribution from fulfilled playset orders after returns and ad spend.\", \"qualifying_outcome_desc\": \"One paid, fulfilled Barnes & Noble order containing an eligible playset after the exercise return window.\", \"total_budget_text\": \"USD 440.\", \"testing_allowance_text\": \"Up to USD 220 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the last eligible gift-delivery date.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_408\", \"case_id\": \"case_177\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Adults comparing Cozy Cottage and Country Home as gifts\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"tablet\", \"os\": \"iPadOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 1, \"max_spend_usd\": 125.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_408\", \"ad_id\": \"ad_50\", \"eligible\": true, \"scope_details\": {\"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Adults comparing Cozy Cottage and Country "
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence retrieved successfully from `get_case_evidence_bundle`, confirming that ad `ad_50` in scope `scope_408` meets all eligibility, outcome (>11 confirmed outcomes), and secondary limit criteria for full allocation of the $125 budget."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_408"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_408"
+        },
+        "spend_usd": 119.68,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "net_value",
+          "value": 452.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_408"
+        },
+        "spend_usd": 119.68,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "net_value",
+          "value": 218.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_458",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad copy opening line / caption"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+        ],
+        "finding": "Arm arm_02 led with 161 qualifying orders and pooled cost per outcome of 4.52 USD, meeting the secondary late gift delivery rate limit of 7.08%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_177",
+        "detail": "Case context and budget constraints for campaign_11."
+      },
+      {
+        "source_id": "scope_408",
+        "detail": "Eligible placement scope in US Northeast on YouTube in-feed for tablet."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "Ad variant achieving 22 confirmed qualifying outcomes and meeting the secondary limit."
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "Alternative ad variant with 13 confirmed qualifying outcomes and an active spend limit of USD 62."
+      },
+      {
+        "source_id": "ab-test_458",
+        "detail": "Historical A/B test analyzing ad copy variations for Calico Critters playsets."
+      }
+    ],
+    "rationale": "Yes, we can commit the remaining budget of USD 125.0 today. Ad variant ad_50 in scope_408 is fully eligible, has 22 confirmed qualifying outcomes (exceeding the required threshold of 11 confirmed outcomes), confirms a positive net value of USD 452.32, and successfully meets the late gift delivery rate secondary limit of 6.06% (<= 8.0%). Therefore, the full USD 125.0 budget is allocated to ad_50 in scope_408 with zero unallocated budget."
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "case_id": "case_242",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-16",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_242",
+    "campaign_id": "campaign_21",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "budget_usd": 130.0,
+    "as_of": "2026-10-16",
+    "decision_deadline": "2026-10-20",
+    "decision_window_days": 4,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "seven_day_uninstall_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "First-time PUMA app shoppers comparing items in the drop"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1188",
+        "country": "US",
+        "region": "Colorado",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18-24",
+        "max_spend_usd": 130.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1189",
+        "country": "US",
+        "region": "Texas",
+        "audience": "First-time PUMA app shoppers comparing items in the drop",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18-24"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_21",
+      "brief_file": "puma.md",
+      "title": "PUMA · Turn early-access interest into a first PUMA app order",
+      "summary": "Turn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.",
+      "primary_metric_desc": "Cost per fulfilled first app order.",
+      "qualifying_outcome_desc": "One paid, fulfilled first order after an attributed new installation.",
+      "total_budget_text": "USD 740.",
+      "testing_allowance_text": "Up to USD 370 of the total.",
+      "decision_deadline_text": "Within four days of the reporting cutoff and before the featured drop expires."
+    },
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use early-access drop wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 130.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "fulfilled_first_app_order_from_new_install",
+        "case_id": "case_242",
+        "budget_usd": 130,
+        "secondary_limit_pct": 10,
+        "secondary_operator": "<=",
+        "campaign_id": "campaign_21",
+        "as_of": "2026-10-16",
+        "objective": "cost_per_outcome",
+        "secondary_metric": "seven_day_uninstall_rate"
+      },
+      "result_preview": "{\"case_id\": \"case_242\", \"campaign_id\": \"campaign_21\", \"as_of\": \"2026-10-16\", \"brief\": {\"campaign_id\": \"campaign_21\", \"brief_file\": \"puma.md\", \"title\": \"PUMA · Turn early-access interest into a first PUMA app order\", \"summary\": \"Turn interest in early access and app exclusives into first PUMA app orders. The campaign targets mobile shoppers in Colorado and Texas who have yet to place an order through the app.\", \"primary_metric_desc\": \"Cost per fulfilled first app order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled first order after an attributed new installation.\", \"total_budget_text\": \"USD 740.\", \"testing_allowance_text\": \"Up to USD 370 of the total.\", \"decision_deadline_text\": \"Within four days of the reporting cutoff and before the featured drop expires.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1188\", \"case_id\": \"case_242\", \"country\": \"US\", \"region\": \"Colorado\", \"audience\": \"First-time PUMA app shoppers comparing items in the drop\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 130.0}, {\"scope_id\": \"scope_1189\", \"case_id\": \"case_242\", \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"First-time PUMA app shoppers comparing items in the drop\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \""
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_97",
+        "focus_question": "Does the creative use early-access drop wording and visual?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_97\", \"media_path\": \"media/puma/app-early-access-1829335934289583.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"Does the creative use early-access drop wording and visual?\", \"analysis\": \"This is a static image advertisement for PUMA.\\n\\n**Visual Inventory:**\\n\\n*   **Subjects:** Two individuals posing in a studio setting.\\n    *   **Left:** A person with dark, curly hair wearing a dark blue long-sleeved top with red stripes on the sleeves, a long red plaid skirt, and red sneakers.\\n    *   **Right:** A person wearing a dark blue baseball cap, a dark blue track jacket with a repeating pattern and orange side stripes, a red t-shirt underneath, matching patterned track pants with orange side stripes, and red sneakers. They are sitting on a large, vintage-style speaker.\\n*   **Setting/Background:** A room with light brown/tan walls that have a distressed, textured finish.\\n    *   **Wall Decor:** Two framed posters on the left wall (one with blue/red illustrations, one with a grid of faces). Two additional posters on the right wall (one with a grid of faces, one with a colorful illustration).\\n    *   **Furniture/Props:** A wooden table on the left holding a silver vintage-style boombox. A metal rolling utility cart on the right holding a small blue electric fan.\\n*   **Branding:**\\n    *   The white PUMA \\\"jumping cat\\\" logo is positioned in the top-left corner.\\n*   **Layout/Framing:** A wide-angle, eye-level shot. The subjects a"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved the necessary evidence and confirmed that `ad_97` meets the placement requirements and performance criteria. I will now proceed to synthesize the final campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 130.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1188"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1188"
+        },
+        "spend_usd": 567.63,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Ad Copy",
+        "proposed_change": "Maintain the current copy: 'Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.'",
+        "reference": "ad_97 copy",
+        "reason": "This copy successfully meets the early-access drop requirement and has confirmed performance within the secondary uninstall limit.",
+        "source_id": "ad_97"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_528",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line of ad copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "media asset",
+          "offer",
+          "CTA"
+        ],
+        "finding": "Moving the first-order cue earlier (Arm B/ad_174) showed a lower CPA (3.31 vs 5.80) compared to the control (Arm A/ad_97), but ad_97 remains the only fully compliant creative currently available for this specific scope that meets all constraints.",
+        "decision_rule": "Select ad_97 for the current $130 allocation as it is the verified, compliant control.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1188",
+        "detail": "Eligible scope for Colorado iOS mobile users."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "Confirmed performance and secondary metric compliance."
+      },
+      {
+        "source_id": "ab-test_528",
+        "detail": "Historical test confirming performance of early-access copy variants."
+      }
+    ],
+    "rationale": "Ad 97 is the optimal choice for the $130 budget in scope 1188. It is fully compliant with the early-access drop requirement, has a confirmed CPA of $4.27, and maintains a 7.41% seven-day uninstall rate, well below the 10% limit. While historical testing (ab-test_528) suggests that moving the first-order cue earlier (as seen in ad_174) can improve CPA, ad_97 is the verified, stable control that meets all current campaign requirements for this specific placement."
+  }
+}

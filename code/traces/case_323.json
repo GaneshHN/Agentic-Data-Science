@@ -1,0 +1,227 @@
+{
+  "case_id": "case_323",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_323",
+    "campaign_id": "campaign_01",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "budget_usd": 120.0,
+    "as_of": "2026-01-29",
+    "decision_deadline": "2026-02-01",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "kit_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "eligible dresser owners"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_490",
+        "country": "US",
+        "region": "New York City",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "18+",
+        "max_spend_usd": 120.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_491",
+        "country": "CA",
+        "region": "Toronto",
+        "audience": "eligible dresser owners",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "18+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_01",
+      "brief_file": "ikea.md",
+      "title": "IKEA · Get the free wall-anchoring kit",
+      "summary": "Encourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.",
+      "primary_metric_desc": "Cost per unique, eligible, confirmed kit request.",
+      "qualifying_outcome_desc": "The exercise’s fulfillment log confirms an eligible kit request. Count each request once.",
+      "total_budget_text": "USD 600.",
+      "testing_allowance_text": "Up to USD 300 of the total.",
+      "decision_deadline_text": "Within 72 hours of the reporting cutoff."
+    },
+    "question": "IKEA has $120 left for eligible New York City anchoring kit requests. The delivery dashboard has a newer result than the eligibility team’s signed seven-day reconciliation. The account counts one eligible request per household within seven days. For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots. A dashboard export marked operational can help explain demand. Which creative should get the money, and which reported counts support the plan? Count each eligible wall-anchoring kit request once, after fulfillment confirms it."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 120.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "campaign_id": "campaign_01",
+        "success_event": "confirmed_eligible_kit_request",
+        "objective": "cost_per_outcome",
+        "case_id": "case_323",
+        "secondary_metric": "kit_eligibility_rejection_rate",
+        "budget_usd": 120,
+        "secondary_limit_pct": 12,
+        "secondary_operator": "<=",
+        "as_of": "2026-01-29"
+      },
+      "result_preview": "{\"case_id\": \"case_323\", \"campaign_id\": \"campaign_01\", \"as_of\": \"2026-01-29\", \"brief\": {\"campaign_id\": \"campaign_01\", \"brief_file\": \"ikea.md\", \"title\": \"IKEA · Get the free wall-anchoring kit\", \"summary\": \"Encourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.\", \"primary_metric_desc\": \"Cost per unique, eligible, confirmed kit request.\", \"qualifying_outcome_desc\": \"The exercise’s fulfillment log confirms an eligible kit request. Count each request once.\", \"total_budget_text\": \"USD 600.\", \"testing_allowance_text\": \"Up to USD 300 of the total.\", \"decision_deadline_text\": \"Within 72 hours of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_490\", \"case_id\": \"case_323\", \"country\": \"US\", \"region\": \"New York City\", \"audience\": \"eligible dresser owners\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 1, \"max_spend_usd\": 120.0}, {\"scope_id\": \"scope_491\", \"case_id\": \"case_323\", \"country\": \"CA\", \"region\": \"Toronto\", \"audience\": \"eligible dresser owners\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_490\", \"ad_id\": \"ad_01\", \"eligible\": true, \"scope_details\": {\"country\": \"U"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the evidence and am ready to proceed with the structured campaign plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 120.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_490"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_490"
+        },
+        "spend_usd": 111.83,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.3,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_490"
+        },
+        "spend_usd": 111.83,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "element": "Ad Copy",
+        "proposed_change": "Maintain current copy as it is the top performer in NYC for cost_per_outcome.",
+        "reference": null,
+        "reason": "Ad 01 achieved a CPA of $4.14 compared to $6.58 for Ad 05, while remaining well under the 12% rejection rate limit.",
+        "source_id": "ad_01"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_393",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening line",
+          "CTA"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Platform",
+          "Placement",
+          "Media asset"
+        ],
+        "finding": "Ad 144 (Arm 02) outperformed the control (Ad 01) with a CPA of $3.57 vs $7.74, confirming the effectiveness of the 'Check your dresser model' opening line.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_490",
+        "detail": "Eligible NYC scope for Facebook feed mobile iOS."
+      },
+      {
+        "source_id": "outcome-report_5211",
+        "detail": "Confirmed outcome count for ad_01 in scope_490."
+      },
+      {
+        "source_id": "secondary-report_1130",
+        "detail": "Confirmed rejection rate for ad_01 at 9.3%."
+      }
+    ],
+    "rationale": "Ad 01 is the optimal choice for the $120 budget in NYC (scope_490) because it delivers the lowest cost per outcome ($4.14) among eligible variants while maintaining a rejection rate of 9.3%, well below the 12% limit. Ad 05 was rejected due to a higher CPA of $6.58. All budget is allocated to Ad 01 to maximize confirmed kit requests."
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "case_id": "case_180",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_180",
+    "campaign_id": "campaign_11",
+    "objective": "net_value",
+    "success_event": "retained_eligible_playset_order",
+    "budget_usd": 125.0,
+    "as_of": "2026-12-20",
+    "decision_deadline": "2026-12-23",
+    "decision_window_days": 3,
+    "outcome_value_usd": 26.0,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "late_gift_delivery_rate",
+      "operator": "<=",
+      "limit_pct": 8.0
+    },
+    "target_audiences": [
+      "Parents and relatives checking store stock for the holiday"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_411",
+        "country": "US",
+        "region": "Northeast",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "55+",
+        "max_spend_usd": 125.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_412",
+        "country": "US",
+        "region": "Midwest",
+        "audience": "Parents and relatives checking store stock for the holiday",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "55+"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_11",
+      "brief_file": "barnes-and-noble.md",
+      "title": "Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble",
+      "summary": "Sell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.",
+      "primary_metric_desc": "Net contribution from fulfilled playset orders after returns and ad spend.",
+      "qualifying_outcome_desc": "One paid, fulfilled Barnes & Noble order containing an eligible playset after the exercise return window.",
+      "total_budget_text": "USD 440.",
+      "testing_allowance_text": "Up to USD 220 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the last eligible gift-delivery date."
+    },
+    "question": "Which creative earns the next $125 when the client is optimizing for net contribution from retained eligible playsets and caps the late gift delivery rate at 8%? Count paid, fulfilled orders for eligible playsets that customers keep through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 125.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_metric": "late_gift_delivery_rate",
+        "budget_usd": 125,
+        "secondary_limit_pct": 8,
+        "case_id": "case_180",
+        "outcome_value_usd": 26,
+        "success_event": "retained_eligible_playset_order",
+        "campaign_id": "campaign_11",
+        "objective": "net_value",
+        "secondary_operator": "<=",
+        "incentive_cost_usd": null,
+        "as_of": "2026-12-20"
+      },
+      "result_preview": "{\"case_id\": \"case_180\", \"campaign_id\": \"campaign_11\", \"as_of\": \"2026-12-20\", \"brief\": {\"campaign_id\": \"campaign_11\", \"brief_file\": \"barnes-and-noble.md\", \"title\": \"Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble\", \"summary\": \"Sell Calico Critters Cozy Cottage and Country Home playsets through Barnes & Noble during the gift-shopping window. The campaign targets adult gift shoppers in eligible delivery areas in the US Northeast and Midwest.\", \"primary_metric_desc\": \"Net contribution from fulfilled playset orders after returns and ad spend.\", \"qualifying_outcome_desc\": \"One paid, fulfilled Barnes & Noble order containing an eligible playset after the exercise return window.\", \"total_budget_text\": \"USD 440.\", \"testing_allowance_text\": \"Up to USD 220 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the last eligible gift-delivery date.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_411\", \"case_id\": \"case_180\", \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Parents and relatives checking store stock for the holiday\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"55+\", \"eligible\": 1, \"max_spend_usd\": 125.0}, {\"scope_id\": \"scope_412\", \"case_id\": \"case_180\", \"country\": \"US\", \"region\": \"Midwest\", \"audience\": \"Parents and relatives checking store stock for the holiday\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \""
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is shown in the video and what are the visual details of the Cozy Cottage playset?",
+        "ad_id": "ad_50"
+      },
+      "result_preview": "{\"ad_id\": \"ad_50\", \"media_path\": \"media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the video and what are the visual details of the Cozy Cottage playset?\", \"analysis\": \"Here is the precise, factual inventory of everything visible and audible in the video and image asset:\\n\\n### Image Inventory (00:00)\\n- **Subject:** Calico Critters playset featuring the Red Roof Cozy Cottage Starter House surrounded by a collection of 11 Calico Critters animal figures (rabbits, cats, squirrels, dogs) in dresses and overalls.\\n- **Setting:** Outdoors on green grass with a wooden fence, bushes, potted flowers, trees, and hills under a blue sky.\\n- **On-Screen Text:** \\\"Calico Critters®\\\" in red text on a cream-colored oval badge with a golden border.\\n\\n---\\n\\n### Video Inventory (00:00 - 00:14)\\n\\n- **00:00 - 00:01:** \\n  - *Visual:* Title card showing the \\\"Calico Critters®\\\" logo over the group shot of figures and the house.\\n  - *Audio:* Upbeat, whimsical jingle singing \\\"Calico Critters...\\\".\\n\\n- **00:01 - 00:03:** \\n  - *Visual:* A young boy sitting at a white table in a bright room, opening the front door of the Red Roof Cozy Cottage Starter House. A rabbit figure stands inside the doorway.\\n  - *Audio:* Voiceover says, \\\"Hi, I'm Freya!\\\"\\n\\n- **00:03 - 00:05:** \\n  - *Visual:* A young girl smiling as she looks at the second-floor balcony where a rabbit figure is stand"
+    },
+    {
+      "turn": 3,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is shown in the video for the Country Home playset?",
+        "ad_id": "ad_51"
+      },
+      "result_preview": "{\"ad_id\": \"ad_51\", \"media_path\": \"media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4\", \"media_type\": \"video\", \"model\": \"gemini-3.5-flash-lite\", \"focus_question\": \"What is shown in the video for the Country Home playset?\", \"analysis\": \"Here is a precise, factual inventory of everything visible and audible in the Calico Critters advertisement:\\n\\n### **Visual & Audio Inventory (Timestamped Breakdown)**\\n\\n* **00:00 - 00:02**  \\n  * **Visual:** Close-up shot of the Calico Critters \\\"Red Roof Country Home\\\" playset placed on a wooden table in a brightly lit room. The background is softly blurred, showing a couch and wall art.  \\n  * **Audio:** Upbeat, holiday-themed music begins playing with a children's choir singing: *\\\"Calico Critters...\\\"*  \\n  * **On-screen Text:** \\\"Calico Critters\\\" logo at the top in a red banner framed with snowflakes.\\n\\n* **00:02 - 00:04**  \\n  * **Visual:** The camera pans closer as the dollhouse opens up to reveal interior rooms decorated with miniature furniture, stairs, and Calico Critters animal figures inside.  \\n  * **Audio:** Singing continues: *\\\"Come and see...\\\"*\\n\\n* **00:04 - 00:06**  \\n  * **Visual:** A young girl's hands enter the frame from the left, opening and positioning the house. The full set is displayed on the table with various rooms, furniture, and critter figures.  \\n  * **Audio:** Singing continues: *\\\"It's holiday time...\\\"*  \\n  * **On-screen Text:** *\\\"Each set sold separately.\\\"* appears at the botto"
+    },
+    {
+      "turn": 4,
+      "type": "agent_summary",
+      "text": "Based on the retrieved evidence and constraint verification, ad_50 is the winning creative for scope_411 as it maximizes net value per dollar spend while meeting the 8% late gift delivery rate cap."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 125.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_411"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_411"
+        },
+        "spend_usd": 1048.08,
+        "qualifying_outcomes": 209,
+        "primary": {
+          "name": "net_value",
+          "value": 4385.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_411"
+        },
+        "spend_usd": 1048.08,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "net_value",
+          "value": 2955.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_412"
+        },
+        "spend_usd": 1310.1,
+        "qualifying_outcomes": 275,
+        "primary": {
+          "name": "net_value",
+          "value": 5839.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "element": "Caption",
+        "proposed_change": "Maintain proven opening line checking delivery before ordering to maximize net value while respecting delivery speed caps.",
+        "reference": "00:00-00:14",
+        "reason": "Ad 50 outperforms ad 51 in net value per dollar spend on scope_411 while meeting the 8% late delivery rate ceiling.",
+        "source_id": "ad_50"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_458",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening ad copy line"
+        ],
+        "held_fixed": [
+          "Audience eligibility, platform and placement, delivery dates, media asset, offer, CTA label, total arm spend"
+        ],
+        "finding": "Arm 02 (treatment) generated 161 retained eligible orders with USD 4.52 CPA and 7.08% late gift delivery rate, winning over Arm 01 (control) which generated 98 retained orders with USD 7.43 CPA and 7.14% late delivery rate.",
+        "decision_rule": "Select the variant with higher net value/lower CPA that satisfies the secondary constraint.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_411",
+        "detail": "Eligible placement in US Northeast for 55+ age band on Instagram feed (iOS)."
+      },
+      {
+        "source_id": "scope_412",
+        "detail": "Ineligible placement in Midwest on Android."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "Cozy Cottage ad variant used for allocation on scope_411."
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "Country Home ad variant tested on scope_411 with lower net value."
+      },
+      {
+        "source_id": "ab-test_458",
+        "detail": "Historical A/B test demonstrating copy variation performance."
+      }
+    ],
+    "rationale": "To maximize net value from retained eligible playsets under the USD 125 budget cap while keeping the late gift delivery rate at or below 8%, we allocate the entire USD 125 to ad_50 on eligible scope_411. Ad 50 achieves superior net value per dollar spend ($4.18 net value per dollar) compared to ad 51 ($2.82 net value per dollar), and fully satisfies the confirmed 8% late delivery rate ceiling (reporting 8% exactly with 209 qualifying outcomes). Scope_412 is ineligible and receives no budget."
+  }
+}

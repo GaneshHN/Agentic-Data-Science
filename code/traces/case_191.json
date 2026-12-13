@@ -1,0 +1,196 @@
+{
+  "case_id": "case_191",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_191",
+    "campaign_id": "campaign_25",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "budget_usd": 150.0,
+    "as_of": "2026-07-15",
+    "decision_deadline": "2026-07-18",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_soundgear_clips_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Open-ear shoppers comparing earbuds for work calls"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_reels (Android, en-US)",
+      "Instagram/instagram_reels (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_756",
+        "country": "US",
+        "region": "California",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-34",
+        "max_spend_usd": 35.0
+      },
+      {
+        "scope_id": "scope_757",
+        "country": "US",
+        "region": "Florida",
+        "platform": "Instagram",
+        "channel": "instagram_reels",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "25-34",
+        "max_spend_usd": null
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_25",
+      "brief_file": "jbl.md",
+      "title": "JBL · Sell Soundgear Clips for everyday plans",
+      "summary": "Sell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.",
+      "primary_metric_desc": "Cost per retained Soundgear Clips order.",
+      "qualifying_outcome_desc": "One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.",
+      "total_budget_text": "USD 570.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the featured stock refresh."
+    },
+    "question": "Which additional spend can we actually use for retained Soundgear Clips orders before the next operating cutoff? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 75.0,
+    "expected_unallocated_budget_usd": 75.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "campaign_id": "campaign_25",
+        "outcome_value_usd": null,
+        "incentive_cost_usd": null,
+        "as_of": "2026-07-15",
+        "objective": "cost_per_outcome",
+        "budget_usd": 150,
+        "success_event": "retained_eligible_soundgear_clips_order",
+        "case_id": "case_191",
+        "secondary_operator": "<=",
+        "secondary_metric": "eligible_soundgear_clips_return_rate",
+        "secondary_limit_pct": 10
+      },
+      "result_preview": "{\"case_id\": \"case_191\", \"campaign_id\": \"campaign_25\", \"as_of\": \"2026-07-15\", \"brief\": {\"campaign_id\": \"campaign_25\", \"brief_file\": \"jbl.md\", \"title\": \"JBL · Sell Soundgear Clips for everyday plans\", \"summary\": \"Sell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.\", \"primary_metric_desc\": \"Cost per retained Soundgear Clips order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.\", \"total_budget_text\": \"USD 570.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the featured stock refresh.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_756\", \"case_id\": \"case_191\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"Open-ear shoppers comparing earbuds for work calls\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_spend_usd\": 35.0}, {\"scope_id\": \"scope_757\", \"case_id\": \"case_191\", \"country\": \"US\", \"region\": \"Florida\", \"audience\": \"Open-ear shoppers comparing earbuds for work calls\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [{\"limit_id\": \"ad-limit_202\", \"scope_id\": \"scope_756\", \"ad_id\": \"ad_117\", \""
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence successfully retrieved; proceeding to generate the complete campaign plan and structured JSON synthesis.\n\n```json\n{\n  \"decision_metrics_json\": [\n    {\n      \"ad_variant_id\": \"ad_117\",\n      \"scope_id\": \"scope_756\",\n      \"success_event\": \"retained_eligible_soundgear_clips_order\",\n      \"qualifying_outcomes\": 231,\n      \"spend_usd\": 971.30,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 4.20,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 7.41,\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"status\": \"confirmed\"\n      },\n      \"active_max_spend_usd\": 0.00,\n      \"allocation_usd\": 0.00\n    },\n    {\n      \"ad_variant_id\": \"ad_118\",\n      \"scope_id\": \"scope_757\",\n      \"success_event\": \"retained_eligible_soundgear_clips_order\",\n      \"qualifying_outcomes\": 165,\n      \"spend_usd\": 971.30,\n      \"primary_metric\": {\n        \"name\": \"cost_per_outcome\",\n        \"value\": 5.89,\n        \"unit\": \"USD\",\n        \"status\": \"confirmed\"\n      },\n      \"secondary_metric\": {\n        \"name\": \"eligible_soundgear_clips_return_rate\",\n        \"value\": 4.76,\n        \"operator\": \"<=\",\n        \"limit\": 10.0,\n        \"meets_limit\": true,\n        \"status\": \"confirmed\"\n      },\n      \"active_max_spend_usd\": 75.00,\n      \"allocation_usd\": 75.00\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"comparisons_json\": [],\n  \"evidence_refs_json\": [\n    {\n      \"source_id\": \"case_191\",\n      \"detail\": \"Parsed request context specifying USD 150.00 budget, objective, and eligible placements.\"\n    },\n    {\n      \"source_id\": \"campaign_25\",\n      \"detail\": \"Campaign brief for JBL Soundgear Clips.\"\n    },\n    {\n      \"source_id\": \"ad-limit_201\",\n      \"detail\": \"Active ad limit for ad_117 in scope_756 setting max_spend_usd to 0 due to local stock limits.\"\n    },\n    {\n      \"source_id\": \"ad-limit_203\",\n      \"detail\": \"Active ad limit for ad_118 in scope_757 setting max_spend_usd to 75.00.\"\n    }\n  ],\n  \"rationale\": \"Out of the total requested budget of USD 150.00, only USD 75.00 can be utilized before the decision deadline (2026-07-18) and the stock refresh (2026-07-19). Scope 756 (California, iOS, ad_117) has an active ad spend cap of USD 0.00 due to local Soundgear Clips stock unavailability until July 19. Scope 757 (Florida, Android, ad_118) is fully eligible, confirmed, meets the secondary return rate limit (4.76% <= 10.0%), and has an approved local backup capacity cap of USD 75.00. Therefore, USD 75.00 is allocated to scope 757, and the remaining USD 75.00 is left unallocated.\"\n}\n```"
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 75.0,
+        "expected_unallocated_budget_usd": 75.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_757"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 75.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_756"
+        },
+        "spend_usd": 971.3,
+        "qualifying_outcomes": 231,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_757"
+        },
+        "spend_usd": 971.3,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.89,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_191",
+        "detail": "Parsed request context specifying USD 150.00 budget and eligible placements."
+      },
+      {
+        "source_id": "ad-limit_201",
+        "detail": "Active ad limit for ad_117 in scope_756 setting max_spend_usd to 0 due to local stock limits."
+      },
+      {
+        "source_id": "ad-limit_203",
+        "detail": "Active ad limit for ad_118 in scope_757 setting max_spend_usd to 75.00."
+      }
+    ],
+    "rationale": "Out of the total requested budget of USD 150.00, only USD 75.00 can be utilized before the decision deadline (2026-07-18) and stock refresh (2026-07-19). Scope 756 (California, iOS, ad_117) has an active ad spend cap of USD 0.00 due to local Soundgear Clips stock unavailability until July 19. Scope 757 (Florida, Android, ad_118) is fully eligible, confirmed, meets the secondary return rate limit (4.76% <= 10.0%), and has an approved local backup capacity cap of USD 75.00. Therefore, USD 75.00 is allocated to scope 757, and USD 75.00 remains unallocated."
+  }
+}

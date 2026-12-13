@@ -1,0 +1,225 @@
+{
+  "case_id": "case_225",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_225",
+    "campaign_id": "campaign_16",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "budget_usd": 150.0,
+    "as_of": "2026-05-19",
+    "decision_deadline": "2026-05-21",
+    "decision_window_days": 2,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "invalid_campaign_code_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Nearby customers who opened the Amul parlour menu"
+    ],
+    "platform_preferences": [
+      "Google Ads/google_display (Android, en-IN)",
+      "Google Ads/google_display (iOS, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_431",
+        "country": "IN",
+        "region": "Parbhani",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "35-44",
+        "max_spend_usd": 150.0
+      },
+      {
+        "scope_id": "scope_432",
+        "country": "IN",
+        "region": "Nashik",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-IN",
+        "age_band": "35-44",
+        "max_spend_usd": 150.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_16",
+      "brief_file": "amul.md",
+      "title": "Amul · Bring people to a new Amul parlour",
+      "summary": "Bring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.",
+      "primary_metric_desc": "Cost per verified in-store purchase.",
+      "qualifying_outcome_desc": "One eligible paid purchase per campaign code confirmed by a synthetic store receipt.",
+      "total_budget_text": "USD 450.",
+      "testing_allowance_text": "Up to USD 220 of the total.",
+      "decision_deadline_text": "Within two days of the reporting cutoff and before the next weekend promotion."
+    },
+    "question": "Can we commit the last $150 today? The client needs receipt-verified eligible in-store purchases and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 75.0,
+    "expected_unallocated_budget_usd": 75.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_operator": "<=",
+        "budget_usd": 150,
+        "secondary_limit_pct": 10,
+        "success_event": "verified_eligible_in_store_purchase",
+        "campaign_id": "campaign_16",
+        "objective": "cost_per_outcome",
+        "as_of": "2026-05-19",
+        "secondary_metric": "invalid_campaign_code_rate",
+        "case_id": "case_225"
+      },
+      "result_preview": "{\"case_id\": \"case_225\", \"campaign_id\": \"campaign_16\", \"as_of\": \"2026-05-19\", \"brief\": {\"campaign_id\": \"campaign_16\", \"brief_file\": \"amul.md\", \"title\": \"Amul · Bring people to a new Amul parlour\", \"summary\": \"Bring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\", \"primary_metric_desc\": \"Cost per verified in-store purchase.\", \"qualifying_outcome_desc\": \"One eligible paid purchase per campaign code confirmed by a synthetic store receipt.\", \"total_budget_text\": \"USD 450.\", \"testing_allowance_text\": \"Up to USD 220 of the total.\", \"decision_deadline_text\": \"Within two days of the reporting cutoff and before the next weekend promotion.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_431\", \"case_id\": \"case_225\", \"country\": \"IN\", \"region\": \"Parbhani\", \"audience\": \"Nearby customers who opened the Amul parlour menu\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"35-44\", \"eligible\": 1, \"max_spend_usd\": 150.0}, {\"scope_id\": \"scope_432\", \"case_id\": \"case_225\", \"country\": \"IN\", \"region\": \"Nashik\", \"audience\": \"Nearby customers who opened the Amul parlour menu\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-IN\", \"age_band\": \"35-44\", \"eligible\": 1, \"max_spend_usd\": 150.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_431\", \"ad_id\": \"ad_72\""
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the campaign evidence and am ready to synthesize the final plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 75.0,
+        "expected_unallocated_budget_usd": 75.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_432"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 75.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_432"
+        },
+        "spend_usd": 67.94,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_431"
+        },
+        "spend_usd": 67.94,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "ad_72_copy",
+        "proposed_change": "Update copy to include specific parlour location details similar to the successful Nashik ad (ad_71) to drive higher conversion intent.",
+        "reference": null,
+        "reason": "Ad 72 is currently pending outcomes; aligning copy with the proven Nashik format may improve performance.",
+        "source_id": "ad_72"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_71",
+          "ad_72"
+        ],
+        "varied": [
+          "creative_copy"
+        ],
+        "held_fixed": [
+          "platform",
+          "region"
+        ],
+        "finding": null,
+        "decision_rule": "Compare cost_per_outcome once ad_72 reaches 8 confirmed outcomes.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_1988",
+        "detail": "Confirmed 10 outcomes for ad_71 in Nashik."
+      },
+      {
+        "source_id": "secondary-report_1039",
+        "detail": "Confirmed invalid_campaign_code_rate for ad_72 is 7.56%."
+      },
+      {
+        "source_id": "ad-limit_91",
+        "detail": "Active spend cap of $75 on ad_71."
+      }
+    ],
+    "rationale": "We are allocating $75 to ad_71 (Nashik) as it has confirmed performance (10 outcomes, $6.79 CPA) and meets the secondary constraint. Ad 72 (Parbhani) remains unallocated because it has zero confirmed outcomes and is currently pending; per instructions, we require 8 confirmed outcomes before funding unproven options. The remaining $75 is held as unallocated budget."
+  }
+}

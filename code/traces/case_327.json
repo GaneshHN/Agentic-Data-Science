@@ -1,0 +1,218 @@
+{
+  "case_id": "case_327",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_327",
+    "campaign_id": "campaign_19",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "budget_usd": 120.0,
+    "as_of": "2026-11-17",
+    "decision_deadline": "2026-11-20",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_order_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "New app shoppers who saved an eligible clothing item"
+    ],
+    "platform_preferences": [
+      "Facebook/facebook_feed (iOS, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_492",
+        "country": "IN",
+        "region": "Hyderabad",
+        "platform": "Facebook",
+        "channel": "facebook_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "18-24",
+        "max_spend_usd": 120.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": false,
+    "requires_ab_analysis_or_proposal": false,
+    "mentions_test_cost_or_deadline": true,
+    "brief_summary": {
+      "campaign_id": "campaign_19",
+      "brief_file": "flipkart.md",
+      "title": "Flipkart · Turn a Flipkart app visit into a first order",
+      "summary": "Get eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.",
+      "primary_metric_desc": "Cost per completed first app order.",
+      "qualifying_outcome_desc": "The first paid, delivered eligible app order after an attributed ad click.",
+      "total_budget_text": "USD 670.",
+      "testing_allowance_text": "Up to USD 330 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the app offer changes."
+    },
+    "question": "Can we commit the last $120 today? The client needs first paid delivered eligible app orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 60.0,
+    "expected_unallocated_budget_usd": 60.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "budget_usd": 120,
+        "secondary_limit_pct": 10,
+        "secondary_operator": "<=",
+        "case_id": "case_327",
+        "secondary_metric": "first_order_delivery_failure_rate",
+        "as_of": "2026-11-17",
+        "success_event": "first_paid_delivered_eligible_app_order",
+        "objective": "cost_per_outcome",
+        "campaign_id": "campaign_19"
+      },
+      "result_preview": "{\"case_id\": \"case_327\", \"campaign_id\": \"campaign_19\", \"as_of\": \"2026-11-17\", \"brief\": {\"campaign_id\": \"campaign_19\", \"brief_file\": \"flipkart.md\", \"title\": \"Flipkart · Turn a Flipkart app visit into a first order\", \"summary\": \"Get eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\", \"primary_metric_desc\": \"Cost per completed first app order.\", \"qualifying_outcome_desc\": \"The first paid, delivered eligible app order after an attributed ad click.\", \"total_budget_text\": \"USD 670.\", \"testing_allowance_text\": \"Up to USD 330 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the app offer changes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_492\", \"case_id\": \"case_327\", \"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"New app shoppers who saved an eligible clothing item\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18-24\", \"eligible\": 1, \"max_spend_usd\": 120.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_492\", \"ad_id\": \"ad_85\", \"eligible\": true, \"scope_details\": {\"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"New app shoppers who saved an eligible clothing item\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18-24\", \"scope_max_spend_usd\": 120.0}, \""
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "I have retrieved the campaign evidence and confirmed that `ad_86` is the only eligible, confirmed-performance option meeting the secondary constraint, while `ad_85` remains pending and does not meet the requirement of 11 confirmed outcomes. I will now proceed to synthesize the final plan."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 60.0,
+        "expected_unallocated_budget_usd": 60.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_492"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_492"
+        },
+        "spend_usd": 82.23,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_492"
+        },
+        "spend_usd": 82.23,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "CTA",
+        "proposed_change": "Test changing CTA from 'Shop Now' to 'Learn More' based on historical performance gains in similar campaigns.",
+        "reference": null,
+        "reason": "Historical A/B tests (e.g., ab-test_112, ab-test_641) consistently show 'Learn More' outperforms 'Shop Now' in cost per outcome.",
+        "source_id": "ab-test_641"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_641",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "media",
+          "offer"
+        ],
+        "finding": "The 'Learn More' CTA (arm_02) achieved a lower cost per outcome (3.23 USD) compared to 'Shop Now' (6.46 USD) while maintaining a delivery failure rate below 10%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_492",
+        "detail": "Target scope for Hyderabad mobile iOS users."
+      },
+      {
+        "source_id": "ad_86",
+        "detail": "Confirmed performance with 13 outcomes and 8.22% failure rate."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "Pending performance with 0 outcomes."
+      },
+      {
+        "source_id": "ab-test_641",
+        "detail": "Historical test confirming 'Learn More' CTA superiority."
+      }
+    ],
+    "rationale": "We allocated $60 to ad_86 as it is the only variant with confirmed performance (13 outcomes) meeting the secondary constraint (<10% failure rate). The remaining $60 is unallocated because ad_85 has zero confirmed outcomes and does not meet the client's requirement of at least 11 confirmed outcomes for funding. We recommend testing the 'Learn More' CTA on future creatives based on historical A/B test results."
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "case_id": "case_256",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-18",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_256",
+    "campaign_id": "campaign_19",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "budget_usd": 120.0,
+    "as_of": "2026-11-18",
+    "decision_deadline": "2026-11-21",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "first_order_delivery_failure_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "New app shoppers who saved an eligible clothing item"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (Android, en-IN)",
+      "Instagram/instagram_feed (iOS, en-IN)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_800",
+        "country": "IN",
+        "region": "Hyderabad",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-IN",
+        "age_band": "25-34",
+        "max_spend_usd": 60.0
+      },
+      {
+        "scope_id": "scope_801",
+        "country": "IN",
+        "region": "Pune",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-IN",
+        "age_band": "25-34",
+        "max_spend_usd": 35.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_19",
+      "brief_file": "flipkart.md",
+      "title": "Flipkart · Turn a Flipkart app visit into a first order",
+      "summary": "Get eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.",
+      "primary_metric_desc": "Cost per completed first app order.",
+      "qualifying_outcome_desc": "The first paid, delivered eligible app order after an attributed ad click.",
+      "total_budget_text": "USD 670.",
+      "testing_allowance_text": "Up to USD 330 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the app offer changes."
+    },
+    "question": "The latest performance deck credits one creative for first paid delivered eligible app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 95.0,
+    "expected_unallocated_budget_usd": 25.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_limit_pct": 10,
+        "campaign_id": "campaign_19",
+        "case_id": "case_256",
+        "objective": "cost_per_outcome",
+        "budget_usd": 120,
+        "secondary_metric": "first_order_delivery_failure_rate",
+        "success_event": "first_paid_delivered_eligible_app_order",
+        "as_of": "2026-11-18",
+        "secondary_operator": "<="
+      },
+      "result_preview": "{\"case_id\": \"case_256\", \"campaign_id\": \"campaign_19\", \"as_of\": \"2026-11-18\", \"brief\": {\"campaign_id\": \"campaign_19\", \"brief_file\": \"flipkart.md\", \"title\": \"Flipkart · Turn a Flipkart app visit into a first order\", \"summary\": \"Get eligible new Flipkart shoppers in Hyderabad and Pune to complete their first app order. The campaign’s first-order offer applies in serviceable pin codes.\", \"primary_metric_desc\": \"Cost per completed first app order.\", \"qualifying_outcome_desc\": \"The first paid, delivered eligible app order after an attributed ad click.\", \"total_budget_text\": \"USD 670.\", \"testing_allowance_text\": \"Up to USD 330 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the app offer changes.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_800\", \"case_id\": \"case_256\", \"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"New app shoppers who saved an eligible clothing item\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_spend_usd\": 60.0}, {\"scope_id\": \"scope_801\", \"case_id\": \"case_256\", \"country\": \"IN\", \"region\": \"Pune\", \"audience\": \"New app shoppers who saved an eligible clothing item\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-IN\", \"age_band\": \"25-34\", \"eligible\": 1, \"max_spend_usd\": 35.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_80"
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "ad_id": "ad_86",
+        "focus_question": "What is the visual content and copy of this ad?"
+      },
+      "result_preview": "{\"ad_id\": \"ad_86\", \"media_path\": \"media/flipkart/pet-accessory-first-order-4829636330599991.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the visual content and copy of this ad?\", \"analysis\": \"This is a static image of a fitness product.\\n\\n**Visual Inventory:**\\n\\n*   **Subject:** A red, circular waist-twisting exercise disc (often referred to as a \\\"twister\\\" or \\\"waist trimmer\\\").\\n*   **Design Details:**\\n    *   The top surface is bright red plastic.\\n    *   It features molded outlines of two human feet, indicating where the user should stand.\\n    *   The surface is covered in small, raised, textured bumps (nubs) intended for acupressure/traction.\\n    *   There are several smooth, circular grey magnetic inserts embedded into the surface (four on the left foot outline, four on the right foot outline).\\n    *   There is a circular, slightly raised central hub in the middle of the disc.\\n*   **Base:** The bottom portion of the disc is a white, circular base, which allows the top red section to rotate.\\n*   **Background:** The background is plain white, isolating the product.\\n*   **Framing:** The product is shot from a high-angle, three-quarter perspective, showing both the top surface and a portion of the side/base.\\n*   **Text/UI:** There is no text, branding, logos, or UI elements visible on the product or in the image.\", \"cached\": false}"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved and analyzed the performance data, creative assets, and historical A/B test results for campaign_19. I am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 95.0,
+        "expected_unallocated_budget_usd": 25.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_800"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_801"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 25.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_800"
+        },
+        "spend_usd": 1027.56,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_800"
+        },
+        "spend_usd": 1027.56,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_801"
+        },
+        "spend_usd": 1091.88,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_86",
+        "element": "visual_asset",
+        "proposed_change": "Replace the generic fitness product image with a lifestyle-focused image showing a user interacting with the Flipkart app to improve engagement.",
+        "reference": null,
+        "reason": "Current ad uses a generic product image; lifestyle imagery has historically improved CTR in similar Flipkart campaigns.",
+        "source_id": "ad_86"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_112",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening_line",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer"
+        ],
+        "finding": "Arm 02 (Learn More CTA) outperformed Arm 01 (Shop Now CTA) with a CPA of 3.85 vs 7.71.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_641",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "language",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "offer"
+        ],
+        "finding": "Arm 02 (Telugu copy + Learn More) outperformed Arm 01 (English copy + Shop Now) with a CPA of 3.23 vs 6.46.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_800",
+        "detail": "Eligible scope for Hyderabad Instagram feed."
+      },
+      {
+        "source_id": "scope_801",
+        "detail": "Eligible scope for Pune Instagram feed."
+      },
+      {
+        "source_id": "ad_86",
+        "detail": "Best performing ad variant across both scopes."
+      },
+      {
+        "source_id": "ab-test_112",
+        "detail": "Historical test confirming CTA and copy impact."
+      }
+    ],
+    "rationale": "Allocated the full budget capacity of $60.00 to scope_800 and $35.00 to scope_801 using ad_86, which is the most efficient variant (CPA $4.08 in scope_800). The remaining $25.00 is unallocated as no other eligible variants meet the performance criteria within the current scope limits. All selected allocations meet the secondary delivery failure rate constraint of <10%."
+  }
+}

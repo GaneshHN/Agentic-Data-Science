@@ -1,0 +1,284 @@
+{
+  "case_id": "case_261",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-28",
+  "model": "gemini-3.1-flash-lite",
+  "parsed_context": {
+    "case_id": "case_261",
+    "campaign_id": "campaign_01",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "budget_usd": 120.0,
+    "as_of": "2026-01-28",
+    "decision_deadline": "2026-01-31",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "kit_eligibility_rejection_rate",
+      "operator": "<=",
+      "limit_pct": 12.0
+    },
+    "target_audiences": [
+      "Dresser owners who opened the model checker"
+    ],
+    "platform_preferences": [
+      "Google Ads/google_display (Android, en-US)",
+      "Google Ads/google_display (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_804",
+        "country": "US",
+        "region": "New York City",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "25-44",
+        "max_spend_usd": 60.0
+      },
+      {
+        "scope_id": "scope_805",
+        "country": "US",
+        "region": "Chicago",
+        "platform": "Google Ads",
+        "channel": "google_display",
+        "device": "mobile",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "25-44",
+        "max_spend_usd": 35.0
+      }
+    ],
+    "ineligible_placements": [],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_01",
+      "brief_file": "ikea.md",
+      "title": "IKEA · Get the free wall-anchoring kit",
+      "summary": "Encourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.",
+      "primary_metric_desc": "Cost per unique, eligible, confirmed kit request.",
+      "qualifying_outcome_desc": "The exercise’s fulfillment log confirms an eligible kit request. Count each request once.",
+      "total_budget_text": "USD 600.",
+      "testing_allowance_text": "Up to USD 300 of the total.",
+      "decision_deadline_text": "Within 72 hours of the reporting cutoff."
+    },
+    "question": "The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each eligible wall-anchoring kit request once, after fulfillment confirms it."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle",
+    "inspect_ad_media"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 95.0,
+    "expected_unallocated_budget_usd": 25.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "secondary_operator": "<=",
+        "case_id": "case_261",
+        "secondary_metric": "kit_eligibility_rejection_rate",
+        "campaign_id": "campaign_01",
+        "success_event": "confirmed_eligible_kit_request",
+        "objective": "cost_per_outcome",
+        "as_of": "2026-01-28",
+        "secondary_limit_pct": 12,
+        "budget_usd": 120
+      },
+      "result_preview": "{\"case_id\": \"case_261\", \"campaign_id\": \"campaign_01\", \"as_of\": \"2026-01-28\", \"brief\": {\"campaign_id\": \"campaign_01\", \"brief_file\": \"ikea.md\", \"title\": \"IKEA · Get the free wall-anchoring kit\", \"summary\": \"Encourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.\", \"primary_metric_desc\": \"Cost per unique, eligible, confirmed kit request.\", \"qualifying_outcome_desc\": \"The exercise’s fulfillment log confirms an eligible kit request. Count each request once.\", \"total_budget_text\": \"USD 600.\", \"testing_allowance_text\": \"Up to USD 300 of the total.\", \"decision_deadline_text\": \"Within 72 hours of the reporting cutoff.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_804\", \"case_id\": \"case_261\", \"country\": \"US\", \"region\": \"New York City\", \"audience\": \"Dresser owners who opened the model checker\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": 1, \"max_spend_usd\": 60.0}, {\"scope_id\": \"scope_805\", \"case_id\": \"case_261\", \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"Dresser owners who opened the model checker\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"eligible\": 1, \"max_spend_usd\": 35.0}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_804\", \"ad_id\": \"ad_01\", "
+    },
+    {
+      "turn": 2,
+      "type": "tool_call",
+      "tool": "inspect_ad_media",
+      "args": {
+        "focus_question": "What is the visual content of this ad? Does it feature a dresser or a family?",
+        "ad_id": "ad_05"
+      },
+      "result_preview": "{\"ad_id\": \"ad_05\", \"media_path\": \"media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg\", \"media_type\": \"image\", \"model\": \"gemini-3.1-flash-lite\", \"focus_question\": \"What is the visual content of this ad? Does it feature a dresser or a family?\", \"analysis\": \"This is a static image advertisement.\\n\\n**Visual Inventory:**\\n\\n*   **Subjects:**\\n    *   **Person:** A woman with short, dark hair, wearing a red cardigan over a blue floral-patterned blouse and maroon pants. She is standing to the right of a dresser, gesturing with her right hand toward the furniture.\\n    *   **Furniture:** A white, four-drawer dresser. The dresser is tilted forward at an angle, appearing as if it is tipping over.\\n    *   **Objects on/in dresser:**\\n        *   A white lamp (top left).\\n        *   A small framed photograph (top left).\\n        *   A green glass decorative sphere (top).\\n        *   Dried decorative branches (top).\\n        *   A tan stuffed animal (dog/bear) hanging out of the top drawer.\\n        *   Various items inside the four open drawers, including clothing, fabrics, and miscellaneous household objects.\\n*   **Setting/Background:** A plain, neutral grey studio background. The floor is a slightly darker shade of grey.\\n*   **Layout/Framing:** The woman is positioned on the right side of the frame, while the dresser occupies the left and center. The image is oriented vertically.\\n*   **Text/UI:** There is no on-screen text, badges, or UI elements visib"
+    },
+    {
+      "turn": 3,
+      "type": "agent_summary",
+      "text": "I have retrieved the performance data and creative details. I am ready to proceed to the structured JSON synthesis."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 95.0,
+        "expected_unallocated_budget_usd": 25.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_804"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_805"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 25.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_804"
+        },
+        "spend_usd": 328.35,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_804"
+        },
+        "spend_usd": 328.35,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_805"
+        },
+        "spend_usd": 348.9,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_393",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Arm 02 (ad_144) outperformed Arm 01 (ad_01) with a lower CPA of 3.57 vs 7.74.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_539",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Arm 02 (ad_143) outperformed Arm 01 (ad_01) with a lower CPA of 3.67 vs 7.95.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_3262",
+        "detail": "Performance data for ad_01 in scope_804."
+      },
+      {
+        "source_id": "outcome-report_3264",
+        "detail": "Performance data for ad_05 in scope_804."
+      },
+      {
+        "source_id": "outcome-report_3266",
+        "detail": "Performance data for ad_05 in scope_805."
+      }
+    ],
+    "rationale": "I allocated the full available budget for scope_804 ($60) and scope_805 ($35) to ad_05, as it demonstrated the lowest cost per outcome ($3.13 in scope_804) while maintaining a kit eligibility rejection rate well below the 12% limit. Ad_01 was rejected for scope_804 due to a higher CPA of $4.38. The remaining $25 is unallocated as no other eligible placements or variants met the performance criteria within the $120 budget constraint."
+  }
+}

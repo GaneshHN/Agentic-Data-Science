@@ -1,0 +1,276 @@
+{
+  "case_id": "case_71",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "model": "gemini-3.5-flash-lite",
+  "parsed_context": {
+    "case_id": "case_71",
+    "campaign_id": "campaign_25",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "budget_usd": 150.0,
+    "as_of": "2026-07-16",
+    "decision_deadline": "2026-07-19",
+    "decision_window_days": 3,
+    "outcome_value_usd": null,
+    "incentive_cost_usd": null,
+    "secondary_constraint": {
+      "metric": "eligible_soundgear_clips_return_rate",
+      "operator": "<=",
+      "limit_pct": 10.0
+    },
+    "target_audiences": [
+      "Shoppers comparing open-ear earbuds for calls"
+    ],
+    "platform_preferences": [
+      "Instagram/instagram_feed (iOS, en-US)"
+    ],
+    "eligible_placements": [
+      {
+        "scope_id": "scope_1094",
+        "country": "US",
+        "region": "California",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "device": "mobile",
+        "os": "iOS",
+        "language": "en-US",
+        "age_band": "45-54",
+        "max_spend_usd": 150.0
+      }
+    ],
+    "ineligible_placements": [
+      {
+        "scope_id": "scope_1095",
+        "country": "US",
+        "region": "Florida",
+        "audience": "Shoppers comparing open-ear earbuds for calls",
+        "platform": "Instagram",
+        "channel": "instagram_feed",
+        "os": "Android",
+        "language": "en-US",
+        "age_band": "45-54"
+      }
+    ],
+    "requires_creative_inspection": true,
+    "requires_ab_analysis_or_proposal": true,
+    "mentions_test_cost_or_deadline": false,
+    "brief_summary": {
+      "campaign_id": "campaign_25",
+      "brief_file": "jbl.md",
+      "title": "JBL · Sell Soundgear Clips for everyday plans",
+      "summary": "Sell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.",
+      "primary_metric_desc": "Cost per retained Soundgear Clips order.",
+      "qualifying_outcome_desc": "One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.",
+      "total_budget_text": "USD 570.",
+      "testing_allowance_text": "Up to USD 280 of the total.",
+      "decision_deadline_text": "Within three days of the reporting cutoff and before the featured stock refresh."
+    },
+    "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change."
+  },
+  "tools_called": [
+    "get_case_evidence_bundle"
+  ],
+  "verification": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "total_allocated_usd": 150.0,
+    "expected_unallocated_budget_usd": 0.0
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "type": "tool_call",
+      "tool": "get_case_evidence_bundle",
+      "args": {
+        "success_event": "retained_eligible_soundgear_clips_order",
+        "as_of": "2026-07-16",
+        "case_id": "case_71",
+        "incentive_cost_usd": null,
+        "secondary_metric": "eligible_soundgear_clips_return_rate",
+        "secondary_limit_pct": 10,
+        "outcome_value_usd": null,
+        "secondary_operator": "<=",
+        "objective": "cost_per_outcome",
+        "campaign_id": "campaign_25",
+        "budget_usd": 150
+      },
+      "result_preview": "{\"case_id\": \"case_71\", \"campaign_id\": \"campaign_25\", \"as_of\": \"2026-07-16\", \"brief\": {\"campaign_id\": \"campaign_25\", \"brief_file\": \"jbl.md\", \"title\": \"JBL · Sell Soundgear Clips for everyday plans\", \"summary\": \"Sell JBL Soundgear Clips to adults shopping for open-ear earbuds in eligible delivery areas in California and Florida.\", \"primary_metric_desc\": \"Cost per retained Soundgear Clips order.\", \"qualifying_outcome_desc\": \"One paid, fulfilled order for JBL Soundgear Clips after the exercise return window.\", \"total_budget_text\": \"USD 570.\", \"testing_allowance_text\": \"Up to USD 280 of the total.\", \"decision_deadline_text\": \"Within three days of the reporting cutoff and before the featured stock refresh.\"}, \"scopes_summary\": [{\"scope_id\": \"scope_1094\", \"case_id\": \"case_71\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"Shoppers comparing open-ear earbuds for calls\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 1, \"max_spend_usd\": 150.0}, {\"scope_id\": \"scope_1095\", \"case_id\": \"case_71\", \"country\": \"US\", \"region\": \"Florida\", \"audience\": \"Shoppers comparing open-ear earbuds for calls\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"eligible\": 0, \"max_spend_usd\": null}], \"upcoming_ad_limits_reported_by_as_of\": [], \"candidates\": [{\"scope_id\": \"scope_1094\", \"ad_id\": \"ad_200\", \"eligible\": true, \"sco"
+    },
+    {
+      "turn": 2,
+      "type": "agent_summary",
+      "text": "Evidence has been successfully retrieved, and I am ready to generate the structured campaign plan JSON."
+    },
+    {
+      "turn": "synthesis_1",
+      "type": "constraint_verification",
+      "verification": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "total_allocated_usd": 150.0,
+        "expected_unallocated_budget_usd": 0.0
+      }
+    }
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_1095"
+        },
+        "spend_usd": 757.35,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "Caption and opening hook",
+        "proposed_change": "Test adding an engaging opening line such as 'See how the clip sits around your ear before choosing a pair.' to the training-story video variant ad_201.",
+        "reference": "00:00-00:03",
+        "reason": "Historical A/B tests on peer ads (ab-test_302 and ab-test_479) show that adding a descriptive opening hook significantly improves conversion efficiency while maintaining return rate limits.",
+        "source_id": "ad_201"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_71",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad variant presentation (ad_200 vs ad_201)"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "Arm arm_02 (ad_201) established a superior cost per retained Soundgear Clips order ($9.94 vs $13.45) while meeting the secondary return rate limit (6.35% <= 10%).",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "control_ad_201",
+          "treatment_ad_201_hook"
+        ],
+        "varied": [
+          "Opening caption hook / first 3 seconds text framing"
+        ],
+        "held_fixed": [
+          "Audience, placement, offer, destination, CTA, media asset"
+        ],
+        "finding": null,
+        "decision_rule": "Adopt the creative edit if cost per retained Soundgear Clips order decreases and the return rate remains at or below 10.0%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_71",
+        "detail": "Parsed request context for campaign_25 in California."
+      },
+      {
+        "source_id": "scope_1094",
+        "detail": "Eligible California Instagram feed placement for mobile iOS users aged 45-54."
+      },
+      {
+        "source_id": "ad_201",
+        "detail": "Winning ad variant using forward-facing outdoor running training footage with confirmed CPA of $9.94 and return rate of 6.35%."
+      },
+      {
+        "source_id": "ad_200",
+        "detail": "Control ad variant with CPA of $13.45 and return rate of 6.67%."
+      },
+      {
+        "source_id": "ab-test_71",
+        "detail": "Completed pilot trial establishing ad_201 as the winner over ad_200."
+      }
+    ],
+    "rationale": "For the single eligible California placement (scope_1094), completed trial ab-test_71 established ad_201 as the winning variant, delivering a cost per retained Soundgear Clips order of $9.94 with a 6.35% return rate (well within the <=10% limit), outperforming ad_200 ($13.45 CPA). Therefore, the entire $150.00 budget is allocated to ad_201 on scope_1094 today. A follow-up A/B test is proposed to test adding an opening hook to ad_201 while keeping all other parameters fixed."
+  }
+}
